@@ -1,0 +1,156 @@
+# Slot RTP database
+
+A slot RTP database lists the return-to-player figure a studio prints for each slot. This repository keeps 36 of those figures in a CSV, each with the URL of the studio page it was taken from and the date it was last compared with that page.
+
+The highest values in the file are Book of 99 at 99% (Relax Gaming’s May 2021 news post) and Mega Joker at 99.00% (NetEnt’s stats block). Jackpot 6000 prints 98.90%, and that page says the RTP potential is up to 98.9%. A higher RTP still leaves a house edge. It is not a way to win.
+
+![Slot RTP database](assets/banner.webp)
+
+The table, the blanks, and the FAQ are on the page [Slot RTP database](docs/slot-rtp-database/index.html).
+
+## Highest RTP slots
+
+| Game | Studio | Printed RTP | House edge (100 − RTP) |
+|---|---|---|---|
+| Book of 99 | Relax Gaming | 99% | 1.00 |
+| Mega Joker | NetEnt | 99.00% | 1.00 |
+| Jackpot 6000 | NetEnt | 98.90% (page says up to 98.9%) | 1.10 |
+| Blood Suckers | NetEnt | 98.00% | 2.00 |
+
+House edge is arithmetic on the printed figure, not a second number from the studio. Mega Joker’s page describes a basic mode and a Supermeter and does not split the 99.00% by mode. This file does not invent the missing split.
+
+## The CSV
+
+`data/slots-rtp.csv` has game, provider, rtp_percent, hit_frequency_percent, max_payout, volatility, source_url, retrieved, and notes. Hit frequency, max payout and volatility are filled only when the provider page shows them. NetEnt rates volatility on every game page; Pragmatic Play and Relax Gaming pages in this file do not.
+
+From this folder:
+
+```bash
+python3 scripts/rank_rtp.py
+```
+
+The script sorts by the printed RTP and refuses a row without an https source. It does not download the studio pages again.
+
+The compilation is ours, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit this repository and the studio URL on the row. The pages themselves stay with NetEnt, Pragmatic Play, and Relax Gaming.
+
+## What the file will not tell you
+
+A casino can load another certified RTP for the same title. The in-game rules are the figure that applies there. Gates of Olympus is 96.50% on the Pragmatic Play page in this file; Sugar Rush is 96.50% and Sugar Rush 1000 is 96.00% on their own pages. Video poker is not included. A short sample of spins is not an RTP.
+
+## Blackjack chart
+
+Basic strategy charts for 1, 2 and 4 to 8 decks with switches for S17/H17, double after split and late surrender. `scripts/blackjack_chart.py` computes stand, hit, double, surrender and split values for every two-card hand from a finite shoe and builds the charts. Page: [Blackjack chart](docs/blackjack-chart/index.html).
+
+```
+python3 scripts/blackjack_chart.py 6 S17
+```
+
+## Blackjack Tabelle
+
+A blackjack chart for hard hands, soft hands, and pairs. On a German page, the same chart is what searches call a blackjack sheet. The cells are written by `scripts/blackjack_tabelle.py` for an infinite deck. Switches are dealer stands or hits on soft 17, double after split on or off, and late surrender on or off. The script checks those cells against the Wizard of Odds 4-to-8-deck list and expects exactly two soft-double differences. It does not download that page.
+
+The 8-deck house edge on the page is Wizard of Odds’ figure for stand on soft 17 with double after split, an expected return of −0.004304 per unit bet. The script does not produce that figure. Basic strategy does not turn the edge positive.
+
+The tables, the two differing cells, and the sources are on [Blackjack Tabelle](docs/de/blackjack-tabelle/index.html).
+
+From this folder:
+
+```bash
+python3 scripts/blackjack_tabelle.py
+```
+
+## Ruletka online
+
+Ruletka online on the Polish page is a wheel simulator with no deposit and no payout. A standard bet loses 1/37 of the stake in expectation on the 37-pocket wheel and 1/19 on the 38-pocket wheel. The five-number bet 0, 00, 1, 2, 3 pays 6 to 1 and loses 3/38. La partage on an even-money bet loses 1/74. The payout shape is the one on the English Wikipedia page Roulette as read on 7 December 2026: 36/k − 1 to 1, except that five-number bet.
+
+With seed 20261207, 10,000 even-money bets of 1 on red finished at −284 on the single-zero wheel (4,858 red, 4,869 black, 273 zero). The same length on the double-zero wheel finished at −622. A 37-spin slice of the same seed finished at +1, against an expectation of −1. Doubling after a loss, capped at 32, does not change the 1/37. Over 2,000 paths of 100 spins the flat rule staked 100 every time and averaged −2879/1000. The capped doubling rule averaged −16861/2000 and stopped early on 672 paths.
+
+The table, the seed, and the browser wheel are on [Ruletka online](docs/pl/ruletka-symulator/index.html).
+
+From this folder:
+
+```bash
+python3 scripts/ruletka_symulator.py
+```
+
+## Blackjack
+
+Blackjack on the French page is the round, the two-card natural, and the house edge. A natural is 32/663 from one deck and 192/4043 from six decks. With eight decks, the dealer standing on soft 17, resplits to four hands except aces, and double after split allowed, Wizard of Odds prints an expected return of −0.004304 per unit. Basic strategy does not make that return positive. A 6 to 5 blackjack changes the payout of one natural from 15 to 12 on a stake of 10, and the rule-variation table prices the long-run effect at −1.39 points of player return.
+
+The fractions, the rule effects, and the links to the French chart and simulator are on [Blackjack](docs/fr/blackjack/index.html).
+
+From this folder:
+
+```bash
+python3 scripts/blackjack_naturel.py
+```
+
+The script prints the two-card fractions, the insurance expectation, and the infinite-shoe chance of busting a hard 12 to 16. It does not download Wizard of Odds, and it does not produce the −0.004304 figure.
+
+## Blackjack in Italian
+
+The Italian hub states the house edge as the sign flip of the eight-deck return: 0.4304% of stake when double after split is allowed, and −0.005721 per unit when it is not. A natural is 32/663 from one deck and 256/5395 from eight decks. Insurance in an infinite shoe is −1/13 of the side stake. A 1 to 1 blackjack, priced on the rule-variation table, removes 2.27 points of player return. The page links the Italian rules, the printable chart, and the hand simulator. A larger stake after a loss does not flip the sign.
+
+The fractions and the links are on [Blackjack](docs/it/blackjack/index.html). The same `scripts/blackjack_naturel.py` reprints the two-card fractions. It still does not produce the −0.004304 figure.
+
+## Blackjack en español
+
+The Spanish hub answers what blackjack is, including the search name 21 blackjack. Under eight decks, dealer stands on soft 17, resplit to four hands except aces, no drawing to split aces, and double after split, the published return is −0.004304 per unit, so the casino edge is 0.4304% of stake. A natural is 32/663 from one deck and 256/5395 from eight decks. Insurance in an infinite shoe is −1/13 of the side stake. Paying a natural 6 to 5 instead of 3 to 2 removes 1.39 points of player return. Basic strategy does not flip the sign.
+
+The fractions, the rule effects, and the links to the Spanish chart and simulator are on [Blackjack](docs/es/blackjack/index.html). The same script reprints the fractions. It still does not produce the −0.004304 figure.
+
+## Tableau blackjack
+
+A French printable chart for European blackjack with no hole card. The dealer takes the second card after the player acts, and a dealer blackjack takes doubles and splits as well as the original stake. The printed grid is the 4-to-8-deck chart: stand on soft 17, double any two cards, double after split, aces may be resplit. UK-21.org prices that six-deck game at 0.55% house edge. Hard 11 against a 10 is a hit, 8s against a 10 or an ace are hits, and aces against an ace are a hit.
+
+`scripts/tableau_blackjack.py` recomputes an infinite shoe. It matches that grid except two soft doubles: ace-2 against a 5, and ace-4 against a 4, which the infinite shoe hits and the 4-to-8-deck grid doubles. If doubling is allowed only on hard 9, 10 and 11, the soft doubles fall back to hit or stand. Michael Shackleford’s house edge for that six-deck restriction is 0.62%.
+
+The grids and the print button are on [Tableau blackjack](docs/fr/tableau-blackjack/index.html).
+
+From this folder:
+
+```bash
+python3 scripts/tableau_blackjack.py
+```
+
+Gambling involves risk. Play responsibly. 18+.
+
+## Questions
+
+### What is a slot RTP database?
+
+A list of studio RTP figures you can check, with the page and the date. Not a ranking of casinos, and not a staking plan.
+
+### Which slots have the highest RTP in this file?
+
+Book of 99 at 99% and Mega Joker at 99.00%, then Jackpot 6000 at 98.90% with the studio’s “up to” wording, then Blood Suckers at 98.00%.
+
+### Does a high RTP mean the game pays you?
+
+No. At 99.00% the house edge is 1.00 point over a very long run. A hundred spins is not that run, and no bet pattern changes the RTP.
+
+### What is RTP in slots?
+
+The long-run share of stakes returned as prizes. On a 96% figure the house edge is 4 points. A 100-spin sample is not that share.
+
+### What does a Kelly criterion calculator stake when the edge is negative?
+
+Nothing. For a binary bet the fraction is (b·p − q) / b, and a non-positive result is printed as a stake of 0. Bet size does not change a slot’s RTP.
+
+### What is a blackjack chart on this site?
+
+The German page Blackjack Tabelle. Hard hands, soft hands, and pairs, written by the script for the rules you select. It is not a staking system, and the 8-deck return cited there stays negative.
+
+### What does the roulette simulator stake with real money?
+
+Nothing. The Polish page Ruletka online uses virtual chips. A standard bet still has expectation −1/37 or −1/19, and doubling the stake does not move that fraction.
+
+### What is the house edge on the French blackjack page?
+
+−0.004304 per unit under the eight-deck rules named there, so 0.4304% of stake. A natural is 32/663 on one deck. Insurance in an infinite shoe is −1/13. Neither basic strategy nor a bigger stake after a loss flips the sign.
+
+### What is the house edge on the Spanish blackjack page?
+
+0.4304% of stake under the eight-deck rules named there, the sign flip of −0.004304 per unit. A natural is 256/5395 on eight decks. A 6 to 5 payout removes 1.39 points of player return. Insurance in an infinite shoe stays −1/13.
+
+Banner file: `assets/banner.webp`, 1280×640. The social preview image is set by hand in the repository settings.

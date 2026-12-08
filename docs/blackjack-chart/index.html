@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blackjack Chart: Basic Strategy for 1, 2 and 4–8 Decks</title>
+  <meta name="description" content="Blackjack chart for 1, 2 and 4–8 decks with switches for S17 or H17, double after split and surrender. Every cell is computed from the shoe.">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/blackjack-chart/">
+  <link rel="alternate" hreflang="en" href="https://roadplaslicer.github.io/slot-rtp-data/blackjack-chart/">
+  <link rel="alternate" hreflang="de" href="https://roadplaslicer.github.io/slot-rtp-data/de/blackjack-tabelle/">
+  <link rel="alternate" hreflang="fr" href="https://roadplaslicer.github.io/slot-rtp-data/fr/tableau-blackjack/">
+  <link rel="alternate" hreflang="x-default" href="https://roadplaslicer.github.io/slot-rtp-data/blackjack-chart/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Blackjack Chart: Basic Strategy for 1, 2 and 4–8 Decks">
+  <meta property="og:description" content="Blackjack chart for 1, 2 and 4–8 decks with switches for S17 or H17, double after split and surrender. Every cell is computed from the shoe.">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/blackjack-chart/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/blackjack-chart/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    .rules { display: flex; flex-wrap: wrap; gap: 0 18px; }
+    .rules fieldset { flex: 1 1 200px; }
+    .chart-title { font: 600 15px/1.4 "DejaVu Sans", "Nimbus Sans", sans-serif; margin: 1.2em 0 0.3em; }
+    #print-chart { font: 14px/1.3 "DejaVu Sans", "Nimbus Sans", sans-serif; background: var(--green-2); color: var(--ink); border: 1px solid var(--green); padding: 8px 10px; cursor: pointer; }
+    @media print {
+      body { background: #fff; }
+      body * { visibility: hidden; }
+      #chart, #chart * { visibility: visible; }
+      #chart { position: absolute; top: 0; left: 0; right: 0; }
+      table.sheet { min-width: 0; font-size: 11px; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Blackjack Chart: Basic Strategy for 1, 2 and 4–8 Decks",
+    "description": "Blackjack chart for 1, 2 and 4–8 decks with switches for S17 or H17, double after split and surrender. Every cell is computed from the shoe.",
+    "url": "https://roadplaslicer.github.io/slot-rtp-data/blackjack-chart/",
+    "mainEntityOfPage": "https://roadplaslicer.github.io/slot-rtp-data/blackjack-chart/",
+    "image": "https://roadplaslicer.github.io/slot-rtp-data/blackjack-chart/cover.webp",
+    "inLanguage": "en",
+    "datePublished": "2026-12-08",
+    "dateModified": "2026-12-08",
+    "author": {"@type": "Organization", "name": "Roadplaslicer"},
+    "publisher": {"@type": "Organization", "name": "Roadplaslicer"}
+  }
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a blackjack chart?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A blackjack chart, also called a basic strategy chart, is a grid with your hand down the side and the dealer's upcard across the top. Each cell gives the play with the best expected value: hit, stand, double, split or surrender. It is only right for the rules it was made for, so match the number of decks, the soft 17 rule and double after split to your table."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a blackjack strategy chart the same as a basic strategy chart?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Both names mean the same grid. Basic strategy is the play that loses the least without counting cards, first worked out by Baldwin, Cantey, Maisel and McDermott in 1956. A chart is simply the way to show it on one page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What changes on the chart when the dealer hits soft 17?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "With 4 to 8 decks and no surrender, three cells change: double hard 11 against an ace, double soft 18 against a 2 and double soft 19 against a 6. With late surrender you also surrender hard 15, hard 17 and a pair of eights against an ace."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the Wizard of Odds blackjack chart the same as this one?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, play for play. All 24 rule sets here were checked against Michael Shackleford's charts for 1, 2 and 4 to 8 decks, 7,200 cells in all, and they agree. His charts show double after split and surrender as colour codes, while this page asks for your rules and shows only the play that applies."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a blackjack chart beat the house?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The chart gives the smallest possible loss, not a win. With six decks, the dealer standing on soft 17 and double after split allowed, perfect chart play still returns about −0.40% of every bet, and a 6 to 5 payout on blackjack makes it more than 1.3 points worse."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">Updated 8 December 2026 · <a href="../">All pages on Slot RTP data</a></p>
+    <h1>Blackjack Chart: Basic Strategy by Deck Count and Table Rules</h1>
+    <p>A blackjack chart shows the best play for every starting hand against every dealer upcard: hit, stand, double, split or surrender. The right chart depends on the table, so pick the number of decks, the soft 17 rule, double after split and surrender below, and the chart redraws for that game.</p>
+    <p>Every cell is calculated from the exact cards left in the shoe for that rule set. Following the chart is the cheapest way to play, but it does not turn the game in your favour. In a six-deck shoe where the dealer stands on soft 17 and you may double after splitting, you still give up about 0.40% of what you bet.</p>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="Blackjack chart: a colour-coded strategy grid printed on paper beside two cards and a pencil">
+
+    <h2>Blackjack strategy chart for your table</h2>
+    <form class="calc rules no-print" id="rules">
+      <fieldset>
+        <legend>Decks in the shoe</legend>
+        <label><input type="radio" name="decks" value="1"> 1</label>
+        <label><input type="radio" name="decks" value="2"> 2</label>
+        <label><input type="radio" name="decks" value="4-8" checked> 4 to 8</label>
+      </fieldset>
+      <fieldset>
+        <legend>Dealer on soft 17</legend>
+        <label><input type="radio" name="soft" value="S17" checked> Stands (S17)</label>
+        <label><input type="radio" name="soft" value="H17"> Hits (H17)</label>
+      </fieldset>
+      <fieldset>
+        <legend>Double after split</legend>
+        <label><input type="radio" name="das" value="DAS" checked> Allowed</label>
+        <label><input type="radio" name="das" value="noDAS"> Not allowed</label>
+      </fieldset>
+      <fieldset>
+        <legend>Surrender</legend>
+        <label><input type="radio" name="ls" value="noLS" checked> None</label>
+        <label><input type="radio" name="ls" value="LS"> Late surrender</label>
+      </fieldset>
+    </form>
+    <section id="chart">
+      <p class="chart-title" id="chart-rules" aria-live="polite">4 to 8 decks, dealer stands on soft 17, double after split allowed, no surrender</p>
+      <div class="legend">
+        <span><b class="z">H</b> Hit</span>
+        <span><b class="s">S</b> Stand</span>
+        <span><b class="v">D</b> Double, otherwise hit</span>
+        <span><b class="v">Ds</b> Double, otherwise stand</span>
+        <span><b class="t">P</b> Split</span>
+        <span><b class="r">Rh</b> Surrender, otherwise hit</span>
+        <span><b class="r">Rs</b> Surrender, otherwise stand</span>
+        <span><b class="r">Rp</b> Surrender, otherwise split</span>
+      </div>
+      <div class="sheet-wrap">
+      <table class="sheet" id="t-hard">
+        <thead><tr><th scope="col" class="hand">Hard</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th><th scope="col">10</th><th scope="col">A</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" class="hand">5–7</th><td class="z">H</td><td class="z">H</td><td class="z">H</td><td class="z">H</td><td class="z">H</td><td class="z">H</td><td class="z">H</td><td class="z">H</td><td class="z">H</td><td class="z">H</td></tr>
+          <tr><th scope="row" class="hand">8</th><td class="z">H</td><td class="z">H</td><td class="z">H</td><td class="z">H</td><td class="z">H</td><td class="z">H</td><td class="z">H</td><td class="z">H</td><td class="z">H</td><td class="z">H</td></tr>
+          <tr><th scope="row" class="hand">9</th><td class="z">H</td><td class="v">D</td><td class="v">D</td><td class="v">D</td><td class="v">D</td><td class="z">H</td><td class="z">H</td><td class="z">H</td><td class="z">H</td><td class="z">H</td></tr>
+          <tr><th scope="row" class="hand">10</th><td class="v">D</td><td class="v">D</td><td class="v">D</td><td class="v">D</td><td class="v">D</td><td class="v">D</td><td class="v">D</td><td class="v">D</td><td class="z">H</td><td class="z">H</td></tr>
+          <tr><th scope="row" class="hand">11</th><td class="v">D</td><td class="v">D</td><td class="v">D</td><td class="v">D</td><td class="v">D</td><td class="v">D</td><td class="v">D</td><td class="v">D</td><td class="v">D</td><td class="z">H</td></tr>
+          <tr><th scope="row" class="hand">12</th><td class="z">H</td><td class="z">H</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="z">H</td><td class="z">H</td><td class="z">H</td><td class="z">H</td><td class="z">H</td></tr>
+          <tr><th scope="row" class="hand">13</th><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="z">H</td><td class="z">H</td><td class="z">H</td><td class="z">H</td><td class="z">H</td></tr>
+          <tr><th scope="row" class="hand">14</th><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="z">H</td><td class="z">H</td><td class="z">H</td><td class="z">H</td><td class="z">H</td></tr>
+          <tr><th scope="row" class="hand">15</th><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="z">H</td><td class="z">H</td><td class="z">H</td><td class="z">H</td><td class="z">H</td></tr>
+          <tr><th scope="row" class="hand">16</th><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="z">H</td><td class="z">H</td><td class="z">H</td><td class="z">H</td><td class="z">H</td></tr>
+          <tr><th scope="row" class="hand">17</th><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td></tr>
+          <tr><th scope="row" class="hand">18+</th><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td></tr>
+        </tbody>
+      </table>
+      <table class="sheet" id="t-soft">
+        <thead><tr><th scope="col" class="hand">Soft</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th><th scope="col">10</th><th scope="col">A</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" class="hand">A,2</th><td class="z">H</td><td class="z">H</td><td class="z">H</td><td class="v">D</td><td class="v">D</td><td class="z">H</td><td class="z">H</td><td class="z">H</td><td class="z">H</td><td class="z">H</td></tr>
+          <tr><th scope="row" class="hand">A,3</th><td class="z">H</td><td class="z">H</td><td class="z">H</td><td class="v">D</td><td class="v">D</td><td class="z">H</td><td class="z">H</td><td class="z">H</td><td class="z">H</td><td class="z">H</td></tr>
+          <tr><th scope="row" class="hand">A,4</th><td class="z">H</td><td class="z">H</td><td class="v">D</td><td class="v">D</td><td class="v">D</td><td class="z">H</td><td class="z">H</td><td class="z">H</td><td class="z">H</td><td class="z">H</td></tr>
+          <tr><th scope="row" class="hand">A,5</th><td class="z">H</td><td class="z">H</td><td class="v">D</td><td class="v">D</td><td class="v">D</td><td class="z">H</td><td class="z">H</td><td class="z">H</td><td class="z">H</td><td class="z">H</td></tr>
+          <tr><th scope="row" class="hand">A,6</th><td class="z">H</td><td class="v">D</td><td class="v">D</td><td class="v">D</td><td class="v">D</td><td class="z">H</td><td class="z">H</td><td class="z">H</td><td class="z">H</td><td class="z">H</td></tr>
+          <tr><th scope="row" class="hand">A,7</th><td class="s">S</td><td class="v">Ds</td><td class="v">Ds</td><td class="v">Ds</td><td class="v">Ds</td><td class="s">S</td><td class="s">S</td><td class="z">H</td><td class="z">H</td><td class="z">H</td></tr>
+          <tr><th scope="row" class="hand">A,8</th><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td></tr>
+          <tr><th scope="row" class="hand">A,9</th><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td></tr>
+        </tbody>
+      </table>
+      <table class="sheet" id="t-pairs">
+        <thead><tr><th scope="col" class="hand">Pair</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th><th scope="col">10</th><th scope="col">A</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" class="hand">A,A</th><td class="t">P</td><td class="t">P</td><td class="t">P</td><td class="t">P</td><td class="t">P</td><td class="t">P</td><td class="t">P</td><td class="t">P</td><td class="t">P</td><td class="t">P</td></tr>
+          <tr><th scope="row" class="hand">10,10</th><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td></tr>
+          <tr><th scope="row" class="hand">9,9</th><td class="t">P</td><td class="t">P</td><td class="t">P</td><td class="t">P</td><td class="t">P</td><td class="s">S</td><td class="t">P</td><td class="t">P</td><td class="s">S</td><td class="s">S</td></tr>
+          <tr><th scope="row" class="hand">8,8</th><td class="t">P</td><td class="t">P</td><td class="t">P</td><td class="t">P</td><td class="t">P</td><td class="t">P</td><td class="t">P</td><td class="t">P</td><td class="t">P</td><td class="t">P</td></tr>
+          <tr><th scope="row" class="hand">7,7</th><td class="t">P</td><td class="t">P</td><td class="t">P</td><td class="t">P</td><td class="t">P</td><td class="t">P</td><td class="z">H</td><td class="z">H</td><td class="z">H</td><td class="z">H</td></tr>
+          <tr><th scope="row" class="hand">6,6</th><td class="t">P</td><td class="t">P</td><td class="t">P</td><td class="t">P</td><td class="t">P</td><td class="z">H</td><td class="z">H</td><td class="z">H</td><td class="z">H</td><td class="z">H</td></tr>
+          <tr><th scope="row" class="hand">5,5</th><td class="v">D</td><td class="v">D</td><td class="v">D</td><td class="v">D</td><td class="v">D</td><td class="v">D</td><td class="v">D</td><td class="v">D</td><td class="z">H</td><td class="z">H</td></tr>
+          <tr><th scope="row" class="hand">4,4</th><td class="z">H</td><td class="z">H</td><td class="z">H</td><td class="t">P</td><td class="t">P</td><td class="z">H</td><td class="z">H</td><td class="z">H</td><td class="z">H</td><td class="z">H</td></tr>
+          <tr><th scope="row" class="hand">3,3</th><td class="t">P</td><td class="t">P</td><td class="t">P</td><td class="t">P</td><td class="t">P</td><td class="t">P</td><td class="z">H</td><td class="z">H</td><td class="z">H</td><td class="z">H</td></tr>
+          <tr><th scope="row" class="hand">2,2</th><td class="t">P</td><td class="t">P</td><td class="t">P</td><td class="t">P</td><td class="t">P</td><td class="t">P</td><td class="z">H</td><td class="z">H</td><td class="z">H</td><td class="z">H</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <p class="no-print"><button type="button" id="print-chart">Print this chart</button></p>
+    <p>All charts assume the dealer checks for blackjack before you act, a natural pays 3 to 2, you may double on any first two cards, you may split up to four hands, and split aces get one card each. Rows run down the left (your hand), columns across the top (the dealer's upcard, with A for ace).</p>
+
+    <h2>How to read a blackjack basic strategy chart</h2>
+    <p>Look up a pair first, then a soft hand, then a hard hand. A soft hand has an ace counted as 11 without going over 21, so ace-six is soft 17 and plays from the soft table. Everything else is hard. Two eights are a pair you split, not a hard 16 you stand on, and two fives play like a hard 10. If a round of blackjack is new to you, the blackjack rules and what each one costs are the place to start.</p>
+    <p>Doubling and splitting are only possible on your first two cards. That is why the double cells carry a second letter: once you hold three cards, D means hit and Ds means stand. Surrender works the same way. Late surrender gives back half your bet after the dealer has checked for blackjack, and only before you take a third card. If your table has no surrender, play the letter after the R, or simply switch surrender off above.</p>
+    <p>Much of the hard-hand pattern comes down to how often the dealer busts from each upcard. That is why you stand on 13 against a 6 and hit it against a 7, and the dealer bust odds by upcard show the gap. The reasoning behind each decision, row by row, is on the page about blackjack basic strategy and how much it cuts the edge.</p>
+    <p>The chart covers the play of the hand only. Insurance is a separate side bet, and you leave it alone. Against a dealer ace it pays 2 to 1. With only the dealer's ace gone from a six-deck shoe, 96 of the 311 cards left are tens, so each unit you put on it loses 23/311, about 7.4%, on average.</p>
+
+    <h2>What changes when the rules change</h2>
+    <p>Most of the chart never moves. Aces are always split, tens and fives never, and hard 18 or more always stands. What changes is a handful of borderline cells, and these are the ones worth learning for your own table. The lists below start from the default chart above: 4 to 8 decks, dealer stands on soft 17, double after split allowed, no surrender.</p>
+    <h3>Dealer hits soft 17 (H17)</h3>
+    <p>A dealer who draws to soft 17 costs you about 0.22% of every bet. The chart answers with three more doubles, on hard 11 against an ace, soft 18 (A,7) against a 2 and soft 19 (A,8) against a 6. With late surrender you also give up hard 15 against an ace, hard 17 against an ace, and a pair of eights against an ace.</p>
+    <h3>No double after split</h3>
+    <p>Small pairs are split partly for the chance to double a good second card. Take that away and six cells turn from split to hit: 2,2 and 3,3 against a 2 or 3, 4,4 against a 5 or 6, and 6,6 against a 2.</p>
+    <h3>Late surrender</h3>
+    <p>With the dealer standing on soft 17, surrender only four hands: hard 16 against a 9, 10 or ace, and hard 15 against a 10. A pair of eights is not on the list. You split them.</p>
+    <h3>One or two decks</h3>
+    <p>Fewer decks mean each card you hold changes the shoe more, and the chart picks up extra doubles and splits, plus two new stands. With S17 and double after split allowed, these are the cells that move:</p>
+    <table>
+      <thead>
+        <tr><th>Your hand vs upcard</th><th>4 to 8 decks</th><th>2 decks</th><th>1 deck</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Hard 8 vs 5 or 6</td><td>H</td><td>H</td><td>D</td></tr>
+        <tr><td>Hard 9 vs 2</td><td>H</td><td>D</td><td>D</td></tr>
+        <tr><td>Hard 11 vs A</td><td>H</td><td>D</td><td>D</td></tr>
+        <tr><td>A,2 or A,3 vs 4</td><td>H</td><td>H</td><td>D</td></tr>
+        <tr><td>A,6 vs 2</td><td>H</td><td>H</td><td>D</td></tr>
+        <tr><td>A,7 vs A</td><td>H</td><td>H</td><td>S</td></tr>
+        <tr><td>A,8 vs 6</td><td>S</td><td>S</td><td>Ds</td></tr>
+        <tr><td>3,3 vs 8 and 4,4 vs 4</td><td>H</td><td>H</td><td>P</td></tr>
+        <tr><td>6,6 vs 7 and 7,7 vs 8</td><td>H</td><td>P</td><td>P</td></tr>
+        <tr><td>7,7 vs 10</td><td>H</td><td>H</td><td>S</td></tr>
+      </tbody>
+    </table>
+    <p>If your game has another combination, set it in the switches at the top rather than adding these lists together by hand. H17 and the deck count interact, so two decks with H17 also doubles A,3 against a 4, and one deck with H17 splits nines against an ace when you may double after splitting.</p>
+
+    <h2>Wizard of Odds blackjack chart and the charts on this page</h2>
+    <p>The charts Michael Shackleford publishes on Wizard of Odds are a common reference for basic strategy. He draws six of them, for 1, 2 and 4 to 8 decks, each with S17 and H17, and folds the double-after-split and surrender rules into colour codes such as Ph (split if you can double after splitting, otherwise hit) and Rh (surrender if allowed, otherwise hit). Because you set those rules in the switches here, each generated chart shows only the play that applies.</p>
+    <p>All 24 rule sets on this page were compared with his charts cell by cell, 7,200 cells in all, and every one gives the same play. The stand, hit and double values behind them also agree with his exact tables to the sixth decimal. One cell needed his exact split figure. With two decks, H17, no double after split and late surrender, a pair of eights against an ace is worth −0.500197 when split, so surrendering for −0.5 is better by 0.0002 of a bet, and the chart says Rp. For the original charts, see the <a href="https://wizardofodds.com/games/blackjack/strategy/4-decks/" rel="noopener">4 to 8 deck basic strategy on Wizard of Odds</a>.</p>
+
+    <h2>How each cell is calculated</h2>
+    <p>For each rule set a Python script deals every two-card hand against every upcard from a real shoe of 1, 2, 4, 6 or 8 decks, with those three cards taken out. It then works out the expected value of standing, hitting, doubling and surrendering exactly. After a hit it picks the better of hitting again or standing for the precise cards still in the shoe, and the dealer's hole card is never one that would give the dealer blackjack, because with a peek you only play when the dealer doesn't have it. Splits reuse the same values with one shortcut: a split hand sees the pair cards gone from the shoe, but not the cards dealt to the other split hands.</p>
+    <p>A hard or soft cell holds the play with the best value averaged over every two-card hand that makes that total, weighted by how often each one is dealt. Hard 12 against a 4, for example, blends 10-2, 9-3, 8-4 and 7-5. Pair cells come from the pair itself. Four, six and eight decks produce exactly the same chart under every rule combination, so the switch offers them as one 4 to 8 deck option.</p>
+    <p>Some cells are close calls. The values below are the average result per unit bet from the six-deck run, given that the dealer does not have blackjack. The best play is in bold.</p>
+    <table>
+      <thead>
+        <tr><th>Hand vs upcard</th><th class="num">Stand</th><th class="num">Hit</th><th class="num">Double</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Hard 16 vs 10</td><td class="num">−0.540</td><td class="num"><b>−0.535</b></td><td class="num">−1.070</td></tr>
+        <tr><td>Hard 12 vs 3</td><td class="num">−0.252</td><td class="num"><b>−0.232</b></td><td class="num">−0.465</td></tr>
+        <tr><td>Hard 11 vs A, S17</td><td class="num">−0.664</td><td class="num"><b>+0.147</b></td><td class="num">+0.126</td></tr>
+        <tr><td>Hard 11 vs A, H17</td><td class="num">−0.595</td><td class="num">+0.108</td><td class="num"><b>+0.120</b></td></tr>
+        <tr><td>Soft 18 (A,7) vs 2, S17</td><td class="num"><b>+0.124</b></td><td class="num">+0.063</td><td class="num">+0.121</td></tr>
+        <tr><td>Soft 18 (A,7) vs 2, H17</td><td class="num">+0.113</td><td class="num">+0.060</td><td class="num"><b>+0.116</b></td></tr>
+      </tbody>
+    </table>
+    <p>Hitting 16 against a 10 loses less than standing by half a cent per dollar, which is why the chart says hit even though both are bad. The soft 17 rule alone is enough to flip hard 11 and soft 18 from one play to another, which is why those cells change when you switch to H17. For a hand that is not in this table, the blackjack calculator gives the expected value of each move.</p>
+    <p>The script needs nothing beyond standard Python. One rule set per run, for example six decks with the dealer standing on soft 17:</p>
+    <pre><code>python3 scripts/blackjack_chart.py 6 S17</code></pre>
+
+    <h2>What the chart is worth in house edge</h2>
+    <p>Perfect chart play still leaves the house ahead. In Michael Shackleford's exact tables for six decks, a game where the dealer stands on soft 17 and you may double after splitting returns −0.40% of every bet with the chart. Make the dealer hit soft 17 and it drops to −0.62%. Both figures assume a natural pays 3 to 2. The table shows how other rules move the result.</p>
+    <table>
+      <thead>
+        <tr><th>Rule change, against eight decks, S17, DAS</th><th class="num">Effect on your return</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Blackjack pays 6 to 5 instead of 3 to 2</td><td class="num">−1.39%</td></tr>
+        <tr><td>Dealer hits soft 17</td><td class="num">−0.22%</td></tr>
+        <tr><td>No double after split</td><td class="num">−0.14%</td></tr>
+        <tr><td>Late surrender against a ten</td><td class="num">+0.07%</td></tr>
+        <tr><td>Two decks instead of eight</td><td class="num">+0.19%</td></tr>
+        <tr><td>One deck instead of eight</td><td class="num">+0.48%</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Source: rule variations table on Wizard of Odds, each value with basic strategy adjusted to the rule.</p>
+    <p>The first row is the one to watch. Before you sit at a single-deck table because the chart looks friendlier, read the payout on the felt: a 6 to 5 natural takes back almost three times what the single deck gives you. A full breakdown rule by rule sits on the page about the house edge in blackjack.</p>
+
+    <h2 class="faq">Questions about the blackjack chart</h2>
+    <h3>What is a blackjack chart?</h3>
+    <p>A blackjack chart, also called a basic strategy chart, is a grid with your hand down the side and the dealer's upcard across the top. Each cell gives the play with the best expected value: hit, stand, double, split or surrender. It is only right for the rules it was made for, so match the number of decks, the soft 17 rule and double after split to your table.</p>
+    <h3>Is a blackjack strategy chart the same as a basic strategy chart?</h3>
+    <p>Yes. Both names mean the same grid. Basic strategy is the play that loses the least without counting cards, first worked out by <a href="https://doi.org/10.1080/01621459.1956.10501334" rel="noopener">Baldwin, Cantey, Maisel and McDermott in 1956</a>. A chart is simply the way to show it on one page.</p>
+    <h3>What changes on the chart when the dealer hits soft 17?</h3>
+    <p>With 4 to 8 decks and no surrender, three cells change: double hard 11 against an ace, double soft 18 against a 2 and double soft 19 against a 6. With late surrender you also surrender hard 15, hard 17 and a pair of eights against an ace.</p>
+    <h3>Is the Wizard of Odds blackjack chart the same as this one?</h3>
+    <p>Yes, play for play. All 24 rule sets here were checked against Michael Shackleford's charts for 1, 2 and 4 to 8 decks, 7,200 cells in all, and they agree. His charts show double after split and surrender as colour codes, while this page asks for your rules and shows only the play that applies.</p>
+    <h3>Does a blackjack chart beat the house?</h3>
+    <p>No. The chart gives the smallest possible loss, not a win. With six decks, the dealer standing on soft 17 and double after split allowed, perfect chart play still returns about −0.40% of every bet, and a 6 to 5 payout on blackjack makes it more than 1.3 points worse.</p>
+    <footer class="foot">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+    </footer>
+  </main>
+  <script type="application/json" id="chart-data">{"1|S17|DAS-noLS":{"hard":[["5–7",["H","H","H","H","H","H","H","H","H","H"]],["8",["H","H","H","D","D","H","H","H","H","H"]],["9",["D","D","D","D","D","H","H","H","H","H"]],["10",["D","D","D","D","D","D","D","D","H","H"]],["11",["D","D","D","D","D","D","D","D","D","D"]],["12",["H","H","S","S","S","H","H","H","H","H"]],["13",["S","S","S","S","S","H","H","H","H","H"]],["14",["S","S","S","S","S","H","H","H","H","H"]],["15",["S","S","S","S","S","H","H","H","H","H"]],["16",["S","S","S","S","S","H","H","H","H","H"]],["17",["S","S","S","S","S","S","S","S","S","S"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["H","H","D","D","D","H","H","H","H","H"]],["A,3",["H","H","D","D","D","H","H","H","H","H"]],["A,4",["H","H","D","D","D","H","H","H","H","H"]],["A,5",["H","H","D","D","D","H","H","H","H","H"]],["A,6",["D","D","D","D","D","H","H","H","H","H"]],["A,7",["S","Ds","Ds","Ds","Ds","S","S","H","H","S"]],["A,8",["S","S","S","S","Ds","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["P","P","P","P","P","P","P","P","P","P"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["P","P","P","P","P","S","P","P","S","S"]],["8,8",["P","P","P","P","P","P","P","P","P","P"]],["7,7",["P","P","P","P","P","P","P","H","S","H"]],["6,6",["P","P","P","P","P","P","H","H","H","H"]],["5,5",["D","D","D","D","D","D","D","D","H","H"]],["4,4",["H","H","P","P","P","H","H","H","H","H"]],["3,3",["P","P","P","P","P","P","P","H","H","H"]],["2,2",["P","P","P","P","P","P","H","H","H","H"]]]},"1|S17|DAS-LS":{"hard":[["5–7",["H","H","H","H","H","H","H","H","H","H"]],["8",["H","H","H","D","D","H","H","H","H","H"]],["9",["D","D","D","D","D","H","H","H","H","H"]],["10",["D","D","D","D","D","D","D","D","H","H"]],["11",["D","D","D","D","D","D","D","D","D","D"]],["12",["H","H","S","S","S","H","H","H","H","H"]],["13",["S","S","S","S","S","H","H","H","H","H"]],["14",["S","S","S","S","S","H","H","H","H","H"]],["15",["S","S","S","S","S","H","H","H","H","H"]],["16",["S","S","S","S","S","H","H","H","Rh","Rh"]],["17",["S","S","S","S","S","S","S","S","S","S"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["H","H","D","D","D","H","H","H","H","H"]],["A,3",["H","H","D","D","D","H","H","H","H","H"]],["A,4",["H","H","D","D","D","H","H","H","H","H"]],["A,5",["H","H","D","D","D","H","H","H","H","H"]],["A,6",["D","D","D","D","D","H","H","H","H","H"]],["A,7",["S","Ds","Ds","Ds","Ds","S","S","H","H","S"]],["A,8",["S","S","S","S","Ds","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["P","P","P","P","P","P","P","P","P","P"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["P","P","P","P","P","S","P","P","S","S"]],["8,8",["P","P","P","P","P","P","P","P","P","P"]],["7,7",["P","P","P","P","P","P","P","H","Rs","H"]],["6,6",["P","P","P","P","P","P","H","H","H","H"]],["5,5",["D","D","D","D","D","D","D","D","H","H"]],["4,4",["H","H","P","P","P","H","H","H","H","H"]],["3,3",["P","P","P","P","P","P","P","H","H","H"]],["2,2",["P","P","P","P","P","P","H","H","H","H"]]]},"1|S17|noDAS-noLS":{"hard":[["5–7",["H","H","H","H","H","H","H","H","H","H"]],["8",["H","H","H","D","D","H","H","H","H","H"]],["9",["D","D","D","D","D","H","H","H","H","H"]],["10",["D","D","D","D","D","D","D","D","H","H"]],["11",["D","D","D","D","D","D","D","D","D","D"]],["12",["H","H","S","S","S","H","H","H","H","H"]],["13",["S","S","S","S","S","H","H","H","H","H"]],["14",["S","S","S","S","S","H","H","H","H","H"]],["15",["S","S","S","S","S","H","H","H","H","H"]],["16",["S","S","S","S","S","H","H","H","H","H"]],["17",["S","S","S","S","S","S","S","S","S","S"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["H","H","D","D","D","H","H","H","H","H"]],["A,3",["H","H","D","D","D","H","H","H","H","H"]],["A,4",["H","H","D","D","D","H","H","H","H","H"]],["A,5",["H","H","D","D","D","H","H","H","H","H"]],["A,6",["D","D","D","D","D","H","H","H","H","H"]],["A,7",["S","Ds","Ds","Ds","Ds","S","S","H","H","S"]],["A,8",["S","S","S","S","Ds","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["P","P","P","P","P","P","P","P","P","P"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["P","P","P","P","P","S","P","P","S","S"]],["8,8",["P","P","P","P","P","P","P","P","P","P"]],["7,7",["P","P","P","P","P","P","H","H","S","H"]],["6,6",["P","P","P","P","P","H","H","H","H","H"]],["5,5",["D","D","D","D","D","D","D","D","H","H"]],["4,4",["H","H","H","D","D","H","H","H","H","H"]],["3,3",["H","H","P","P","P","P","H","H","H","H"]],["2,2",["H","P","P","P","P","P","H","H","H","H"]]]},"1|S17|noDAS-LS":{"hard":[["5–7",["H","H","H","H","H","H","H","H","H","H"]],["8",["H","H","H","D","D","H","H","H","H","H"]],["9",["D","D","D","D","D","H","H","H","H","H"]],["10",["D","D","D","D","D","D","D","D","H","H"]],["11",["D","D","D","D","D","D","D","D","D","D"]],["12",["H","H","S","S","S","H","H","H","H","H"]],["13",["S","S","S","S","S","H","H","H","H","H"]],["14",["S","S","S","S","S","H","H","H","H","H"]],["15",["S","S","S","S","S","H","H","H","H","H"]],["16",["S","S","S","S","S","H","H","H","Rh","Rh"]],["17",["S","S","S","S","S","S","S","S","S","S"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["H","H","D","D","D","H","H","H","H","H"]],["A,3",["H","H","D","D","D","H","H","H","H","H"]],["A,4",["H","H","D","D","D","H","H","H","H","H"]],["A,5",["H","H","D","D","D","H","H","H","H","H"]],["A,6",["D","D","D","D","D","H","H","H","H","H"]],["A,7",["S","Ds","Ds","Ds","Ds","S","S","H","H","S"]],["A,8",["S","S","S","S","Ds","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["P","P","P","P","P","P","P","P","P","P"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["P","P","P","P","P","S","P","P","S","S"]],["8,8",["P","P","P","P","P","P","P","P","P","P"]],["7,7",["P","P","P","P","P","P","H","H","Rs","H"]],["6,6",["P","P","P","P","P","H","H","H","H","H"]],["5,5",["D","D","D","D","D","D","D","D","H","H"]],["4,4",["H","H","H","D","D","H","H","H","H","H"]],["3,3",["H","H","P","P","P","P","H","H","H","H"]],["2,2",["H","P","P","P","P","P","H","H","H","H"]]]},"1|H17|DAS-noLS":{"hard":[["5–7",["H","H","H","H","H","H","H","H","H","H"]],["8",["H","H","H","D","D","H","H","H","H","H"]],["9",["D","D","D","D","D","H","H","H","H","H"]],["10",["D","D","D","D","D","D","D","D","H","H"]],["11",["D","D","D","D","D","D","D","D","D","D"]],["12",["H","H","S","S","S","H","H","H","H","H"]],["13",["S","S","S","S","S","H","H","H","H","H"]],["14",["S","S","S","S","S","H","H","H","H","H"]],["15",["S","S","S","S","S","H","H","H","H","H"]],["16",["S","S","S","S","S","H","H","H","H","H"]],["17",["S","S","S","S","S","S","S","S","S","S"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["H","H","D","D","D","H","H","H","H","H"]],["A,3",["H","H","D","D","D","H","H","H","H","H"]],["A,4",["H","H","D","D","D","H","H","H","H","H"]],["A,5",["H","H","D","D","D","H","H","H","H","H"]],["A,6",["D","D","D","D","D","H","H","H","H","H"]],["A,7",["S","Ds","Ds","Ds","Ds","S","S","H","H","H"]],["A,8",["S","S","S","S","Ds","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["P","P","P","P","P","P","P","P","P","P"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["P","P","P","P","P","S","P","P","S","P"]],["8,8",["P","P","P","P","P","P","P","P","P","P"]],["7,7",["P","P","P","P","P","P","P","H","S","H"]],["6,6",["P","P","P","P","P","P","H","H","H","H"]],["5,5",["D","D","D","D","D","D","D","D","H","H"]],["4,4",["H","H","P","P","P","H","H","H","H","H"]],["3,3",["P","P","P","P","P","P","P","H","H","H"]],["2,2",["P","P","P","P","P","P","H","H","H","H"]]]},"1|H17|DAS-LS":{"hard":[["5–7",["H","H","H","H","H","H","H","H","H","H"]],["8",["H","H","H","D","D","H","H","H","H","H"]],["9",["D","D","D","D","D","H","H","H","H","H"]],["10",["D","D","D","D","D","D","D","D","H","H"]],["11",["D","D","D","D","D","D","D","D","D","D"]],["12",["H","H","S","S","S","H","H","H","H","H"]],["13",["S","S","S","S","S","H","H","H","H","H"]],["14",["S","S","S","S","S","H","H","H","H","H"]],["15",["S","S","S","S","S","H","H","H","H","Rh"]],["16",["S","S","S","S","S","H","H","H","Rh","Rh"]],["17",["S","S","S","S","S","S","S","S","S","Rs"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["H","H","D","D","D","H","H","H","H","H"]],["A,3",["H","H","D","D","D","H","H","H","H","H"]],["A,4",["H","H","D","D","D","H","H","H","H","H"]],["A,5",["H","H","D","D","D","H","H","H","H","H"]],["A,6",["D","D","D","D","D","H","H","H","H","H"]],["A,7",["S","Ds","Ds","Ds","Ds","S","S","H","H","H"]],["A,8",["S","S","S","S","Ds","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["P","P","P","P","P","P","P","P","P","P"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["P","P","P","P","P","S","P","P","S","P"]],["8,8",["P","P","P","P","P","P","P","P","P","P"]],["7,7",["P","P","P","P","P","P","P","H","Rs","Rh"]],["6,6",["P","P","P","P","P","P","H","H","H","H"]],["5,5",["D","D","D","D","D","D","D","D","H","H"]],["4,4",["H","H","P","P","P","H","H","H","H","H"]],["3,3",["P","P","P","P","P","P","P","H","H","H"]],["2,2",["P","P","P","P","P","P","H","H","H","H"]]]},"1|H17|noDAS-noLS":{"hard":[["5–7",["H","H","H","H","H","H","H","H","H","H"]],["8",["H","H","H","D","D","H","H","H","H","H"]],["9",["D","D","D","D","D","H","H","H","H","H"]],["10",["D","D","D","D","D","D","D","D","H","H"]],["11",["D","D","D","D","D","D","D","D","D","D"]],["12",["H","H","S","S","S","H","H","H","H","H"]],["13",["S","S","S","S","S","H","H","H","H","H"]],["14",["S","S","S","S","S","H","H","H","H","H"]],["15",["S","S","S","S","S","H","H","H","H","H"]],["16",["S","S","S","S","S","H","H","H","H","H"]],["17",["S","S","S","S","S","S","S","S","S","S"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["H","H","D","D","D","H","H","H","H","H"]],["A,3",["H","H","D","D","D","H","H","H","H","H"]],["A,4",["H","H","D","D","D","H","H","H","H","H"]],["A,5",["H","H","D","D","D","H","H","H","H","H"]],["A,6",["D","D","D","D","D","H","H","H","H","H"]],["A,7",["S","Ds","Ds","Ds","Ds","S","S","H","H","H"]],["A,8",["S","S","S","S","Ds","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["P","P","P","P","P","P","P","P","P","P"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["P","P","P","P","P","S","P","P","S","S"]],["8,8",["P","P","P","P","P","P","P","P","P","P"]],["7,7",["P","P","P","P","P","P","H","H","S","H"]],["6,6",["P","P","P","P","P","H","H","H","H","H"]],["5,5",["D","D","D","D","D","D","D","D","H","H"]],["4,4",["H","H","H","D","D","H","H","H","H","H"]],["3,3",["H","H","P","P","P","P","H","H","H","H"]],["2,2",["H","P","P","P","P","P","H","H","H","H"]]]},"1|H17|noDAS-LS":{"hard":[["5–7",["H","H","H","H","H","H","H","H","H","H"]],["8",["H","H","H","D","D","H","H","H","H","H"]],["9",["D","D","D","D","D","H","H","H","H","H"]],["10",["D","D","D","D","D","D","D","D","H","H"]],["11",["D","D","D","D","D","D","D","D","D","D"]],["12",["H","H","S","S","S","H","H","H","H","H"]],["13",["S","S","S","S","S","H","H","H","H","H"]],["14",["S","S","S","S","S","H","H","H","H","H"]],["15",["S","S","S","S","S","H","H","H","H","Rh"]],["16",["S","S","S","S","S","H","H","H","Rh","Rh"]],["17",["S","S","S","S","S","S","S","S","S","Rs"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["H","H","D","D","D","H","H","H","H","H"]],["A,3",["H","H","D","D","D","H","H","H","H","H"]],["A,4",["H","H","D","D","D","H","H","H","H","H"]],["A,5",["H","H","D","D","D","H","H","H","H","H"]],["A,6",["D","D","D","D","D","H","H","H","H","H"]],["A,7",["S","Ds","Ds","Ds","Ds","S","S","H","H","H"]],["A,8",["S","S","S","S","Ds","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["P","P","P","P","P","P","P","P","P","P"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["P","P","P","P","P","S","P","P","S","S"]],["8,8",["P","P","P","P","P","P","P","P","P","P"]],["7,7",["P","P","P","P","P","P","H","H","Rs","Rh"]],["6,6",["P","P","P","P","P","H","H","H","H","H"]],["5,5",["D","D","D","D","D","D","D","D","H","H"]],["4,4",["H","H","H","D","D","H","H","H","H","H"]],["3,3",["H","H","P","P","P","P","H","H","H","H"]],["2,2",["H","P","P","P","P","P","H","H","H","H"]]]},"2|S17|DAS-noLS":{"hard":[["5–7",["H","H","H","H","H","H","H","H","H","H"]],["8",["H","H","H","H","H","H","H","H","H","H"]],["9",["D","D","D","D","D","H","H","H","H","H"]],["10",["D","D","D","D","D","D","D","D","H","H"]],["11",["D","D","D","D","D","D","D","D","D","D"]],["12",["H","H","S","S","S","H","H","H","H","H"]],["13",["S","S","S","S","S","H","H","H","H","H"]],["14",["S","S","S","S","S","H","H","H","H","H"]],["15",["S","S","S","S","S","H","H","H","H","H"]],["16",["S","S","S","S","S","H","H","H","H","H"]],["17",["S","S","S","S","S","S","S","S","S","S"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["H","H","H","D","D","H","H","H","H","H"]],["A,3",["H","H","H","D","D","H","H","H","H","H"]],["A,4",["H","H","D","D","D","H","H","H","H","H"]],["A,5",["H","H","D","D","D","H","H","H","H","H"]],["A,6",["H","D","D","D","D","H","H","H","H","H"]],["A,7",["S","Ds","Ds","Ds","Ds","S","S","H","H","H"]],["A,8",["S","S","S","S","S","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["P","P","P","P","P","P","P","P","P","P"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["P","P","P","P","P","S","P","P","S","S"]],["8,8",["P","P","P","P","P","P","P","P","P","P"]],["7,7",["P","P","P","P","P","P","P","H","H","H"]],["6,6",["P","P","P","P","P","P","H","H","H","H"]],["5,5",["D","D","D","D","D","D","D","D","H","H"]],["4,4",["H","H","H","P","P","H","H","H","H","H"]],["3,3",["P","P","P","P","P","P","H","H","H","H"]],["2,2",["P","P","P","P","P","P","H","H","H","H"]]]},"2|S17|DAS-LS":{"hard":[["5–7",["H","H","H","H","H","H","H","H","H","H"]],["8",["H","H","H","H","H","H","H","H","H","H"]],["9",["D","D","D","D","D","H","H","H","H","H"]],["10",["D","D","D","D","D","D","D","D","H","H"]],["11",["D","D","D","D","D","D","D","D","D","D"]],["12",["H","H","S","S","S","H","H","H","H","H"]],["13",["S","S","S","S","S","H","H","H","H","H"]],["14",["S","S","S","S","S","H","H","H","H","H"]],["15",["S","S","S","S","S","H","H","H","Rh","H"]],["16",["S","S","S","S","S","H","H","H","Rh","Rh"]],["17",["S","S","S","S","S","S","S","S","S","S"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["H","H","H","D","D","H","H","H","H","H"]],["A,3",["H","H","H","D","D","H","H","H","H","H"]],["A,4",["H","H","D","D","D","H","H","H","H","H"]],["A,5",["H","H","D","D","D","H","H","H","H","H"]],["A,6",["H","D","D","D","D","H","H","H","H","H"]],["A,7",["S","Ds","Ds","Ds","Ds","S","S","H","H","H"]],["A,8",["S","S","S","S","S","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["P","P","P","P","P","P","P","P","P","P"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["P","P","P","P","P","S","P","P","S","S"]],["8,8",["P","P","P","P","P","P","P","P","P","P"]],["7,7",["P","P","P","P","P","P","P","H","H","H"]],["6,6",["P","P","P","P","P","P","H","H","H","H"]],["5,5",["D","D","D","D","D","D","D","D","H","H"]],["4,4",["H","H","H","P","P","H","H","H","H","H"]],["3,3",["P","P","P","P","P","P","H","H","H","H"]],["2,2",["P","P","P","P","P","P","H","H","H","H"]]]},"2|S17|noDAS-noLS":{"hard":[["5–7",["H","H","H","H","H","H","H","H","H","H"]],["8",["H","H","H","H","H","H","H","H","H","H"]],["9",["D","D","D","D","D","H","H","H","H","H"]],["10",["D","D","D","D","D","D","D","D","H","H"]],["11",["D","D","D","D","D","D","D","D","D","D"]],["12",["H","H","S","S","S","H","H","H","H","H"]],["13",["S","S","S","S","S","H","H","H","H","H"]],["14",["S","S","S","S","S","H","H","H","H","H"]],["15",["S","S","S","S","S","H","H","H","H","H"]],["16",["S","S","S","S","S","H","H","H","H","H"]],["17",["S","S","S","S","S","S","S","S","S","S"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["H","H","H","D","D","H","H","H","H","H"]],["A,3",["H","H","H","D","D","H","H","H","H","H"]],["A,4",["H","H","D","D","D","H","H","H","H","H"]],["A,5",["H","H","D","D","D","H","H","H","H","H"]],["A,6",["H","D","D","D","D","H","H","H","H","H"]],["A,7",["S","Ds","Ds","Ds","Ds","S","S","H","H","H"]],["A,8",["S","S","S","S","S","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["P","P","P","P","P","P","P","P","P","P"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["P","P","P","P","P","S","P","P","S","S"]],["8,8",["P","P","P","P","P","P","P","P","P","P"]],["7,7",["P","P","P","P","P","P","H","H","H","H"]],["6,6",["P","P","P","P","P","H","H","H","H","H"]],["5,5",["D","D","D","D","D","D","D","D","H","H"]],["4,4",["H","H","H","H","H","H","H","H","H","H"]],["3,3",["H","H","P","P","P","P","H","H","H","H"]],["2,2",["H","H","P","P","P","P","H","H","H","H"]]]},"2|S17|noDAS-LS":{"hard":[["5–7",["H","H","H","H","H","H","H","H","H","H"]],["8",["H","H","H","H","H","H","H","H","H","H"]],["9",["D","D","D","D","D","H","H","H","H","H"]],["10",["D","D","D","D","D","D","D","D","H","H"]],["11",["D","D","D","D","D","D","D","D","D","D"]],["12",["H","H","S","S","S","H","H","H","H","H"]],["13",["S","S","S","S","S","H","H","H","H","H"]],["14",["S","S","S","S","S","H","H","H","H","H"]],["15",["S","S","S","S","S","H","H","H","Rh","H"]],["16",["S","S","S","S","S","H","H","H","Rh","Rh"]],["17",["S","S","S","S","S","S","S","S","S","S"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["H","H","H","D","D","H","H","H","H","H"]],["A,3",["H","H","H","D","D","H","H","H","H","H"]],["A,4",["H","H","D","D","D","H","H","H","H","H"]],["A,5",["H","H","D","D","D","H","H","H","H","H"]],["A,6",["H","D","D","D","D","H","H","H","H","H"]],["A,7",["S","Ds","Ds","Ds","Ds","S","S","H","H","H"]],["A,8",["S","S","S","S","S","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["P","P","P","P","P","P","P","P","P","P"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["P","P","P","P","P","S","P","P","S","S"]],["8,8",["P","P","P","P","P","P","P","P","P","P"]],["7,7",["P","P","P","P","P","P","H","H","H","H"]],["6,6",["P","P","P","P","P","H","H","H","H","H"]],["5,5",["D","D","D","D","D","D","D","D","H","H"]],["4,4",["H","H","H","H","H","H","H","H","H","H"]],["3,3",["H","H","P","P","P","P","H","H","H","H"]],["2,2",["H","H","P","P","P","P","H","H","H","H"]]]},"2|H17|DAS-noLS":{"hard":[["5–7",["H","H","H","H","H","H","H","H","H","H"]],["8",["H","H","H","H","H","H","H","H","H","H"]],["9",["D","D","D","D","D","H","H","H","H","H"]],["10",["D","D","D","D","D","D","D","D","H","H"]],["11",["D","D","D","D","D","D","D","D","D","D"]],["12",["H","H","S","S","S","H","H","H","H","H"]],["13",["S","S","S","S","S","H","H","H","H","H"]],["14",["S","S","S","S","S","H","H","H","H","H"]],["15",["S","S","S","S","S","H","H","H","H","H"]],["16",["S","S","S","S","S","H","H","H","H","H"]],["17",["S","S","S","S","S","S","S","S","S","S"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["H","H","H","D","D","H","H","H","H","H"]],["A,3",["H","H","D","D","D","H","H","H","H","H"]],["A,4",["H","H","D","D","D","H","H","H","H","H"]],["A,5",["H","H","D","D","D","H","H","H","H","H"]],["A,6",["H","D","D","D","D","H","H","H","H","H"]],["A,7",["Ds","Ds","Ds","Ds","Ds","S","S","H","H","H"]],["A,8",["S","S","S","S","Ds","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["P","P","P","P","P","P","P","P","P","P"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["P","P","P","P","P","S","P","P","S","S"]],["8,8",["P","P","P","P","P","P","P","P","P","P"]],["7,7",["P","P","P","P","P","P","P","H","H","H"]],["6,6",["P","P","P","P","P","P","H","H","H","H"]],["5,5",["D","D","D","D","D","D","D","D","H","H"]],["4,4",["H","H","H","P","P","H","H","H","H","H"]],["3,3",["P","P","P","P","P","P","H","H","H","H"]],["2,2",["P","P","P","P","P","P","H","H","H","H"]]]},"2|H17|DAS-LS":{"hard":[["5–7",["H","H","H","H","H","H","H","H","H","H"]],["8",["H","H","H","H","H","H","H","H","H","H"]],["9",["D","D","D","D","D","H","H","H","H","H"]],["10",["D","D","D","D","D","D","D","D","H","H"]],["11",["D","D","D","D","D","D","D","D","D","D"]],["12",["H","H","S","S","S","H","H","H","H","H"]],["13",["S","S","S","S","S","H","H","H","H","H"]],["14",["S","S","S","S","S","H","H","H","H","H"]],["15",["S","S","S","S","S","H","H","H","Rh","Rh"]],["16",["S","S","S","S","S","H","H","H","Rh","Rh"]],["17",["S","S","S","S","S","S","S","S","S","Rs"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["H","H","H","D","D","H","H","H","H","H"]],["A,3",["H","H","D","D","D","H","H","H","H","H"]],["A,4",["H","H","D","D","D","H","H","H","H","H"]],["A,5",["H","H","D","D","D","H","H","H","H","H"]],["A,6",["H","D","D","D","D","H","H","H","H","H"]],["A,7",["Ds","Ds","Ds","Ds","Ds","S","S","H","H","H"]],["A,8",["S","S","S","S","Ds","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["P","P","P","P","P","P","P","P","P","P"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["P","P","P","P","P","S","P","P","S","S"]],["8,8",["P","P","P","P","P","P","P","P","P","P"]],["7,7",["P","P","P","P","P","P","P","H","H","H"]],["6,6",["P","P","P","P","P","P","H","H","H","H"]],["5,5",["D","D","D","D","D","D","D","D","H","H"]],["4,4",["H","H","H","P","P","H","H","H","H","H"]],["3,3",["P","P","P","P","P","P","H","H","H","H"]],["2,2",["P","P","P","P","P","P","H","H","H","H"]]]},"2|H17|noDAS-noLS":{"hard":[["5–7",["H","H","H","H","H","H","H","H","H","H"]],["8",["H","H","H","H","H","H","H","H","H","H"]],["9",["D","D","D","D","D","H","H","H","H","H"]],["10",["D","D","D","D","D","D","D","D","H","H"]],["11",["D","D","D","D","D","D","D","D","D","D"]],["12",["H","H","S","S","S","H","H","H","H","H"]],["13",["S","S","S","S","S","H","H","H","H","H"]],["14",["S","S","S","S","S","H","H","H","H","H"]],["15",["S","S","S","S","S","H","H","H","H","H"]],["16",["S","S","S","S","S","H","H","H","H","H"]],["17",["S","S","S","S","S","S","S","S","S","S"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["H","H","H","D","D","H","H","H","H","H"]],["A,3",["H","H","D","D","D","H","H","H","H","H"]],["A,4",["H","H","D","D","D","H","H","H","H","H"]],["A,5",["H","H","D","D","D","H","H","H","H","H"]],["A,6",["H","D","D","D","D","H","H","H","H","H"]],["A,7",["Ds","Ds","Ds","Ds","Ds","S","S","H","H","H"]],["A,8",["S","S","S","S","Ds","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["P","P","P","P","P","P","P","P","P","P"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["P","P","P","P","P","S","P","P","S","S"]],["8,8",["P","P","P","P","P","P","P","P","P","P"]],["7,7",["P","P","P","P","P","P","H","H","H","H"]],["6,6",["P","P","P","P","P","H","H","H","H","H"]],["5,5",["D","D","D","D","D","D","D","D","H","H"]],["4,4",["H","H","H","H","H","H","H","H","H","H"]],["3,3",["H","H","P","P","P","P","H","H","H","H"]],["2,2",["H","H","P","P","P","P","H","H","H","H"]]]},"2|H17|noDAS-LS":{"hard":[["5–7",["H","H","H","H","H","H","H","H","H","H"]],["8",["H","H","H","H","H","H","H","H","H","H"]],["9",["D","D","D","D","D","H","H","H","H","H"]],["10",["D","D","D","D","D","D","D","D","H","H"]],["11",["D","D","D","D","D","D","D","D","D","D"]],["12",["H","H","S","S","S","H","H","H","H","H"]],["13",["S","S","S","S","S","H","H","H","H","H"]],["14",["S","S","S","S","S","H","H","H","H","H"]],["15",["S","S","S","S","S","H","H","H","Rh","Rh"]],["16",["S","S","S","S","S","H","H","H","Rh","Rh"]],["17",["S","S","S","S","S","S","S","S","S","Rs"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["H","H","H","D","D","H","H","H","H","H"]],["A,3",["H","H","D","D","D","H","H","H","H","H"]],["A,4",["H","H","D","D","D","H","H","H","H","H"]],["A,5",["H","H","D","D","D","H","H","H","H","H"]],["A,6",["H","D","D","D","D","H","H","H","H","H"]],["A,7",["Ds","Ds","Ds","Ds","Ds","S","S","H","H","H"]],["A,8",["S","S","S","S","Ds","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["P","P","P","P","P","P","P","P","P","P"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["P","P","P","P","P","S","P","P","S","S"]],["8,8",["P","P","P","P","P","P","P","P","P","Rp"]],["7,7",["P","P","P","P","P","P","H","H","H","H"]],["6,6",["P","P","P","P","P","H","H","H","H","H"]],["5,5",["D","D","D","D","D","D","D","D","H","H"]],["4,4",["H","H","H","H","H","H","H","H","H","H"]],["3,3",["H","H","P","P","P","P","H","H","H","H"]],["2,2",["H","H","P","P","P","P","H","H","H","H"]]]},"4-8|S17|DAS-noLS":{"hard":[["5–7",["H","H","H","H","H","H","H","H","H","H"]],["8",["H","H","H","H","H","H","H","H","H","H"]],["9",["H","D","D","D","D","H","H","H","H","H"]],["10",["D","D","D","D","D","D","D","D","H","H"]],["11",["D","D","D","D","D","D","D","D","D","H"]],["12",["H","H","S","S","S","H","H","H","H","H"]],["13",["S","S","S","S","S","H","H","H","H","H"]],["14",["S","S","S","S","S","H","H","H","H","H"]],["15",["S","S","S","S","S","H","H","H","H","H"]],["16",["S","S","S","S","S","H","H","H","H","H"]],["17",["S","S","S","S","S","S","S","S","S","S"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["H","H","H","D","D","H","H","H","H","H"]],["A,3",["H","H","H","D","D","H","H","H","H","H"]],["A,4",["H","H","D","D","D","H","H","H","H","H"]],["A,5",["H","H","D","D","D","H","H","H","H","H"]],["A,6",["H","D","D","D","D","H","H","H","H","H"]],["A,7",["S","Ds","Ds","Ds","Ds","S","S","H","H","H"]],["A,8",["S","S","S","S","S","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["P","P","P","P","P","P","P","P","P","P"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["P","P","P","P","P","S","P","P","S","S"]],["8,8",["P","P","P","P","P","P","P","P","P","P"]],["7,7",["P","P","P","P","P","P","H","H","H","H"]],["6,6",["P","P","P","P","P","H","H","H","H","H"]],["5,5",["D","D","D","D","D","D","D","D","H","H"]],["4,4",["H","H","H","P","P","H","H","H","H","H"]],["3,3",["P","P","P","P","P","P","H","H","H","H"]],["2,2",["P","P","P","P","P","P","H","H","H","H"]]]},"4-8|S17|DAS-LS":{"hard":[["5–7",["H","H","H","H","H","H","H","H","H","H"]],["8",["H","H","H","H","H","H","H","H","H","H"]],["9",["H","D","D","D","D","H","H","H","H","H"]],["10",["D","D","D","D","D","D","D","D","H","H"]],["11",["D","D","D","D","D","D","D","D","D","H"]],["12",["H","H","S","S","S","H","H","H","H","H"]],["13",["S","S","S","S","S","H","H","H","H","H"]],["14",["S","S","S","S","S","H","H","H","H","H"]],["15",["S","S","S","S","S","H","H","H","Rh","H"]],["16",["S","S","S","S","S","H","H","Rh","Rh","Rh"]],["17",["S","S","S","S","S","S","S","S","S","S"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["H","H","H","D","D","H","H","H","H","H"]],["A,3",["H","H","H","D","D","H","H","H","H","H"]],["A,4",["H","H","D","D","D","H","H","H","H","H"]],["A,5",["H","H","D","D","D","H","H","H","H","H"]],["A,6",["H","D","D","D","D","H","H","H","H","H"]],["A,7",["S","Ds","Ds","Ds","Ds","S","S","H","H","H"]],["A,8",["S","S","S","S","S","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["P","P","P","P","P","P","P","P","P","P"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["P","P","P","P","P","S","P","P","S","S"]],["8,8",["P","P","P","P","P","P","P","P","P","P"]],["7,7",["P","P","P","P","P","P","H","H","H","H"]],["6,6",["P","P","P","P","P","H","H","H","H","H"]],["5,5",["D","D","D","D","D","D","D","D","H","H"]],["4,4",["H","H","H","P","P","H","H","H","H","H"]],["3,3",["P","P","P","P","P","P","H","H","H","H"]],["2,2",["P","P","P","P","P","P","H","H","H","H"]]]},"4-8|S17|noDAS-noLS":{"hard":[["5–7",["H","H","H","H","H","H","H","H","H","H"]],["8",["H","H","H","H","H","H","H","H","H","H"]],["9",["H","D","D","D","D","H","H","H","H","H"]],["10",["D","D","D","D","D","D","D","D","H","H"]],["11",["D","D","D","D","D","D","D","D","D","H"]],["12",["H","H","S","S","S","H","H","H","H","H"]],["13",["S","S","S","S","S","H","H","H","H","H"]],["14",["S","S","S","S","S","H","H","H","H","H"]],["15",["S","S","S","S","S","H","H","H","H","H"]],["16",["S","S","S","S","S","H","H","H","H","H"]],["17",["S","S","S","S","S","S","S","S","S","S"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["H","H","H","D","D","H","H","H","H","H"]],["A,3",["H","H","H","D","D","H","H","H","H","H"]],["A,4",["H","H","D","D","D","H","H","H","H","H"]],["A,5",["H","H","D","D","D","H","H","H","H","H"]],["A,6",["H","D","D","D","D","H","H","H","H","H"]],["A,7",["S","Ds","Ds","Ds","Ds","S","S","H","H","H"]],["A,8",["S","S","S","S","S","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["P","P","P","P","P","P","P","P","P","P"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["P","P","P","P","P","S","P","P","S","S"]],["8,8",["P","P","P","P","P","P","P","P","P","P"]],["7,7",["P","P","P","P","P","P","H","H","H","H"]],["6,6",["H","P","P","P","P","H","H","H","H","H"]],["5,5",["D","D","D","D","D","D","D","D","H","H"]],["4,4",["H","H","H","H","H","H","H","H","H","H"]],["3,3",["H","H","P","P","P","P","H","H","H","H"]],["2,2",["H","H","P","P","P","P","H","H","H","H"]]]},"4-8|S17|noDAS-LS":{"hard":[["5–7",["H","H","H","H","H","H","H","H","H","H"]],["8",["H","H","H","H","H","H","H","H","H","H"]],["9",["H","D","D","D","D","H","H","H","H","H"]],["10",["D","D","D","D","D","D","D","D","H","H"]],["11",["D","D","D","D","D","D","D","D","D","H"]],["12",["H","H","S","S","S","H","H","H","H","H"]],["13",["S","S","S","S","S","H","H","H","H","H"]],["14",["S","S","S","S","S","H","H","H","H","H"]],["15",["S","S","S","S","S","H","H","H","Rh","H"]],["16",["S","S","S","S","S","H","H","Rh","Rh","Rh"]],["17",["S","S","S","S","S","S","S","S","S","S"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["H","H","H","D","D","H","H","H","H","H"]],["A,3",["H","H","H","D","D","H","H","H","H","H"]],["A,4",["H","H","D","D","D","H","H","H","H","H"]],["A,5",["H","H","D","D","D","H","H","H","H","H"]],["A,6",["H","D","D","D","D","H","H","H","H","H"]],["A,7",["S","Ds","Ds","Ds","Ds","S","S","H","H","H"]],["A,8",["S","S","S","S","S","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["P","P","P","P","P","P","P","P","P","P"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["P","P","P","P","P","S","P","P","S","S"]],["8,8",["P","P","P","P","P","P","P","P","P","P"]],["7,7",["P","P","P","P","P","P","H","H","H","H"]],["6,6",["H","P","P","P","P","H","H","H","H","H"]],["5,5",["D","D","D","D","D","D","D","D","H","H"]],["4,4",["H","H","H","H","H","H","H","H","H","H"]],["3,3",["H","H","P","P","P","P","H","H","H","H"]],["2,2",["H","H","P","P","P","P","H","H","H","H"]]]},"4-8|H17|DAS-noLS":{"hard":[["5–7",["H","H","H","H","H","H","H","H","H","H"]],["8",["H","H","H","H","H","H","H","H","H","H"]],["9",["H","D","D","D","D","H","H","H","H","H"]],["10",["D","D","D","D","D","D","D","D","H","H"]],["11",["D","D","D","D","D","D","D","D","D","D"]],["12",["H","H","S","S","S","H","H","H","H","H"]],["13",["S","S","S","S","S","H","H","H","H","H"]],["14",["S","S","S","S","S","H","H","H","H","H"]],["15",["S","S","S","S","S","H","H","H","H","H"]],["16",["S","S","S","S","S","H","H","H","H","H"]],["17",["S","S","S","S","S","S","S","S","S","S"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["H","H","H","D","D","H","H","H","H","H"]],["A,3",["H","H","H","D","D","H","H","H","H","H"]],["A,4",["H","H","D","D","D","H","H","H","H","H"]],["A,5",["H","H","D","D","D","H","H","H","H","H"]],["A,6",["H","D","D","D","D","H","H","H","H","H"]],["A,7",["Ds","Ds","Ds","Ds","Ds","S","S","H","H","H"]],["A,8",["S","S","S","S","Ds","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["P","P","P","P","P","P","P","P","P","P"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["P","P","P","P","P","S","P","P","S","S"]],["8,8",["P","P","P","P","P","P","P","P","P","P"]],["7,7",["P","P","P","P","P","P","H","H","H","H"]],["6,6",["P","P","P","P","P","H","H","H","H","H"]],["5,5",["D","D","D","D","D","D","D","D","H","H"]],["4,4",["H","H","H","P","P","H","H","H","H","H"]],["3,3",["P","P","P","P","P","P","H","H","H","H"]],["2,2",["P","P","P","P","P","P","H","H","H","H"]]]},"4-8|H17|DAS-LS":{"hard":[["5–7",["H","H","H","H","H","H","H","H","H","H"]],["8",["H","H","H","H","H","H","H","H","H","H"]],["9",["H","D","D","D","D","H","H","H","H","H"]],["10",["D","D","D","D","D","D","D","D","H","H"]],["11",["D","D","D","D","D","D","D","D","D","D"]],["12",["H","H","S","S","S","H","H","H","H","H"]],["13",["S","S","S","S","S","H","H","H","H","H"]],["14",["S","S","S","S","S","H","H","H","H","H"]],["15",["S","S","S","S","S","H","H","H","Rh","Rh"]],["16",["S","S","S","S","S","H","H","Rh","Rh","Rh"]],["17",["S","S","S","S","S","S","S","S","S","Rs"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["H","H","H","D","D","H","H","H","H","H"]],["A,3",["H","H","H","D","D","H","H","H","H","H"]],["A,4",["H","H","D","D","D","H","H","H","H","H"]],["A,5",["H","H","D","D","D","H","H","H","H","H"]],["A,6",["H","D","D","D","D","H","H","H","H","H"]],["A,7",["Ds","Ds","Ds","Ds","Ds","S","S","H","H","H"]],["A,8",["S","S","S","S","Ds","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["P","P","P","P","P","P","P","P","P","P"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["P","P","P","P","P","S","P","P","S","S"]],["8,8",["P","P","P","P","P","P","P","P","P","Rp"]],["7,7",["P","P","P","P","P","P","H","H","H","H"]],["6,6",["P","P","P","P","P","H","H","H","H","H"]],["5,5",["D","D","D","D","D","D","D","D","H","H"]],["4,4",["H","H","H","P","P","H","H","H","H","H"]],["3,3",["P","P","P","P","P","P","H","H","H","H"]],["2,2",["P","P","P","P","P","P","H","H","H","H"]]]},"4-8|H17|noDAS-noLS":{"hard":[["5–7",["H","H","H","H","H","H","H","H","H","H"]],["8",["H","H","H","H","H","H","H","H","H","H"]],["9",["H","D","D","D","D","H","H","H","H","H"]],["10",["D","D","D","D","D","D","D","D","H","H"]],["11",["D","D","D","D","D","D","D","D","D","D"]],["12",["H","H","S","S","S","H","H","H","H","H"]],["13",["S","S","S","S","S","H","H","H","H","H"]],["14",["S","S","S","S","S","H","H","H","H","H"]],["15",["S","S","S","S","S","H","H","H","H","H"]],["16",["S","S","S","S","S","H","H","H","H","H"]],["17",["S","S","S","S","S","S","S","S","S","S"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["H","H","H","D","D","H","H","H","H","H"]],["A,3",["H","H","H","D","D","H","H","H","H","H"]],["A,4",["H","H","D","D","D","H","H","H","H","H"]],["A,5",["H","H","D","D","D","H","H","H","H","H"]],["A,6",["H","D","D","D","D","H","H","H","H","H"]],["A,7",["Ds","Ds","Ds","Ds","Ds","S","S","H","H","H"]],["A,8",["S","S","S","S","Ds","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["P","P","P","P","P","P","P","P","P","P"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["P","P","P","P","P","S","P","P","S","S"]],["8,8",["P","P","P","P","P","P","P","P","P","P"]],["7,7",["P","P","P","P","P","P","H","H","H","H"]],["6,6",["H","P","P","P","P","H","H","H","H","H"]],["5,5",["D","D","D","D","D","D","D","D","H","H"]],["4,4",["H","H","H","H","H","H","H","H","H","H"]],["3,3",["H","H","P","P","P","P","H","H","H","H"]],["2,2",["H","H","P","P","P","P","H","H","H","H"]]]},"4-8|H17|noDAS-LS":{"hard":[["5–7",["H","H","H","H","H","H","H","H","H","H"]],["8",["H","H","H","H","H","H","H","H","H","H"]],["9",["H","D","D","D","D","H","H","H","H","H"]],["10",["D","D","D","D","D","D","D","D","H","H"]],["11",["D","D","D","D","D","D","D","D","D","D"]],["12",["H","H","S","S","S","H","H","H","H","H"]],["13",["S","S","S","S","S","H","H","H","H","H"]],["14",["S","S","S","S","S","H","H","H","H","H"]],["15",["S","S","S","S","S","H","H","H","Rh","Rh"]],["16",["S","S","S","S","S","H","H","Rh","Rh","Rh"]],["17",["S","S","S","S","S","S","S","S","S","Rs"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["H","H","H","D","D","H","H","H","H","H"]],["A,3",["H","H","H","D","D","H","H","H","H","H"]],["A,4",["H","H","D","D","D","H","H","H","H","H"]],["A,5",["H","H","D","D","D","H","H","H","H","H"]],["A,6",["H","D","D","D","D","H","H","H","H","H"]],["A,7",["Ds","Ds","Ds","Ds","Ds","S","S","H","H","H"]],["A,8",["S","S","S","S","Ds","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["P","P","P","P","P","P","P","P","P","P"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["P","P","P","P","P","S","P","P","S","S"]],["8,8",["P","P","P","P","P","P","P","P","P","Rp"]],["7,7",["P","P","P","P","P","P","H","H","H","H"]],["6,6",["H","P","P","P","P","H","H","H","H","H"]],["5,5",["D","D","D","D","D","D","D","D","H","H"]],["4,4",["H","H","H","H","H","H","H","H","H","H"]],["3,3",["H","H","P","P","P","P","H","H","H","H"]],["2,2",["H","H","P","P","P","P","H","H","H","H"]]]}}</script>
+  <script>
+  (function () {
+    var data = JSON.parse(document.getElementById("chart-data").textContent);
+    var form = document.getElementById("rules");
+    var klass = {H: "z", S: "s", D: "v", Ds: "v", P: "t", Rh: "r", Rs: "r", Rp: "r"};
+    var deckName = {"1": "1 deck", "2": "2 decks", "4-8": "4 to 8 decks"};
+
+    function value(name) {
+      return form.querySelector('input[name="' + name + '"]:checked').value;
+    }
+
+    function chartKey(decks, soft, das, ls) {
+      return decks + "|" + soft + "|" + das + "-" + ls;
+    }
+
+    function fill(section, rows) {
+      var body = document.querySelector("#t-" + section + " tbody");
+      while (body.firstChild) body.removeChild(body.firstChild);
+      rows.forEach(function (row) {
+        var tr = document.createElement("tr");
+        var th = document.createElement("th");
+        th.scope = "row";
+        th.className = "hand";
+        th.textContent = row[0];
+        tr.appendChild(th);
+        row[1].forEach(function (code) {
+          var td = document.createElement("td");
+          td.className = klass[code];
+          td.textContent = code;
+          tr.appendChild(td);
+        });
+        body.appendChild(tr);
+      });
+    }
+
+    function draw() {
+      var decks = value("decks"), soft = value("soft"), das = value("das"), ls = value("ls");
+      var chart = data[chartKey(decks, soft, das, ls)];
+      fill("hard", chart.hard);
+      fill("soft", chart.soft);
+      fill("pairs", chart.pairs);
+      document.getElementById("chart-rules").textContent = deckName[decks] + ", dealer " +
+        (soft === "S17" ? "stands on soft 17" : "hits soft 17") + ", double after split " +
+        (das === "DAS" ? "allowed" : "not allowed") + ", " +
+        (ls === "LS" ? "late surrender allowed" : "no surrender");
+    }
+
+    form.addEventListener("change", draw);
+    document.getElementById("print-chart").addEventListener("click", function () {
+      window.print();
+    });
+    draw();
+  })();
+  </script>
+</body>
+</html>

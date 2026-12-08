@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://roadplaslicer.github.io/slot-rtp-data/sitemap.xml

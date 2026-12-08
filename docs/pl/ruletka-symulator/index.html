@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ruletka online: darmowy symulator ze statystyką</title>
+  <meta name="description" content="Ruletka online: darmowy symulator na 37 i 38 pól. Strata zwykłego zakładu to 1/37 albo 1/19, przy la partage 1/74. Seria wobec teorii, bez pieniędzy.">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/pl/ruletka-symulator/">
+  <link rel="alternate" hreflang="pl" href="https://roadplaslicer.github.io/slot-rtp-data/pl/ruletka-symulator/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Ruletka online: darmowy symulator ze statystyką">
+  <meta property="og:description" content="Ruletka online: darmowy symulator na 37 i 38 pól. Strata zwykłego zakładu to 1/37 albo 1/19, przy la partage 1/74. Seria wobec teorii, bez pieniędzy.">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/pl/ruletka-symulator/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/pl/ruletka-symulator/banner.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <style>
+    .calc select {
+      display: block;
+      width: 100%;
+      margin-top: 4px;
+      padding: 8px;
+      font: 16px/1.3 "DejaVu Sans Mono", "Nimbus Mono PS", ui-monospace, monospace;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+    }
+    #out { white-space: pre-wrap; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Ruletka online: darmowy symulator ze statystyką",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web",
+    "url": "https://roadplaslicer.github.io/slot-rtp-data/pl/ruletka-symulator/",
+    "description": "Ruletka online: darmowy symulator na 37 i 38 pól. Strata zwykłego zakładu to 1/37 albo 1/19, przy la partage 1/74. Seria wobec teorii, bez pieniędzy.",
+    "inLanguage": "pl",
+    "datePublished": "2026-12-07",
+    "dateModified": "2026-12-07",
+    "author": {"@type": "Organization", "name": "Roadplaslicer"},
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Czym jest ruletka online?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ruletka online to gra w ruletkę przez internet, a tutaj masz ją w formie darmowego symulatora w przeglądarce: koło na 37 albo 38 pól i wirtualne żetony. Nie zakładasz konta i niczego nie wpłacasz. Każde pole ma tę samą szansę, a poprzedni obrót nie wpływa na następny."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Czy symulator ruletki online bierze pieniądze?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Nie. Grasz wirtualnymi żetonami, licznik startuje od 1000 i nie ma ani wpłat, ani wypłat. Gdy żetonów zabraknie na kolejną stawkę, kończy się tylko sesja na ekranie, a przyciskiem Reset zaczynasz od nowa."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Jaka jest przewaga kasyna przy jednym zerze i przy dwóch?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Przy jednym zerze (37 pól) zwykły zakład traci średnio 1/37 stawki, czyli 2,70%. Przy zerze i podwójnym zerze (38 pól) to 1/19, czyli 5,26%. Piątka 0, 00, 1, 2, 3 płaci 6 do 1 i kosztuje aż 3/38, czyli 7,89%. Z zasadą la partage zakład 1 do 1 traci tylko 1/74, czyli 1,35%."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Czy system obstawiania zmienia ruletkę online?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Nie. Na kole z 37 polami każdy zwykły zakład traci średnio 1/37 postawionej kwoty, niezależnie od tego, jak dobierasz stawki na podstawie wcześniejszych obrotów. Podwajanie po przegranej, d'Alembert i Labouchère zmieniają tylko wielkość stawki, a nie szansę trafienia."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Czym la partage różni się od zwykłej ruletki europejskiej?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Koło nadal ma 37 pól, ale gdy wypadnie zero, na szansie prostej tracisz tylko połowę stawki, więc przewaga kasyna spada do 1/74. Numer, tuzin i kolumna zostają przy 1/37. W Polsce taką grę nazywa się też ruletką francuską. W wariancie en prison przegrana stawka zostaje na stole do następnego obrotu, a przewaga wynosi od 1,35% do 1,38%, zależnie od sposobu rozliczenia. Symulator stosuje la partage i oddaje połowę stawki od razu."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Hazard wiąże się z ryzykiem. Graj odpowiedzialnie.</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">Aktualizacja 07.12.2026</p>
+    <p><a href="../">Spis stron po polsku o matematyce gier</a></p>
+    <h1>Ruletka online</h1>
+    <p>Ruletka online za darmo: poniżej kręcisz kołem europejskim (37 pól) albo amerykańskim (38 pól) na wirtualne żetony, bez rejestracji i bez wpłaty. Symulator zapisuje każdą serię i od razu pokazuje, ile według teorii powinieneś stracić, a ile straciłeś naprawdę.</p>
+    <p>Na każdym zwykłym zakładzie kasyno ma przewagę 1/37 stawki przy jednym zerze i 1/19 przy zerze i podwójnym zerze. To czysta matematyka koła, a nie transmisja ze stołu na żywo ani koło do losowania imion. Podobne narzędzia znajdziesz też pod angielskimi nazwami roulette online i roulette simulator. Hazard wiąże się z ryzykiem. 18+.</p>
+    <img class="banner" src="banner.webp" width="1200" height="675" alt="Ruletka symulator: małe koło ruletki i zeszyt z notatkami na zielonym suknie">
+
+    <h2>Symulator w przeglądarce</h2>
+    <p>Symulator ruletki online działa prosto: wybierasz koło, jeden rodzaj zakładu i stawkę, a licznik startuje od 1000 żetonów. Nie zakładasz konta i niczego naprawdę nie wygrywasz. W jednej serii obstawiasz jeden zakład, na przykład czerwone albo numer 17, a nie kilka pól naraz. Każde pole wypada z jednakową szansą. Losowanie z ziarnem korzysta z tego samego generatora co skrypt <code>scripts/ruletka_symulator.py</code>: stan to (1664525 × stan + 1013904223) modulo 2^32, a wyniki, które zaburzyłyby równy podział na 37 albo 38 pól, są odrzucane. Dzięki temu to samo ziarno zawsze daje te same pola i możesz sprawdzić liczby z tabel niżej. Gdy odznaczysz pole „od ziarna”, losuje przeglądarka i takiej serii nie da się już powtórzyć.</p>
+    <p>W kasynie internetowym wynik daje generator operatora albo prawdziwe koło na transmisji, tutaj zaś działa otwarty model, który możesz sprawdzić. Licznik czerwonych i czarnych to tylko zapis przeszłości. Nawet po serii czerwonych następny obrót na kole europejskim znowu daje czerwone z szansą 18/37. Przekonanie, że koło „musi wyrównać” kolory, to klasyczne złudzenie gracza.</p>
+    <form class="calc" id="wheel-form">
+      <div class="fields">
+        <label>Koło
+          <select id="wheel">
+            <option value="eu">Europejskie, 37 pól</option>
+            <option value="us">Amerykańskie, 38 pól</option>
+            <option value="partage">Europejskie z la partage</option>
+          </select>
+        </label>
+        <label>Zakład
+          <select id="bet">
+            <option value="red">Czerwone, 1 do 1</option>
+            <option value="black">Czarne, 1 do 1</option>
+            <option value="even">Parzyste, 1 do 1</option>
+            <option value="odd">Nieparzyste, 1 do 1</option>
+            <option value="low">1–18, 1 do 1</option>
+            <option value="high">19–36, 1 do 1</option>
+            <option value="d1">Tuzin 1–12, 2 do 1</option>
+            <option value="d2">Tuzin 13–24, 2 do 1</option>
+            <option value="d3">Tuzin 25–36, 2 do 1</option>
+            <option value="c1">Kolumna 1, 2 do 1</option>
+            <option value="c2">Kolumna 2, 2 do 1</option>
+            <option value="c3">Kolumna 3, 2 do 1</option>
+            <option value="straight">Jeden numer, 35 do 1</option>
+            <option value="basket">Pięć pól 0, 00, 1, 2, 3</option>
+          </select>
+        </label>
+        <label>Numer (dla jednego pola)
+          <input id="num" type="text" value="17" inputmode="numeric" autocomplete="off">
+        </label>
+      </div>
+      <div class="fields">
+        <label>Stawka, żetony
+          <input id="stake" type="text" value="1" inputmode="numeric" autocomplete="off">
+        </label>
+        <label>Ziarno
+          <input id="seed" type="text" value="20261207" inputmode="numeric" autocomplete="off">
+        </label>
+        <label>Generator
+          <span class="note"><input id="seeded" type="checkbox" checked> od ziarna</span>
+        </label>
+      </div>
+      <div class="presets">
+        <button type="button" id="one">1 obrót</button>
+        <button type="button" id="hund">100 obrotów</button>
+        <button type="button" id="thou">1000 obrotów</button>
+        <button type="button" id="table">10 000 od ziarna</button>
+        <button type="button" id="reset">Reset żetonów</button>
+      </div>
+      <div class="presets">
+        <button type="button" data-preset="1" data-wheel="eu" data-bet="red">Europejskie, czerwone</button>
+        <button type="button" data-preset="1" data-wheel="us" data-bet="red">Amerykańskie, czerwone</button>
+        <button type="button" data-preset="1" data-wheel="partage" data-bet="red">La partage, czerwone</button>
+        <button type="button" data-preset="1" data-wheel="eu" data-bet="straight" data-num="17">Numer 17</button>
+      </div>
+      <p class="note">Przycisk „10 000 od ziarna” ustawia koło europejskie, zakład na czerwone, stawkę 1 i ziarno 20261207, a potem liczy serię od nowa. Powinieneś zobaczyć zysk -284. Suma oczekiwanej straty w okienku jest zaokrąglona do czterech miejsc: 10 000/37 = 270,270270…, więc wychodzi -270,2703. To wynik teoretyczny, a nie zysk serii. Pamiętaj też, że zero i 00 nie są ani czerwone, ani czarne, ani parzyste, nieparzyste, niskie czy wysokie.</p>
+    </form>
+    <noscript><p>Formularz potrzebuje JavaScript. Tabele niżej są policzone skryptem, bez przeglądarki.</p></noscript>
+    <div id="out" class="out" aria-live="polite"></div>
+
+    <h2>Zakłady wewnętrzne i szanse proste</h2>
+    <p>Zakłady wewnętrzne stawiasz na numer albo grupę sąsiednich pól planszy: jeden numer, dwa pola, trzy w rzędzie, cztery w kwadracie albo sześć z dwóch rzędów. Szanse proste to kolor, parzystość oraz połówki 1–18 i 19–36, wszystkie płacą 1 do 1. Po polsku nazywa się je też zakładami zewnętrznymi. Tuzin i kolumna obejmują po 12 pól i płacą 2 do 1, ale do szans prostych ich nie zaliczamy.</p>
+    <p>Wypłaty na obu kołach liczy się według jednego wzoru: jeśli zakład obejmuje k pól, płaci 36/k − 1 do 1, a stawka wraca do ciebie osobno. „1 do 1” oznacza zysk równy stawce, a „35 do 1” na numerze to 35 żetonów zysku plus postawiony żeton, razem 36. Jedynym wyjątkiem w tabeli jest piątka 0, 00, 1, 2 i 3 na kole amerykańskim, która płaci 6 do 1 zamiast 36/5 − 1. Czwórka 0, 1, 2 i 3 płaci 8 do 1, czyli dokładnie 36/4 − 1, więc wyjątkiem nie jest.</p>
+    <p>Czerwone są numery 1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34 i 36, pozostałe 18 to czarne, a 0 i 00 są zielone. Zero w ruletce nie jest ani parzyste, ani nieparzyste. Kolumna 1 to 1, 4, 7 i dalej co trzy aż do 34, a tuziny to 1–12, 13–24 i 25–36. Symulator losuje pole planszy, więc kolejność numerów na obwodzie koła nie ma tu znaczenia, a zakładów na sektory koła nie ma.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Zakład</th>
+          <th class="num">Pola</th>
+          <th>Zysk przy stawce 1</th>
+          <th>Koło 37</th>
+          <th>Koło 38</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Jeden numer</td>
+          <td class="num">1</td>
+          <td>35</td>
+          <td>-1/37</td>
+          <td>-1/19</td>
+        </tr>
+        <tr>
+          <td>Dwa sąsiednie pola</td>
+          <td class="num">2</td>
+          <td>17</td>
+          <td>-1/37</td>
+          <td>-1/19</td>
+        </tr>
+        <tr>
+          <td>Trzy pola w rzędzie</td>
+          <td class="num">3</td>
+          <td>11</td>
+          <td>-1/37</td>
+          <td>-1/19</td>
+        </tr>
+        <tr>
+          <td>Cztery pola w kwadracie</td>
+          <td class="num">4</td>
+          <td>8</td>
+          <td>-1/37</td>
+          <td>-1/19</td>
+        </tr>
+        <tr>
+          <td>Sześć pól z dwóch rzędów</td>
+          <td class="num">6</td>
+          <td>5</td>
+          <td>-1/37</td>
+          <td>-1/19</td>
+        </tr>
+        <tr>
+          <td>Tuzin albo kolumna</td>
+          <td class="num">12</td>
+          <td>2</td>
+          <td>-1/37</td>
+          <td>-1/19</td>
+        </tr>
+        <tr>
+          <td>Szansa prosta (kolor, parzystość, połówka)</td>
+          <td class="num">18</td>
+          <td>1</td>
+          <td>-1/37</td>
+          <td>-1/19</td>
+        </tr>
+        <tr>
+          <td>0, 00, 1, 2, 3</td>
+          <td class="num">5</td>
+          <td>6</td>
+          <td>nie ma tego zakładu</td>
+          <td>-3/38</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="note">Zakład na 0 i 00 to zwykłe dwa pola: zysk 17, wynik oczekiwany -1/19. Wyjątkiem jest tylko piątka pól, której na kole z 37 polami w ogóle nie ma, bo brakuje 00.</p>
+
+    <h2>Jedno zero, dwa zera, połowa stawki</h2>
+    <p>Koło europejskie ma pola 0 oraz 1–36, więc czerwone wypada z szansą 18/37. Teoretyczny zwrot zwykłego zakładu to 36/37, czyli po zaokrągleniu 97,30%, a reszta, 1/37 albo 2,70% stawki, to przewaga kasyna. Najprościej widać ją na pojedynczym numerze: trafiasz z szansą 1/37, a stół płaci 35 do 1. Gdyby płacił 36 do 1, gra byłaby wyrównana, bo 1/37 × 36 − 36/37 = 0. Cała przewaga kasyna mieści się w tej jednej brakującej jednostce między 35 a 36.</p>
+    <p>Koło amerykańskie dokłada pole 00, więc pól jest 38, a czerwone wypada z szansą 18/38. Zwrot zwykłego zakładu spada do 18/19, czyli 94,74%, a przewaga kasyna rośnie do 1/19, czyli 5,26%. Najdroższy zakład na tym kole to piątka 0, 00, 1, 2 i 3: według wzoru powinna płacić 36/5 − 1 = 31/5, a płaci tylko 6. Średni wynik to 5/38 × 6 − 33/38 = −3/38, czyli strata 7,89% stawki i zwrot 35/38, czyli 92,11%.</p>
+    <p>La partage zostawia koło z 37 polami, ale zmienia rozliczenie zera na szansach prostych: zamiast całej stawki tracisz tylko połowę. Średnia na stawkę 1 to 18/37 × 1 + 18/37 × (−1) + 1/37 × (−1/2) = −1/74, czyli 1,35% stawki, a zwrot rośnie do 73/74, czyli 98,65%. Numer, tuzin i kolumna dalej tracą 1/37. Koło z jednym zerem i zwrotem połowy stawki przy zerze nazywa się po polsku także ruletką francuską. W symulatorze połowa wraca wyłącznie na szansach prostych, a nie na każdym zakładzie.</p>
+    <p>Bez tej zasady zero na kole europejskim zabiera całą stawkę z szansy prostej i stąd strata 1/37. Istnieje też wariant en prison: stawka przegrana na zero zostaje na stole do następnego obrotu. Przewaga kasyna na zakładzie 1 do 1 wynosi wtedy od 1,35% do 1,38%, zależnie od szczegółów rozliczenia. Symulator stosuje la partage i oddaje połowę stawki od razu.</p>
+    <p>W ruletce przewaga kasyna wynika wyłącznie z liczby pól i tabeli wypłat. W blackjacku liczy się talia i twoje decyzje przy stole, o czym piszemy w tekście o przewadze kasyna w blackjacku.</p>
+
+    <h2>Skąd bierze się strata</h2>
+    <p>Weźmy zakład na k pól z n. Przy trafieniu zarabiasz 36/k − 1, przy pudle tracisz stawkę. Po uśrednieniu po wszystkich polach wychodzi na stawkę 1 wynik (36 − n) / n: dla n = 37 to −1/37, a dla n = 38 to −2/38, czyli −1/19. Ten ułamek nie zależy od k, dopóki wypłata trzyma się wzoru 36/k − 1. Dlatego numer i kolor mają na danym kole tę samą oczekiwaną stratę, choć kolor trafiasz z szansą 18/37, a numer tylko 1/37.</p>
+    <p>Skrypt w repozytorium przechodzi wszystkie pola i sprawdza te ułamki, zanim wydrukuje serię. Niczego nie pobiera z sieci. Sam odsetek wygranych obrotów (1/37 na numerze, 12/37 na tuzinie, 18/37 na szansie prostej) nie mówi nic o przewadze kasyna, dopóki nie uwzględnisz wypłaty.</p>
+
+    <h2>Seria z ziarnem 20261207</h2>
+    <p>Na 10 000 obrotów koła europejskiego teoria daje 180000/37 czerwonych, 10000/37 zer i oczekiwany wynik -10000/37 przy stawce 1 na czerwone. Seria z ziarnem 20261207 dała 4858 czerwonych, 4869 czarnych, 273 zera i zysk -284. Za to 37 obrotów od tego samego ziarna, tyle, ile pól ma koło, skończyło się na plusie: 19 czerwonych, 17 czarnych, 1 zero i zysk +1 przy oczekiwanym -1. Krótka seria może dać wygraną, ale przewagi 1/37 nie zmienia.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Seria, ziarno 20261207, stawka 1 na czerwone</th>
+          <th class="num">Czerwone</th>
+          <th class="num">Czarne</th>
+          <th class="num">Zielone</th>
+          <th>Zysk</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>37 obrotów, koło europejskie</td>
+          <td class="num">19</td>
+          <td class="num">17</td>
+          <td class="num">1</td>
+          <td>+1</td>
+        </tr>
+        <tr>
+          <td>10 000, koło europejskie</td>
+          <td class="num">4858</td>
+          <td class="num">4869</td>
+          <td class="num">273</td>
+          <td>-284</td>
+        </tr>
+        <tr>
+          <td>10 000, koło amerykańskie</td>
+          <td class="num">4689</td>
+          <td class="num">4755</td>
+          <td class="num">556</td>
+          <td>-622</td>
+        </tr>
+        <tr>
+          <td>10 000, europejskie, la partage</td>
+          <td class="num">4858</td>
+          <td class="num">4869</td>
+          <td class="num">273</td>
+          <td>-295/2</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Na kole amerykańskim teoria daje 180000/38 czerwonych i 20000/38 zielonych. W tej serii zielonych było 556, a zysk wyniósł -622 przy oczekiwanym -10000/19. Te same 10 000 losowań europejskich z la partage kończy się wynikiem -295/2, bo każde z 273 zer zabrało tylko połowę stawki. Teoria dla tej reguły to -10000/74.</p>
+
+    <h2>Stawka znana przed obrotem</h2>
+    <p>Wielu graczy szuka systemu, który pokona ruletkę. Stawka S na kolejny obrót może zależeć od wcześniejszych wyników, ale zawsze jest znana, zanim kulka wpadnie w pole, i jest skończona. Na kole europejskim każdy obrót ma więc oczekiwaną stratę S/37, a cała sesja traci średnio sumę postawionych żetonów podzieloną przez 37. Martyngał, czyli podwajanie po przegranej, zmienia tylko S. Tak samo d'Alembert, w którym po przegranej dokładasz jednostkę, a po wygranej ją odejmujesz, i Labouchère, w którym stawka rośnie albo maleje według wcześniej wybranego ciągu liczb. Żaden z nich nie zmienia szansy pola.</p>
+    <p>W ruletce nie ma decyzji, która ruszy 1/37. W blackjacku wartość oczekiwana zależy od ruchu, co pokazują nasza strategia podstawowa blackjacka i kalkulator wartości oczekiwanej ruchu. Rozdania bez wpłaty przećwiczysz w symulatorze blackjacka.</p>
+    <p>Żeby sprawdzić systemy w praktyce, skrypt puszcza 2000 serii po 100 obrotów koła europejskiego z jednego ciągu od ziarna 20261207. Każda seria startuje od 100 żetonów i obstawia czerwone. Płaska stawka to zawsze 1 żeton, dopóki starczy. Przy podwajaniu zaczynasz od 1, po wygranej wracasz do 1, a po przegranej podwajasz stawkę, najwyżej do 32. Gdy żetonów nie wystarcza na następną stawkę, seria się kończy, nawet jeśli coś jeszcze zostało na liczniku. Obie reguły widzą dokładnie te same pola.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Reguła</th>
+          <th>Średni zysk</th>
+          <th>Średnio postawione</th>
+          <th>Co się stało w 2000 seriach</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Płaska stawka 1</td>
+          <td>-2879/1000</td>
+          <td>100</td>
+          <td>1161 serii skończyło poniżej 100 żetonów</td>
+        </tr>
+        <tr>
+          <td>Podwojenie, sufit 32</td>
+          <td>-16861/2000</td>
+          <td>562351/2000</td>
+          <td>672 serie stanęły przed setnym obrotem</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Teoretyczny wynik płaskiej stawki to -100/37 żetona na serię, czyli około -2,70. Z tego ziarna wyszło -2879/1000, czyli -2,879. Różnica nie dziwi, bo 2000 serii to tylko jedna próbka. Przy podwajaniu na serię szło średnio 562351/2000, czyli 281,1755 żetona, a średni zysk wyniósł -16861/2000, czyli -8,4305. Teoria dla tak dużej sumy stawek daje -562351/74000 na serię. Wniosek z próbki jest prosty: większe stawki zwiększyły stratę w żetonach, a przewagi 1/37 nie ruszyły.</p>
+
+    <h2>Pytania</h2>
+    <h3>Czym jest ruletka online?</h3>
+    <p>Ruletka online to gra w ruletkę przez internet, a tutaj masz ją w formie darmowego symulatora w przeglądarce: koło na 37 albo 38 pól i wirtualne żetony. Nie zakładasz konta i niczego nie wpłacasz. Każde pole ma tę samą szansę, a poprzedni obrót nie wpływa na następny.</p>
+    <h3>Czy symulator ruletki online bierze pieniądze?</h3>
+    <p>Nie. Grasz wirtualnymi żetonami, licznik startuje od 1000 i nie ma ani wpłat, ani wypłat. Gdy żetonów zabraknie na kolejną stawkę, kończy się tylko sesja na ekranie, a przyciskiem Reset zaczynasz od nowa.</p>
+    <h3>Jaka jest przewaga kasyna przy jednym zerze i przy dwóch?</h3>
+    <p>Przy jednym zerze (37 pól) zwykły zakład traci średnio 1/37 stawki, czyli 2,70%. Przy zerze i podwójnym zerze (38 pól) to 1/19, czyli 5,26%. Piątka 0, 00, 1, 2, 3 płaci 6 do 1 i kosztuje aż 3/38, czyli 7,89%. Z zasadą la partage zakład 1 do 1 traci tylko 1/74, czyli 1,35%.</p>
+    <h3>Czy system obstawiania zmienia ruletkę online?</h3>
+    <p>Nie. Na kole z 37 polami każdy zwykły zakład traci średnio 1/37 postawionej kwoty, niezależnie od tego, jak dobierasz stawki na podstawie wcześniejszych obrotów. Podwajanie po przegranej, d'Alembert i Labouchère zmieniają tylko wielkość stawki, a nie szansę trafienia.</p>
+    <h3>Czym la partage różni się od zwykłej ruletki europejskiej?</h3>
+    <p>Koło nadal ma 37 pól, ale gdy wypadnie zero, na szansie prostej tracisz tylko połowę stawki, więc przewaga kasyna spada do 1/74. Numer, tuzin i kolumna zostają przy 1/37. W Polsce taką grę nazywa się też ruletką francuską. W wariancie en prison przegrana stawka zostaje na stole do następnego obrotu, a przewaga wynosi od 1,35% do 1,38%, zależnie od sposobu rozliczenia. Symulator stosuje la partage i oddaje połowę stawki od razu.</p>
+
+    <h2>Gra o pieniądze w Polsce</h2>
+    <p>Ten symulator nie przyjmuje prawdziwych stawek, nie wypłaca nagród i nie odsyła do kasyn. Jeśli myślisz o grze na pieniądze, poznaj polskie zasady. Ustawa z 19 listopada 2009 r. o grach hazardowych zalicza gry cylindryczne do gier losowych. W grach hazardowych mogą brać udział tylko osoby, które ukończyły 18 lat, z wyjątkiem loterii fantowych i promocyjnych. Gry hazardowe w internecie, poza zakładami wzajemnymi i loteriami promocyjnymi, to monopol państwa prowadzony przez Totalizator Sportowy Sp. z o.o., a reklama gier cylindrycznych jest co do zasady zabroniona. Szczegóły znajdziesz na stronie <a href="https://www.gov.pl/web/finanse/legalne-gry-hazardowe-przez-internet">Ministerstwa Finansów o legalnych grach hazardowych w internecie</a>.</p>
+    <p>Art. 2 ust. 1 pkt 4 ustawy opisuje grę cylindryczną jako taką, w której typujesz liczby, znaki lub inne wyróżniki, wysokość wygranej zależy od z góry ustalonego stosunku wpłaty do wygranej, a wynik ustala urządzenie obrotowe. Dotyczy to także gry urządzanej na tych zasadach w internecie. Słowo „ruletka” w przepisie nie pada, ale gra kołem o pieniądze lub nagrodę rzeczową ze stałymi wypłatami ma właśnie te cechy. Pełne brzmienie znajdziesz w <a href="https://lexlege.pb.pl/ustawa-o-grach-hazardowych/art-2/">art. 2 ustawy o grach hazardowych</a>.</p>
+
+    <footer class="foot">
+      <p>Hazard wiąże się z ryzykiem. Graj odpowiedzialnie. Jeśli hazard szkodzi, <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> daje informację i wsparcie. 18+.</p>
+      <p>Wypłaty, kolory pól oraz zasady la partage i en prison opisujemy zgodnie z hasłami o ruletce w polskiej i angielskiej Wikipedii. Ułamki i serie liczy skrypt w repozytorium.</p>
+    </footer>
+  </main>
+  <script>
+    (function () {
+      var RED = {1:1,3:1,5:1,7:1,9:1,12:1,14:1,16:1,18:1,19:1,21:1,23:1,25:1,27:1,30:1,32:1,34:1,36:1};
+      var BLACK = {2:1,4:1,6:1,8:1,10:1,11:1,13:1,15:1,17:1,20:1,22:1,24:1,26:1,28:1,29:1,31:1,33:1,35:1};
+
+      function lcg(state) {
+        return (Math.imul(1664525, state) + 1013904223) >>> 0;
+      }
+      function drawSeeded(state, n) {
+        var limit = Math.floor(4294967296 / n) * n;
+        while (true) {
+          state = lcg(state);
+          if (state < limit) return [state, state % n];
+        }
+      }
+      function drawBrowser(n) {
+        var limit = Math.floor(4294967296 / n) * n;
+        var buf = new Uint32Array(1);
+        if (window.crypto && crypto.getRandomValues) {
+          while (true) {
+            crypto.getRandomValues(buf);
+            if (buf[0] < limit) return buf[0] % n;
+          }
+        }
+        return Math.floor(Math.random() * n);
+      }
+      function straightIndex(raw, n) {
+        var t = String(raw).trim();
+        if (t === "00") return n === 38 ? 37 : null;
+        if (!/^\d+$/.test(t)) return null;
+        var v = Number(t);
+        if (v < 0 || v > 36) return null;
+        return v;
+      }
+      function wheel() {
+        var v = document.getElementById("wheel").value;
+        if (v === "us") return {n: 38, partage: false, label: "amerykańskie"};
+        if (v === "partage") return {n: 37, partage: true, label: "europejskie z la partage"};
+        return {n: 37, partage: false, label: "europejskie"};
+      }
+      function betOf(w) {
+        var kind = document.getElementById("bet").value;
+        var payout = 1;
+        var win = function () { return false; };
+        if (kind === "red") win = function (i) { return !!RED[i]; };
+        else if (kind === "black") win = function (i) { return !!BLACK[i]; };
+        else if (kind === "even") win = function (i) { return i >= 1 && i <= 36 && i % 2 === 0; };
+        else if (kind === "odd") win = function (i) { return i % 2 === 1; };
+        else if (kind === "low") win = function (i) { return i >= 1 && i <= 18; };
+        else if (kind === "high") win = function (i) { return i >= 19 && i <= 36; };
+        else if (kind === "d1") { payout = 2; win = function (i) { return i >= 1 && i <= 12; }; }
+        else if (kind === "d2") { payout = 2; win = function (i) { return i >= 13 && i <= 24; }; }
+        else if (kind === "d3") { payout = 2; win = function (i) { return i >= 25 && i <= 36; }; }
+        else if (kind === "c1") { payout = 2; win = function (i) { return i >= 1 && i <= 36 && (i - 1) % 3 === 0; }; }
+        else if (kind === "c2") { payout = 2; win = function (i) { return i >= 1 && i <= 36 && (i - 1) % 3 === 1; }; }
+        else if (kind === "c3") { payout = 2; win = function (i) { return i >= 1 && i <= 36 && (i - 1) % 3 === 2; }; }
+        else if (kind === "straight") {
+          payout = 35;
+          var idx = straightIndex(document.getElementById("num").value, w.n);
+          if (idx === null) return {error: "Numer: 0-36, a na kole amerykańskim także 00."};
+          win = function (i) { return i === idx; };
+        } else if (kind === "basket") {
+          if (w.n !== 38) return {error: "Pięć pól 0, 00, 1, 2 i 3 jest tylko na kole amerykańskim."};
+          payout = 6;
+          win = function (i) { return i === 0 || i === 37 || i === 1 || i === 2 || i === 3; };
+        }
+        return {payout: payout, win: win};
+      }
+      function evPerChip(w, b) {
+        if (b.payout === 6) return -111;
+        if (w.partage && b.payout === 1) return -19;
+        if (w.n === 37) return -38;
+        return -74;
+      }
+      function formatHalf(h) {
+        var sign = h < 0 ? "-" : "";
+        var a = Math.abs(h);
+        return sign + Math.floor(a / 2) + (a % 2 ? ",5" : "");
+      }
+      function formatExp(num) {
+        var den = 1406;
+        var sign = num < 0 ? "-" : "";
+        var a = Math.abs(num);
+        var scaled = a * 10000;
+        var whole = Math.floor(scaled / den);
+        var rem = scaled % den;
+        if (rem * 2 >= den) whole += 1;
+        var ip = Math.floor(whole / 10000);
+        var dec = String(whole % 10000);
+        while (dec.length < 4) dec = "0" + dec;
+        return sign + ip + "," + dec;
+      }
+      function labelPocket(i, n) {
+        if (n === 38 && i === 37) return "00";
+        return String(i);
+      }
+      function colorName(i) {
+        if (RED[i]) return "czerwone";
+        if (BLACK[i]) return "czarne";
+        return "zielone";
+      }
+
+      var rng = 20261207;
+      var activeSeed = 20261207;
+      var bankHalf = 2000;
+      var spins = 0;
+      var staked = 0;
+      var profitHalf = 0;
+      var expNum = 0;
+      var reds = 0;
+      var blacks = 0;
+      var greens = 0;
+      var hits = 0;
+      var last = "brak";
+
+      function resetState(seed) {
+        rng = seed >>> 0;
+        activeSeed = rng;
+        bankHalf = 2000;
+        spins = 0;
+        staked = 0;
+        profitHalf = 0;
+        expNum = 0;
+        reds = 0;
+        blacks = 0;
+        greens = 0;
+        hits = 0;
+        last = "brak";
+      }
+      function readStake() {
+        var t = document.getElementById("stake").value.trim();
+        if (!/^\d+$/.test(t)) return null;
+        var v = Number(t);
+        if (v < 1 || v > 100000) return null;
+        return v;
+      }
+      function spinOne(w, b, stake, seeded) {
+        var index;
+        if (seeded) {
+          var next = drawSeeded(rng, w.n);
+          rng = next[0];
+          index = next[1];
+        } else {
+          index = drawBrowser(w.n);
+        }
+        var stakeHalf = stake * 2;
+        if (bankHalf < stakeHalf) return false;
+        bankHalf -= stakeHalf;
+        staked += stake;
+        spins += 1;
+        expNum += evPerChip(w, b) * stake;
+        if (RED[index]) reds += 1;
+        else if (BLACK[index]) blacks += 1;
+        else greens += 1;
+        last = labelPocket(index, w.n) + " (" + colorName(index) + ")";
+        if (b.win(index)) {
+          hits += 1;
+          bankHalf += (b.payout + 1) * stakeHalf;
+          profitHalf += b.payout * stakeHalf;
+        } else if (w.partage && b.payout === 1 && (index === 0 || index === 37)) {
+          bankHalf += stake;
+          profitHalf -= stake;
+        } else {
+          profitHalf -= stakeHalf;
+        }
+        return true;
+      }
+      function render(msg) {
+        var w = wheel();
+        var edge = w.partage ? "1/74 na zakładzie 1 do 1, inaczej 1/37" : (w.n === 37 ? "1/37" : "1/19, a pięć pól 3/38");
+        var lines = [
+          msg || "",
+          "Koło: " + w.label + ". Oczekiwana strata zwykłego zakładu: " + edge + ".",
+          "Żetony: " + formatHalf(bankHalf) + ". Obroty: " + spins + ". Postawione: " + staked + ".",
+          "Zysk: " + formatHalf(profitHalf) + ". Suma oczekiwanej straty: " + formatExp(expNum) + ".",
+          "Czerwone " + reds + ", czarne " + blacks + ", zielone " + greens + ". Trafione zakłady: " + hits + ".",
+          "Ostatnie pole: " + last + "."
+        ];
+        document.getElementById("out").textContent = lines.filter(Boolean).join("\n");
+      }
+      function run(times, fromSeed) {
+        var w = wheel();
+        var b = betOf(w);
+        if (b.error) { render(b.error); return; }
+        var stake = readStake();
+        if (stake === null) { render("Stawka: dodatnia liczba całkowita żetonów."); return; }
+        var seeded = document.getElementById("seeded").checked || fromSeed;
+        if (fromSeed || seeded) {
+          var seedText = document.getElementById("seed").value.trim();
+          if (!/^\d+$/.test(seedText)) { render("Ziarno: liczba całkowita od 0 do 4294967295."); return; }
+          var seed = Number(seedText);
+          if (seed > 4294967295) { render("Ziarno jest większe niż 2^32 - 1."); return; }
+          if (fromSeed || seed !== activeSeed) resetState(seed);
+        }
+        var done = 0;
+        var stopped = false;
+        for (var i = 0; i < times; i++) {
+          if (!spinOne(w, b, stake, seeded)) { stopped = true; break; }
+          done += 1;
+        }
+        render(stopped ? "Brak żetonów na następną stawkę. Wykonane obroty: " + done + "." : "");
+      }
+
+      document.getElementById("one").addEventListener("click", function () { run(1, false); });
+      document.getElementById("hund").addEventListener("click", function () { run(100, false); });
+      document.getElementById("thou").addEventListener("click", function () { run(1000, false); });
+      document.getElementById("table").addEventListener("click", function () {
+        document.getElementById("wheel").value = "eu";
+        document.getElementById("bet").value = "red";
+        document.getElementById("stake").value = "1";
+        document.getElementById("seed").value = "20261207";
+        document.getElementById("seeded").checked = true;
+        run(10000, true);
+      });
+      document.getElementById("reset").addEventListener("click", function () {
+        var seedText = document.getElementById("seed").value.trim();
+        var seed = /^\d+$/.test(seedText) ? Number(seedText) : 20261207;
+        resetState(seed >>> 0);
+        render("Licznik wyzerowany. Żetony znowu 1000.");
+      });
+      document.querySelectorAll("[data-preset]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.getElementById("wheel").value = btn.getAttribute("data-wheel");
+          document.getElementById("bet").value = btn.getAttribute("data-bet");
+          if (btn.getAttribute("data-num")) document.getElementById("num").value = btn.getAttribute("data-num");
+          render("Ustawione. Jeszcze bez obrotu.");
+        });
+      });
+      render("Gotowe. Seria 10 000 od ziarna 20261207, europejskie, czerwone, stawka 1, ma dać zysk -284.");
+    })();
+  </script>
+</body>
+</html>
