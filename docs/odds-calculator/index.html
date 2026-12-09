@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Odds Calculator: Payout, Implied Probability and Margin</title>
+  <meta name="description" content="Odds calculator for decimal, fractional and American odds: profit and payout on your stake, implied probability, the bookmaker margin and the fair price.">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/odds-calculator/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Odds Calculator: Payout, Implied Probability and Margin">
+  <meta property="og:description" content="Odds calculator for decimal, fractional and American odds: profit and payout on your stake, implied probability, the bookmaker margin and the fair price.">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/odds-calculator/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/odds-calculator/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    .calc select {
+      display: block;
+      width: 100%;
+      margin-top: 4px;
+      padding: 8px;
+      font: 16px/1.3 "DejaVu Sans", "Nimbus Sans", sans-serif;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+    }
+    .calc .presets { margin-top: 12px; }
+    .out table { margin-top: 8px; }
+    .out .big { font-size: 1.15em; }
+    .formula { white-space: pre-wrap; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Odds calculator: payout, implied probability and margin",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web",
+  "url": "https://roadplaslicer.github.io/slot-rtp-data/odds-calculator/",
+  "image": "https://roadplaslicer.github.io/slot-rtp-data/odds-calculator/cover.webp",
+  "description": "Odds calculator for decimal, fractional and American odds: profit and payout on your stake, implied probability, the bookmaker margin and the fair price.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-08",
+  "dateModified": "2026-12-08",
+  "author": {"@type": "Organization", "name": "Roadplaslicer"},
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do you calculate a betting odds payout?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Turn the odds into decimal and multiply by the stake. That gives the total payout, stake included; subtract the stake for the profit. $20 at 2.50, +150 or 3/2 pays $50 in total, $30 of it profit. At -110, a $110 stake returns $210."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you get implied probability from odds?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide 1 by the decimal odds. For American odds, +150 gives 100 / 250 = 40%, and -110 gives 110 / 210 = 52.38%. That is the win rate at which the bet breaks even, margin included, not the true chance of the result."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you calculate the bookmaker margin on odds?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Add the implied probabilities of every outcome in the market. Anything above 100% is the overround. At -110 on both sides the total is 104.76%, an overround of 4.76%, and the book keeps 1 - 1/1.0476 = 4.55% of a balanced handle."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are fair odds without the vig?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide each implied probability by the total so they add up to 100%, then take 1 divided by each result. A -150 / +130 hockey line has fair odds of about -138 / +138. This proportional method is an estimate, because it spreads the margin evenly across outcomes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can an odds calculator help you win bets?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It shows what the price pays and what it assumes, but it does not change the odds or the margin built into them. A bet only has a positive expectation if your own probability is right and higher than the implied one, and the calculator cannot check that."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">Updated 8 December 2026 · <a href="../">All pages on Slot RTP data</a></p>
+    <h1>Odds Calculator for Payout, Implied Probability and Margin</h1>
+    <p>Type a price in decimal, fractional or American format and a stake, and this odds calculator shows the profit, the total payout and the implied probability the price stands for. Add the other side of the line, or all three outcomes of a soccer match, and it also works out the bookmaker's margin and the fair odds with that margin taken out.</p>
+    <p>Every number comes with the formula behind it, so you can check the result by hand. This online betting odds calculator runs in your browser, sends nothing anywhere, and works the same whether your sportsbook shows 2.50, +150 or 3/2, which matters in Canada, where you will see decimal and American prices side by side.</p>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="Odds calculator: stacks of chips falling in height on a table">
+
+    <h2>Payout and implied probability for one bet</h2>
+    <p>This part works as a plain betting odds payout calculator. Pick the format your sportsbook uses, type the odds and the stake in dollars. Fractional odds can be written as 5/2 or as evens. American odds need the sign: +150 or -110.</p>
+    <form class="calc" id="single-form" onsubmit="return false">
+      <div class="fields">
+        <label>Odds format
+          <select id="s-format">
+            <option value="decimal">Decimal (2.50)</option>
+            <option value="american">American (+150)</option>
+            <option value="fractional">Fractional (3/2)</option>
+          </select>
+        </label>
+        <label>Odds
+          <input id="s-odds" type="text" value="2.50" inputmode="text" autocomplete="off">
+        </label>
+        <label>Stake, $
+          <input id="s-stake" type="text" value="20" inputmode="decimal" autocomplete="off">
+        </label>
+      </div>
+      <div class="presets">
+        <button type="button" data-f="decimal" data-o="2.50" data-s="20">2.50, $20</button>
+        <button type="button" data-f="american" data-o="-110" data-s="110">-110, $110</button>
+        <button type="button" data-f="american" data-o="+150" data-s="20">+150, $20</button>
+        <button type="button" data-f="fractional" data-o="1/4" data-s="40">1/4, $40</button>
+      </div>
+    </form>
+    <noscript><p>The calculator needs JavaScript. The formulas below give the same numbers by hand.</p></noscript>
+    <div id="single-out" class="out" aria-live="polite"></div>
+
+    <h2>Bookmaker margin and the fair price of a whole line</h2>
+    <p>A single price tells you what it pays. To see what the bookmaker charges for it, which is the real job of a bookmaker odds calculator, you need every outcome of the same market: both sides of a moneyline or a spread, or home, draw and away in soccer. Type them all in the same format.</p>
+    <form class="calc" id="market-form" onsubmit="return false">
+      <fieldset>
+        <legend>Outcomes in the market</legend>
+        <label><input type="radio" name="m-n" value="2" checked> Two (moneyline, spread, total)</label>
+        <label><input type="radio" name="m-n" value="3"> Three (home, draw, away)</label>
+      </fieldset>
+      <div class="fields">
+        <label>Odds format
+          <select id="m-format">
+            <option value="american">American</option>
+            <option value="decimal">Decimal</option>
+            <option value="fractional">Fractional</option>
+          </select>
+        </label>
+        <label>Outcome 1
+          <input id="m-o1" type="text" value="-150" autocomplete="off">
+        </label>
+        <label>Outcome 2
+          <input id="m-o2" type="text" value="+130" autocomplete="off">
+        </label>
+        <label id="m-o3-wrap" hidden>Outcome 3
+          <input id="m-o3" type="text" value="" autocomplete="off">
+        </label>
+      </div>
+      <div class="presets">
+        <button type="button" data-n="2" data-f="american" data-o="-110|-110|">Spread at -110 / -110</button>
+        <button type="button" data-n="2" data-f="american" data-o="-150|+130|">Hockey moneyline -150 / +130</button>
+        <button type="button" data-n="3" data-f="decimal" data-o="2.10|3.40|3.60">Soccer 2.10 / 3.40 / 3.60</button>
+      </div>
+    </form>
+    <div id="market-out" class="out" aria-live="polite"></div>
+    <p class="note">The example lines are typical shapes of real markets typed in for illustration, not prices copied from a sportsbook.</p>
+
+    <h2>How the payout is calculated in each odds format</h2>
+    <p>All three formats describe the same thing, how much comes back for each dollar you stake. Decimal odds say it most directly, so any odds payout calculator, this one included, converts everything to decimal first.</p>
+    <table>
+      <thead><tr><th>Format</th><th>What the number means</th><th>Decimal odds</th><th>Profit on a stake S</th></tr></thead>
+      <tbody>
+        <tr><td>Decimal, 2.50</td><td>Total return per $1, stake included</td><td>d</td><td>S × (d − 1)</td></tr>
+        <tr><td>Fractional, 3/2</td><td>Profit per unit staked: 3 for every 2</td><td>1 + a/b</td><td>S × a/b</td></tr>
+        <tr><td>American, +150</td><td>Profit on a $100 stake</td><td>1 + A/100</td><td>S × A/100</td></tr>
+        <tr><td>American, −110</td><td>Stake needed to win $100</td><td>1 + 100/|A|</td><td>S × 100/|A|</td></tr>
+      </tbody>
+    </table>
+    <p>The total payout is always the profit plus your stake, or S × d. So $20 at 2.50 pays $50, of which $30 is profit, and +150 and 3/2 are the same price. At −110 you put down $110 to win $100 and get $210 back. Short prices look odd in fractional form: 1/4 means you win $1 for every $4, so $40 returns $50, the same as 1.25 decimal or −400 American.</p>
+    <p>Prices of +100, −100, 2.00 and evens are all even money. Going from decimal back to American, anything at 2.00 or above becomes (d − 1) × 100 with a plus sign, and anything below 2.00 becomes −100 / (d − 1). For a full table of conversions between the three formats, use the odds converter for American, decimal and fractional odds.</p>
+
+    <h2>Implied probability is the break-even win rate</h2>
+    <p>The implied probability of a price is 1 divided by its decimal odds. For American odds that works out to 100 / (A + 100) for a plus price and |A| / (|A| + 100) for a minus price. 2.50 implies 40%, −110 implies 110 / 210 = 52.38%, and −400 implies 80%.</p>
+    <p>The most useful way to read that number is as a break-even rate. If you bet the same −110 price again and again, you need to win 52.38% of those bets just to get your money back. Win exactly half and you lose 1/22 of your stake on average, about 4.5 cents per dollar, because a winning dollar earns only 90.9 cents while a losing one costs the full dollar.</p>
+    <p>That is also why implied probability is not the chance of the result. It is the chance the price would need for the bet to be fair, and the prices on all sides of a market include the bookmaker's cut. In poker, "implied odds" means something else, future chips you may win on later streets; the pot odds and implied odds calculator handles that.</p>
+
+    <h2>What the bookmaker margin is and how to measure it</h2>
+    <p>If the prices were fair, the implied probabilities of all the outcomes would add up to exactly 100%. On a real line they add up to more, and the excess is the margin, also called the vig, the juice or the overround. A spread priced −110 on both sides gives 52.38% + 52.38% = 104.76%, an overround of 4.76%.</p>
+    <p>The overround is not quite the share of the money the bookmaker keeps. If bets come in on each side in proportion to its implied probability, the payout is the same whichever side wins, and the book keeps 1 − 1/1.0476 = 4.55% of everything staked. That figure is called the hold, and on this line it equals the 4.5 cents per dollar from the section above. The calculator shows both, because both get called the margin.</p>
+    <table>
+      <thead><tr><th>Line</th><th class="num">Sum of implied probabilities</th><th class="num">Overround</th><th class="num">Hold on a balanced book</th></tr></thead>
+      <tbody>
+        <tr><td>Spread −110 / −110</td><td class="num">104.76%</td><td class="num">4.76%</td><td class="num">4.55%</td></tr>
+        <tr><td>Hockey moneyline −150 / +130</td><td class="num">103.48%</td><td class="num">3.48%</td><td class="num">3.36%</td></tr>
+        <tr><td>Soccer 2.10 / 3.40 / 3.60</td><td class="num">104.81%</td><td class="num">4.81%</td><td class="num">4.59%</td></tr>
+      </tbody>
+    </table>
+    <p>A lower margin means you pay less for the same bet, so comparing margins is a fair way to compare two lines on the same game. A three-way soccer market spreads its margin over three outcomes, so a similar total can hide a bigger cut on the single result you want.</p>
+
+    <h2>Removing the margin to get the fair odds</h2>
+    <p>The simplest way to take the margin out is to divide each implied probability by the total, so that the shares add up to 100%, and turn each share back into a price with 1 / p. On the −150 / +130 hockey line, 60% and 43.48% become 57.98% and 42.02%, and the fair prices are 1.725 and 2.38 decimal, or −138 and +138 American. On any two-way line the fair American prices come out as mirror images like that, because the two fair probabilities add up to one.</p>
+    <p>This proportional method, often called basic normalisation, assumes the bookmaker loaded the same share of margin onto every outcome. In practice the cut tends to be heavier on long shots, the favourite-longshot bias, so the true fair price of an underdog can be a little longer than the proportional one. Other methods try to correct for that, the best known being Shin's model, which assumes a small share of bettors know the result in advance. The <a href="https://cran.r-project.org/web/packages/implied/vignettes/introduction.html">documentation of the open-source implied package</a> sets out several of these methods side by side, and Erik Štrumbelj compares them on real bookmaker prices in the International Journal of Forecasting (2014, <a href="https://doi.org/10.1016/j.ijforecast.2014.02.008">doi:10.1016/j.ijforecast.2014.02.008</a>).</p>
+    <p>For a soccer line of 2.10 / 3.40 / 3.60, the proportional fair prices are 2.201, 3.563 and 3.773. Treat any no-vig price as an estimate of what the market thinks, not as the true probability of the result.</p>
+
+    <h2>Checking the formulas against the calculator</h2>
+    <p>Both forms run on one small script, <code>odds.js</code>. The table runs the examples from this page through it and puts an exact calculation in fractions next to each result:</p>
+    <table>
+      <thead><tr><th>Input</th><th>By hand</th><th>Calculator</th></tr></thead>
+      <tbody>
+        <tr><td>$20 at 2.50, +150 or 3/2</td><td>20 × 3/2 = 30 profit, 50 back, 1/2.5 = 40%</td><td>30.00 / 50.00 / 40.00%</td></tr>
+        <tr><td>$110 at −110</td><td>110 × 100/110 = 100, 210 back, 11/21</td><td>100.00 / 210.00 / 52.38%</td></tr>
+        <tr><td>$40 at 1/4</td><td>40 × 1/4 = 10, 50 back, 4/5</td><td>10.00 / 50.00 / 80.00%, −400</td></tr>
+        <tr><td>−110 / −110</td><td>22/21 = 1.047619, hold 1/22</td><td>104.76%, 4.55%, fair +100 / +100</td></tr>
+        <tr><td>−150 / +130</td><td>3/5 + 10/23 = 119/115</td><td>103.48%, fair −138 / +138</td></tr>
+        <tr><td>2.10 / 3.40 / 3.60</td><td>sum 1.048086, fair 2.20098</td><td>104.81%, fair 2.201 / 3.563 / 3.773</td></tr>
+      </tbody>
+    </table>
+    <p>The core of it is three lines of arithmetic, which you can paste into any browser console:</p>
+    <pre><code>const frac = (a, b) => 1 + a / b;                   // fractional a/b
+const us = A => A > 0 ? 1 + A / 100 : 1 + 100 / -A; // American
+const book = odds => odds.reduce((s, d) => s + 1 / d, 0);
+// payout = stake * d, implied = 1 / d, fair_i = (1 / d_i) / book(odds)</code></pre>
+
+    <h2>What an odds calculator cannot tell you</h2>
+    <p>A betting odds calculator answers what a price pays and what it assumes. It does not say whether the bet is a good one. That depends on the real chance of the result, which nobody types in for you. If your own estimate is above the implied probability, the bet has a positive expected value on paper; if it is below, the expectation is negative. The guide to expected value in gambling shows that sum, and the Kelly criterion calculator shows why the right stake on a bet without an edge is zero.</p>
+    <p>Every line carries a margin, so a bettor who picks sides at random loses roughly the hold over many bets. Converting formats or staking differently does not change that, and a cheaper line only makes the cut smaller. Casino games work the same way through the house edge, a built-in cut that no betting pattern removes. Set a budget you can afford to lose before you bet.</p>
+
+    <h2 class="faq">Odds calculator questions</h2>
+    <h3>How do you calculate a betting odds payout?</h3>
+    <p>Turn the odds into decimal and multiply by the stake. That gives the total payout, stake included; subtract the stake for the profit. $20 at 2.50, +150 or 3/2 pays $50 in total, $30 of it profit. At -110, a $110 stake returns $210.</p>
+    <h3>How do you get implied probability from odds?</h3>
+    <p>Divide 1 by the decimal odds. For American odds, +150 gives 100 / 250 = 40%, and -110 gives 110 / 210 = 52.38%. That is the win rate at which the bet breaks even, margin included, not the true chance of the result.</p>
+    <h3>How do you calculate the bookmaker margin on odds?</h3>
+    <p>Add the implied probabilities of every outcome in the market. Anything above 100% is the overround. At -110 on both sides the total is 104.76%, an overround of 4.76%, and the book keeps 1 - 1/1.0476 = 4.55% of a balanced handle.</p>
+    <h3>What are fair odds without the vig?</h3>
+    <p>Divide each implied probability by the total so they add up to 100%, then take 1 divided by each result. A -150 / +130 hockey line has fair odds of about -138 / +138. This proportional method is an estimate, because it spreads the margin evenly across outcomes.</p>
+    <h3>Can an odds calculator help you win bets?</h3>
+    <p>No. It shows what the price pays and what it assumes, but it does not change the odds or the margin built into them. A bet only has a positive expectation if your own probability is right and higher than the implied one, and the calculator cannot check that.</p>
+
+    <footer class="foot">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+    </footer>
+  </main>
+  <script src="odds.js"></script>
+  <script>
+    (function () {
+      var C = window.OddsCalc;
+      function el(id) { return document.getElementById(id); }
+      function p(text, cls) {
+        var x = document.createElement("p");
+        x.textContent = text;
+        if (cls) x.className = cls;
+        return x;
+      }
+      function table(head, rows) {
+        var t = document.createElement("table");
+        var tr = document.createElement("tr");
+        head.forEach(function (h) { var th = document.createElement("th"); th.textContent = h; tr.appendChild(th); });
+        var thead = document.createElement("thead"); thead.appendChild(tr); t.appendChild(thead);
+        var tb = document.createElement("tbody");
+        rows.forEach(function (r) {
+          var row = document.createElement("tr");
+          r.forEach(function (c) { var td = document.createElement("td"); td.textContent = c; row.appendChild(td); });
+          tb.appendChild(row);
+        });
+        t.appendChild(tb);
+        return t;
+      }
+
+      function drawSingle() {
+        var out = el("single-out");
+        var r = C.single(el("s-odds").value, el("s-format").value, el("s-stake").value);
+        out.replaceChildren();
+        if (!r.ok) { out.appendChild(p(r.error)); return; }
+        out.appendChild(p("Profit $" + C.fmtMoney(r.profit) + ", total payout $" + C.fmtMoney(r.payout) +
+          ", implied probability " + C.fmtPct(r.implied) + ".", "big"));
+        out.appendChild(p("Same price: decimal " + C.fmtDec(r.dec) + ", American " + C.fmtAmerican(r.american) +
+          ", fractional " + C.fmtFrac(r.fraction) + "."));
+        out.appendChild(p("Profit = stake × (d − 1) = " + C.fmtMoney(r.stake) + " × " + C.fmtDec(r.dec - 1) +
+          ". Payout = stake × d. Implied probability = 1 / " + C.fmtDec(r.dec) + "."));
+        out.appendChild(p("You need to win more than " + C.fmtPct(r.implied) +
+          " of bets at this price to come out ahead. That figure includes the bookmaker's margin."));
+      }
+
+      function nOutcomes() { return document.querySelector("input[name=m-n]:checked").value === "3" ? 3 : 2; }
+
+      function drawMarket() {
+        var n = nOutcomes();
+        el("m-o3-wrap").hidden = n !== 3;
+        var vals = [el("m-o1").value, el("m-o2").value];
+        if (n === 3) vals.push(el("m-o3").value);
+        var out = el("market-out");
+        out.replaceChildren();
+        var r = C.market(vals, el("m-format").value);
+        if (!r.ok) { out.appendChild(p(r.error)); return; }
+        out.appendChild(p("Implied probabilities add up to " + C.fmtPct(r.book) + ". Overround (margin) " +
+          C.fmtPct(r.margin) + ", hold on a balanced book " + C.fmtPct(r.hold) + ".", "big"));
+        if (r.margin < 0) {
+          out.appendChild(p("The total is under 100%. Check that these prices belong to the same market and that every outcome is included."));
+        }
+        var rows = r.decs.map(function (d, i) {
+          return ["Outcome " + (i + 1), C.fmtDec(d), C.fmtPct(r.implied[i]), C.fmtPct(r.fairP[i]),
+            C.fmtDec(r.fairDec[i]), C.fmtAmerican(r.fairAmerican[i])];
+        });
+        out.appendChild(table(["Outcome", "Decimal", "Implied", "Fair probability", "Fair decimal", "Fair American"], rows));
+        out.appendChild(p("Fair probability = implied ÷ " + r.book.toFixed(4) + " (proportional method). It is an estimate of the market's view, not the true chance."));
+      }
+
+      ["s-format", "s-odds", "s-stake"].forEach(function (id) { el(id).addEventListener("input", drawSingle); });
+      el("single-form").querySelectorAll("button[data-o]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          el("s-format").value = b.dataset.f; el("s-odds").value = b.dataset.o; el("s-stake").value = b.dataset.s;
+          drawSingle();
+        });
+      });
+      el("market-form").addEventListener("input", drawMarket);
+      el("market-form").addEventListener("change", drawMarket);
+      el("market-form").querySelectorAll("button[data-o]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var o = b.dataset.o.split("|");
+          document.querySelector("input[name=m-n][value='" + b.dataset.n + "']").checked = true;
+          el("m-format").value = b.dataset.f;
+          el("m-o1").value = o[0]; el("m-o2").value = o[1]; el("m-o3").value = o[2] || "";
+          drawMarket();
+        });
+      });
+      drawSingle();
+      drawMarket();
+    })();
+  </script>
+</body>
+</html>

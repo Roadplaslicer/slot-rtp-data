@@ -45,6 +45,26 @@ Basic strategy charts for 1, 2 and 4 to 8 decks with switches for S17/H17, doubl
 python3 scripts/blackjack_chart.py 6 S17
 ```
 
+## Blackjack rules
+
+[Blackjack rules](docs/blackjack-rules/index.html): how a round works, every player decision, and what 6:5, H17, no DAS and the number of decks cost in house edge.
+
+## Blackjack simulator
+
+[Blackjack simulator](docs/blackjack-simulator/index.html): a free trainer with strategy hints and a mistake count, and a simulator that deals millions of rounds under your table rules.
+
+## Odds calculator
+
+Payout, profit and implied probability for decimal, fractional and American odds, plus the overround, the hold and the no-margin price of a two- or three-way line, with every formula shown. Page: [Odds calculator](docs/odds-calculator/index.html).
+
+## Blackjack basic strategy
+
+Why basic strategy plays each hand the way it does, with exact expected values for the key decisions, and a browser simulator that deals the same game to basic strategy, basic strategy without doubles or splits, never bust and mimic the dealer. Page: [Blackjack basic strategy](docs/blackjack-basic-strategy/index.html).
+
+## Poker rules
+
+Texas Hold'em rules with a diagram of the betting rounds, hand rankings, kickers, split pots and side pots. A short C program counts the best hand in all 2,598,960 five-card and 133,784,560 seven-card sets. Page: [Poker rules](docs/poker-rules/index.html).
+
 ## Blackjack Tabelle
 
 A blackjack chart for hard hands, soft hands, and pairs. On a German page, the same chart is what searches call a blackjack sheet. The cells are written by `scripts/blackjack_tabelle.py` for an infinite deck. Switches are dealer stands or hits on soft 17, double after split on or off, and late surrender on or off. The script checks those cells against the Wizard of Odds 4-to-8-deck list and expects exactly two soft-double differences. It does not download that page.
@@ -114,6 +134,18 @@ python3 scripts/tableau_blackjack.py
 ```
 
 Gambling involves risk. Play responsibly. 18+.
+
+## Blackjack Basic Strategy (DE)
+
+Wie stark die Grundstrategie den Hausvorteil senkt und warum das Spiel trotzdem nicht profitabel wird: Simulation von vier Spielweisen, die teuersten Fehler in Euro und ein Rechner für den erwarteten Verlust. Seite: [Blackjack Basic Strategy](docs/de/blackjack-basic-strategy/index.html).
+
+## Règles du blackjack (FR)
+
+[Règles du blackjack](docs/fr/regles-du-blackjack/index.html) : déroulé d'une partie selon l'arrêté du 14 mai 2007, assurance, abandon et ce que coûte chaque règle en avantage maison.
+
+## Simulateur de blackjack (FR)
+
+[Simulateur de blackjack](docs/fr/simulateur-blackjack/index.html) : table française sans carte cachée ou américaine, conseils de stratégie de base, millions de mains simulées et graphique de bankroll.
 
 ## Questions
 

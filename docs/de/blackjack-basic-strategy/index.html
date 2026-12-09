@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blackjack Basic Strategy: Hausvorteil ehrlich berechnet</title>
+  <meta name="description" content="Blackjack Basic Strategy senkt den Hausvorteil auf rund 0,4 %, aufheben kann sie ihn nicht. Mit Simulation, den teuersten Fehlern und einem Verlustrechner.">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/de/blackjack-basic-strategy/">
+  <link rel="alternate" hreflang="en" href="https://roadplaslicer.github.io/slot-rtp-data/blackjack-basic-strategy/">
+  <link rel="alternate" hreflang="de" href="https://roadplaslicer.github.io/slot-rtp-data/de/blackjack-basic-strategy/">
+  <link rel="alternate" hreflang="x-default" href="https://roadplaslicer.github.io/slot-rtp-data/blackjack-basic-strategy/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Blackjack Basic Strategy: Hausvorteil ehrlich berechnet">
+  <meta property="og:description" content="Blackjack Basic Strategy senkt den Hausvorteil auf rund 0,4 %, aufheben kann sie ihn nicht. Mit Simulation, den teuersten Fehlern und einem Verlustrechner.">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/de/blackjack-basic-strategy/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/de/blackjack-basic-strategy/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <style>
+    #verlust select { display: block; width: 100%; margin-top: 4px; padding: 8px; font: 16px/1.3 "DejaVu Sans", "Nimbus Sans", sans-serif; border: 1px solid var(--line); background: #fff; color: var(--ink); }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Blackjack Basic Strategy: Hausvorteil ehrlich berechnet",
+  "description": "Blackjack Basic Strategy senkt den Hausvorteil auf rund 0,4 %, aufheben kann sie ihn nicht. Mit Simulation, den teuersten Fehlern und einem Verlustrechner.",
+  "url": "https://roadplaslicer.github.io/slot-rtp-data/de/blackjack-basic-strategy/",
+  "mainEntityOfPage": "https://roadplaslicer.github.io/slot-rtp-data/de/blackjack-basic-strategy/",
+  "image": "https://roadplaslicer.github.io/slot-rtp-data/de/blackjack-basic-strategy/cover.webp",
+  "inLanguage": "de",
+  "datePublished": "2026-12-09",
+  "dateModified": "2026-12-09",
+  "author": {
+    "@type": "Organization",
+    "name": "Roadplaslicer"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Roadplaslicer"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Was ist die Blackjack Basic Strategy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Die Basic Strategy, auf Deutsch Grundstrategie oder Standardstrategie, legt für jede Kombination aus deiner Hand und der offenen Karte des Dealers fest, ob du ziehst, stehst, verdoppelst, teilst oder aufgibst. Gewählt wird jeweils der Zug mit dem höchsten Erwartungswert. Bereits gespielte Karten merkt sie sich nicht."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie stark senkt die Grundstrategie den Hausvorteil?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bei sechs Decks, Dealer steht auf weicher 17, Verdoppeln nach dem Teilen erlaubt und Blackjack 3:2 bleiben dem Casino rund 0,40 % deines Einsatzes. Wer ab harter 12 nie mehr zieht, gibt in unserer Simulation 3,96 % ab, wer wie der Dealer spielt, 5,67 %."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kann man mit der perfekten Blackjack Strategie gewinnen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Auf lange Sicht nicht. Auch die perfekte Grundstrategie hat einen negativen Erwartungswert. Einzelne Abende endet man trotzdem oft im Plus. Nach 1.000 Händen lagen in unserer Simulation 45,5 % der Sitzungen vorn, nach 10.000 Händen nur noch 35,4 %."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ist Basic Strategy dasselbe wie die optimale Strategie?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Fast. Die Grundstrategie ist optimal, solange du nur deine Hand und die offene Dealerkarte kennst. Wer zusätzlich die bereits gespielten Karten zählt, kann einzelne Entscheidungen verbessern. Das ist Kartenzählen und eine andere Methode."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ist Blackjack in Deutschland ab 18?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Nach § 4 Absatz 3 des Glücksspielstaatsvertrags 2021 ist die Teilnahme Minderjähriger an öffentlichem Glücksspiel unzulässig, und die Anbieter müssen das sicherstellen."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Glücksspiel kann süchtig machen. Spiele verantwortungsbewusst.</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">Stand 09.12.2026</p>
+    <p><a href="../">Übersicht der deutschen Seiten</a></p>
+    <h1>Blackjack Basic Strategy: was sie bringt und was nicht</h1>
+    <p>Die Blackjack Basic Strategy senkt den Hausvorteil an einem guten Tisch mit sechs Decks auf rund 0,40 % deines Einsatzes. Besser lässt sich so ein Tisch ohne Kartenzählen nicht spielen. Aufheben kann sie den Vorteil nicht, auch wer jede Hand richtig spielt, verliert auf Dauer.</p>
+    <p>Der Abstand zum Spiel nach Gefühl ist trotzdem groß. Wer ab harter 12 nie mehr zieht, gibt in unserer Simulation rund neunmal so viel ab, wer einfach wie der Dealer spielt, gut dreizehnmal so viel. Unten stehen die Zahlen dazu, die Fehler, die am meisten kosten, und ein Rechner, der zeigt, was du an einem Abend realistisch erwarten kannst.</p>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="Blackjack Grundstrategie: zwei Karten und eine farbige Strategiekarte auf grünem Filz">
+
+    <h2>Grundstrategie, Standardstrategie, optimale Strategie</h2>
+    <p>Gemeint ist immer dasselbe. Die Basic Strategy legt für jede Kombination aus deiner Hand und der offenen Karte des Dealers den Zug fest, der im Schnitt am wenigsten verliert oder am meisten gewinnt. Sie arbeitet nur mit den Karten, die vor dir liegen. Welche Karten in früheren Runden gefallen sind, spielt für sie keine Rolle, und genau das trennt sie vom Kartenzählen.</p>
+    <p>Die Grundstrategie haben vier Mathematiker der US-Armee ausgerechnet, Roger Baldwin, Wilbert Cantey, Herbert Maisel und James McDermott. Sie veröffentlichten 1956 den Aufsatz „The Optimum Strategy in Blackjack“, noch ohne Computer. Computer haben später einzelne Grenzfälle korrigiert, am Grundgerüst hat sich nichts geändert.</p>
+    <p>Eine einzige Strategie für alle Tische gibt es trotzdem nicht. Zahl der Decks, die Regel zur weichen 17 und das Verdoppeln nach dem Teilen verschieben ein paar Felder. Die komplette Karte für 4 bis 8 Decks mit Schaltern für S17, H17 und Surrender findest du in der <a href="../blackjack-tabelle/">Blackjack Tabelle mit allen Feldern</a>. Hier geht es darum, was diese Felder in Euro wert sind.</p>
+
+    <h2>Wie viel Hausvorteil die Grundstrategie wegnimmt</h2>
+    <p>Um den Effekt sichtbar zu machen, haben wir dasselbe Spiel mit vier Spielweisen simuliert, jeweils 100 Millionen Runden. Gespielt wird mit sechs Decks, der Dealer steht auf weicher 17 und schaut bei Ass oder Zehn nach Blackjack, und Blackjack zahlt 3:2. Verdoppeln ist auf zwei beliebigen Karten und nach dem Teilen erlaubt, geteilt wird bis zu vier Händen, und gemischt wird nach drei Vierteln des Schuhs.</p>
+    <table>
+      <thead>
+        <tr><th>Spielweise</th><th class="num">Hausvorteil</th><th class="num">Verlust je 1.000 Hände à 10 €</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Grundstrategie</td><td class="num">0,42 %</td><td class="num">42 €</td></tr>
+        <tr><td>Grundstrategie ohne Verdoppeln und Teilen</td><td class="num">2,37 %</td><td class="num">237 €</td></tr>
+        <tr><td>Nie überkaufen (ab harter 12 stehen)</td><td class="num">3,96 %</td><td class="num">396 €</td></tr>
+        <tr><td>Wie der Dealer (bis 16 ziehen, nie verdoppeln oder teilen)</td><td class="num">5,67 %</td><td class="num">567 €</td></tr>
+      </tbody>
+    </table>
+    <p>Die Fehlerspanne der Simulation liegt bei ±0,02 Prozentpunkten. Exakt gerechnet hat dieses Spiel mit Grundstrategie einen Hausvorteil von 0,40 %. Den Unterschied von 0,02 Punkten macht im Wesentlichen das Mischen an der Schnittkarte aus, denn der Schuh wird nicht nach jeder Runde neu gemischt. Michael Shackleford kommt in seiner <a href="https://wizardofodds.com/games/blackjack/basics/">Analyse schlechter Blackjack-Strategien auf Wizard of Odds</a> mit leicht anderen Regeln auf 3,91 % für „nie überkaufen“ und 5,48 % für das Spielen wie der Dealer, gegenüber 0,43 % bei richtiger Strategie.</p>
+    <p>Zwei Dinge fallen auf. Verdoppeln und Teilen machen rund zwei Prozentpunkte aus, denn dort setzt du mehr Geld ein, wenn du vorn liegst. Wer mit 12 bis 16 grundsätzlich stehen bleibt, verliert gegenüber der Grundstrategie rund 3,5 Punkte, fast alles davon gegen eine 7 oder höher. Das Spiel wie der Dealer ist am teuersten, obwohl es fair aussieht. Beide Seiten überkaufen sich dann gleich oft, aber du bist zuerst dran, und wenn ihr euch beide überkauft hättet, ist dein Einsatz schon weg.</p>
+
+    <h2>Die Fehler, die am meisten kosten</h2>
+    <p>Die meisten Hände spielt jeder ohnehin richtig. Teuer werden die wenigen Stellen, an denen das Bauchgefühl gegen die Rechnung steht. Die Tabelle zeigt den Erwartungswert pro 10 € Grundeinsatz, exakt gerechnet für sechs Decks und S17, nachdem der Dealer auf Blackjack geprüft hat und keinen hat.</p>
+    <table>
+      <thead>
+        <tr><th>Hand gegen offene Karte</th><th>Bauchgefühl</th><th>Grundstrategie</th><th class="num">Unterschied</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>8,8 gegen 6</td><td>stehen, −1,57 €</td><td>teilen, +4,06 €</td><td class="num">5,63 €</td></tr>
+        <tr><td>Harte 11 gegen 6</td><td>ziehen, +3,38 €</td><td>verdoppeln, +6,77 €</td><td class="num">3,38 €</td></tr>
+        <tr><td>Harte 12 gegen 7</td><td>stehen, −4,76 €</td><td>ziehen, −2,15 €</td><td class="num">2,61 €</td></tr>
+        <tr><td>10,10 gegen 6</td><td>teilen, +4,46 €</td><td>stehen, +7,03 €</td><td class="num">2,57 €</td></tr>
+        <tr><td>Weiche 18 (A,7) gegen 9</td><td>stehen, −1,83 €</td><td>ziehen, −0,98 €</td><td class="num">0,84 €</td></tr>
+        <tr><td>Harte 16 gegen 7</td><td>stehen, −4,77 €</td><td>ziehen, −4,09 €</td><td class="num">0,69 €</td></tr>
+      </tbody>
+    </table>
+    <p>Bei zwei Achten gegen eine 6 macht das Teilen aus einer Hand, die im Schnitt verliert, eine, die im Schnitt gewinnt. Bei harter 12 oder 16 gegen eine 7 verlierst du dagegen in jedem Fall, das Ziehen verliert nur weniger. Mit einer 7 kommt der Dealer meist auf 17 bis 21, und wer mit 12 bis 16 stehen bleibt, gewinnt nur, wenn sich der Dealer überkauft. Das passiert mit einer 7 nur in gut einem Viertel der Fälle.</p>
+    <p>Die Fehler kommen nicht in jeder Runde vor, deshalb sind die Beträge pro Abend kleiner, als die Tabelle vermuten lässt. Wer sie aber regelmäßig macht, landet schnell bei den drei bis fünf Prozent aus dem Vergleich oben. Genau diese Stellen lohnt es sich mit einem Blackjack Trainer für die Grundstrategie zu üben.</p>
+
+    <h2>Warum die Grundstrategie das Spiel nicht profitabel macht</h2>
+    <p>Der Vorteil des Hauses entsteht aus der Reihenfolge. Du entscheidest zuerst, und wenn du dich überkaufst, ist der Einsatz verloren, auch wenn sich der Dealer danach ebenfalls überkauft hätte. Kein Zug in der Tabelle ändert diese Regel. Die Grundstrategie holt über Verdoppeln, Teilen und die 3:2-Auszahlung für deinen Blackjack so viel zurück, wie möglich ist, und es bleibt eine Lücke von rund 0,4 %.</p>
+    <p>Auch nach Runden gezählt liegst du hinten. Mit Grundstrategie hast du in der Simulation 43,4 % der Runden gewonnen, 8,8 % endeten unentschieden und 47,9 % gingen verloren. Dass der Verlust pro Einsatz trotzdem so klein bleibt, liegt an den Runden, in denen du doppelt oder auf zwei Händen gewinnst, und am Blackjack, der 1,5 Einsätze zahlt.</p>
+    <p>Der Vorteil ist klein, aber er arbeitet mit jeder Hand. Eine einzelne Runde schwankt um rund 1,15 Einsätze, und auf wenigen Händen überdeckt der Zufall den Hausvorteil völlig. Erst mit wachsender Zahl der Hände setzt sich der Erwartungswert durch. So oft lagen Sitzungen mit Grundstrategie am Ende vorn, bei 10 € pro Hand:</p>
+    <table>
+      <thead>
+        <tr><th class="num">Hände</th><th class="num">Sitzungen im Plus</th><th class="num">Erwarteter Verlust</th><th class="num">Typische Schwankung</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">100</td><td class="num">47,6 %</td><td class="num">4 €</td><td class="num">±115 €</td></tr>
+        <tr><td class="num">1.000</td><td class="num">45,5 %</td><td class="num">42 €</td><td class="num">±365 €</td></tr>
+        <tr><td class="num">10.000</td><td class="num">35,4 %</td><td class="num">420 €</td><td class="num">±1.154 €</td></tr>
+        <tr><td class="num">100.000</td><td class="num">rund 12,5 %</td><td class="num">4.200 €</td><td class="num">±3.649 €</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Werte für 100 bis 10.000 Hände aus 200.000, 40.000 und 6.000 simulierten Sitzungen, für 100.000 Hände aus der Normalverteilung. Erwarteter Verlust mit 0,42 % aus der Simulation, typische Schwankung ist eine Standardabweichung.</p>
+    <p>Fast jede zweite kurze Sitzung endet im Plus, und genau das macht Systeme und Glückssträhnen so glaubwürdig. Über 100.000 Hände bleibt nur noch etwa jede achte Sitzung vorn. Wer viel spielt, zahlt den Hausvorteil ziemlich genau.</p>
+
+    <h2>Rechner: was dich ein Abend kostet</h2>
+    <p>Gib Einsatz und Zahl der Hände ein und wähle die Spielweise oder den Tisch. Der Rechner zeigt den erwarteten Verlust, den Bereich, in dem das Ergebnis in 95 von 100 Fällen landet, und die Chance, im Plus aufzuhören. Er rechnet mit der Normalverteilung, daher ab 100 Händen.</p>
+    <form class="calc" id="verlust">
+      <div class="fields">
+        <label>Einsatz pro Hand in €
+          <input type="text" id="v-bet" inputmode="decimal" value="10">
+        </label>
+        <label>Zahl der Hände
+          <input type="text" id="v-hands" inputmode="numeric" value="1000">
+        </label>
+        <label>Spielweise und Tisch
+          <select id="v-style">
+            <option value="0.40|1.15" selected>Grundstrategie, 6 Decks, S17, 3:2 (0,40 %)</option>
+            <option value="0.43|1.15">Grundstrategie, 8 Decks, S17, 3:2 (0,43 %)</option>
+            <option value="0.54|1.15">Grundstrategie, 8 Decks, ohne Hole Card (0,54 %)</option>
+            <option value="1.82|1.15">Grundstrategie, 8 Decks, Blackjack 6:5 (1,82 %)</option>
+            <option value="2.37|0.98">Ohne Verdoppeln und Teilen (2,37 %)</option>
+            <option value="3.96|1.16">Nie überkaufen (3,96 %)</option>
+            <option value="5.67|0.98">Wie der Dealer (5,67 %)</option>
+          </select>
+        </label>
+      </div>
+      <p><button type="submit">Berechnen</button></p>
+    </form>
+    <div id="verlust-out" class="out" aria-live="polite"></div>
+    <p>Mit den Startwerten sind das 10.000 € Umsatz und ein erwarteter Verlust von 40 €. Die Spanne reicht von rund 753 € Verlust bis 673 € Gewinn, und mit einer Chance von 45,6 % hörst du im Plus auf. Die Standardabweichungen pro Hand stammen aus der Simulation oben, für die Tische mit acht Decks ist der Wert der Grundstrategie übernommen.</p>
+    <p>Wer selbst sehen will, wie die Ergebnisse Hand für Hand schwanken, kann im Blackjack Simulator mit Millionen Händen eigene Regeln einstellen.</p>
+
+    <h2>Die Regeln am Tisch zählen mehr als jede Feinheit</h2>
+    <p>Die Strategie kann nur aus dem Tisch herausholen, was die Regeln hergeben. Laut den <a href="https://wizardofodds.com/games/blackjack/rule-variations/">Berechnungen zu Regelvarianten bei Wizard of Odds</a> kostet eine Auszahlung von 6:5 statt 3:2 für den Blackjack 1,39 Prozentpunkte, mehr als das Dreifache dessen, was bei perfektem Spiel überhaupt übrig bleibt. Kein Feld der Tabelle ändert sich dadurch, der Blackjack wird einfach schlechter bezahlt.</p>
+    <p>Kleiner, aber spürbar sind andere Regeln. Zieht der Dealer bei weicher 17, kostet das 0,22 Punkte. Ohne Hole Card, wenn der Dealer seine zweite Karte erst nach dir bekommt und ein Blackjack auch verdoppelte und geteilte Einsätze nimmt, sind es 0,11 Punkte. Welche Felder sich bei H17 oder ohne Verdoppeln nach dem Teilen ändern, zeigt die Tabelle, und wie eine Runde am Tisch abläuft, erklären die Blackjack Regeln Schritt für Schritt.</p>
+
+    <h2>Perfekte Strategie und andere Blackjack Strategien</h2>
+    <p>„Perfekt“ ist die Grundstrategie nur unter einer Bedingung, nämlich dass du dir keine Karten merkst. Wer die bereits gespielten Karten mitzählt, weiß, ob im Schuh gerade mehr Zehner oder mehr kleine Karten übrig sind, und kann Einsatz und einzelne Entscheidungen anpassen. Das ist Kartenzählen. Was das an Vorteil bringt und wie stark das Ergebnis dabei schwankt, rechnet die Seite zum Kartenzählen beim Blackjack mit Hi-Lo nach.</p>
+    <p>Vereinfachte Strategien kosten weniger, als man denkt. Shackleford beziffert auf derselben Seite die Fehler seiner „Simple Strategy“ aus sieben Regeln auf 0,53 % gegenüber perfektem Spiel, die seiner späteren „Wizard's Strategy“ mit 21 statt 250 Feldern auf 0,14 %. Wer nicht die ganze Tabelle lernen will, fängt bei den teuren Fehlern oben an.</p>
+    <p>Einsatzsysteme wie Martingale oder Fibonacci sind keine Blackjack-Strategie im mathematischen Sinn. Sie verteilen nur, wann du wie viel setzt. Jeder einzelne Einsatz trägt denselben Hausvorteil, also bleibt auch die Summe negativ.</p>
+
+    <h2>Blackjack in Deutschland: was der Glücksspielstaatsvertrag regelt</h2>
+    <p>Online-Blackjack zählt nach dem <a href="https://www.revosax.sachsen.de/vorschrift/19073-Gluecksspielstaatsvertrag-2021">Glücksspielstaatsvertrag 2021</a> zu den Online-Casinospielen, also virtuellen Nachbildungen von Bankhalterspielen und Live-Übertragungen eines Spiels am echten Tisch (§ 3 Absatz 1a). Ob es sie in einem Land legal gibt, entscheidet nach § 22c das Land selbst. Es kann Online-Casinospiele für sein Gebiet selbst veranstalten, über eine öffentliche Stelle oder ein Unternehmen mit maßgeblicher öffentlicher Beteiligung, oder Konzessionen erteilen, höchstens so viele, wie es nach seinem Spielbankenrecht mit Stand vom 17. Januar 2020 Konzessionen für Spielbanken vergeben konnte.</p>
+    <p>Nach § 4 Absatz 3 ist die Teilnahme Minderjähriger an öffentlichen Glücksspielen unzulässig, die Veranstalter müssen sie ausschließen. Blackjack um Geld ist also erst ab 18 erlaubt.</p>
+
+    <h2>Fragen zur Blackjack Basic Strategy</h2>
+    <h3>Was ist die Blackjack Basic Strategy?</h3>
+    <p>Die Basic Strategy, auf Deutsch Grundstrategie oder Standardstrategie, legt für jede Kombination aus deiner Hand und der offenen Karte des Dealers fest, ob du ziehst, stehst, verdoppelst, teilst oder aufgibst. Gewählt wird jeweils der Zug mit dem höchsten Erwartungswert. Bereits gespielte Karten merkt sie sich nicht.</p>
+    <h3>Wie stark senkt die Grundstrategie den Hausvorteil?</h3>
+    <p>Bei sechs Decks, Dealer steht auf weicher 17, Verdoppeln nach dem Teilen erlaubt und Blackjack 3:2 bleiben dem Casino rund 0,40 % deines Einsatzes. Wer ab harter 12 nie mehr zieht, gibt in unserer Simulation 3,96 % ab, wer wie der Dealer spielt, 5,67 %.</p>
+    <h3>Kann man mit der perfekten Blackjack Strategie gewinnen?</h3>
+    <p>Auf lange Sicht nicht. Auch die perfekte Grundstrategie hat einen negativen Erwartungswert. Einzelne Abende endet man trotzdem oft im Plus. Nach 1.000 Händen lagen in unserer Simulation 45,5 % der Sitzungen vorn, nach 10.000 Händen nur noch 35,4 %.</p>
+    <h3>Ist Basic Strategy dasselbe wie die optimale Strategie?</h3>
+    <p>Fast. Die Grundstrategie ist optimal, solange du nur deine Hand und die offene Dealerkarte kennst. Wer zusätzlich die bereits gespielten Karten zählt, kann einzelne Entscheidungen verbessern. Das ist Kartenzählen und eine andere Methode.</p>
+    <h3>Ist Blackjack in Deutschland ab 18?</h3>
+    <p>Ja. Nach § 4 Absatz 3 des Glücksspielstaatsvertrags 2021 ist die Teilnahme Minderjähriger an öffentlichem Glücksspiel unzulässig, und die Anbieter müssen das sicherstellen.</p>
+
+    <footer class="foot">
+      <p>Glücksspiel kann süchtig machen. Spiele verantwortungsbewusst. Hilfe bietet <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a>. 18+.</p>
+      <p><a href="../">Übersicht der deutschen Seiten</a> · <a href="../../">Slot RTP data</a></p>
+    </footer>
+  </main>
+
+  <script>
+  // Verlustrechner: erwarteter Verlust, 95-%-Bereich und Chance auf ein Plus nach n Händen.
+  // Normalnäherung: Summe aus n Händen ~ N(-edge * bet * n, (sd * bet)^2 * n).
+  var Verlust = (function () {
+    function phi(z) { // Normalverteilung, Abramowitz-Stegun 7.1.26
+      var t = 1 / (1 + 0.3275911 * Math.abs(z) / Math.SQRT2);
+      var y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-z * z / 2);
+      return z >= 0 ? (1 + y) / 2 : (1 - y) / 2;
+    }
+    function calc(edgePct, sd, bet, hands) {
+      var e = edgePct / 100;
+      var mean = -e * bet * hands;
+      var spread = sd * bet * Math.sqrt(hands);
+      return {
+        turnover: bet * hands,
+        mean: mean,
+        low: mean - 1.96 * spread,
+        high: mean + 1.96 * spread,
+        ahead: phi(-e * Math.sqrt(hands) / sd)
+      };
+    }
+    return { calc: calc, phi: phi };
+  })();
+  (function () {
+    var form = document.getElementById("verlust");
+    if (!form) return;
+    var out = document.getElementById("verlust-out");
+    function num(id) {
+      return parseFloat(String(document.getElementById(id).value).replace(/\./g, "").replace(",", "."));
+    }
+    function eur(x) {
+      var s = Math.round(Math.abs(x)).toLocaleString("de-DE") + " €";
+      return x < 0 ? "−" + s : s;
+    }
+    function show() {
+      var parts = document.getElementById("v-style").value.split("|");
+      var edge = parseFloat(parts[0]), sd = parseFloat(parts[1]);
+      var bet = num("v-bet"), hands = Math.round(num("v-hands"));
+      out.textContent = "";
+      function line(text) { var p = document.createElement("p"); p.textContent = text; out.appendChild(p); }
+      if (!(bet > 0) || !(hands >= 100) || hands > 10000000) {
+        line("Bitte einen Einsatz über 0 und zwischen 100 und 10.000.000 Händen eingeben.");
+        return;
+      }
+      var r = Verlust.calc(edge, sd, bet, hands);
+      line("Umsatz: " + eur(r.turnover) + ". Erwartetes Ergebnis: " + eur(r.mean) + ".");
+      line("In 95 von 100 Fällen liegt das Ergebnis zwischen " + eur(r.low) + " und " + eur(r.high) + ".");
+      line("Chance, am Ende im Plus zu sein: rund " + (r.ahead * 100).toFixed(1).replace(".", ",") + " %.");
+    }
+    form.addEventListener("submit", function (ev) { ev.preventDefault(); show(); });
+    form.addEventListener("change", show);
+    show();
+  })();
+
+  </script>
+</body>
+</html>

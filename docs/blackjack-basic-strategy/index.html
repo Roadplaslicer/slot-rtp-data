@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blackjack Basic Strategy: How Much It Cuts the Edge</title>
+  <meta name="description" content="Blackjack basic strategy explained: why you stand on 12 against 4 to 6, split eights and double 11, plus a simulator of how much it cuts the house edge.">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/blackjack-basic-strategy/">
+  <link rel="alternate" hreflang="en" href="https://roadplaslicer.github.io/slot-rtp-data/blackjack-basic-strategy/">
+  <link rel="alternate" hreflang="de" href="https://roadplaslicer.github.io/slot-rtp-data/de/blackjack-basic-strategy/">
+  <link rel="alternate" hreflang="x-default" href="https://roadplaslicer.github.io/slot-rtp-data/blackjack-basic-strategy/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Blackjack Basic Strategy: How Much It Cuts the Edge">
+  <meta property="og:description" content="Blackjack basic strategy explained: why you stand on 12 against 4 to 6, split eights and double 11, plus a simulator of how much it cuts the house edge.">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/blackjack-basic-strategy/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/blackjack-basic-strategy/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    #sim select { display: block; width: 100%; margin-top: 4px; padding: 8px; font: 16px/1.3 "DejaVu Sans", "Nimbus Sans", sans-serif; border: 1px solid var(--line); background: #fff; color: var(--ink); }
+    #sim button { display: block; width: 100%; margin-top: 4px; }
+    #sim-table td:first-child { white-space: normal; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Blackjack Basic Strategy: How Much It Cuts the Edge",
+  "description": "Blackjack basic strategy explained: why you stand on 12 against 4 to 6, split eights and double 11, plus a simulator of how much it cuts the house edge.",
+  "url": "https://roadplaslicer.github.io/slot-rtp-data/blackjack-basic-strategy/",
+  "mainEntityOfPage": "https://roadplaslicer.github.io/slot-rtp-data/blackjack-basic-strategy/",
+  "image": "https://roadplaslicer.github.io/slot-rtp-data/blackjack-basic-strategy/cover.webp",
+  "inLanguage": "en",
+  "datePublished": "2026-12-08",
+  "dateModified": "2026-12-08",
+  "author": {
+    "@type": "Organization",
+    "name": "Roadplaslicer"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Roadplaslicer"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is blackjack basic strategy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Blackjack basic strategy is the play with the highest expected value for every combination of your hand and the dealer's upcard: hit, stand, double, split or surrender. It uses only the cards in front of you, not the cards already played, and it changes slightly with the table rules, such as the number of decks and whether the dealer hits soft 17."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does basic strategy lower the house edge?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In a six-deck game where the dealer stands on soft 17 and you may double after splitting, perfect basic strategy leaves the house about 0.4%. Common gut-feel styles do far worse. Never hitting a hard 12 or more costs about 4%, and copying the dealer costs about 5.5% to 5.7%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does blackjack basic strategy guarantee a win?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It gives the smallest possible loss over many rounds, but the expected result is still negative, about 4 cents per round at $10 a hand in a good six-deck game. Short sessions swing far more than that, in both directions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the odds of winning a hand with optimal blackjack strategy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "With basic strategy in a six-deck game you win about 43.4% of rounds, push about 8.8% and lose about 47.9%. The loss per bet stays small because blackjacks pay 3 to 2 and doubled and split hands win extra money."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the Wizard of Odds simple strategy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is a shortened version of basic strategy by Michael Shackleford. His first Simple Strategy of seven rules cost 0.53% compared with perfect play under liberal Las Vegas Strip rules. The later Wizard's Strategy fits into 21 cells and costs 0.14%."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">Updated 8 December 2026 · <a href="../">All pages on Slot RTP data</a></p>
+    <h1>Blackjack Basic Strategy: Why Each Play Is Right and What It Saves</h1>
+    <p>Blackjack basic strategy is the play for every hand, against every dealer upcard, that loses the least money in the long run. Played without mistakes in a six-deck game where the dealer stands on soft 17, it leaves the house about 0.4% of what you bet, while the common gut-feel styles hand over 4% to 6%.</p>
+    <p>The sections below explain the reasoning behind the key plays, from standing on 12 against a 4 to splitting eights against a 10. A simulator then deals the same game to basic strategy and to three simpler ways of playing, so you can watch the gap open up yourself. None of them turns the edge in your favour.</p>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="Blackjack basic strategy: a hand-drawn strategy chart above a green felt table">
+
+    <h2>What basic strategy is, and where it comes from</h2>
+    <p>Each decision at the table has an expected value, the average you win or lose per unit bet if the same situation came up millions of times. Basic strategy simply picks the option with the highest value, using only your cards and the dealer's upcard. It does not track cards already played, which is what separates it from card counting.</p>
+    <p>Roger Baldwin, Wilbert Cantey, Herbert Maisel and James McDermott, four mathematicians serving in the US Army, worked it out without a computer and published it in 1956 as <a href="https://doi.org/10.1080/01621459.1956.10501334">The Optimum Strategy in Blackjack</a>. Computers later refined the borderline cells, but the shape of their answer still stands. Today a blackjack strategy is computed exactly for a given rule set, which is why the number of decks, the soft 17 rule and double after split all shift a few cells. You can look every cell up for your own table in the <a href="../blackjack-chart/">blackjack chart for 1, 2 and 4 to 8 decks</a>. This page is about the reasons behind them.</p>
+
+    <h2>The logic behind the plays</h2>
+    <p>All values in this section come from an exact calculation for six decks, dealer standing on soft 17, double after split allowed, given that the dealer has already checked for blackjack. They are expected results per unit bet, so −0.21 means you lose 21 cents per dollar on average from that spot.</p>
+
+    <h3>The dealer's upcard does most of the work</h3>
+    <p>The dealer has no choices. Below 17 the dealer must hit, so a weak upcard often ends in a bust whatever you do. That single fact explains most of the hard-hand rows on any chart.</p>
+    <table>
+      <thead>
+        <tr><th>Dealer upcard</th><th class="num">Dealer busts</th><th>Dealer upcard</th><th class="num">Dealer busts</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>2</td><td class="num">35.4%</td><td>7</td><td class="num">26.2%</td></tr>
+        <tr><td>3</td><td class="num">37.4%</td><td>8</td><td class="num">24.5%</td></tr>
+        <tr><td>4</td><td class="num">39.4%</td><td>9</td><td class="num">22.8%</td></tr>
+        <tr><td>5</td><td class="num">41.6%</td><td>10</td><td class="num">23.0%</td></tr>
+        <tr><td>6</td><td class="num">42.3%</td><td>Ace</td><td class="num">16.7%</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Dealer stands on soft 17. Calculated for an infinite deck; the figures for 10 and ace assume the dealer has already checked for blackjack and does not have it.</p>
+    <p>With a 2 to 6 showing, the dealer busts roughly four times in ten, so you can afford to stand on a stiff hand and let the dealer take the risk. With a 7 or higher, the dealer usually makes 17 to 21, and a 12 to 16 that stands is mostly a losing hand. For every upcard and every final total, see the dealer bust odds by upcard.</p>
+
+    <h3>Why you stand on 12 against a 4, 5 or 6, but hit against a 2 or 3</h3>
+    <p>Twelve is the hardest total to judge because only a ten-value card, four ranks of the thirteen, busts it. Against a 4, standing is worth −0.209 and hitting −0.212, a difference of three tenths of a cent per dollar. The dealer's 39% bust chance with a 4 up is just enough to tip it towards standing. Against a 5 or 6 the dealer busts often enough that standing is clearly better.</p>
+    <p>Against a 2 or 3 the dealer busts less, and hitting 12 is better by 4 and 2 cents respectively. Most players stand here on instinct. Against a 7, the instinct to stand costs 26 cents per dollar (−0.476 standing against −0.215 hitting), which is one of the most expensive habits at the table.</p>
+
+    <h3>Why 16 against a 7 is a hit</h3>
+    <p>Hitting 16 busts you more often than not, and that is exactly why people stand. Standing, though, wins only when the dealer busts, about one time in four with a 7 up. Hitting is worth −0.409 and standing −0.477, so the hit saves almost 7 cents per dollar. Against a 10 the two plays are about half a cent apart, and hitting is still marginally better.</p>
+
+    <h3>Why you double on 11 and 10</h3>
+    <p>Doubling puts a second bet on a hand that is already ahead. With 11 against a 6 a single hit is worth +0.338, and doubling the bet for that one card is worth +0.677, twice the profit for the same situation. Against a 10, 11 is still a double (+0.177 against +0.118 for a hit) because a ten-value card on 11 makes 21.</p>
+    <p>The edge of the double shrinks as the dealer's card improves. Hard 10 against a 9 doubles (+0.147 against +0.117), but against a 10 the hit is better (+0.026 against −0.006). Hard 11 against an ace hits rather than doubles when the dealer stands on soft 17 (+0.147 against +0.126), because the ace is the dealer's strongest card. Doubles and splits are where basic strategy makes most of its money back. Take them away and the house edge in the simulator below jumps by about two points.</p>
+
+    <h3>Why you split aces and eights</h3>
+    <p>Two eights make a hard 16, one of the worst totals in the game. Split them and each eight starts a new hand that can become 18 with a ten. Against a 6, splitting turns a −0.158 stand into +0.406. Against a 10 every option loses, but the split loses less, −0.475 against −0.537 for standing and −0.535 for hitting. You split there to cut a loss, not to chase a win.</p>
+    <p>Two aces are a soft 12, a weak hand, while each ace alone is the best possible first card. Against a 6 the split is worth +0.682, against a 10 still +0.182, while hitting soft 12 against that 10 is worth −0.066.</p>
+
+    <h3>Why you never split tens or fives</h3>
+    <p>A pair of tens is 20, which beats almost everything the dealer can make. Against a 6, standing is worth +0.703 and splitting +0.446, so the split gives away a quarter of a bet. Two fives are a 10, one of the best doubling hands. Against a 6, doubling is worth +0.599, while splitting into two hands that start with 5 drops to +0.062.</p>
+
+    <h3>Why soft 18 hits against a 9</h3>
+    <p>Ace-seven feels like a made hand, but a dealer 9 finishes on 19 or more 53% of the time, so a standing 18 loses more often than it wins. A soft hand cannot bust on one card, so the hit is cheap, and it is worth −0.098 against −0.183 for standing. Against a 3 to 6 the same hand doubles, because the dealer is weak there and you want more money on the table.</p>
+
+    <h2>Basic strategy against three simpler styles</h2>
+    <p>The simulator deals rounds from a shuffled shoe. The dealer stands on soft 17 and peeks for blackjack, blackjack pays 3 to 2, you may double on any two cards and after a split and split up to four hands (split aces get one card each), there is no surrender, and the shoe is reshuffled after three quarters. Each style plays its own shoe.</p>
+    <ul>
+      <li><b>Basic strategy</b>: the full chart for 4 to 8 decks with these rules.</li>
+      <li><b>Basic strategy, no doubles or splits</b>: the same hit and stand decisions, but you never put more money out.</li>
+      <li><b>Never bust</b>: basic strategy, except you never hit a hard 12 or more.</li>
+      <li><b>Mimic the dealer</b>: hit until 17, stand on 17 or more including soft 17, no doubles or splits.</li>
+    </ul>
+    <form class="calc" id="sim">
+      <div class="fields">
+        <label>Rounds per style
+          <select id="sim-n">
+            <option value="10000">10,000</option>
+            <option value="100000" selected>100,000</option>
+            <option value="1000000">1,000,000</option>
+          </select>
+        </label>
+        <label>Decks in the shoe
+          <select id="sim-decks">
+            <option value="6" selected>6</option>
+            <option value="8">8</option>
+          </select>
+        </label>
+        <label>&nbsp;
+          <button type="submit" id="sim-run">Deal the rounds</button>
+        </label>
+      </div>
+    </form>
+    <div class="out" id="sim-out" aria-live="polite">
+      <p id="sim-status">Press the button to deal. A million rounds per style can take several seconds.</p>
+      <table id="sim-table" hidden>
+        <thead>
+          <tr><th>Style</th><th class="num">House edge</th><th class="num">95% range</th><th class="num">Won · push · lost</th></tr>
+        </thead>
+        <tbody id="sim-body"></tbody>
+      </table>
+    </div>
+    <p>Run 10,000 rounds a few times and basic strategy will sometimes show a profit, and the styles may swap places. That is ordinary luck. One round of blackjack has a standard deviation of about 1.15 bets, so after 10,000 rounds the result can easily sit a full percentage point away from the true edge. At a million rounds the range shrinks to about a quarter of a point either way and the order stops changing. For other rule sets and longer runs, use the <a href="../blackjack-simulator/">blackjack simulator with millions of hands</a>.</p>
+
+    <h2>How much basic strategy cuts the house edge</h2>
+    <p>The table shows the same code run in Node.js for 100 million rounds per style with six decks. The figure in brackets is the 95% margin of the simulation.</p>
+    <table>
+      <thead>
+        <tr><th>Style</th><th class="num">House edge</th><th class="num">Lost per 1,000 rounds at $10</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Basic strategy</td><td class="num">0.42% (±0.02)</td><td class="num">$42</td></tr>
+        <tr><td>Basic strategy, no doubles or splits</td><td class="num">2.36% (±0.02)</td><td class="num">$236</td></tr>
+        <tr><td>Never bust</td><td class="num">3.96% (±0.02)</td><td class="num">$396</td></tr>
+        <tr><td>Mimic the dealer</td><td class="num">5.67% (±0.02)</td><td class="num">$567</td></tr>
+      </tbody>
+    </table>
+    <p>Basic strategy comes out at 0.42% here, a little above the exact 0.40% for this game. About 0.02 points of that is the cut card, since reshuffling at a marker costs the player slightly compared with a fresh shoe every round, and the rest is within the simulation's margin. The never-bust player stands on every stiff hand, including 12 to 16 against a 7 or higher, and that alone costs about 3.5 points. The player who copies the dealer gives up the most. Both sides then bust about equally often, but you act first, so whenever you both would have busted, you have already lost. Only the 3 to 2 payout on your blackjacks softens that.</p>
+    <p>Independent work gives the same picture. Michael Shackleford's <a href="https://wizardofodds.com/games/blackjack/basics/">analysis on Wizard of Odds</a> puts never bust at 3.91% and mimic the dealer at 5.48%, against 0.43% for correct play under the Atlantic City rules he uses for that comparison. Different rules move each figure by a few tenths, but the gap between basic strategy and the gut-feel styles stays at roughly 3.5 to 5 points.</p>
+    <h3>Odds of winning a hand with optimal strategy</h3>
+    <p>With basic strategy you win 43.4% of rounds, push 8.8% and lose 47.9%. You lose more rounds than you win, yet the loss per bet is far smaller than that gap suggests, because blackjacks pay 3 to 2 and doubled and split hands win extra money when they come in. A round counts as won if it ends with a net profit, so a split that wins one hand and loses the other is a push.</p>
+
+    <h2>Wizard of Odds blackjack strategy and his simple strategy</h2>
+    <p>The Wizard of Odds blackjack strategy charts are the same basic strategy, calculated for each deck count and soft 17 rule. Our own chart matches them cell for cell. What many readers look for on his site is the shortcut. Shackleford first published a Simple Strategy of seven rules in his book Gambling 102, and its mistakes cost 0.53% under liberal Las Vegas Strip rules. In September 2009 he followed it with the Wizard's Strategy, which fits into 21 cells instead of the 250 of full basic strategy and costs 0.14%.</p>
+    <p>The shortcut works because the costly decisions are few and the borderline ones are cheap. It doubles 10 against 2 to 9 and 11 against 2 to 10, and stands on 12 against a 2 even though hitting is slightly better. If you learn one thing at a time, start where instinct costs the most. Hit 12 to 16 against a 7 or higher, double 10 and 11, and split aces and eights.</p>
+
+    <h2>The short version to remember</h2>
+    <p>For 4 to 8 decks, dealer standing on soft 17, double after split allowed, no surrender:</p>
+    <ul>
+      <li>Hard 8 or less: hit. Hard 17 or more: stand.</li>
+      <li>Hard 12: stand against 4 to 6, otherwise hit. Hard 13 to 16: stand against 2 to 6, otherwise hit.</li>
+      <li>Hard 9: double against 3 to 6. Hard 10: double against 2 to 9. Hard 11: double against 2 to 10.</li>
+      <li>Soft 13 to 17: double against the weak upcards (5 and 6 for soft 13 and 14, 4 to 6 for soft 15 and 16, 3 to 6 for soft 17), otherwise hit.</li>
+      <li>Soft 18: double against 3 to 6, stand against 2, 7 and 8, hit against 9, 10 and ace. Soft 19 and 20: stand.</li>
+      <li>Always split aces and eights, never tens or fives. Split 2s, 3s and 7s against 2 to 7, 6s against 2 to 6, 4s against 5 and 6, 9s against 2 to 9 except 7.</li>
+    </ul>
+    <p>The full grid with switches for one or two decks, the soft 17 rule and surrender is on the <a href="../blackjack-chart/">printable blackjack strategy chart</a>.</p>
+
+    <h2>What basic strategy cannot do</h2>
+    <p>It cannot make the game profitable. At $10 a round, 0.4% is about 4 cents per round, roughly $40 over a thousand rounds, and any single session can swing hundreds of dollars either way. It also cannot fix a bad table. A blackjack that pays 6 to 5 costs about 1.4 points, more than three times what perfect play leaves to the house, so the rules on the felt matter as much as your decisions. The blackjack house edge by rule lists what each rule is worth.</p>
+    <p>The usual way players push the edge past zero is card counting, betting more when the cards left in the shoe favour them, and even that gain is small and slow. How small, under typical shoe games, is covered in the blackjack odds with card counting. For most players the realistic goal is to lose as slowly as possible. At $10 a round, that is about $42 per thousand rounds with basic strategy, against almost $400 for never-bust play.</p>
+
+    <h2 class="faq">Questions about blackjack basic strategy</h2>
+    <h3>What is blackjack basic strategy?</h3>
+    <p>Blackjack basic strategy is the play with the highest expected value for every combination of your hand and the dealer's upcard: hit, stand, double, split or surrender. It uses only the cards in front of you, not the cards already played, and it changes slightly with the table rules, such as the number of decks and whether the dealer hits soft 17.</p>
+    <h3>How much does basic strategy lower the house edge?</h3>
+    <p>In a six-deck game where the dealer stands on soft 17 and you may double after splitting, perfect basic strategy leaves the house about 0.4%. Common gut-feel styles do far worse. Never hitting a hard 12 or more costs about 4%, and copying the dealer costs about 5.5% to 5.7%.</p>
+    <h3>Does blackjack basic strategy guarantee a win?</h3>
+    <p>No. It gives the smallest possible loss over many rounds, but the expected result is still negative, about 4 cents per round at $10 a hand in a good six-deck game. Short sessions swing far more than that, in both directions.</p>
+    <h3>What are the odds of winning a hand with optimal blackjack strategy?</h3>
+    <p>With basic strategy in a six-deck game you win about 43.4% of rounds, push about 8.8% and lose about 47.9%. The loss per bet stays small because blackjacks pay 3 to 2 and doubled and split hands win extra money.</p>
+    <h3>What is the Wizard of Odds simple strategy?</h3>
+    <p>It is a shortened version of basic strategy by Michael Shackleford. His first Simple Strategy of seven rules cost 0.53% compared with perfect play under liberal Las Vegas Strip rules. The later Wizard's Strategy fits into 21 cells and costs 0.14%.</p>
+    <footer class="foot">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+    </footer>
+  </main>
+  <script>
+  // Blackjack strategy simulator: one function, no libraries.
+  // Rules: 6 or 8 decks, dealer stands on soft 17, dealer peeks with an ace or ten up,
+  // blackjack pays 3 to 2, double on any two cards and after a split, split to 4 hands,
+  // split aces get one card each, no surrender, no insurance. Reshuffle at 75% of the shoe.
+  var BJ = (function () {
+    // columns: dealer upcard 2,3,4,5,6,7,8,9,10,A  (X = double, otherwise stand)
+    var HARD = {}, SOFT = {}, PAIR = {};
+    var t;
+    for (t = 4; t <= 8; t++) HARD[t] = "HHHHHHHHHH";
+    HARD[9] = "HDDDDHHHHH"; HARD[10] = "DDDDDDDDHH"; HARD[11] = "DDDDDDDDDH";
+    HARD[12] = "HHSSSHHHHH";
+    for (t = 13; t <= 16; t++) HARD[t] = "SSSSSHHHHH";
+    for (t = 17; t <= 21; t++) HARD[t] = "SSSSSSSSSS";
+    SOFT[12] = "HHHHHHHHHH";
+    SOFT[13] = SOFT[14] = "HHHDDHHHHH";
+    SOFT[15] = SOFT[16] = "HHDDDHHHHH";
+    SOFT[17] = "HDDDDHHHHH";
+    SOFT[18] = "SXXXXSSHHH";
+    SOFT[19] = SOFT[20] = SOFT[21] = "SSSSSSSSSS";
+    PAIR[1] = "PPPPPPPPPP"; PAIR[9] = "PPPPPSPPSS"; PAIR[8] = "PPPPPPPPPP";
+    PAIR[7] = "PPPPPPHHHH"; PAIR[6] = "PPPPPHHHHH"; PAIR[4] = "HHHPPHHHHH";
+    PAIR[3] = PAIR[2] = "PPPPPPHHHH";
+
+    function rng(seed) { // mulberry32
+      var a = seed >>> 0;
+      return function () {
+        a = (a + 0x6D2B79F5) >>> 0;
+        var x = Math.imul(a ^ (a >>> 15), 1 | a);
+        x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x;
+        return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function Shoe(decks, rand, pen) {
+      var cards = [], r, i;
+      for (i = 0; i < decks * 4; i++) for (r = 1; r <= 13; r++) cards.push(r > 10 ? 10 : r);
+      this.cards = cards; this.pos = cards.length; this.rand = rand;
+      this.cut = Math.floor(cards.length * (pen === undefined ? 0.75 : pen));
+    }
+    Shoe.prototype.shuffle = function () {
+      var c = this.cards, i, j, tmp;
+      for (i = c.length - 1; i > 0; i--) { j = Math.floor(this.rand() * (i + 1)); tmp = c[i]; c[i] = c[j]; c[j] = tmp; }
+      this.pos = 0;
+    };
+    Shoe.prototype.draw = function () { return this.cards[this.pos++]; };
+
+    function total(cards) { // returns [best total, soft?]
+      var s = 0, ace = false, i;
+      for (i = 0; i < cards.length; i++) { s += cards[i]; if (cards[i] === 1) ace = true; }
+      if (ace && s + 10 <= 21) return [s + 10, true];
+      return [s, false];
+    }
+
+    // decision for one hand: "H", "S", "D", "P"
+    function decide(style, cards, col, canSplit) {
+      var tt = total(cards), tot = tt[0], soft = tt[1], two = cards.length === 2, a;
+      if (style === "mimic") return tot < 17 ? "H" : "S";
+      if (canSplit && style !== "nodouble" && two && cards[0] === cards[1] && PAIR[cards[0]]) {
+        if (PAIR[cards[0]].charAt(col) === "P") return "P";
+      }
+      a = soft ? SOFT[tot].charAt(col) : HARD[tot].charAt(col);
+      if (a === "D") a = (two && style !== "nodouble") ? "D" : "H";
+      if (a === "X") a = (two && style !== "nodouble") ? "D" : "S";
+      if (style === "nobust" && a === "H" && !soft && tot >= 12) a = "S";
+      return a;
+    }
+
+    function dealerPlay(shoe, hand) {
+      var tt = total(hand);
+      while (tt[0] < 17) { hand.push(shoe.draw()); tt = total(hand); }
+      return tt[0];
+    }
+
+    // one round; returns net result in units of the first bet
+    function round(shoe, style) {
+      var p1 = shoe.draw(), d1 = shoe.draw(), p2 = shoe.draw(), d2 = shoe.draw();
+      var dealer = [d1, d2], col = d1 === 1 ? 9 : d1 - 2;
+      var pBJ = total([p1, p2])[0] === 21, dBJ = total(dealer)[0] === 21;
+      if (dBJ) return pBJ ? 0 : -1;          // dealer peeked: only the first bet is lost
+      if (pBJ) return 1.5;
+      var hands = [{ c: [p1, p2], bet: 1, done: false, aces: false }], i = 0, h, a, n;
+      while (i < hands.length) {
+        h = hands[i];
+        if (h.c.length === 1) h.c.push(shoe.draw()); // second card of a split hand
+        if (h.aces) { i++; continue; }      // split aces: one card each, no more action
+        a = decide(style, h.c, col, hands.length < 4);
+        if (a === "P") {
+          n = { c: [h.c[1]], bet: 1, aces: h.c[0] === 1 };
+          h.c = [h.c[0]]; h.aces = n.aces;
+          hands.splice(i + 1, 0, n);
+          continue;
+        }
+        if (a === "D") { h.c.push(shoe.draw()); h.bet = 2; i++; continue; }
+        if (a === "H") { h.c.push(shoe.draw()); if (total(h.c)[0] > 21) i++; continue; }
+        i++;                                 // stand
+      }
+      var live = false, net = 0, k, pt;
+      for (k = 0; k < hands.length; k++) if (total(hands[k].c)[0] <= 21) live = true;
+      var dt = live ? dealerPlay(shoe, dealer) : 0;
+      for (k = 0; k < hands.length; k++) {
+        pt = total(hands[k].c)[0];
+        if (pt > 21) net -= hands[k].bet;
+        else if (dt > 21 || pt > dt) net += hands[k].bet;
+        else if (pt < dt) net -= hands[k].bet;
+      }
+      return net;
+    }
+
+    // run n rounds for one style; returns totals so results can be added up in chunks
+    function run(style, n, decks, seed, acc, pen) {
+      var rand = rng(seed), shoe = new Shoe(decks, rand, pen), i, r;
+      acc = acc || { hands: 0, net: 0, sq: 0, win: 0, push: 0, lose: 0 };
+      shoe.shuffle();
+      for (i = 0; i < n; i++) {
+        if (shoe.pos >= shoe.cut) shoe.shuffle();
+        r = round(shoe, style);
+        acc.hands++; acc.net += r; acc.sq += r * r;
+        if (r > 0) acc.win++; else if (r < 0) acc.lose++; else acc.push++;
+      }
+      return acc;
+    }
+
+    return { run: run, round: round, decide: decide, total: total };
+  })();
+
+  (function () {
+    var form = document.getElementById("sim");
+    var styles = [["basic", "Basic strategy"], ["nodouble", "Basic strategy, no doubles or splits"],
+                  ["nobust", "Never bust"], ["mimic", "Mimic the dealer"]];
+    var busy = false;
+    function pct(x) { return (x * 100).toFixed(2).replace("-", "\u2212") + "%"; }
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (busy) return;
+      busy = true;
+      var n = parseInt(document.getElementById("sim-n").value, 10);
+      var decks = parseInt(document.getElementById("sim-decks").value, 10);
+      var chunk = 20000, done = 0, accs = {}, seed = (Date.now() ^ Math.floor(Math.random() * 4294967296)) >>> 0;
+      var status = document.getElementById("sim-status"), table = document.getElementById("sim-table");
+      var body = document.getElementById("sim-body");
+      styles.forEach(function (s) { accs[s[0]] = null; });
+      table.hidden = true;
+      function step() {
+        var m = Math.min(chunk, n - done);
+        styles.forEach(function (s, k) {
+          accs[s[0]] = BJ.run(s[0], m, decks, (seed + done * 31 + k * 1000003) >>> 0, accs[s[0]]);
+        });
+        done += m;
+        status.textContent = "Dealt " + done.toLocaleString("en-CA") + " of " + n.toLocaleString("en-CA") + " rounds per style…";
+        if (done < n) { setTimeout(step, 0); return; }
+        body.innerHTML = "";
+        styles.forEach(function (s) {
+          var a = accs[s[0]], mean = a.net / a.hands;
+          var sd = Math.sqrt(a.sq / a.hands - mean * mean), half = 1.96 * sd / Math.sqrt(a.hands);
+          var tr = document.createElement("tr");
+          [s[1], pct(-mean), pct(-mean - half) + " to " + pct(-mean + half),
+           (a.win / a.hands * 100).toFixed(1) + " · " + (a.push / a.hands * 100).toFixed(1) + " · " + (a.lose / a.hands * 100).toFixed(1)]
+            .forEach(function (v, i) {
+              var td = document.createElement("td");
+              td.textContent = v;
+              if (i) td.className = "num";
+              tr.appendChild(td);
+            });
+          body.appendChild(tr);
+        });
+        status.textContent = n.toLocaleString("en-CA") + " rounds per style, " + decks +
+          " decks. House edge is what the casino keeps per unit of your first bet. Won, push and lost are shares of all rounds, in %.";
+        table.hidden = false;
+        busy = false;
+      }
+      setTimeout(step, 0);
+    });
+  })();
+  </script>
+</body>
+</html>
