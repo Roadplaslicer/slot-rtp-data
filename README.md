@@ -93,6 +93,10 @@ python3 scripts/blackjack_chart.py 6 S17
 
 [Blackjack simulator](docs/blackjack-simulator/index.html): a free trainer with strategy hints and a mistake count, and a simulator that deals millions of rounds under your table rules.
 
+## Blackjack odds
+
+[Blackjack odds: win, lose and push probabilities](docs/blackjack-odds/index.html): 43.35% wins, 8.77% pushes and 47.88% losses per round on a 6-deck S17 game, with odds by dealer upcard and starting hand.
+
 ## How to play craps
 
 [How to play craps](docs/how-to-play-craps/index.html): table diagram, come-out roll and point, every bet, and the exact house edge of each one including free odds.
@@ -104,6 +108,10 @@ Payout, profit and implied probability for decimal, fractional and American odds
 ## Free roulette simulator
 
 [Free roulette simulator](docs/free-roulette-simulator/index.html): spin a European, French or American wheel with play chips and compare your actual result with the house edge.
+
+## Roulette odds
+
+[Roulette odds for every bet](docs/roulette-odds/index.html): chance of winning, true odds against the payout and the proof that each bet on a single-zero wheel keeps 2.70%.
 
 ## Blackjack basic strategy
 

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blackjack Odds: Win, Lose and Push Probabilities</title>
+  <meta name="description" content="Blackjack odds from a billion simulated rounds: with basic strategy you win 43.35%, push 8.77% and lose 47.88%. Plus odds by upcard and starting hand.">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/blackjack-odds/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Blackjack Odds: Win, Lose and Push Probabilities">
+  <meta property="og:description" content="Blackjack odds from a billion simulated rounds: with basic strategy you win 43.35%, push 8.77% and lose 47.88%. Plus odds by upcard and starting hand.">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/blackjack-odds/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/blackjack-odds/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    #odds-out .bar { display: flex; height: 18px; margin: 10px 0 6px; border-radius: 4px; overflow: hidden; }
+    #odds-out .bar span { display: block; height: 100%; }
+    #odds-out .w { background: #1F6F50; }
+    #odds-out .p { background: #D9A62E; }
+    #odds-out .l { background: #B5452B; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Blackjack Odds: Win, Lose and Push Probabilities",
+  "description": "Blackjack odds from a billion simulated rounds: with basic strategy you win 43.35%, push 8.77% and lose 47.88%. Plus odds by upcard and starting hand.",
+  "url": "https://roadplaslicer.github.io/slot-rtp-data/blackjack-odds/",
+  "mainEntityOfPage": "https://roadplaslicer.github.io/slot-rtp-data/blackjack-odds/",
+  "image": "https://roadplaslicer.github.io/slot-rtp-data/blackjack-odds/cover.webp",
+  "inLanguage": "en",
+  "datePublished": "2026-12-10",
+  "dateModified": "2026-12-10",
+  "author": {"@type": "Organization", "name": "Roadplaslicer"},
+  "publisher": {"@type": "Organization", "name": "Roadplaslicer"}
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What are the odds of winning in blackjack?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "With basic strategy in a six-deck game you win 43.35% of rounds, push 8.77% and lose 47.88%. You lose more rounds than you win, but blackjacks paying 3 to 2 and doubled hands close most of the gap, so the house keeps about 0.4% of each bet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the odds on blackjack?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You are dealt a blackjack in 4.75% of hands from a six-deck shoe, about once in 21 hands or 20 to 1 against. It pays 3 to 2, so a $10 bet wins $15, unless the dealer also has blackjack and the hand is a push."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the odds of winning a blackjack hand?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on your cards and the dealer's upcard. Across all upcards, a starting 20 wins 70.2% of rounds, hard 11 wins 53.3%, hard 18 wins 42.8% and hard 16 only 27.6%. Whatever you hold, you win 55.4% of rounds against a dealer 6 and 27.4% against an ace."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the blackjack odds, dealer vs player?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The dealer wins more rounds because you act first. If you bust, you lose even when the dealer would have busted too, which happens in about 3.7% of rounds. Drawing out from a six-deck shoe, the dealer busts 28.2% of the time, while basic strategy busts you in 15.6% of hands."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can any strategy make the blackjack odds favourable?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not in a normal shoe game. Basic strategy is the best you can do with your own cards, and it still leaves the house about 0.4%. Betting systems do not change the odds of any round. Only card counting can shift them, and only by a small margin."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">Updated 10 December 2026 · <a href="../">All pages on Slot RTP data</a></p>
+    <h1>Blackjack Odds: How Often You Win, Lose and Push</h1>
+    <p>The blackjack odds for a player using basic strategy in a six-deck game are 43.35% to win a round, 8.77% to push and 47.88% to lose. You lose about 4.5 more rounds in every hundred than you win, yet the house keeps only about 0.4% of your money, because blackjacks pay 3 to 2 and a doubled hand wins twice the stake.</p>
+    <p>All of these numbers come from one billion rounds dealt by our own simulator, and the dealer totals and natural blackjack odds are worked out exactly. Below you will find the odds against each dealer upcard, the odds for any starting hand, and the reason the dealer comes out ahead even though you bust less often.</p>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="Blackjack odds: a printed strategy chart and chip stacks on a table in a snowy cabin">
+
+    <h2>What are the odds of winning in blackjack?</h2>
+    <p>There are two common ways to count. By rounds, any round you finish with a profit is a win, a round that leaves you level is a push, and anything else is a loss. By hands, each half of a split is scored on its own, so a split that wins one hand and loses the other counts once each way.</p>
+    <table>
+      <thead>
+        <tr><th>Counted by</th><th class="num">Win</th><th class="num">Push</th><th class="num">Lose</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Round, basic strategy</td><td class="num">43.35%</td><td class="num">8.77%</td><td class="num">47.88%</td></tr>
+        <tr><td>Hand, basic strategy</td><td class="num">43.54%</td><td class="num">8.57%</td><td class="num">47.90%</td></tr>
+        <tr><td>Round, with late surrender</td><td class="num">42.40%</td><td class="num">8.50%</td><td class="num">49.10%</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Six decks, dealer stands on soft 17 and peeks for blackjack, blackjack pays 3 to 2, double on any two cards and after a split, split to four hands, split aces get one card, reshuffle after three quarters of the shoe. One billion rounds for basic strategy, 100 million with late surrender, where a surrendered hand counts as a loss.</p>
+    <p>In odds terms, a single round is about 1.3 to 1 against you. Where surrender is offered, your win share drops by about a point, because you give up hands like 16 against a 10 that would still win now and then. It is still the right play, since half a bet back beats what those hands are worth. The surrender row matches the 42.43%, 8.48% and 49.09% in Michael Shackleford's <a href="https://wizardofodds.com/games/blackjack/appendix/4/">blackjack net win tables on Wizard of Odds</a> to within 0.03 points.</p>
+    <p>The house edge in our run is 0.43% (±0.01), a little above the exact 0.40% for these rules because dealing to a cut card costs the player a few hundredths of a point. The <a href="../blackjack-basic-strategy/">blackjack basic strategy guide</a> explains which plays produce these numbers and how much worse gut-feel play does.</p>
+
+    <h2>Why you lose more rounds than you win</h2>
+    <p>Losing 47.88% of rounds against 43.35% wins sounds like a disaster, and with even-money payouts it would cost you 4.5% of every bet. What saves most of that is the size of the wins. Look at how the money moves per round, in units of your original bet.</p>
+    <table>
+      <thead>
+        <tr><th>Result of the round</th><th class="num">Share of rounds</th><th>Result of the round</th><th class="num">Share of rounds</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Lose more than 2 bets</td><td class="num">0.26%</td><td>Win 1 bet</td><td class="num">32.63%</td></tr>
+        <tr><td>Lose 2 bets</td><td class="num">4.21%</td><td>Win 1.5 bets (blackjack)</td><td class="num">4.53%</td></tr>
+        <tr><td>Lose 1 bet</td><td class="num">43.41%</td><td>Win 2 bets</td><td class="num">5.87%</td></tr>
+        <tr><td>Push</td><td class="num">8.77%</td><td>Win more than 2 bets</td><td class="num">0.33%</td></tr>
+      </tbody>
+    </table>
+    <p>Blackjacks add half a bet on top of an ordinary win in 4.53% of rounds, worth about 2.3% of everything you stake. Doubles come up in roughly one round in ten, and you double mostly when you are ahead, so two-bet wins (5.87%) outnumber two-bet losses (4.21%). Splits do the same on a smaller scale. Those extras cover all but about 0.4% of the gap.</p>
+
+    <h2>Blackjack odds, dealer vs player</h2>
+    <p>The dealer has no choices and no special cards. The whole edge comes from the order of play. You act first, and if you bust, your bet is gone before the dealer turns over the hole card. When the dealer busts later, only the players still in the hand get paid.</p>
+    <table>
+      <thead>
+        <tr><th>How a hand ends</th><th class="num">Share of hands</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>You win with a blackjack</td><td class="num">4.40%</td></tr>
+        <tr><td>You win because the dealer busts</td><td class="num">23.39%</td></tr>
+        <tr><td>You win with the higher total</td><td class="num">15.74%</td></tr>
+        <tr><td>Push</td><td class="num">8.57%</td></tr>
+        <tr><td>You lose because you bust</td><td class="num">15.64%</td></tr>
+        <tr><td>You lose to a dealer blackjack</td><td class="num">4.40%</td></tr>
+        <tr><td>You lose to the higher total</td><td class="num">27.85%</td></tr>
+      </tbody>
+    </table>
+    <p>Blackjacks cancel out, 4.40% each way, and with basic strategy you bust less often than the dealer. The damage is done in the rounds where both of you would have gone over 21. In our run that happened in 3.69% of all rounds, and every one of them went to the house. That alone is worth more than the whole house edge. The 3 to 2 bonus, doubles, splits and your freedom to stand on a weak total give most of it back.</p>
+    <p>Left to draw out from a full six-deck shoe, the dealer busts 28.19% of the time and finishes on 17 in 14.52%, 18 in 13.93%, 19 in 13.37%, 20 in 17.95% and 21 in 7.29%, with a two-card blackjack in the remaining 4.75%. Only 23.39% of your hands are won on a dealer bust, because your own busts are settled first. The bust rate depends heavily on the upcard, from about 42% with a 6 showing to about 17% with an ace, and the dealer bust odds by upcard break it down card by card.</p>
+    <p>Your own risk of busting depends only on your total when you take one more card. From a full shoe the numbers are simple fractions of 13 ranks.</p>
+    <table>
+      <thead>
+        <tr><th>Hard total when you hit</th><th class="num">Chance of busting</th><th>Hard total when you hit</th><th class="num">Chance of busting</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>12</td><td class="num">31% (4 of 13)</td><td>17</td><td class="num">69% (9 of 13)</td></tr>
+        <tr><td>13</td><td class="num">38% (5 of 13)</td><td>18</td><td class="num">77% (10 of 13)</td></tr>
+        <tr><td>14</td><td class="num">46% (6 of 13)</td><td>19</td><td class="num">85% (11 of 13)</td></tr>
+        <tr><td>15</td><td class="num">54% (7 of 13)</td><td>20</td><td class="num">92% (12 of 13)</td></tr>
+        <tr><td>16</td><td class="num">62% (8 of 13)</td><td>11 or less</td><td class="num">0%</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Your odds against each dealer upcard</h2>
+    <p>The dealer's upcard moves your chances far more than anything else at the table. Against a 6 you win more than half of your rounds. Against an ace you win barely more than a quarter of them.</p>
+    <table>
+      <thead>
+        <tr><th>Dealer upcard</th><th class="num">Win</th><th class="num">Push</th><th class="num">Lose</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>2</td><td class="num">49.1%</td><td class="num">6.5%</td><td class="num">44.4%</td></tr>
+        <tr><td>3</td><td class="num">50.6%</td><td class="num">6.1%</td><td class="num">43.3%</td></tr>
+        <tr><td>4</td><td class="num">52.4%</td><td class="num">5.4%</td><td class="num">42.2%</td></tr>
+        <tr><td>5</td><td class="num">54.1%</td><td class="num">5.1%</td><td class="num">40.7%</td></tr>
+        <tr><td>6</td><td class="num">55.4%</td><td class="num">5.2%</td><td class="num">39.5%</td></tr>
+        <tr><td>7</td><td class="num">49.9%</td><td class="num">10.1%</td><td class="num">40.0%</td></tr>
+        <tr><td>8</td><td class="num">45.8%</td><td class="num">10.2%</td><td class="num">44.0%</td></tr>
+        <tr><td>9</td><td class="num">41.0%</td><td class="num">10.6%</td><td class="num">48.3%</td></tr>
+        <tr><td>10, J, Q, K</td><td class="num">34.4%</td><td class="num">11.3%</td><td class="num">54.3%</td></tr>
+        <tr><td>Ace</td><td class="num">27.4%</td><td class="num">9.6%</td><td class="num">63.0%</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Per round, basic strategy, same rules as above. With a 10 or an ace up, losses include the rounds where the dealer has blackjack.</p>
+    <p>A ten-value card shows in 30.8% of rounds, four times as often as any other upcard, which is why the overall odds lean towards the house even though you are the favourite against every card from 2 to 8. With a 7 up you win 49.9% and lose 40.0%. The dealer's strong cards are simply more common than the weak ones.</p>
+
+    <h2>Odds of winning a blackjack hand: look up your cards</h2>
+    <p>Pick your first two cards and the dealer's upcard to see how often that round ends in a win, a push or a loss when you play it by basic strategy to the end, including any hit, double or split. The figures come from the same billion rounds, with at least 400,000 deals behind every combination.</p>
+    <form class="calc" id="odds">
+      <div class="fields">
+        <label>Your first two cards
+          <select id="odds-hand"><option value="hard5">Hard 5</option><option value="hard6">Hard 6</option><option value="hard7">Hard 7</option><option value="hard8">Hard 8</option><option value="hard9">Hard 9</option><option value="hard10">Hard 10</option><option value="hard11">Hard 11</option><option value="hard12">Hard 12</option><option value="hard13">Hard 13</option><option value="hard14">Hard 14</option><option value="hard15">Hard 15</option><option value="hard16" selected>Hard 16</option><option value="hard17">Hard 17</option><option value="hard18">Hard 18</option><option value="hard19">Hard 19</option><option value="pair10">Two ten-value cards (20)</option><option value="soft13">A-2 (soft 13)</option><option value="soft14">A-3 (soft 14)</option><option value="soft15">A-4 (soft 15)</option><option value="soft16">A-5 (soft 16)</option><option value="soft17">A-6 (soft 17)</option><option value="soft18">A-7 (soft 18)</option><option value="soft19">A-8 (soft 19)</option><option value="soft20">A-9 (soft 20)</option><option value="soft21">Blackjack (A and a ten-value card)</option><option value="pair2">Pair of 2s</option><option value="pair3">Pair of 3s</option><option value="pair4">Pair of 4s</option><option value="pair5">Pair of 5s</option><option value="pair6">Pair of 6s</option><option value="pair7">Pair of 7s</option><option value="pair8">Pair of 8s</option><option value="pair9">Pair of 9s</option><option value="pair11">Pair of aces</option></select>
+        </label>
+        <label>Dealer upcard
+          <select id="odds-up">
+            <option value="0">2</option><option value="1">3</option><option value="2">4</option><option value="3">5</option><option value="4">6</option>
+            <option value="5">7</option><option value="6">8</option><option value="7">9</option><option value="8">10, J, Q, K</option><option value="9">Ace</option>
+            <option value="10" selected>Any upcard</option>
+          </select>
+        </label>
+      </div>
+    </form>
+    <div class="out" id="odds-out" aria-live="polite">
+      <p id="odds-text">Choose a hand to see the odds.</p>
+      <div class="bar" aria-hidden="true"><span class="w" id="bw"></span><span class="p" id="bp"></span><span class="l" id="bl"></span></div>
+    </div>
+    <p>A few starting hands across all upcards show how wide the range is.</p>
+    <table>
+      <thead>
+        <tr><th>Your first two cards</th><th class="num">Win</th><th class="num">Push</th><th class="num">Lose</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Two ten-value cards (20)</td><td class="num">70.2%</td><td class="num">17.8%</td><td class="num">12.1%</td></tr>
+        <tr><td>Hard 19</td><td class="num">56.7%</td><td class="num">13.3%</td><td class="num">30.0%</td></tr>
+        <tr><td>Hard 11</td><td class="num">53.3%</td><td class="num">7.0%</td><td class="num">39.7%</td></tr>
+        <tr><td>Hard 18</td><td class="num">42.8%</td><td class="num">13.8%</td><td class="num">43.4%</td></tr>
+        <tr><td>Hard 12</td><td class="num">31.6%</td><td class="num">5.3%</td><td class="num">63.1%</td></tr>
+        <tr><td>Hard 17</td><td class="num">28.2%</td><td class="num">14.5%</td><td class="num">57.3%</td></tr>
+        <tr><td>Hard 16</td><td class="num">27.6%</td><td class="num">3.4%</td><td class="num">69.0%</td></tr>
+      </tbody>
+    </table>
+    <p>Hard 17 wins less often than hard 12. You stand on 17 and can only win if the dealer busts, while 12 is hit against most upcards and sometimes improves to a winning total. A hand of 18 is close to a coin flip, and the odds only swing your way from 19 up. If you want the expected value of each separate play, hit against stand against double, the <a href="https://github.com/Roadplaslicer/blackjack-calculator">open-source blackjack calculator</a> works it out exactly from the cards left in the shoe.</p>
+
+    <h2>What are the odds on blackjack?</h2>
+    <p>A blackjack, an ace with a ten-value card as your first two cards, comes up 4.75% of the time in a six-deck shoe. That is about once in 21 hands, or odds of 20 to 1 against. It pays 3 to 2, so a $10 bet returns $15 profit, unless the dealer also has blackjack and the round is a push. The chance is almost the same in any shoe game, and only a single deck is noticeably more generous.</p>
+    <table>
+      <thead>
+        <tr><th>Decks</th><th class="num">You are dealt blackjack</th><th class="num">Dealer busts, drawing out</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td class="num">4.83%</td><td class="num">28.36%</td></tr>
+        <tr><td>2</td><td class="num">4.78%</td><td class="num">28.26%</td></tr>
+        <tr><td>6</td><td class="num">4.75%</td><td class="num">28.19%</td></tr>
+        <tr><td>8</td><td class="num">4.75%</td><td class="num">28.18%</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Exact figures. Blackjack chance = 2 × (aces ÷ cards) × (tens ÷ (cards − 1)); for six decks 2 × 24/312 × 96/311. Dealer stands on soft 17.</p>
+    <p>The dealer has the same 4.75% chance overall, but the upcard changes it a lot. With an ace showing, 96 of the 311 unseen cards in a fresh six-deck shoe are tens, so the dealer has blackjack about 31% of the time. With a ten showing, only an ace completes it, 24 of 311, or about 7.7%. Insurance pays 2 to 1 on that chance and would need 33.3% just to break even, so it loses money in the long run, as the <a href="../blackjack-rules/">blackjack rules guide</a> works out in detail.</p>
+    <p>Some tables pay 6 to 5 on a blackjack instead of 3 to 2. Your chance of being dealt one does not change, but each natural pays $12 instead of $15 on a $10 bet, which adds about 1.4 points to the house edge. The blackjack payout calculator shows what that costs per hour at your stake.</p>
+
+    <h2>Streaks and what to expect from a session</h2>
+    <p>Rounds in a shoe game are close to independent, so the chance of a streak is just the single-round figure multiplied by itself. The chance of losing the next five rounds in a row is 0.4788 to the fifth power, about 2.5%, and ten in a row is about 1 in 1,580. Winning three in a row happens about 8.1% of the time, five in a row about 1.5%. Over a few hours at the table you will see streaks like these, and they carry no information about the next round.</p>
+    <p>A session of 100 rounds ends ahead almost half the time, because the edge is tiny next to the swings of each round. The longer you play, the closer your result moves to that 0.4%. You can watch it happen in the <a href="../blackjack-simulator/">blackjack simulator</a>, which deals millions of hands under the rules you pick.</p>
+
+    <h2>How these blackjack odds were calculated</h2>
+    <p>The win, push and lose figures come from a JavaScript simulator that deals one billion rounds from a six-deck shoe with a cut card at 75%. The player follows the basic strategy for 4 to 8 decks with the dealer standing on soft 17, the same one printed on our <a href="../blackjack-chart/">blackjack strategy chart</a>. With 1.15 bets of standard deviation per round, a billion rounds pins the house edge to within ±0.01 points and the win, push and lose shares to within a few thousandths of a point.</p>
+    <p>Two outside checks agree. With late surrender switched on, the same code reproduces the Wizard of Odds net win table, as shown above. Our separate <a href="https://github.com/Roadplaslicer/blackjack-simulator">Python blackjack simulator</a> shows 43.38%, 8.80% and 47.81% for the same rules in a one-million-round run with a fresh shoe every round, within that run's margin of the figures here. The dealer and natural blackjack odds are exact, computed card by card with the short program below.</p>
+    <pre><code>from functools import lru_cache
+DECKS = 6
+SHOE = (4 * DECKS,) * 9 + (16 * DECKS,)      # A, 2..9, ten-value
+
+@lru_cache(None)
+def dealer(counts, total, aces, ncards):
+    while total &gt; 21 and aces:
+        total, aces = total - 10, aces - 1
+    if total &gt; 21: return {"bust": 1.0}
+    if total &gt;= 17:                            # stands on soft 17
+        return {"bj" if ncards == 2 and total == 21 else total: 1.0}
+    out, n = {}, sum(counts)
+    for i, c in enumerate(counts):
+        if c:
+            v = 11 if i == 0 else min(i + 1, 10)
+            rest = counts[:i] + (c - 1,) + counts[i + 1:]
+            for k, p in dealer(rest, total + v, aces + (v == 11), ncards + 1).items():
+                out[k] = out.get(k, 0) + c / n * p
+    return out
+
+dist = dealer(SHOE, 0, 0, 0)
+print({k: round(100 * p, 2) for k, p in dist.items()})   # bust 28.19, bj 4.75
+print(2 * SHOE[0] / sum(SHOE) * SHOE[9] / (sum(SHOE) - 1))   # 0.04749</code></pre>
+
+    <h2>What the odds cannot change</h2>
+    <p>Every figure on this page describes a game you lose in the long run. Basic strategy keeps the loss near 0.4% of each bet, about 4 cents a round at $10, but no betting pattern or streak reading turns the odds around, because each round is dealt from the same shoe whatever happened before. The rules on the felt matter more than any system. Six decks with the dealer hitting soft 17 and a 6 to 5 payout leave the house about five times as much as the game measured here, and the blackjack house edge by rule set shows what each rule is worth. If you play, set a budget for the session and treat it as the price of the entertainment.</p>
+
+    <h2 class="faq">Questions about blackjack odds</h2>
+    <h3>What are the odds of winning in blackjack?</h3>
+    <p>With basic strategy in a six-deck game you win 43.35% of rounds, push 8.77% and lose 47.88%. You lose more rounds than you win, but blackjacks paying 3 to 2 and doubled hands close most of the gap, so the house keeps about 0.4% of each bet.</p>
+    <h3>What are the odds on blackjack?</h3>
+    <p>You are dealt a blackjack in 4.75% of hands from a six-deck shoe, about once in 21 hands or 20 to 1 against. It pays 3 to 2, so a $10 bet wins $15, unless the dealer also has blackjack and the hand is a push.</p>
+    <h3>What are the odds of winning a blackjack hand?</h3>
+    <p>It depends on your cards and the dealer's upcard. Across all upcards, a starting 20 wins 70.2% of rounds, hard 11 wins 53.3%, hard 18 wins 42.8% and hard 16 only 27.6%. Whatever you hold, you win 55.4% of rounds against a dealer 6 and 27.4% against an ace.</p>
+    <h3>What are the blackjack odds, dealer vs player?</h3>
+    <p>The dealer wins more rounds because you act first. If you bust, you lose even when the dealer would have busted too, which happens in about 3.7% of rounds. Drawing out from a six-deck shoe, the dealer busts 28.2% of the time, while basic strategy busts you in 15.6% of hands.</p>
+    <h3>Can any strategy make the blackjack odds favourable?</h3>
+    <p>Not in a normal shoe game. Basic strategy is the best you can do with your own cards, and it still leaves the house about 0.4%. Betting systems do not change the odds of any round. Only card counting can shift them, and only by a small margin.</p>
+    <footer class="foot">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+    </footer>
+  </main>
+  <script>
+  // Blackjack odds lookup. Data: share of rounds won, pushed and lost (tenths of a percent)
+  // for each starting hand against dealer upcards 2..10, ace and all upcards, from 1,000,000,000
+  // simulated rounds: 6 decks, S17, peek, 3:2, DAS, basic strategy, cut card at 75%.
+  var ODDS = {"hard5":[[416,38,545],[434,37,529],[456,30,514],[478,29,494],[487,29,484],[398,86,516],[362,90,548],[321,90,588],[275,83,642],[214,66,719],[359,64,578]],"hard6":[[412,35,553],[430,34,536],[451,28,522],[472,26,502],[482,27,491],[381,83,536],[347,85,568],[310,87,603],[266,79,655],[206,64,730],[350,61,590]],"hard7":[[407,76,517],[425,73,502],[448,66,486],[469,63,468],[479,75,445],[380,173,447],[335,118,547],[305,102,593],[266,94,639],[193,88,719],[346,93,561]],"hard8":[[450,78,472],[467,76,457],[487,69,443],[506,67,426],[527,64,409],[483,118,399],[384,172,444],[337,116,547],[298,95,607],[229,93,678],[389,95,516]],"hard9":[[498,81,421],[498,69,433],[517,67,417],[534,64,402],[551,62,387],[536,102,361],[491,117,393],[389,170,441],[336,110,554],[274,96,630],[433,97,470]],"hard10":[[553,79,368],[567,76,357],[582,74,344],[597,71,332],[612,68,320],[563,74,363],[536,73,391],[494,87,420],[395,156,449],[326,95,580],[493,102,406]],"hard11":[[582,77,341],[594,75,331],[609,72,319],[623,70,307],[635,67,298],[579,74,347],[550,74,376],[520,73,407],[470,63,467],[358,75,567],[533,70,397]],"hard12":[[349,50,602],[360,49,592],[395,0,605],[418,0,582],[423,0,577],[354,76,569],[323,79,598],[288,80,632],[250,74,676],[194,60,746],[316,53,631]],"hard13":[[353,0,647],[374,0,626],[396,0,604],[419,0,581],[422,0,578],[329,71,600],[300,73,627],[270,74,655],[232,69,699],[181,55,764],[306,42,652]],"hard14":[[353,0,647],[374,0,626],[396,0,604],[418,0,582],[423,0,577],[305,66,629],[282,67,651],[251,69,680],[216,64,721],[168,51,781],[295,39,666]],"hard15":[[354,0,646],[374,0,626],[396,0,604],[418,0,582],[422,0,578],[286,61,653],[261,63,676],[232,64,703],[200,59,741],[156,48,797],[284,36,679]],"hard16":[[353,0,647],[374,0,626],[396,0,604],[417,0,583],[421,0,579],[267,57,675],[244,59,697],[218,60,722],[187,55,758],[146,44,810],[276,34,690]],"hard17":[[353,140,506],[374,135,492],[395,131,474],[416,123,461],[421,166,413],[261,369,370],[243,129,628],[229,121,650],[213,110,676],[116,131,753],[282,145,573]],"hard18":[[493,135,372],[508,132,361],[524,125,351],[538,123,338],[587,107,306],[629,139,232],[373,358,268],[348,118,534],[326,109,565],[247,132,621],[428,138,434]],"hard19":[[628,131,242],[638,126,237],[649,122,229],[661,119,221],[694,107,199],[768,79,153],[730,130,140],[467,351,182],[439,110,452],[379,132,490],[567,133,300]],"pair10":[[756,125,119],[763,121,115],[771,117,112],[779,112,108],[800,102,98],[846,79,74],[860,70,70],[817,122,61],[551,336,113],[510,132,358],[702,178,121]],"soft13":[[492,62,446],[507,59,433],[526,53,421],[511,45,444],[525,45,431],[518,87,395],[472,108,420],[428,111,461],[365,103,533],[287,76,637],[441,81,478]],"soft14":[[482,57,461],[497,55,447],[516,48,436],[512,44,443],[524,44,432],[497,84,419],[456,104,440],[410,107,483],[350,99,551],[276,73,651],[429,78,493]],"soft15":[[473,53,474],[488,51,461],[493,46,461],[511,43,446],[523,44,432],[477,83,441],[436,100,464],[393,102,505],[335,95,570],[263,71,666],[415,75,510]],"soft16":[[464,48,488],[480,47,472],[491,46,463],[510,44,446],[524,43,433],[457,79,464],[417,96,487],[375,99,526],[320,91,589],[252,68,680],[404,72,524]],"soft17":[[458,86,456],[474,80,446],[493,76,430],[513,73,415],[524,82,394],[444,168,388],[407,114,479],[369,114,517],[320,105,575],[237,91,672],[400,100,499]],"soft18":[[495,135,370],[505,78,417],[524,76,400],[539,73,388],[561,70,369],[632,136,232],[373,363,265],[394,113,493],[344,106,550],[266,94,641],[436,120,444]],"soft19":[[629,131,241],[641,125,234],[650,122,228],[662,118,220],[693,107,200],[768,79,153],[734,127,139],[468,354,179],[436,113,451],[378,128,494],[567,134,299]],"soft20":[[759,125,117],[765,121,114],[772,117,111],[780,112,108],[799,103,98],[847,79,74],[860,70,70],[821,117,62],[548,342,109],[509,128,363],[701,180,119]],"soft21":[[1000,0,0],[1000,0,0],[1000,0,0],[1000,0,0],[1000,0,0],[1000,0,0],[1000,0,0],[1000,0,0],[926,74,0],[693,307,0],[954,46,0]],"pair2":[[393,151,456],[420,132,448],[470,53,477],[492,44,464],[504,47,449],[379,238,383],[376,94,531],[335,94,571],[286,86,628],[223,69,708],[364,97,539]],"pair3":[[408,93,499],[437,77,486],[468,47,484],[492,40,468],[503,43,454],[364,241,395],[349,85,566],[309,86,605],[265,79,655],[207,63,729],[353,84,562]],"pair4":[[452,79,470],[469,76,456],[488,68,444],[490,33,477],[500,34,466],[485,118,397],[384,173,443],[337,116,547],[299,95,606],[230,92,677],[386,90,523]],"pair5":[[553,79,368],[568,76,356],[583,74,343],[601,71,329],[616,69,315],[564,74,362],[536,74,390],[494,87,419],[396,157,448],[327,94,579],[494,102,404]],"pair6":[[417,55,528],[450,35,515],[471,33,496],[492,31,476],[498,34,469],[352,76,572],[322,76,601],[286,80,634],[248,74,678],[193,59,748],[343,60,597]],"pair7":[[420,72,508],[450,58,492],[476,38,486],[492,37,471],[503,43,454],[389,194,417],[278,68,654],[247,69,685],[211,64,726],[166,51,784],[328,67,605]],"pair8":[[456,89,455],[471,87,442],[495,67,438],[511,64,425],[530,72,398],[477,178,346],[389,185,426],[332,147,521],[279,151,570],[202,153,645],[383,126,491]],"pair9":[[455,141,404],[470,136,394],[493,116,391],[511,112,377],[525,118,357],[631,138,231],[417,261,323],[347,235,418],[326,113,562],[245,133,622],[416,141,443]],"pair11":[[493,230,276],[508,222,270],[526,215,259],[541,207,252],[555,207,238],[470,284,246],[432,298,271],[398,302,300],[360,277,363],[248,222,530],[433,254,314]]};
+  function blackjackOdds(hand, up) {
+    var row = ODDS[hand];
+    if (!row || !row[up]) return null;
+    var c = row[up], s = c[0] + c[1] + c[2];
+    return { win: c[0] / s, push: c[1] / s, lose: c[2] / s };
+  }
+  (function () {
+    var hand = document.getElementById('odds-hand'), up = document.getElementById('odds-up');
+    function pct(x) { return (100 * x).toFixed(1) + '%'; }
+    function show() {
+      var r = blackjackOdds(hand.value, +up.value);
+      if (!r) return;
+      var h = hand.options[hand.selectedIndex].text, u = up.options[up.selectedIndex].text;
+      var against = +up.value === 10 ? 'across all dealer upcards' : 'against a dealer ' + u;
+      document.getElementById('odds-text').innerHTML = '<b>' + h + '</b> ' + against + ': win ' + pct(r.win) +
+        ', push ' + pct(r.push) + ', lose ' + pct(r.lose) + '.';
+      document.getElementById('bw').style.width = pct(r.win);
+      document.getElementById('bp').style.width = pct(r.push);
+      document.getElementById('bl').style.width = pct(r.lose);
+    }
+    hand.addEventListener('change', show); up.addEventListener('change', show);
+    show();
+  })();
+  </script>
+</body>
+</html>
