@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tragamonedas: cómo funcionan RTP, RNG y volatilidad</title>
+  <meta name="description" content="Cómo funcionan las tragamonedas: el generador aleatorio decide cada giro, el RTP sale de la tabla de pagos y la volatilidad marca tu sesión. Demo gratis.">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/es/tragamonedas/">
+  <link rel="alternate" hreflang="es" href="https://roadplaslicer.github.io/slot-rtp-data/es/tragamonedas/">
+  <link rel="alternate" hreflang="fr" href="https://roadplaslicer.github.io/slot-rtp-data/fr/machine-a-sous/">
+  <link rel="alternate" hreflang="x-default" href="https://roadplaslicer.github.io/slot-rtp-data/fr/machine-a-sous/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Tragamonedas: cómo funcionan RTP, RNG y volatilidad">
+  <meta property="og:description" content="Cómo funcionan las tragamonedas: el generador aleatorio decide cada giro, el RTP sale de la tabla de pagos y la volatilidad marca tu sesión. Demo gratis.">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/es/tragamonedas/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/es/tragamonedas/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tragamonedas: cómo funcionan RTP, RNG y volatilidad">
+  <meta name="twitter:description" content="Cómo funcionan las tragamonedas: el generador aleatorio decide cada giro, el RTP sale de la tabla de pagos y la volatilidad marca tu sesión. Demo gratis.">
+  <meta name="twitter:image" content="https://roadplaslicer.github.io/slot-rtp-data/es/tragamonedas/cover.webp">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <style>
+    .grid5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; margin: 0 0 12px; }
+    .cell { text-align: center; padding: 12px 2px; background: #f7f4ec; border: 1px solid var(--line);
+      font: 600 15px/1.2 "DejaVu Sans", "Nimbus Sans", sans-serif; overflow: hidden; }
+    .cell.win { background: var(--mark); border-color: #c9a227; }
+    .calc select { font: 15px/1.3 "DejaVu Sans", "Nimbus Sans", sans-serif; padding: 6px; margin-top: 4px; max-width: 100%; }
+    .calc .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .msg { font: 15px/1.4 "DejaVu Sans", "Nimbus Sans", sans-serif; min-height: 1.4em; }
+    @media (max-width: 500px) { .cell { font-size: 11px; padding: 10px 1px; } }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Tragamonedas: cómo funcionan el RTP, el RNG y la volatilidad",
+    "description": "Cómo funcionan las tragamonedas: el generador aleatorio decide cada giro, el RTP sale de la tabla de pagos y la volatilidad marca tu sesión. Demo gratis.",
+    "url": "https://roadplaslicer.github.io/slot-rtp-data/es/tragamonedas/",
+    "mainEntityOfPage": "https://roadplaslicer.github.io/slot-rtp-data/es/tragamonedas/",
+    "image": "https://roadplaslicer.github.io/slot-rtp-data/es/tragamonedas/cover.webp",
+    "inLanguage": "es-MX",
+    "datePublished": "2026-12-08",
+    "dateModified": "2026-12-08",
+    "author": {"@type": "Organization", "name": "Roadplaslicer"},
+    "publisher": {"@type": "Organization", "name": "Roadplaslicer"}
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Tragamonedas demo de cinco rodillos con RTP calculado",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Cualquier navegador",
+    "url": "https://roadplaslicer.github.io/slot-rtp-data/es/tragamonedas/",
+    "inLanguage": "es-MX",
+    "description": "Tragamonedas demo de cinco rodillos y diez líneas con créditos virtuales. Dos tablas de pagos con el mismo RTP de 95% y volatilidad distinta, calculadas sobre las 3,200,000 posiciones de los rodillos.",
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "MXN"}
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "¿Cómo funcionan las tragamonedas?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Cuando presionas girar, un generador de números aleatorios elige una posición de parada para cada rodillo y la máquina revisa las líneas de pago contra su tabla de pagos. La animación solo muestra un resultado que ya está decidido. Cada giro es independiente de los anteriores, así que la máquina no lleva la cuenta de lo que ha pagado."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Qué es el RTP en una tragamonedas?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Es el porcentaje de lo apostado que la tabla de pagos devuelve en promedio a muy largo plazo. Un RTP de 95% equivale a una ventaja de la casa de 5%. Por cada 1,000 créditos apostados la máquina devuelve 950 en promedio. En una sesión corta tu resultado puede quedar muy lejos de esa cifra, hacia arriba o hacia abajo."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Qué significa la volatilidad de una tragamonedas?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Describe cómo reparte la máquina su RTP. Con volatilidad baja hay muchos premios chicos; con volatilidad alta, pocos premios grandes. En nuestra demo las dos tablas devuelven 95%, pero la de volatilidad baja paga algo en 73.1% de los giros y la alta solo en 13.7%. Tras 100 giros, con la alta recuperas menos de la mitad de lo apostado en 16.7% de las sesiones; con la baja, casi nunca."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Hay algún truco para ganar en las tragamonedas?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. El resultado de cada giro no depende de la hora, de la máquina de al lado ni de cuánto tiempo lleva sin pagar, y cambiar el monto de la apuesta no cambia el RTP. Lo único que puedes saber antes de jugar es el RTP que publica el fabricante en la pantalla de información del juego, y aun con el más alto la esperanza de cada giro es negativa."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Las máquinas tragamonedas son legales en México?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "El artículo 12 del Reglamento de la Ley Federal de Juegos y Sorteos prohíbe las máquinas tragamonedas en cualquiera de sus modalidades y las define como todo dispositivo en el que la persona juega con apuesta, con dinero en efectivo o cualquier otra forma de pago, para obtener un premio. La Secretaría de Gobernación aplica la ley y el reglamento a través de la Dirección General de Juegos y Sorteos, y el reglamento no permite que los menores de edad apuesten."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>El juego de apuestas implica riesgo. Juega de forma responsable.</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">Actualizado 08.12.2026</p>
+    <p><a href="../">Páginas en español</a></p>
+    <h1>Tragamonedas: cómo funcionan el RTP, el RNG y la volatilidad</h1>
+    <p>En las tragamonedas, un generador de números aleatorios (RNG) decide el resultado de cada giro en el momento en que presionas el botón, y la tabla de pagos fija cuánto devuelve la máquina en promedio, que es el RTP. Ningún giro depende del anterior, así que no hay forma de saber cuándo va a pagar una máquina.</p>
+    <p>Dos tragamonedas con el mismo RTP pueden dejarte sesiones muy distintas, y eso es la volatilidad. Para verlo con números exactos armamos una tragamonedas demo de cinco rodillos con dos tablas de pagos que devuelven 95% cada una. La puedes girar gratis con créditos virtuales, y abajo explicamos de dónde sale cada porcentaje.</p>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="Tragamonedas: una máquina de rodillos de madera con frutas y un indicador de pagos sobre una mesa">
+
+    <h2>Qué pasa cuando presionas girar</h2>
+    <p>Las primeras máquinas de rodillos dejaban que unos cilindros de metal se detuvieran donde cayeran. En una tragamonedas electrónica, o en una de celular, los rodillos son listas de símbolos guardadas en el programa. Al girar, el RNG entrega un número por rodillo, ese número se convierte en una posición de parada y la máquina compara lo que quedó en pantalla con la tabla de pagos. Todo eso ocurre antes de que empiece la animación, que no tiene ningún efecto en el resultado.</p>
+    <p>Cada posición del rodillo virtual tiene la misma probabilidad de salir. Lo que vuelve raro a un símbolo es cuántas veces aparece en la lista. En nuestra demo, cada rodillo tiene 20 posiciones con 6 cerezas, 5 uvas, 4 campanas, 3 BAR y 2 sietes, de modo que en cada casilla un 7 aparece con probabilidad 2/20 y una cereza con 6/20. Con cinco rodillos hay 20<sup>5</sup> = 3,200,000 combinaciones de paradas, todas igual de probables.</p>
+    <p>La pantalla muestra tres filas por rodillo, y el premio se cuenta sobre las líneas de pago, que son recorridos fijos de izquierda a derecha por la cuadrícula de 5 × 3. La demo tiene 10 líneas y apuesta un crédito por línea, es decir, 10 créditos por giro. Una línea paga si empieza en el primer rodillo con tres, cuatro o cinco símbolos iguales seguidos; la cereza también paga con dos.</p>
+
+    <h2>La tabla de pagos de la demo</h2>
+    <p>Los pagos están en créditos por cada crédito apostado en la línea. La columna de la izquierda es la tabla de volatilidad baja; la de la derecha, la de volatilidad alta. Los rodillos son los mismos en las dos.</p>
+    <table>
+      <thead>
+        <tr><th>Símbolo</th><th class="num">Copias por rodillo</th><th class="num">Baja: 3 / 4 / 5 iguales</th><th class="num">Alta: 3 / 4 / 5 iguales</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Cereza (con 2 iguales paga 1 en la baja)</td><td class="num">6</td><td class="num">6 / 12 / 30</td><td class="num">0 / 10 / 100</td></tr>
+        <tr><td>Uva</td><td class="num">5</td><td class="num">12 / 24 / 60</td><td class="num">0 / 20 / 200</td></tr>
+        <tr><td>Campana</td><td class="num">4</td><td class="num">15 / 30 / 75</td><td class="num">0 / 60 / 400</td></tr>
+        <tr><td>BAR</td><td class="num">3</td><td class="num">25 / 50 / 125</td><td class="num">0 / 100 / 1,000</td></tr>
+        <tr><td>7</td><td class="num">2</td><td class="num">75 / 300 / 750</td><td class="num">0 / 250 / 5,000</td></tr>
+      </tbody>
+    </table>
+    <p>La tabla alta no paga nada por tres iguales y concentra el dinero en cuatro y cinco. El premio mayor de un giro, sumando todas las líneas que pueden pagar al mismo tiempo, es de 840 créditos con la tabla baja y de 5,300 con la alta, es decir, 84 y 530 veces la apuesta del giro.</p>
+
+    <h2>Prueba la tragamonedas demo</h2>
+    <p>Es un modelo de enseñanza, no la copia de un juego comercial. Cada parada la elige el generador criptográfico de tu navegador, y los créditos son virtuales, así que no se compran ni se cobran. Gira 1,000 veces de golpe y compara el RTP observado con el teórico; luego cambia a volatilidad alta y repite.</p>
+    <div class="calc" id="demo">
+      <div class="grid5" aria-live="polite">
+        <div class="cell" id="c0"></div><div class="cell" id="c1"></div><div class="cell" id="c2"></div><div class="cell" id="c3"></div><div class="cell" id="c4"></div>
+        <div class="cell" id="c5"></div><div class="cell" id="c6"></div><div class="cell" id="c7"></div><div class="cell" id="c8"></div><div class="cell" id="c9"></div>
+        <div class="cell" id="c10"></div><div class="cell" id="c11"></div><div class="cell" id="c12"></div><div class="cell" id="c13"></div><div class="cell" id="c14"></div>
+      </div>
+      <p class="msg" id="msg">Presiona un botón para girar.</p>
+      <div class="fields">
+        <label>Tabla de pagos
+          <select id="mode"><option value="baja">Volatilidad baja, RTP 95.00%</option><option value="alta">Volatilidad alta, RTP 94.99%</option></select>
+        </label>
+        <label>Apuesta por línea, créditos virtuales
+          <select id="bet"><option value="1">1 (10 por giro)</option><option value="2">2 (20 por giro)</option><option value="5">5 (50 por giro)</option></select>
+        </label>
+      </div>
+      <div class="row">
+        <button type="button" data-n="1">1 giro</button>
+        <button type="button" data-n="100">100 giros</button>
+        <button type="button" data-n="1000">1,000 giros</button>
+        <button type="button" id="reset">Empezar de nuevo</button>
+      </div>
+    </div>
+    <div class="out" id="out" aria-live="polite"></div>
+    <p class="note">Modelo de enseñanza: 5 rodillos de 20 posiciones, 10 líneas, créditos virtuales. Cambiar de tabla o de apuesta reinicia el conteo.</p>
+    <p>Con 100 giros el RTP observado suele quedar lejos de 95%, sobre todo en la tabla alta, donde un solo premio de cinco iguales mueve todo el resultado. Subir la apuesta por línea multiplica los pagos y lo apostado por el mismo número, así que el RTP no cambia. Solo cambia cuántos créditos pierdes o ganas.</p>
+
+    <h2>Cómo se calcula el RTP de 95%</h2>
+    <p>Como las 3,200,000 combinaciones de paradas son igual de probables, el RTP exacto sale de recorrerlas todas: para cada una se suman los premios de las 10 líneas y al final se divide lo pagado entre lo apostado. Con la tabla baja se pagan 30,399,930 créditos contra 32,000,000 apostados, un RTP de 94.9998%. Con la alta se pagan 30,396,000, un RTP de 94.9875%. Redondeado, 95.00% y 94.99%, con la misma ventaja de la casa de 5%.</p>
+    <p>Se puede comprobar también línea por línea. Si la cereza ocupa 6 de 20 posiciones, la probabilidad de que una línea empiece con exactamente tres cerezas es (6/20)<sup>3</sup> × (14/20), porque el cuarto rodillo no debe mostrar cereza. Multiplicada por el pago y sumada sobre todos los símbolos y longitudes, da el mismo 94.9998%. El recorrido completo, en JavaScript para node, es este:</p>
+    <pre><code>let pagado = 0, giros = 0;
+for (const a of r20) for (const b of r20) for (const c of r20)
+  for (const d of r20) for (const e of r20) {
+    pagado += spinWin([a, b, c, d, e], PAY.baja); // premios de las 10 líneas
+    giros++;
+  }
+console.log(pagado / (giros * 10)); // 0.9499978125</code></pre>
+    <p>La función <code>spinWin</code> es la misma que mueve la demo de arriba, y <code>r20</code> son las posiciones de 0 a 19. En una tragamonedas comercial el cálculo es igual de exacto pero mucho más grande, con rodillos más largos, comodines, giros gratis y multiplicadores; el resultado es el porcentaje que el fabricante publica en las reglas del juego.</p>
+
+    <h2>Volatilidad: el mismo RTP, sesiones muy distintas</h2>
+    <p>El RTP dice cuánto devuelve la máquina en promedio, no cómo se siente jugarla. Con la tabla baja, 73.1% de los giros paga algo; con la alta, solo 13.7%. La desviación estándar de un giro es de 1.86 veces la apuesta en la baja y de 6.73 veces en la alta. Esa es la medida técnica de la volatilidad.</p>
+    <p>Calculamos la distribución exacta de una sesión sumando giro por giro todos los premios posibles, con 10 créditos por giro:</p>
+    <table>
+      <thead>
+        <tr><th>Tabla y sesión</th><th class="num">Terminas arriba</th><th class="num">Recuperas menos de la mitad</th><th class="num">Retorno mediano</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Baja, 100 giros (1,000 apostados)</td><td class="num">33.4%</td><td class="num">0.03%</td><td class="num">927</td></tr>
+        <tr><td>Alta, 100 giros (1,000 apostados)</td><td class="num">33.8%</td><td class="num">16.7%</td><td class="num">820</td></tr>
+        <tr><td>Baja, 1,000 giros (10,000 apostados)</td><td class="num">19.0%</td><td class="num">0.00%</td><td class="num">9,466</td></tr>
+        <tr><td>Alta, 1,000 giros (10,000 apostados)</td><td class="num">30.4%</td><td class="num">0.03%</td><td class="num">9,100</td></tr>
+      </tbody>
+    </table>
+    <p>En 100 giros las dos tablas te dejan arriba en una de cada tres sesiones, pero de manera muy diferente. Con la baja, casi todas las sesiones terminan cerca de lo apostado. Con la alta, una de cada seis te devuelve menos de la mitad. Ahí cada premio es de cuatro o cinco iguales, y el saldo baja giro a giro hasta que llega uno. El retorno mediano, 820 contra 927, muestra que la sesión típica pierde más con la alta, aunque el promedio sea el mismo, porque unos pocos premios enormes empujan el promedio hacia arriba. Con más giros, la tabla baja se pega a 95% y cada vez menos sesiones terminan arriba; la alta tarda mucho más en acercarse a ese promedio.</p>
+    <p>La tabla baja tiene otra trampa. Paga algo en 73.1% de los giros, pero solo en 32.2% paga más que la apuesta. En 40.9% de los giros la máquina celebra un premio que no recupera lo que pusiste. Algunos fabricantes publican la frecuencia de aciertos junto al RTP, y conviene leerla con el mismo cuidado, porque no todo acierto es ganancia. Si quieres ver la volatilidad con otros tres modelos, la explicamos en nuestra página en inglés sobre la volatilidad de las tragamonedas.</p>
+
+    <h2>Tipos de tragamonedas y sus funciones</h2>
+    <p>Las tragamonedas clásicas tienen tres rodillos, una o pocas líneas y símbolos de frutas, BAR y 7. Las de video, como nuestra demo, suelen tener cinco rodillos y varias líneas de pago. Algunas pagan por formas en lugar de líneas: cuenta cualquier símbolo igual en rodillos seguidos, sin importar la fila. Las Megaways cambian el número de símbolos por rodillo en cada giro; si seis rodillos muestran hasta siete símbolos cada uno, las formas de ganar llegan a 7<sup>6</sup> = 117,649.</p>
+    <p>Las funciones especiales cambian la forma del premio, no la regla de fondo. El comodín sustituye a otros símbolos, el scatter paga en cualquier posición y suele activar giros gratis, y el jackpot progresivo crece con una parte de cada apuesta hasta que alguien lo gana. Todo eso ya está dentro del RTP publicado: un juego con giros gratis no devuelve más por tenerlos, solo reparte su RTP de otra manera, casi siempre con más volatilidad.</p>
+    <p>El modo demo de un juego comercial usa las mismas reglas con créditos virtuales. Sirve para conocer la tabla de pagos y las funciones, no para saber si la máquina "está pagando": una sesión de demo dice tan poco del giro siguiente como una sesión con dinero.</p>
+
+    <h2>Máquina caliente, máquina fría y el "casi gano"</h2>
+    <p>Una máquina que lleva una hora sin pagar no está más cerca del premio, y una que acaba de pagar no está "recuperándose". En la demo, que en alguna línea salgan cinco sietes tiene una probabilidad de exactamente 1 en 10,000 por giro, haya salido o no en el giro anterior. En 10,000 giros la probabilidad de verlo al menos una vez es 1 − (9,999/10,000)<sup>10,000</sup>, unos 63.2%, y en 1,000 giros, 9.5%.</p>
+    <p>Ver dos sietes en la línea y el tercero justo arriba o abajo tampoco anuncia nada. Las posiciones vecinas son parte de la pantalla, no una pista del resultado siguiente. Ni la hora ni la forma de presionar el botón entran en ningún cálculo. Subir la apuesta después de una racha mala solo hace más grande la siguiente pérdida esperada.</p>
+
+    <h2>Las tragamonedas en México</h2>
+    <p>El <a href="https://www.diputados.gob.mx/LeyesBiblio/regley/Reg_LFJS.pdf">Reglamento de la Ley Federal de Juegos y Sorteos</a> dice en su artículo 12 que quedan prohibidas las máquinas tragamonedas en cualquiera de sus modalidades. La definición, reformada en el Diario Oficial de la Federación el 16 de noviembre de 2023, abarca todo dispositivo en el que la persona usuaria juega con apuesta, mediante dinero en efectivo o cualquier otra forma de pago, con la finalidad de obtener un premio. El artículo 12 Bis excluye, entre otras, las máquinas expendedoras y las recreativas que no permiten apostar ni pagan premios en efectivo.</p>
+    <p>Según el artículo 2 del mismo reglamento, la Secretaría de Gobernación (SEGOB) interpreta y aplica la ley, y su Dirección General de Juegos y Sorteos otorga y vigila los permisos de juegos con apuesta. El artículo 5 prohíbe a los menores de edad entrar a las áreas de juego con apuesta de los establecimientos, salvo a espectáculos en vivo acompañados de un adulto, y en ningún caso les permite apostar.</p>
+
+    <h2>Qué RTP publica el fabricante y cómo compararlo</h2>
+    <p>Para un juego comercial, el único dato confiable es el del fabricante, en la pantalla de información del juego o en su página oficial. Pragmatic Play, por ejemplo, publica un RTP de 96.48% para <a href="https://www.pragmaticplay.com/en/games/sweet-bonanza-slot/">Sweet Bonanza</a>. Más tablas de RTP con su fuente están en nuestra <a href="../../slot-rtp-database/">base de datos de RTP oficiales</a>, en inglés.</p>
+    <p>Un RTP más alto solo significa una ventaja de la casa más baja. Con 96.48% la casa se queda en promedio con 3.52% de lo apostado, y con 95%, con 5%. Para comparar, una apuesta en la ruleta europea de un solo cero cuesta 1/37, o 2.70%, y en el <a href="../blackjack/">blackjack con estrategia básica</a> la ventaja con buenas reglas baja a 0.43%. En la tragamonedas no hay ninguna decisión que mejore tu esperanza una vez elegida la apuesta. Si quieres probar otro juego con créditos virtuales, el simulador de ruleta sigue la misma idea.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <h3>¿Cómo funcionan las tragamonedas?</h3>
+    <p>Cuando presionas girar, un generador de números aleatorios elige una posición de parada para cada rodillo y la máquina revisa las líneas de pago contra su tabla de pagos. La animación solo muestra un resultado que ya está decidido. Cada giro es independiente de los anteriores, así que la máquina no lleva la cuenta de lo que ha pagado.</p>
+    <h3>¿Qué es el RTP en una tragamonedas?</h3>
+    <p>Es el porcentaje de lo apostado que la tabla de pagos devuelve en promedio a muy largo plazo. Un RTP de 95% equivale a una ventaja de la casa de 5%. Por cada 1,000 créditos apostados la máquina devuelve 950 en promedio. En una sesión corta tu resultado puede quedar muy lejos de esa cifra, hacia arriba o hacia abajo.</p>
+    <h3>¿Qué significa la volatilidad de una tragamonedas?</h3>
+    <p>Describe cómo reparte la máquina su RTP. Con volatilidad baja hay muchos premios chicos; con volatilidad alta, pocos premios grandes. En nuestra demo las dos tablas devuelven 95%, pero la de volatilidad baja paga algo en 73.1% de los giros y la alta solo en 13.7%. Tras 100 giros, con la alta recuperas menos de la mitad de lo apostado en 16.7% de las sesiones; con la baja, casi nunca.</p>
+    <h3>¿Hay algún truco para ganar en las tragamonedas?</h3>
+    <p>No. El resultado de cada giro no depende de la hora, de la máquina de al lado ni de cuánto tiempo lleva sin pagar, y cambiar el monto de la apuesta no cambia el RTP. Lo único que puedes saber antes de jugar es el RTP que publica el fabricante en la pantalla de información del juego, y aun con el más alto la esperanza de cada giro es negativa.</p>
+    <h3>¿Las máquinas tragamonedas son legales en México?</h3>
+    <p>El artículo 12 del Reglamento de la Ley Federal de Juegos y Sorteos prohíbe las máquinas tragamonedas en cualquiera de sus modalidades y las define como todo dispositivo en el que la persona juega con apuesta, con dinero en efectivo o cualquier otra forma de pago, para obtener un premio. La Secretaría de Gobernación aplica la ley y el reglamento a través de la Dirección General de Juegos y Sorteos, y el reglamento no permite que los menores de edad apuesten.</p>
+
+    <footer class="foot">
+      <p>El juego de apuestas implica riesgo. Juega de forma responsable. Si el juego causa daño, <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> ofrece información y ayuda. 18+.</p>
+    </footer>
+  </main>
+  <script>
+  (function () {
+    var SYM = ['Cereza', 'Uva', 'Campana', 'BAR', '7'];
+    var REELS = [
+      [0,1,2,0,3,1,0,4,2,1,0,3,2,0,1,4,0,2,1,3],
+      [1,0,2,3,0,1,4,0,2,1,3,0,2,1,0,4,3,0,2,1],
+      [0,2,1,0,4,3,1,0,2,1,0,3,4,2,0,1,2,0,1,3],
+      [2,0,1,3,0,2,1,0,4,1,0,2,3,1,0,4,2,0,1,3],
+      [0,1,3,0,2,1,0,4,2,0,1,3,2,0,1,4,0,2,1,3]
+    ];
+    var LINES = [[1,1,1,1,1],[0,0,0,0,0],[2,2,2,2,2],[0,1,2,1,0],[2,1,0,1,2],[0,0,1,2,2],[2,2,1,0,0],[1,0,0,0,1],[1,2,2,2,1],[1,0,1,2,1]];
+    var PAY = {
+      baja: [[1,6,12,30],[0,12,24,60],[0,15,30,75],[0,25,50,125],[0,75,300,750]],
+      alta: [[0,0,10,100],[0,0,20,200],[0,0,60,400],[0,0,100,1000],[0,0,250,5000]]
+    };
+    // valores exactos del recorrido de las 3,200,000 posiciones
+    var TH = {
+      baja: {rtp: 94.9998, hit: 73.13, prof: 32.21},
+      alta: {rtp: 94.9875, hit: 13.70, prof: 8.35}
+    };
+    function cell(r, stop, row) { var s = REELS[r], n = s.length; return s[(stop + row - 1 + n) % n]; }
+    function lineRun(stops, line, pt) {
+      var first = cell(0, stops[0], line[0]), k = 1;
+      while (k < 5 && cell(k, stops[k], line[k]) === first) k++;
+      return {k: k, pay: k >= 2 ? pt[first][k - 2] : 0};
+    }
+    function spinWin(stops, pt) {
+      var w = 0;
+      for (var i = 0; i < LINES.length; i++) w += lineRun(stops, LINES[i], pt).pay;
+      return w;
+    }
+    var buf = new Uint32Array(1), LIMIT = Math.floor(4294967296 / 20) * 20;
+    function stop() {
+      do { crypto.getRandomValues(buf); } while (buf[0] >= LIMIT);
+      return buf[0] % 20;
+    }
+    var $ = function (id) { return document.getElementById(id); };
+    function fmt(x, d) { return x.toLocaleString('es-MX', {minimumFractionDigits: d, maximumFractionDigits: d}); }
+    function pct(a, b) { return b ? fmt(100 * a / b, 2) + '%' : '–'; }
+    var st;
+    function reset() {
+      st = {n: 0, bet: 0, back: 0, hits: 0, prof: 0, best: 0, last: null, lastWin: 0, lastCells: []};
+      for (var i = 0; i < 15; i++) { $('c' + i).textContent = ' '; $('c' + i).className = 'cell'; }
+      $('msg').textContent = 'Presiona un botón para girar.';
+      render();
+    }
+    function play(n) {
+      var pt = PAY[$('mode').value], lb = +$('bet').value, s, w;
+      for (var j = 0; j < n; j++) {
+        s = [stop(), stop(), stop(), stop(), stop()];
+        w = spinWin(s, pt) * lb;
+        st.n++; st.bet += 10 * lb; st.back += w;
+        if (w > 0) st.hits++;
+        if (w > 10 * lb) st.prof++;
+        if (w > st.best) st.best = w;
+      }
+      st.last = s; st.lastWin = w;
+      var cells = [];
+      LINES.forEach(function (l) {
+        var r = lineRun(s, l, pt);
+        if (r.pay > 0) for (var k = 0; k < r.k; k++) cells.push(l[k] * 5 + k);
+      });
+      for (var row = 0; row < 3; row++) for (var r = 0; r < 5; r++) {
+        var id = row * 5 + r;
+        $('c' + id).textContent = SYM[cell(r, s[r], row)];
+        $('c' + id).className = cells.indexOf(id) >= 0 ? 'cell win' : 'cell';
+      }
+      $('msg').textContent = w > 0 ? 'Último giro: pagó ' + fmt(w, 0) + ' créditos por ' + fmt(10 * lb, 0) + ' apostados.' : 'Último giro: sin premio.';
+      render();
+    }
+    function render() {
+      var th = TH[$('mode').value], net = st.back - st.bet;
+      $('out').innerHTML =
+        '<p><b>Giros:</b> ' + fmt(st.n, 0) + ' · <b>apostado:</b> ' + fmt(st.bet, 0) + ' · <b>pagado:</b> ' + fmt(st.back, 0) +
+        ' · <b>resultado:</b> ' + (net > 0 ? '+' : '') + fmt(net, 0) + ' créditos virtuales</p>' +
+        '<p><b>RTP observado:</b> ' + pct(st.back, st.bet) + ' (teórico ' + fmt(th.rtp, 4) + '%)</p>' +
+        '<p><b>Giros con premio:</b> ' + pct(st.hits, st.n) + ' (teórico ' + fmt(th.hit, 2) + '%) · <b>premio mayor que la apuesta:</b> ' +
+        pct(st.prof, st.n) + ' (teórico ' + fmt(th.prof, 2) + '%)</p>' +
+        '<p><b>Mayor premio en un giro:</b> ' + fmt(st.best, 0) + ' créditos</p>';
+    }
+    document.querySelectorAll('#demo button[data-n]').forEach(function (b) {
+      b.addEventListener('click', function () { play(+b.getAttribute('data-n')); });
+    });
+    $('reset').addEventListener('click', reset);
+    $('mode').addEventListener('change', reset);
+    $('bet').addEventListener('change', reset);
+    reset();
+  })();
+  </script>
+</body>
+</html>

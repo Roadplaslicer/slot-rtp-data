@@ -37,6 +37,14 @@ The compilation is ours, under [CC BY 4.0](https://creativecommons.org/licenses/
 
 A casino can load another certified RTP for the same title. The in-game rules are the figure that applies there. Gates of Olympus is 96.50% on the Pragmatic Play page in this file; Sugar Rush is 96.50% and Sugar Rush 1000 is 96.00% on their own pages. Video poker is not included. A short sample of spins is not an RTP.
 
+## What is RTP in slots
+
+RTP in slots is the share of stakes the math is built to pay back over a very long run. It is not what 100 spins return. House edge on a printed figure is 100 minus that figure. A stake pattern does not move the percentage, and the expectation stays a loss while the figure is under 100%.
+
+`scripts/rtp_100_spins.py` is a toy, not a commercial slot: a 1-in-5 hit pays 4.8 credits, theoretical RTP 96.00%. With seed 20261207, 997 of 10,000 sessions of 100 spins printed that 96.00%. Session 0 printed 110.40%.
+
+The formula, the seeded runs and the spin simulator are on [What is RTP in slot games](docs/what-is-rtp/index.html).
+
 ## Blackjack chart
 
 Basic strategy charts for 1, 2 and 4 to 8 decks with switches for S17/H17, double after split and late surrender. `scripts/blackjack_chart.py` computes stand, hit, double, surrender and split values for every two-card hand from a finite shoe and builds the charts. Page: [Blackjack chart](docs/blackjack-chart/index.html).
@@ -61,6 +69,10 @@ python3 scripts/blackjack_chart.py 6 S17
 
 Payout, profit and implied probability for decimal, fractional and American odds, plus the overround, the hold and the no-margin price of a two- or three-way line, with every formula shown. Page: [Odds calculator](docs/odds-calculator/index.html).
 
+## Free roulette simulator
+
+[Free roulette simulator](docs/free-roulette-simulator/index.html): spin a European, French or American wheel with play chips and compare your actual result with the house edge.
+
 ## Blackjack basic strategy
 
 Why basic strategy plays each hand the way it does, with exact expected values for the key decisions, and a browser simulator that deals the same game to basic strategy, basic strategy without doubles or splits, never bust and mimic the dealer. Page: [Blackjack basic strategy](docs/blackjack-basic-strategy/index.html).
@@ -68,6 +80,10 @@ Why basic strategy plays each hand the way it does, with exact expected values f
 ## Poker rules
 
 Texas Hold'em rules with a diagram of the betting rounds, hand rankings, kickers, split pots and side pots. A short C program counts the best hand in all 2,598,960 five-card and 133,784,560 seven-card sets. Page: [Poker rules](docs/poker-rules/index.html).
+
+## Poker odds calculator
+
+[Poker odds calculator](docs/poker-odds-calculator/index.html): exact Texas Hold'em equity for 2 to 6 hands, with dead cards and open JS code.
 
 ## Blackjack Tabelle
 
@@ -123,6 +139,22 @@ The Spanish hub answers what blackjack is, including the search name 21 blackjac
 
 The fractions, the rule effects, and the links to the Spanish chart and simulator are on [Blackjack](docs/es/blackjack/index.html). The same script reprints the fractions. It still does not produce the −0.004304 figure.
 
+## Tragamonedas
+
+[Tragamonedas](docs/es/tragamonedas/index.html): RNG, tabla de pagos y demo de cinco rodillos con el mismo RTP de 95% en volatilidad baja y alta.
+
+## Ruleta casino
+
+[Ruleta casino](docs/es/ruleta-casino/index.html): reglas, pagos de cada apuesta, ventaja de la casa de 2.70% y 5.26% y calculadora de sesión.
+
+## Roleta cassino
+
+[Roleta cassino](docs/pt/roleta-cassino/index.html): regras, pagamentos, vantagem da casa de 2,70%, 5,26% e 1,35% e calculadora de sessão.
+
+## Como jogar blackjack
+
+[Como jogar blackjack](docs/pt/como-jogar-blackjack/index.html): a rodada passo a passo e quanto cada regra da mesa custa em vantagem da casa, com calculadora.
+
 ## Blackjack po polsku
 
 The Polish hub is the section map for blackjack. A natural is 32/663 from one deck and 192/4043 from six decks. Hard 16 busts with 8/13 in an infinite shoe, because the ace counts as 1. With eight decks, the dealer standing on soft 17, resplits to four hands except aces, and double after split, Wizard of Odds prints −0.004304 per unit, so the house edge is 0.4304% of stake. Insurance in an infinite shoe is −1/13 of the side stake. A 6 to 5 payout removes 1.39 points of player return. Basic strategy does not flip the sign.
@@ -172,6 +204,10 @@ Wie stark die Grundstrategie den Hausvorteil senkt und warum das Spiel trotzdem 
 ## Simulateur de blackjack (FR)
 
 [Simulateur de blackjack](docs/fr/simulateur-blackjack/index.html) : table française sans carte cachée ou américaine, conseils de stratégie de base, millions de mains simulées et graphique de bankroll.
+
+## Simulateur de roulette (FR)
+
+[Simulateur de roulette](docs/fr/simulateur-roulette/index.html) : roue à un zéro avec la partage, jusqu'à 100 000 tours, sorties comparées à la théorie et test du khi-deux.
 
 ## Roulette casino
 

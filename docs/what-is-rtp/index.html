@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What Is RTP in Slot Games? Return to Player Explained</title>
+  <meta name="description" content="What is RTP in slot games? Return to player is the share of stakes a slot pays back over millions of spins. The formula, the house edge, and a simulator.">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/what-is-rtp/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="What Is RTP in Slot Games? Return to Player Explained">
+  <meta property="og:description" content="What is RTP in slot games? Return to player is the share of stakes a slot pays back over millions of spins. The formula, the house edge, and a simulator.">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/what-is-rtp/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/what-is-rtp/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "What Is RTP in Slot Games? Return to Player Explained",
+    "description": "What is RTP in slot games? Return to player is the share of stakes a slot pays back over millions of spins. The formula, the house edge, and a simulator.",
+    "url": "https://roadplaslicer.github.io/slot-rtp-data/what-is-rtp/",
+    "mainEntityOfPage": "https://roadplaslicer.github.io/slot-rtp-data/what-is-rtp/",
+    "image": "https://roadplaslicer.github.io/slot-rtp-data/what-is-rtp/cover.webp",
+    "inLanguage": "en",
+    "datePublished": "2026-12-07",
+    "dateModified": "2026-12-08",
+    "author": {"@type": "Organization", "name": "Roadplaslicer"},
+    "publisher": {"@type": "Organization", "name": "Roadplaslicer"}
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What does RTP mean in slot machines?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "RTP stands for return to player. It is the percentage of all money staked on a slot that the game is designed to pay back as prizes over a very long run of spins. A 96% RTP means about $96 back for every $100 staked across millions of spins, not in your session."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How is slot RTP calculated?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Theoretical RTP is the sum of every prize multiplied by its probability, taken from the game's math. Actual RTP is total wins divided by total stakes over a measured period, with re-staked winnings counted as stakes."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the house edge on a 96% RTP slot?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "4%, because the house edge is 100 minus the RTP. Over $1,000 of spins at $1 each, the expected loss is $40. Any single session can finish well above or below that."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does RTP work over 100 spins?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. On a simple 96% game with one prize, the middle 90% of 100-spin sessions runs from 67.20% to 129.60%. After 1,000 spins it is still 85.92% to 106.08%. Only very long runs settle near 96%."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is a high RTP slot the same as a low volatility slot?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. RTP is the long-run average return. Volatility is how widely results scatter around it. Two slots can share a 96% RTP while one pays small prizes often and the other pays rare large ones."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    .sim-table td:first-child { white-space: nowrap; }
+    #sim-status { min-height: 1.4em; }
+  </style>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">Updated 8 December 2026 · <a href="../">All pages on Slot RTP data</a></p>
+    <h1>What Is RTP in Slot Games? Return to Player Explained</h1>
+    <p>RTP in slot games, short for return to player, is the percentage of all money staked on a slot that the game is designed to pay back as prizes over a very long run. A slot with a 96% RTP returns about $96 for every $100 wagered across millions of spins, and keeps the other $4 as the house edge.</p>
+    <p>That long run is the catch. Your session is a few hundred spins at most, and over that stretch the return you actually see can land almost anywhere. Below you will find the formula, the difference between the theoretical and the actual figure, and a simulator that shows how far 100, 1,000 and 1,000,000 spins drift from 96%.</p>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="What is RTP in slot games: sample returns narrowing towards 96% as the number of spins grows">
+
+    <h2>RTP slot meaning in one formula</h2>
+    <p>When people ask what RTP means in slot machines, a regulator's definition is the shortest answer. The UK Gambling Commission describes it as the part of the money paid to play that is given back to players as prizes, averaged over a significant number of games and not on each play. Your own result is still random.</p>
+    <p>There are two ways to write the number down, and they answer different questions.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Version</th>
+          <th>Formula</th>
+          <th>Who uses it</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Theoretical RTP</td>
+          <td>sum of (prize × probability of that prize), per unit staked</td>
+          <td>The game designer, the test lab, the rules screen</td>
+        </tr>
+        <tr>
+          <td>Actual RTP</td>
+          <td>total wins ÷ total stakes × 100, over a period</td>
+          <td>Operators and regulators checking the live game</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>The theoretical figure comes from the math of the reels and the paytable. Here is slot machine RTP explained with a small made-up paytable that adds up to 96%. Each row is the prize as a multiple of the stake and the chance of landing it on one spin.</p>
+    <table>
+      <thead>
+        <tr>
+          <th class="num">Prize (× stake)</th>
+          <th class="num">Chance per spin</th>
+          <th class="num">Adds to RTP</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">0.5</td><td class="num">20%</td><td class="num">10%</td></tr>
+        <tr><td class="num">2</td><td class="num">20%</td><td class="num">40%</td></tr>
+        <tr><td class="num">10</td><td class="num">3%</td><td class="num">30%</td></tr>
+        <tr><td class="num">200</td><td class="num">0.08%</td><td class="num">16%</td></tr>
+        <tr><td>Total</td><td class="num">43.08% of spins pay</td><td class="num">96%</td></tr>
+      </tbody>
+    </table>
+    <p>Look at the first row. One spin in five "wins" half the stake back, which is still a loss. In Ontario, the <a href="https://www.agco.ca/en/book/export/html/245361">Registrar's Standards for Internet Gaming</a> forbid slots from greeting a return equal to or below the amount wagered with win sounds or animations, and they require a session display of your net position in Canadian dollars, so that a run of small prizes is not mistaken for being ahead. This game pays something on 43% of spins and still keeps 4% of everything wagered.</p>
+
+    <h2>House edge: the other side of the same number</h2>
+    <p>The house edge is 100 minus the RTP. A 96% slot has a 4% edge, and a game printing 96.50%, as Pragmatic Play does for Gates of Olympus, has a 3.50% edge. Our page on Gates of Olympus RTP covers that game and its sequels. Neither number is a fee taken on a schedule. It is the average cost per dollar staked, and it only shows up reliably over a very large number of spins.</p>
+    <p>To turn it into money, multiply the edge by everything you put through the machine, not by your deposit. Play 1,000 spins at $1 and you have staked $1,000, even if you started with $100, because every prize you play again counts as a new stake. At 4% the expected cost of those spins is $40. At 3.50% it is $35. The same idea applies to blackjack and roulette, where the edge is set by the rules rather than a paytable, and our page on what the house edge means across casino games lines them up.</p>
+    <p>A higher RTP shrinks the expected loss, but while it stays under 100% it never turns into a gain. RTP is also not the chance that a spin pays, so it should not be typed into a staking formula as a win probability; the Kelly criterion calculator shows why a negative edge gives a stake of zero.</p>
+
+    <h2>Theoretical RTP vs actual RTP</h2>
+    <p>Online games in regulated markets are monitored against their design. In the UK Gambling Commission's guide to <a href="https://www.gamblingcommission.gov.uk/licensees-and-businesses/guide/live-return-to-player-performance-monitoring-of-games-of-chance">live return to player monitoring</a>, a game designed at 91.68% took £1,200,000 in stakes and paid £1,085,000 in wins in a month. 1,085,000 ÷ 1,200,000 gives an actual RTP of 90.42%, below the design. Whether that gap matters depends on volatility, measured as the standard deviation of a single game, and on how many games were played. If those stakes came from 400,000 games, the guide's band runs from 89.93% to 93.43%, and the game counts as performing as expected.</p>
+    <p>The allowed band around the theoretical RTP shrinks with the square root of the number of games, roughly ±1.96 × standard deviation ÷ √games for 95% confidence. With the guide's standard deviation of 5.6, the band is still ±4.91 points after 50,000 games and ±1.10 points after 1,000,000 games. Ontario's standards set the same duty in plainer words, telling operators to monitor the payback of their live games for signs of faulty performance.</p>
+    <table>
+      <thead>
+        <tr>
+          <th class="num">Games played</th>
+          <th class="num">UKGC example, sd 5.6</th>
+          <th class="num">Our toy game, sd 1.92</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">100</td><td class="num">not listed</td><td class="num">±37.63</td></tr>
+        <tr><td class="num">1,000</td><td class="num">not listed</td><td class="num">±11.90</td></tr>
+        <tr><td class="num">50,000</td><td class="num">±4.91</td><td class="num">±1.68</td></tr>
+        <tr><td class="num">1,000,000</td><td class="num">±1.10</td><td class="num">±0.38</td></tr>
+      </tbody>
+    </table>
+    <p>The toy game in the right column is the one in the simulator below. The table also shows why a figure collected over a short window, the kind sometimes sold as "live RTP", says very little about the game. A few hundred spins sit inside a band dozens of points wide.</p>
+
+    <h2>How far 100, 1,000 and 1,000,000 spins drift</h2>
+    <p>The toy is deliberately simple. Each spin stakes 1 credit. With a chance of exactly 1 in 5 it pays 4.8 credits, stake included, otherwise nothing. Theoretical RTP is 0.2 × 4.8 = 96%, the house edge is 4%, and the standard deviation of one spin is 1.92 credits. Because it has only one prize, the exact spread of results can be calculated, not just simulated.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Session length</th>
+          <th class="num">Middle 90% of sessions</th>
+          <th class="num">Sessions that finish ahead</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>100 spins</td><td class="num">67.20% to 129.60%</td><td class="num">44.05%</td></tr>
+        <tr><td>1,000 spins</td><td class="num">85.92% to 106.08%</td><td class="num">24.94%</td></tr>
+        <tr><td>10,000 spins</td><td class="num">92.83% to 99.17%</td><td class="num">1.88%</td></tr>
+        <tr><td>1,000,000 spins</td><td class="num">95.68% to 96.32%</td><td class="num">practically 0</td></tr>
+      </tbody>
+    </table>
+    <p>The percentiles come from the binomial distribution. In 100 spins the hit count runs from 14 at the 5th percentile to 27 at the 95th, and each hit moves the sample by 4.8 points. Finishing ahead takes 21 hits out of 100, 209 out of 1,000, and 208,334 out of 1,000,000. The last one is about 21 standard deviations above the expected 200,000, which is why a long enough run of a game under 100% practically never finishes in profit. The 1,000,000-spin range is the normal approximation, 96% ± 1.645 × 0.192.</p>
+    <p>The repository script replays seeded runs of the same toy with no installed packages. Run it from the repository root:</p>
+    <pre><code>python3 scripts/rtp_100_spins.py</code></pre>
+    <p>With seed 20261207 it plays 10,000 sessions of 100 spins. Only 997 of them land exactly on 96.00%, which takes exactly 20 hits; 4,576 finish below and 4,427 above, against exact probabilities of 9.93%, 46.02% and 44.05%. The lowest session returns 28.80% and the highest 182.40%. A separate run of 1,000,000 spins with seed 20261208 makes 199,357 hits and returns 95.69%, 0.31 points under the design and well inside the ±0.38 band.</p>
+
+    <h3>Try it: run the toy slot yourself</h3>
+    <form class="calc" id="sim" onsubmit="return false">
+      <fieldset>
+        <legend>Spins per session</legend>
+        <label><input type="radio" name="spins" value="100" checked> 100</label>
+        <label><input type="radio" name="spins" value="1000"> 1,000</label>
+        <label><input type="radio" name="spins" value="10000"> 10,000</label>
+        <label><input type="radio" name="spins" value="1000000"> 1,000,000 (one session)</label>
+      </fieldset>
+      <button type="button" id="sim-run">Play 1,000 sessions</button>
+      <p class="note" id="sim-status">Each run uses fresh random numbers, so your figures will differ a little from the table above.</p>
+    </form>
+    <div class="out" id="sim-out" aria-live="polite">
+      <table class="sim-table">
+        <tbody>
+          <tr><td>Sessions played</td><td class="num" id="o-n">–</td></tr>
+          <tr><td>Return over all spins</td><td class="num" id="o-pool">–</td></tr>
+          <tr><td>5th percentile session</td><td class="num" id="o-p5">–</td></tr>
+          <tr><td>Median session</td><td class="num" id="o-p50">–</td></tr>
+          <tr><td>95th percentile session</td><td class="num" id="o-p95">–</td></tr>
+          <tr><td>Sessions that finished ahead</td><td class="num" id="o-up">–</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Same RTP, different ride</h2>
+    <p>RTP says nothing about how a slot pays its 96%. A game can return it through frequent small prizes, or through long dry spells broken by a rare big hit. That spread is volatility, and hit frequency, the share of spins that pay anything, is a separate count again. Our page on slot volatility and hit frequency runs three games with the same 96% side by side.</p>
+    <p>The UK Gambling Commission's player guide also separates two kinds of machine. On a random machine the chance of a win stays constant and past results do not change it. A compensated machine, still random, may pay more or less depending on how far it sits from its target. The toy here is the random kind, so a cold streak does not make the next spin "due".</p>
+
+    <h2>What are RTP slot machines?</h2>
+    <p>Every slot has an RTP, so "RTP slots" or "RTP slot machines" usually means games chosen or listed by their return. The figure can even differ inside one game. Ontario's standard for OLG's online games requires the theoretical payout to be shown for each game, and where bet options have different payout percentages, at least the lowest of them. The general iGaming standards ask operators to put the odds, payout odds or returns in the game rules or help pages before you bet.</p>
+    <p>So the figure that applies to you is the one in the rules or help screen of the game you open, not the one on a review site. Our <a href="../slot-rtp-database/">slot RTP database</a> collects figures only from providers' own pages, each with its source link. On a casino slot machine in Great Britain the RTP must be stated on the machine itself, on a label or in a help screen, and the Gambling Commission sets no minimum percentage.</p>
+
+    <h2>A betting pattern does not change the RTP</h2>
+    <p>RTP is a return per dollar staked, so changing your stake changes how much money passes through the game, not the percentage. The repository script measures this with a doubling pattern on the toy, not as a plan to play: start at 1 credit with a bank of 100, double after every losing spin, go back to 1 after a hit, stop when the next stake no longer fits.</p>
+    <p>Over 100,000 sessions (seed 20261209), 98,846 stopped before 100 spins because the doubled stake ran past the bank. Placed spins hit 19.98% of the time and the pooled return was 95.80%. The average player staked 228.9 credits and ended with 90.4, a loss of 9.6 credits. Four percent of 228.9 is 9.2, so the pattern simply pushed more credits through the same edge.</p>
+
+    <h2>Questions</h2>
+    <h3>What does RTP mean in slot machines?</h3>
+    <p>RTP stands for return to player. It is the percentage of all money staked on a slot that the game is designed to pay back as prizes over a very long run of spins. A 96% RTP means about $96 back for every $100 staked across millions of spins, not in your session.</p>
+    <h3>How is slot RTP calculated?</h3>
+    <p>Theoretical RTP is the sum of every prize multiplied by its probability, taken from the game's math. Actual RTP is total wins divided by total stakes over a measured period, with re-staked winnings counted as stakes.</p>
+    <h3>What is the house edge on a 96% RTP slot?</h3>
+    <p>4%, because the house edge is 100 minus the RTP. Over $1,000 of spins at $1 each, the expected loss is $40. Any single session can finish well above or below that.</p>
+    <h3>Does RTP work over 100 spins?</h3>
+    <p>No. On a simple 96% game with one prize, the middle 90% of 100-spin sessions runs from 67.20% to 129.60%. After 1,000 spins it is still 85.92% to 106.08%. Only very long runs settle near 96%.</p>
+    <h3>Is a high RTP slot the same as a low volatility slot?</h3>
+    <p>No. RTP is the long-run average return. Volatility is how widely results scatter around it. Two slots can share a 96% RTP while one pays small prizes often and the other pays rare large ones.</p>
+
+
+    <footer class="foot">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+    </footer>
+  </main>
+  <script>
+  (function () {
+    var HIT = 0.2, PAY = 4.8;
+
+    function playSessions(spins, sessions, rand) {
+      var hits = [], total = 0, up = 0, need = spins / PAY;
+      for (var s = 0; s < sessions; s++) {
+        var h = 0;
+        for (var i = 0; i < spins; i++) { if (rand() < HIT) h++; }
+        hits.push(h);
+        total += h;
+        if (h > need) up++;
+      }
+      hits.sort(function (a, b) { return a - b; });
+      function rank(q) { return hits[Math.ceil(q * sessions) - 1]; }
+      function pct(h) { return h * PAY / spins * 100; }
+      return {
+        sessions: sessions,
+        pooled: total * PAY / (spins * sessions) * 100,
+        p5: pct(rank(0.05)), p50: pct(rank(0.5)), p95: pct(rank(0.95)),
+        up: up / sessions * 100
+      };
+    }
+    window.rtpToy = playSessions;
+
+    var btn = document.getElementById("sim-run");
+    if (!btn) return;
+    function show(id, v) { document.getElementById(id).textContent = v; }
+    function f(x) { return x.toFixed(2) + "%"; }
+    btn.addEventListener("click", function () {
+      var spins = Number(document.querySelector("input[name=spins]:checked").value);
+      var sessions = spins === 1000000 ? 1 : 1000;
+      show("sim-status", "Spinning…");
+      setTimeout(function () {
+        var r = playSessions(spins, sessions, Math.random);
+        show("o-n", sessions.toLocaleString("en-CA") + " × " + spins.toLocaleString("en-CA") + " spins");
+        show("o-pool", f(r.pooled));
+        show("o-p5", sessions > 1 ? f(r.p5) : "–");
+        show("o-p50", f(r.p50));
+        show("o-p95", sessions > 1 ? f(r.p95) : "–");
+        show("o-up", f(r.up));
+        show("sim-status", "Theoretical RTP of this toy: 96.00%. Press again for a new set of sessions.");
+      }, 20);
+    });
+  }());
+  </script>
+</body>
+</html>

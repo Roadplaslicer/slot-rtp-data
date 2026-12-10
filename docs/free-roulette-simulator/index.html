@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Roulette Simulator: Spin Without Money</title>
+  <meta name="description" content="Free roulette simulator: spin a European, French or American wheel with play chips, no sign-up, and compare your actual result with the real house edge.">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/free-roulette-simulator/">
+  <link rel="alternate" hreflang="en" href="https://roadplaslicer.github.io/slot-rtp-data/free-roulette-simulator/">
+  <link rel="alternate" hreflang="de" href="https://roadplaslicer.github.io/slot-rtp-data/de/roulette-simulator/">
+  <link rel="alternate" hreflang="fr" href="https://roadplaslicer.github.io/slot-rtp-data/fr/simulateur-roulette/">
+  <link rel="alternate" hreflang="pl" href="https://roadplaslicer.github.io/slot-rtp-data/pl/ruletka-symulator/">
+  <link rel="alternate" hreflang="x-default" href="https://roadplaslicer.github.io/slot-rtp-data/free-roulette-simulator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free Roulette Simulator: Spin Without Money">
+  <meta property="og:description" content="Free roulette simulator: spin a European, French or American wheel with play chips, no sign-up, and compare your actual result with the real house edge.">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/free-roulette-simulator/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/free-roulette-simulator/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    #game .top { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: end; font: 14px/1.4 "DejaVu Sans", "Nimbus Sans", sans-serif; }
+    #game .top select { display: block; margin-top: 4px; padding: 7px; font: 15px/1.3 "DejaVu Sans", "Nimbus Sans", sans-serif; border: 1px solid var(--line); background: #fff; color: var(--ink); }
+    #game .check { display: inline-flex; gap: 6px; align-items: center; padding-bottom: 8px; }
+    #game .bank { margin: 0 0 8px auto; font-size: 15px; }
+    .play { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 12px; }
+    .wheel-box { flex: 0 1 280px; margin: 0 auto; text-align: center; }
+    .wheel-box svg { width: 100%; max-width: 280px; height: auto; }
+    .wheel { transform-origin: 160px 170px; transform-box: view-box; }
+    .wheel text { fill: #f6f2e8; font: 600 11px "DejaVu Sans", "Nimbus Sans", sans-serif; }
+    .res { min-height: 2.6em; font: 15px/1.4 "DejaVu Sans", "Nimbus Sans", sans-serif; }
+    .board-box { flex: 1 1 420px; min-width: 0; }
+    .board { display: flex; gap: 3px; overflow-x: auto; padding-bottom: 4px; }
+    .zeros { display: flex; flex-direction: column; gap: 3px; flex: 0 0 40px; }
+    .zeros .b { flex: 1; }
+    .nums { display: grid; grid-template-columns: repeat(13, minmax(30px, 1fr)); gap: 3px; flex: 1; min-width: 430px; }
+    .b { position: relative; min-height: 40px; padding: 2px; border: 1px solid #17563e; border-radius: 3px; cursor: pointer;
+         background: #1f6f50; color: #f6f2e8; font: 600 14px/1.1 "DejaVu Sans", "Nimbus Sans", sans-serif; }
+    .b.r { background: #b5452b; } .b.k { background: #1b1914; } .b.g { background: #1f6f50; }
+    .b.o { font-size: 12px; } .b.w4 { grid-column: span 4; } .b.w2 { grid-column: span 2; }
+    .b.on { outline: 3px solid #d9a62e; outline-offset: -3px; }
+    .b i { position: absolute; right: 2px; bottom: 2px; min-width: 16px; padding: 1px 3px; border-radius: 8px; background: #d9a62e; color: #1b1914; font: 600 10px/1.2 "DejaVu Sans", sans-serif; }
+    .b i:empty { display: none; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .actions button, #b-reset { font: 15px/1.3 "DejaVu Sans", "Nimbus Sans", sans-serif; padding: 9px 13px; cursor: pointer; background: #f6f2e8; color: #1b1914; border: 1px solid #0f5c4c; }
+    .actions button.main { background: #d9a62e; border-color: #a77c19; font-weight: 600; }
+    #b-reset.plain { background: transparent; border-color: var(--line); font-size: 14px; padding: 6px 10px; }
+    .ball { display: inline-flex; align-items: center; justify-content: center; min-width: 34px; height: 34px; padding: 0 4px; border-radius: 17px; color: #f6f2e8; font: 600 16px/1 "DejaVu Sans", sans-serif; vertical-align: middle; }
+    .ball.sm { min-width: 26px; height: 26px; font-size: 12px; margin: 0 3px 3px 0; }
+    .ball.red { background: #b5452b; } .ball.black { background: #1b1914; } .ball.green { background: #1f6f50; }
+    table.stats th { text-transform: none; letter-spacing: 0; font-size: 14px; }
+    .last { min-height: 30px; }
+    .zeros { align-self: flex-start; height: 126px; }
+    .nums .b { height: 40px; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Free roulette simulator",
+  "headline": "Free Roulette Simulator: Spin Without Money",
+  "description": "Free roulette simulator: spin a European, French or American wheel with play chips, no sign-up, and compare your actual result with the real house edge.",
+  "url": "https://roadplaslicer.github.io/slot-rtp-data/free-roulette-simulator/",
+  "image": "https://roadplaslicer.github.io/slot-rtp-data/free-roulette-simulator/cover.webp",
+  "inLanguage": "en",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any (runs in the browser)",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CAD"
+  },
+  "datePublished": "2026-12-10",
+  "dateModified": "2026-12-10",
+  "author": {
+    "@type": "Organization",
+    "name": "Roadplaslicer"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Roadplaslicer"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can you play roulette for free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The simulator on this page runs in your browser with 1,000 play chips, needs no download, deposit or sign-up, and gives you another 1,000 chips whenever you run out. The chips have no cash value, so nothing you win or lose here is real money."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which free roulette is best for practice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A single-zero wheel. European roulette keeps 2.70% of every bet, and the French version cuts that to 1.35% on red, black, odd, even, 1–18 and 19–36. The American wheel adds a 00 pocket and keeps 5.26%, almost twice as much, so practise on it only if that is the table you will actually face."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a free roulette simulator the same as real roulette?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The odds are the same. Each pocket has a 1 in 37 chance on a single-zero wheel and a 1 in 38 chance on a double-zero wheel, and the payouts follow the standard table. What changes is the money. Play chips make it easy to bet bigger and longer than you would with your own cash, so a free session says little about how a real one feels."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this roulette simulator random?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each spin takes a number from your browser's cryptographic generator, crypto.getRandomValues, and maps it to a pocket with equal chances. Nothing reacts to your bets or to earlier spins. The code is on this page, and the colour counter lets you check that red, black and zero land close to their expected share."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a roulette odds simulator help you win?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It helps you see the odds, not beat them. On a European wheel every bet carries the same 2.70% house edge, so no mix of chips and no betting system changes the long-run result. The counter shows this. Your actual return drifts toward the theoretical figure the longer you play."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">Updated 10 December 2026 · <a href="../">All pages on Slot RTP data</a></p>
+    <h1>Free Roulette Simulator: Spin Without Money and Watch the Real Odds</h1>
+    <p>Play free roulette right here. Pick a European, French or American wheel, put play chips on the layout and spin, with no download, deposit or sign-up. A counter under the wheel compares what actually happened to your chips with what the math says should happen, so you can watch the −2.70% house edge appear spin by spin.</p>
+    <p>Each spin uses your browser's cryptographic random number generator, and nothing on the page knows what you bet. The chips are worth nothing, so you can try any layout you like.</p>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="Free roulette simulator: a roulette wheel and an open notebook of spins on a green table by a window">
+
+    <h2>Play free roulette</h2>
+    <div class="out" id="game">
+      <div class="top">
+        <label>Wheel
+          <select id="variant">
+            <option value="european" selected>European, single zero</option>
+            <option value="french">French, single zero with la partage</option>
+            <option value="american">American, 0 and 00</option>
+          </select>
+        </label>
+        <label>Chip
+          <select id="chip">
+            <option value="1">1</option>
+            <option value="5" selected>5</option>
+            <option value="25">25</option>
+            <option value="100">100</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" id="mode-remove"> Click removes a bet</label>
+        <p class="bank">Chips: <b id="chips">1,000</b></p>
+      </div>
+      <div class="play">
+        <div class="wheel-box">
+          <svg viewBox="0 0 320 330" role="img" aria-label="Roulette wheel">
+            <g id="wheel-g" class="wheel"></g>
+            <path d="M152 0 L168 0 L160 22 Z" fill="#d9a62e" stroke="#1b1914" stroke-width="1"/>
+          </svg>
+          <p class="res"><span id="result"></span> <span id="msg" aria-live="polite">Place your chips, then spin.</span></p>
+        </div>
+        <div class="board-box">
+          <div id="board" class="board"></div>
+          <p class="note" id="lay" aria-live="polite"></p>
+          <div class="actions">
+            <button type="button" id="b-spin" class="main">Spin</button>
+            <button type="button" id="b-10">Spin 10×</button>
+            <button type="button" id="b-100">Spin 100×</button>
+            <button type="button" id="b-1000">Spin 1,000×</button>
+            <button type="button" id="b-clear">Clear bets</button>
+            <button type="button" id="b-top">Add 1,000 chips</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <table class="stats">
+      <tbody>
+        <tr><th scope="row">Spins</th><td class="num" id="s-spins">0</td><th scope="row">Chips bet</th><td class="num" id="s-staked">0</td></tr>
+        <tr><th scope="row">Your result</th><td class="num" id="s-net">0</td><th scope="row">95% range for your bets</th><td class="num" id="s-range">–</td></tr>
+        <tr><th scope="row">Actual return</th><td class="num" id="s-act">–</td><th scope="row">Theoretical return</th><td class="num" id="s-th">−2.70%</td></tr>
+        <tr><th scope="row">Red / black / zero</th><td class="num" id="s-col">–</td><th scope="row">Expected</th><td class="num" id="s-col-exp">–</td></tr>
+        <tr><th scope="row">Most frequent number</th><td class="num" id="s-hot" colspan="3">–</td></tr>
+      </tbody>
+    </table>
+    <p class="note"><span id="s-verdict"></span> <span id="s-topups"></span></p>
+    <p class="last" id="s-last" aria-label="Last 15 numbers"></p>
+    <p><button type="button" id="b-reset" class="plain">Clear statistics</button></p>
+
+    <h2>How to bet and spin</h2>
+    <p>Choose a chip value, then click any number or outside box on the layout. Every click adds one chip, and the total sits on the box. To take chips off, tick "Click removes a bet" and click the box again. Your chips stay on the layout after each spin, win or lose, so you can repeat the same bets as often as you want.</p>
+    <p>Before you spin, the line under the layout shows how much is on the table, the chance that this spin ends in profit and the average result per spin. Put 10 chips on red and it shows 48.6% and −0.27. Put 1 chip on 17 and it shows 2.7% and −0.03. Both work out to the same 2.70% of the stake.</p>
+    <p>Spin plays one round with the animation. The 10×, 100× and 1,000× buttons repeat your layout instantly and stop early if the chips run out. Switching the wheel starts a fresh count, because a European and an American session can't be compared.</p>
+
+    <h2>Your result against the theoretical −2.70%</h2>
+    <p>The counter keeps two returns side by side. Actual return is what really happened, your net result divided by all the chips you have bet. Theoretical return is what the same bets are worth on average. On a European wheel it is −2.70% for every layout, because each bet pays as if the zero were not there. A straight-up number pays 35 to 1 but wins 1 time in 37, red pays 1 to 1 but wins 18 times in 37.</p>
+    <p>After 20 spins the two figures usually look nothing alike, and that is normal. The 95% range in the table tells you how far apart they can honestly be. It is worked out from the exact spread of every layout you played, so a session of single numbers gets a much wider range than a session on red. If your result sits inside it, the wheel is behaving like a fair wheel. Land outside it and you have hit roughly the 1 session in 20 that any fair game produces.</p>
+    <p>The red, black and zero line is a quick fairness check on the generator itself. Over 1,000 spins on a single-zero wheel you should see about 486 reds, 486 blacks and 27 zeros, give or take a few dozen. The most frequent number is there to show how little it means. Some number always leads after a few hundred spins, and the lead says nothing about the next spin. The same goes for streaks, as the odds of long roulette streaks show.</p>
+
+    <h2>How many spins until the house edge shows</h2>
+    <p>Fewer than people think on even-money bets, far more on single numbers. We computed the exact chance of finishing ahead with flat 10-chip bets on a European wheel, using the binomial distribution, for two players: one who always bets red and one who always bets on the same single number.</p>
+    <table>
+      <thead>
+        <tr><th>Spins</th><th class="num">Ahead, betting red</th><th class="num">Ahead, one number</th><th class="num">Average loss, 10-chip bets</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>10</td><td class="num">34.4%</td><td class="num">24.0%</td><td class="num">2.7</td></tr>
+        <tr><td>100</td><td class="num">35.5%</td><td class="num">50.9%</td><td class="num">27</td></tr>
+        <tr><td>1,000</td><td class="num">18.8%</td><td class="num">45.1%</td><td class="num">270</td></tr>
+        <tr><td>10,000</td><td class="num">0.3%</td><td class="num">32.5%</td><td class="num">2,703</td></tr>
+        <tr><td>100,000</td><td class="num">0.0%</td><td class="num">7.3%</td><td class="num">27,027</td></tr>
+      </tbody>
+    </table>
+    <p class="note">"Ahead" means a net profit above zero. After 10 spins on red, another 24.5% of players are exactly even.</p>
+    <p>The average loss is identical for both players, yet the paths are very different. The red bettor loses slowly and almost surely. Only 1 in 300 is still ahead after 10,000 spins. The single-number bettor has a better chance of a winning night, because three hits in 100 spins return 108 bets for the 100 staked, but pays for it with long dry runs. After 100,000 spins most of them are behind as well. Try both in the simulator with the 1,000× button and the counter will show the same split.</p>
+
+    <h2>Roulette odds simulator: what each bet pays</h2>
+    <p>The layout covers the bets most players use. Inside bets are single numbers, outside bets are the boxes around the numbers. Splits, streets and corners pay less as they cover more numbers, but the price stays the same.</p>
+    <table>
+      <thead>
+        <tr><th>Bet</th><th class="num">Pays</th><th class="num">Chance, single zero</th><th class="num">Chance, double zero</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Single number</td><td class="num">35 to 1</td><td class="num">2.70%</td><td class="num">2.63%</td></tr>
+        <tr><td>Dozen or column</td><td class="num">2 to 1</td><td class="num">32.43%</td><td class="num">31.58%</td></tr>
+        <tr><td>Red, black, odd, even, 1–18, 19–36</td><td class="num">1 to 1</td><td class="num">48.65%</td><td class="num">47.37%</td></tr>
+      </tbody>
+    </table>
+    <p>Multiply the chance by the total you get back and you always come up short by the same amount. A single number returns 36 chips for each chip staked, but only once in 37 spins on average, so 36/37 of the stake comes back and 1/37, or 2.70%, stays with the house. Every row of the full roulette odds and payout chart works out the same way.</p>
+
+    <h2>European, French or American wheel</h2>
+    <p>The three wheels in the simulator differ in the green pockets and in one rule.</p>
+    <ul>
+      <li><b>European</b> has 37 pockets, numbers 1 to 36 and a single 0. Every bet keeps 2.70% for the house.</li>
+      <li><b>French</b> uses the same wheel with la partage. When 0 comes up, even-money bets lose only half the stake, which brings their edge down to 1/74, or 1.35%. Numbers, dozens and columns stay at 2.70%.</li>
+      <li><b>American</b> adds a 00 pocket, 38 in all, with the same payouts. The edge rises to 2/38, or 5.26%, on almost every bet, and the five-number bet on 0, 00, 1, 2 and 3 is worse at 7.89%. More on that on the page about 00 roulette odds on the American wheel.</li>
+    </ul>
+    <p>Play the same 1,000 spins on red on each wheel and the average loss at 10 chips a spin is 135 chips on the French wheel, 270 on the European and 526 on the American. If you plan to play for money, the wheel you pick matters more than any betting pattern. The full derivation is on the page about the roulette house edge for each version.</p>
+
+    <h2>Wizard of Odds roulette simulator and other free games</h2>
+    <p>The free <a href="https://wizardofodds.com/play/roulette/" rel="nofollow noopener">roulette game on Wizard of Odds</a> is the one many players find first. It uses a single-zero wheel and virtual chips with no cash value, refills your balance with 10,000 chips when you run out, and keeps a leaderboard of the best bankrolls. It is a good way to learn the layout, including splits, streets and corners.</p>
+    <p>It doesn't compare your session with the math, and that is what the counter here adds. Learn the bets there, then come back and watch a thousand spins of the same layout drift toward −2.70%. Casino free-play modes and app-store roulette games follow the same payouts, but you can't see their code, and some of them sell chips for real money.</p>
+
+    <h2>Betting systems in free play</h2>
+    <p>A free table is the cheapest place to test a system, and the counter will tell you the verdict. Doubling after every loss, the Martingale, wins small amounts most of the time and then loses a large stack when a run of losses meets your chip limit. Your actual return still heads for −2.70%, as the Martingale roulette simulation shows with a table limit. The same is true of any pattern of bets, because each spin is independent and each chip faces the same edge.</p>
+    <p>Play chips don't hurt when they run out, and real money does. If you play for money, decide the amount before you start and treat it as the price of the evening.</p>
+
+    <h2>The code behind each spin</h2>
+    <p>The spin picks a pocket index from a 32-bit random number drawn by the browser's <a href="https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues" rel="noopener">crypto.getRandomValues</a>. Numbers above the last full multiple of 37 (or 38) are thrown away and drawn again, so every pocket has exactly the same chance. The wheel order is the standard one, starting 0, 32, 15, 19 on the single-zero wheel and 0, 28, 9, 26 on the double-zero wheel.</p>
+<pre><code>function randomIndex(n) {           // n = 37 or 38 pockets
+  var limit = Math.floor(4294967296 / n) * n, x, a = new Uint32Array(1);
+  do { crypto.getRandomValues(a); x = a[0]; } while (x &gt;= limit);
+  return x % n;
+}
+
+// Exact house edge of any layout: go through every pocket once.
+function layoutEdge(bets, wheel) {
+  var stake = staked(bets), mean = 0;
+  wheel.forEach(function (pocket) {
+    mean += (payout(bets, pocket) - stake) / wheel.length;
+  });
+  return -mean / stake;               // 0.0270 on a single-zero wheel
+}
+// payout() and staked() are in the full script at the bottom of this page.
+</code></pre>
+    <p>The same functions drive the line under the layout and the 95% range. We tested them in Node.js on several layouts. Red alone, a single number, or a dozen with a column all give 2.7027% on the European wheel and 5.2632% on the American. A random check of 370,000 draws put every pocket between 9,812 and 10,238 hits, against 10,000 expected.</p>
+
+    <h2 class="faq">Free roulette questions</h2>
+    <h3>Can you play roulette for free?</h3>
+    <p>Yes. The simulator on this page runs in your browser with 1,000 play chips, needs no download, deposit or sign-up, and gives you another 1,000 chips whenever you run out. The chips have no cash value, so nothing you win or lose here is real money.</p>
+    <h3>Which free roulette is best for practice?</h3>
+    <p>A single-zero wheel. European roulette keeps 2.70% of every bet, and the French version cuts that to 1.35% on red, black, odd, even, 1–18 and 19–36. The American wheel adds a 00 pocket and keeps 5.26%, almost twice as much, so practise on it only if that is the table you will actually face.</p>
+    <h3>Is a free roulette simulator the same as real roulette?</h3>
+    <p>The odds are the same. Each pocket has a 1 in 37 chance on a single-zero wheel and a 1 in 38 chance on a double-zero wheel, and the payouts follow the standard table. What changes is the money. Play chips make it easy to bet bigger and longer than you would with your own cash, so a free session says little about how a real one feels.</p>
+    <h3>Is this roulette simulator random?</h3>
+    <p>Each spin takes a number from your browser's cryptographic generator, crypto.getRandomValues, and maps it to a pocket with equal chances. Nothing reacts to your bets or to earlier spins. The code is on this page, and the colour counter lets you check that red, black and zero land close to their expected share.</p>
+    <h3>Does a roulette odds simulator help you win?</h3>
+    <p>It helps you see the odds, not beat them. On a European wheel every bet carries the same 2.70% house edge, so no mix of chips and no betting system changes the long-run result. The counter shows this. Your actual return drifts toward the theoretical figure the longer you play.</p>
+    <footer class="foot">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+    </footer>
+  </main>
+  <script>
+  // Roulette engine: wheel order, bet coverage, payouts and the exact math of a bet layout. No libraries.
+  var RL = (function () {
+    var EU = [0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8, 23, 10, 5, 24, 16, 33, 1, 20, 14, 31, 9, 22, 18, 29, 7, 28, 12, 35, 3, 26];
+    var US = [0, 28, 9, 26, 30, 11, 7, 20, 32, 17, 5, 22, 34, 15, 3, 24, 36, 13, 1, "00", 27, 10, 25, 29, 12, 8, 19, 31, 18, 6, 21, 33, 16, 4, 23, 35, 14, 2];
+    var RED = [1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36];
+    var EVEN_MONEY = { red: 1, black: 1, odd: 1, even: 1, low: 1, high: 1 };
+
+    function wheel(variant) { return variant === "american" ? US : EU; }
+    function color(p) { return (p === 0 || p === "00") ? "green" : (RED.indexOf(p) >= 0 ? "red" : "black"); }
+
+    // Does bet `key` win on pocket p? Keys: n0, n00, n1..n36, red, black, odd, even, low, high, d1..d3, c1..c3.
+    function covers(key, p) {
+      if (key.charAt(0) === "n") return key.slice(1) === String(p);
+      if (p === 0 || p === "00") return false;
+      switch (key) {
+        case "red": return color(p) === "red";
+        case "black": return color(p) === "black";
+        case "odd": return p % 2 === 1;
+        case "even": return p % 2 === 0;
+        case "low": return p <= 18;
+        case "high": return p >= 19;
+        case "d1": return p <= 12;
+        case "d2": return p >= 13 && p <= 24;
+        case "d3": return p >= 25;
+        case "c1": return p % 3 === 1;
+        case "c2": return p % 3 === 2;
+        case "c3": return p % 3 === 0;
+      }
+      return false;
+    }
+    function odds(key) { return key.charAt(0) === "n" ? 35 : (EVEN_MONEY[key] ? 1 : 2); }
+
+    // Chips returned to the player (stake included) when pocket p comes up.
+    function payout(bets, p, variant) {
+      var back = 0, key, a;
+      for (key in bets) {
+        a = bets[key];
+        if (!a) continue;
+        if (covers(key, p)) back += a * (odds(key) + 1);
+        else if (variant === "french" && p === 0 && EVEN_MONEY[key]) back += a / 2; // la partage
+      }
+      return back;
+    }
+    function staked(bets) { var s = 0, k; for (k in bets) s += bets[k] || 0; return s; }
+
+    // Exact figures for one spin of this layout: expected net, variance, chance the spin shows a profit.
+    function layoutStats(bets, variant) {
+      var w = wheel(variant), n = w.length, s = staked(bets), mean = 0, sq = 0, win = 0, i, net;
+      for (i = 0; i < n; i++) {
+        net = payout(bets, w[i], variant) - s;
+        mean += net / n; sq += net * net / n;
+        if (net > 0) win += 1 / n;
+      }
+      return { stake: s, mean: mean, variance: sq - mean * mean, winChance: win, edge: s ? -mean / s : 0 };
+    }
+
+    // Uniform pocket index from the browser's cryptographic generator, with rejection to avoid bias.
+    function randomIndex(n, rand32) {
+      var limit = Math.floor(4294967296 / n) * n, x;
+      do { x = rand32(); } while (x >= limit);
+      return x % n;
+    }
+    return { EU: EU, US: US, wheel: wheel, color: color, covers: covers, odds: odds, payout: payout,
+             staked: staked, layoutStats: layoutStats, randomIndex: randomIndex };
+  })();
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    var fmt = function (x, d) { return x.toLocaleString("en-CA", { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); };
+    var sign = function (x, d) { return (x > 0 ? "+" : x < 0 ? "−" : "") + fmt(Math.abs(x), d); };
+    var pct = function (x, d) { return sign(x * 100, d === undefined ? 2 : d) + "%"; };
+    var rand32 = function () { var a = new Uint32Array(1); window.crypto.getRandomValues(a); return a[0]; };
+    var THEORY = { european: "−2.70%", french: "−2.70% (−1.35% on even-money bets)", american: "−5.26%" };
+    var LABEL = { red: "Red", black: "Black", odd: "Odd", even: "Even", low: "1–18", high: "19–36",
+                  d1: "1st 12", d2: "2nd 12", d3: "3rd 12", c1: "2 to 1", c2: "2 to 1", c3: "2 to 1" };
+
+    var st = { variant: "european", chip: 5, bets: {}, chips: 1000, topups: 0, rot: 0, busy: false };
+    function fresh() { return { spins: 0, staked: 0, net: 0, ev: 0, varSum: 0, zeros: 0, reds: 0, blacks: 0, hits: {}, last: [] }; }
+    var S = fresh();
+
+    // Wheel drawing
+    function drawWheel() {
+      var w = RL.wheel(st.variant), n = w.length, seg = 360 / n, r = 150, cx = 160, cy = 170, svg = [], i, a0, a1, p, col, mid, tx, ty;
+      function pt(rad, ang) { var t = (ang - 90) * Math.PI / 180; return [cx + rad * Math.cos(t), cy + rad * Math.sin(t)]; }
+      svg.push('<circle cx="160" cy="170" r="158" fill="#8a5a2b"/>');
+      for (i = 0; i < n; i++) {
+        p = w[i]; a0 = i * seg; a1 = a0 + seg; mid = a0 + seg / 2;
+        col = RL.color(p) === "red" ? "#b5452b" : RL.color(p) === "black" ? "#1b1914" : "#1f6f50";
+        var A = pt(r, a0), B = pt(r, a1), C = pt(92, a1), D = pt(92, a0);
+        svg.push('<path d="M' + A + 'A' + r + ',' + r + ' 0 0 1 ' + B + 'L' + C + 'A92,92 0 0 0 ' + D + 'Z" fill="' + col + '" stroke="#d9a62e" stroke-width="1"/>');
+        tx = pt(132, mid); ty = mid;
+        svg.push('<text x="' + tx[0].toFixed(1) + '" y="' + tx[1].toFixed(1) + '" transform="rotate(' + ty.toFixed(1) + ' ' + tx[0].toFixed(1) + ' ' + tx[1].toFixed(1) + ')" text-anchor="middle" dominant-baseline="middle">' + p + '</text>');
+      }
+      svg.push('<circle cx="160" cy="170" r="92" fill="#f6f2e8" stroke="#d9a62e" stroke-width="3"/><circle cx="160" cy="170" r="22" fill="#d9a62e"/>');
+      $("wheel-g").innerHTML = svg.join("");
+      st.rot = 0; $("wheel-g").style.transition = "none"; $("wheel-g").style.transform = "rotate(0deg)";
+    }
+
+    // Betting board
+    function cell(key, text, cls) {
+      return '<button type="button" class="b ' + (cls || "") + '" data-k="' + key + '"><span>' + text + '</span><i></i></button>';
+    }
+    function drawBoard() {
+      var h = [], row, c, n;
+      h.push('<div class="zeros">' + cell("n0", "0", "g") + (st.variant === "american" ? cell("n00", "00", "g") : "") + "</div>");
+      h.push('<div class="nums">');
+      for (row = 3; row >= 1; row--) {
+        for (c = 0; c < 12; c++) { n = c * 3 + row; h.push(cell("n" + n, n, RL.color(n) === "red" ? "r" : "k")); }
+        h.push(cell("c" + row, "2 to 1", "o"));
+      }
+      h.push(cell("d1", "1st 12", "o w4") + cell("d2", "2nd 12", "o w4") + cell("d3", "3rd 12", "o w4"));
+      h.push(cell("low", "1–18", "o w2") + cell("even", "Even", "o w2") + cell("red", "Red", "o w2 r") +
+             cell("black", "Black", "o w2 k") + cell("odd", "Odd", "o w2") + cell("high", "19–36", "o w2"));
+      h.push("</div>");
+      $("board").innerHTML = h.join("");
+      showBets();
+    }
+    function showBets() {
+      var btns = $("board").querySelectorAll("button.b"), i, k;
+      for (i = 0; i < btns.length; i++) { k = btns[i].getAttribute("data-k"); btns[i].querySelector("i").textContent = st.bets[k] ? st.bets[k] : ""; btns[i].classList.toggle("on", !!st.bets[k]); }
+      var L = RL.layoutStats(st.bets, st.variant);
+      if (!L.stake) { $("lay").textContent = "No chips on the table yet. Click a number or an outside bet."; }
+      else {
+        $("lay").innerHTML = "On the table: <b>" + fmt(L.stake) + "</b> chips. Chance this spin ends in profit: <b>" + fmt(L.winChance * 100, 1) +
+          "%</b>. Average result per spin: <b>" + sign(L.mean, 2) + "</b> chips, a house edge of <b>" + fmt(L.edge * 100, 2) + "%</b> on this layout.";
+      }
+      $("chips").textContent = fmt(st.chips, st.chips % 1 ? 1 : 0);
+    }
+
+    function settle(p) {
+      var L = RL.layoutStats(st.bets, st.variant), back = RL.payout(st.bets, p, st.variant), net = back - L.stake;
+      st.chips += net;
+      S.spins++; S.staked += L.stake; S.net += net; S.ev += L.mean; S.varSum += L.variance;
+      if (p === 0 || p === "00") S.zeros++; else if (RL.color(p) === "red") S.reds++; else S.blacks++;
+      S.hits[p] = (S.hits[p] || 0) + 1;
+      S.last.unshift(p); if (S.last.length > 15) S.last.pop();
+      return net;
+    }
+    function canSpin() {
+      var s = RL.staked(st.bets);
+      if (!s) { $("msg").textContent = "Place at least one chip first."; return false; }
+      if (s > st.chips) { $("msg").textContent = "Not enough chips for this layout. Add 1,000 play chips or remove some bets."; return false; }
+      return true;
+    }
+    function spin() {
+      if (st.busy || !canSpin()) return;
+      var w = RL.wheel(st.variant), i = RL.randomIndex(w.length, rand32), p = w[i], seg = 360 / w.length;
+      var target = -(i * seg + seg / 2), cur = ((st.rot % 360) + 360) % 360, delta = ((target - cur) % 360 + 360) % 360;
+      st.rot += 360 * 4 + delta; st.busy = true;
+      var g = $("wheel-g"), reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      g.style.transition = reduce ? "none" : "transform 2.6s cubic-bezier(.17,.67,.24,1)";
+      g.style.transform = "rotate(" + st.rot + "deg)";
+      setTimeout(function () {
+        var net = settle(p);
+        $("result").innerHTML = '<span class="ball ' + RL.color(p) + '">' + p + "</span>";
+        $("msg").textContent = net > 0 ? "You win " + fmt(net, net % 1 ? 1 : 0) + " chips on this spin." : net < 0 ? "You lose " + fmt(-net, -net % 1 ? 1 : 0) + " chips on this spin." : "Break-even spin.";
+        st.busy = false; render();
+      }, reduce ? 50 : 2700);
+    }
+    function autoSpin(n) {
+      if (st.busy || !canSpin()) return;
+      var w = RL.wheel(st.variant), s = RL.staked(st.bets), done = 0, p;
+      while (done < n && st.chips >= s) { p = w[RL.randomIndex(w.length, rand32)]; settle(p); done++; }
+      $("result").innerHTML = '<span class="ball ' + RL.color(p) + '">' + p + "</span>";
+      $("msg").textContent = fmt(done) + " spins played" + (done < n ? ", then the chips ran out." : ".");
+      render();
+    }
+
+    function render() {
+      showBets();
+      $("s-spins").textContent = fmt(S.spins);
+      $("s-staked").textContent = fmt(S.staked, S.staked % 1 ? 1 : 0);
+      $("s-net").textContent = sign(S.net, S.net % 1 ? 1 : 0);
+      $("s-act").textContent = S.staked ? pct(S.net / S.staked) : "–";
+      $("s-th").textContent = S.staked ? pct(S.ev / S.staked) : THEORY[st.variant];
+      if (S.spins) {
+        var sd = Math.sqrt(S.varSum), lo = S.ev - 1.96 * sd, hi = S.ev + 1.96 * sd;
+        $("s-range").textContent = sign(lo, 0) + " to " + sign(hi, 0);
+        $("s-verdict").textContent = (S.net >= lo && S.net <= hi) ? "Your result is inside the range that 95% of sessions like yours land in." :
+          "Your result is outside the usual 95% range. It happens in about 1 session in 20.";
+      } else { $("s-range").textContent = "–"; $("s-verdict").textContent = ""; }
+      var N = RL.wheel(st.variant).length, z = st.variant === "american" ? 2 : 1;
+      $("s-col").textContent = S.spins ? fmt(S.reds) + " / " + fmt(S.blacks) + " / " + fmt(S.zeros) : "–";
+      $("s-col-exp").textContent = S.spins ? fmt(S.spins * 18 / N, 1) + " / " + fmt(S.spins * 18 / N, 1) + " / " + fmt(S.spins * z / N, 1) : "–";
+      var best = null, k; for (k in S.hits) if (best === null || S.hits[k] > S.hits[best]) best = k;
+      $("s-hot").textContent = best === null ? "–" : best + " (" + S.hits[best] + " times, expected " + fmt(S.spins / N, 1) + ")";
+      $("s-last").innerHTML = S.last.map(function (p) { return '<span class="ball sm ' + RL.color(p) + '">' + p + "</span>"; }).join("");
+      $("s-topups").textContent = st.topups ? "Play chips added: " + fmt(st.topups * 1000) + "." : "";
+    }
+
+    $("board").addEventListener("click", function (e) {
+      var b = e.target.closest("button.b"); if (!b || st.busy) return;
+      var k = b.getAttribute("data-k");
+      if ($("mode-remove").checked) { delete st.bets[k]; } else { st.bets[k] = (st.bets[k] || 0) + st.chip; }
+      showBets();
+    });
+    $("chip").addEventListener("change", function () { st.chip = +this.value; });
+    $("variant").addEventListener("change", function () {
+      if (st.busy) return;
+      st.variant = this.value; if (st.variant !== "american") delete st.bets.n00;
+      S = fresh(); drawWheel(); drawBoard(); $("result").innerHTML = ""; $("msg").textContent = "New wheel, new statistics."; render();
+    });
+    $("b-spin").addEventListener("click", spin);
+    $("b-10").addEventListener("click", function () { autoSpin(10); });
+    $("b-100").addEventListener("click", function () { autoSpin(100); });
+    $("b-1000").addEventListener("click", function () { autoSpin(1000); });
+    $("b-clear").addEventListener("click", function () { if (!st.busy) { st.bets = {}; showBets(); } });
+    $("b-top").addEventListener("click", function () { st.chips += 1000; st.topups++; render(); });
+    $("b-reset").addEventListener("click", function () { if (!st.busy) { S = fresh(); st.chips = 1000; st.topups = 0; $("result").innerHTML = ""; $("msg").textContent = "Statistics cleared."; render(); } });
+    drawWheel(); drawBoard(); render();
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Poker Odds Calculator for Texas Hold'em Hands</title>
+  <meta name="description" content="Poker odds calculator for Texas Hold'em: win, tie and equity for 2 to 6 hands before the flop or on any board, counted exactly over every runout.">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/poker-odds-calculator/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Poker Odds Calculator for Texas Hold'em Hands">
+  <meta property="og:description" content="Poker odds calculator for Texas Hold'em: win, tie and equity for 2 to 6 hands before the flop or on any board, counted exactly over every runout.">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/poker-odds-calculator/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/poker-odds-calculator/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    .calc .fields.hands { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .calc .presets { margin-top: 12px; }
+    .calc .go { background: var(--green); color: #fff; font-weight: 600; }
+    .out table { margin-top: 8px; }
+    .out .big { font-size: 1.1em; }
+    @media (max-width: 700px) { .calc .fields.hands { grid-template-columns: 1fr 1fr; } }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Poker odds calculator for Texas Hold'em hands",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Web",
+  "url": "https://roadplaslicer.github.io/slot-rtp-data/poker-odds-calculator/",
+  "image": "https://roadplaslicer.github.io/slot-rtp-data/poker-odds-calculator/cover.webp",
+  "description": "Poker odds calculator for Texas Hold'em: win, tie and equity for 2 to 6 hands before the flop or on any board, counted exactly over every runout.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-10",
+  "dateModified": "2026-12-10",
+  "author": {"@type": "Organization", "name": "Roadplaslicer"},
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do you calculate poker odds in Texas Hold'em?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Deal out every card that is still to come, find the best five-card hand of each player on every possible board, and count how often each hand wins or splits. Heads-up before the flop that is 1,712,304 boards, which the script counts in about a fifth of a second in Node.js on a laptop. At the table, outs and the rule of 2 and 4 give a quick estimate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the odds of winning with pocket aces?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "All-in before the flop, pocket aces have about 85.2% equity against one random hand, 73.4% against two and 49.2% against five. Against pocket kings with no shared suits they win 81.06% of boards and split 0.38%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between win percentage and equity?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Win percentage counts only the boards where a hand takes the whole pot. Equity adds the share of the pot it gets on ties, so a two-way split counts as half a win. Equity is the number to compare with pot odds."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the rule of 2 and 4 accurate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Close enough for small draws. With 9 outs on the flop the rule of 4 says 36% and the exact figure is 35.0%. With 15 outs it says 60% against an exact 54.1%, so for big draws it overstates your chances."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you use a poker odds calculator while playing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "That depends on the room. Each poker site and card room sets its own rules on software that runs during a hand, so read the terms before you keep any tool open at the table. Reviewing hands after a session is the usual way to use one."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">Updated 10 December 2026 · <a href="../">All pages on Slot RTP data</a></p>
+    <h1>Poker Odds Calculator for Texas Hold'em Hands</h1>
+    <p>This poker odds calculator shows how often each Texas Hold'em hand wins, ties and what share of the pot it is worth, for two to six players, before the flop or on any flop, turn or river. When every hand is known it deals out every remaining board and counts the result exactly, so pocket aces against pocket kings come back as 81.06% wins and 0.38% splits, not a rounded estimate.</p>
+    <p>Leave a hand empty and it plays as a random hand. If that makes the exact count too long for a browser, the calculator switches to a simulation and tells you its margin of error. Everything runs on your device, and the code is open at the bottom of the page.</p>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="Poker odds calculator: a printed table of hand odds on a wooden dock by a lake at dusk">
+
+    <h2>Texas Hold'em odds calculator</h2>
+    <p>Type each hand as two cards, rank first and suit second: <code>As Kd</code>, <code>Th 9h</code> or <code>7c7d</code>. Ranks are 2 to 9, T, J, Q, K and A, suits are c, d, h and s. The board takes 3, 4 or 5 cards. Like any Texas Hold'em poker odds calculator, it plays the best five of each player's seven cards, so a hand can use both, one or none of its hole cards. Dead cards are cards you know are out of the deck, a folded hand for example, and they are left out of every runout.</p>
+    <form class="calc" id="eq-form" onsubmit="return false">
+      <div class="fields hands">
+        <label>Hand 1 <input id="h1" type="text" value="As Ah" autocomplete="off" spellcheck="false"></label>
+        <label>Hand 2 <input id="h2" type="text" value="Kd Kc" autocomplete="off" spellcheck="false"></label>
+        <label>Hand 3 <input id="h3" type="text" value="" placeholder="not playing" autocomplete="off" spellcheck="false"></label>
+        <label>Hand 4 <input id="h4" type="text" value="" placeholder="not playing" autocomplete="off" spellcheck="false"></label>
+        <label>Hand 5 <input id="h5" type="text" value="" placeholder="not playing" autocomplete="off" spellcheck="false"></label>
+        <label>Hand 6 <input id="h6" type="text" value="" placeholder="not playing" autocomplete="off" spellcheck="false"></label>
+      </div>
+      <fieldset>
+        <legend>Players in the hand</legend>
+        <label><input type="radio" name="np" value="2" checked> 2</label>
+        <label><input type="radio" name="np" value="3"> 3</label>
+        <label><input type="radio" name="np" value="4"> 4</label>
+        <label><input type="radio" name="np" value="5"> 5</label>
+        <label><input type="radio" name="np" value="6"> 6</label>
+      </fieldset>
+      <div class="fields">
+        <label>Board (flop, turn or river) <input id="board" type="text" value="" placeholder="e.g. Kh 7c 2s" autocomplete="off" spellcheck="false"></label>
+        <label>Dead cards <input id="dead" type="text" value="" placeholder="optional" autocomplete="off" spellcheck="false"></label>
+        <label>&nbsp;<button type="button" class="go" id="go">Calculate odds</button></label>
+      </div>
+      <div class="presets">
+        <button type="button" data-h="As Ah|Kd Kc" data-b="">AA vs KK</button>
+        <button type="button" data-h="Ah Kd|Qs Qc" data-b="">AK vs QQ</button>
+        <button type="button" data-h="As Ah|Kd Kc" data-b="Kh 7c 2s">AA vs KK, king on the flop</button>
+        <button type="button" data-h="Ah Kh|" data-b="Qh 7h 2c">Nut flush draw vs a random hand</button>
+        <button type="button" data-h="Ah 5h|Qc Qd|Js Ts" data-b="9h 8h 2c">Three-way on 9h 8h 2c</button>
+        <button type="button" data-h="As Ah|" data-b="">AA vs a random hand</button>
+      </div>
+      <p class="note">An empty box inside the chosen number of players is a random hand.</p>
+    </form>
+    <noscript><p>The calculator needs JavaScript. The tables below were made with the same code.</p></noscript>
+    <div id="eq-out" class="out" aria-live="polite"></div>
+
+    <h2>Win, tie and equity</h2>
+    <p>For each hand the calculator gives three numbers. Win is the share of boards on which that hand takes the whole pot. Tie is the share on which it splits the pot with one or more players. Equity is win plus its slice of the ties, where a two-way split counts as half a pot and a three-way split as a third. The equities of all players add up to 100%, while the win figures do not when ties are possible.</p>
+    <p>Equity is the figure you work with. Hold 40% equity in a $100 pot, run the cards out to the end many times, and you collect $40 per hand on average, even though each single board gives you either everything, a split or nothing. Ties matter more than they look in hands that share an ace or a king: <code>As Kd</code> against <code>Ah Qc</code> splits on 4.59% of boards, because both players often end up playing the same five cards.</p>
+    <p>Under the equity table the calculator also lists how often hand 1 finishes with each poker hand, from high card to straight flush. That answers the other common question, the chance of making a flush or a full house by the river, for your exact cards. The order of the hands themselves is on the page with the <a href="../poker-rules/">Texas Hold'em rules and hand rankings</a>.</p>
+
+    <h2>Exact count or simulation</h2>
+    <p>Many free Hold'em odds calculators deal a few thousand random boards and report the average, which leaves a margin of error of a point or more. This one first counts how many deals the question has. Heads-up before the flop there are C(48, 5) = 1,712,304 possible boards once four hole cards are gone. With three known hands it is C(46, 5) = 1,370,754, and with six known hands only C(40, 5) = 658,008. Every one of them is dealt, and the result is exact.</p>
+    <p>Random hands multiply the work. One random opponent on a known flop means 1,081 possible hands times 990 turn and river pairs, 1,070,190 deals, which is still counted exactly. One random opponent before the flop means 1,225 hands times 1,712,304 boards, about 2.1 billion deals. Above three million deals the calculator runs 300,000 random deals instead and shows the margin, which at that size is under ±0.2 percentage points for a hand near 50%.</p>
+    <table>
+      <thead><tr><th>Situation</th><th class="num">Deals</th><th>Method</th></tr></thead>
+      <tbody>
+        <tr><td>Two known hands, preflop</td><td class="num">1,712,304</td><td>exact</td></tr>
+        <tr><td>Six known hands, preflop</td><td class="num">658,008</td><td>exact</td></tr>
+        <tr><td>Known hand vs random hand, flop</td><td class="num">1,070,190</td><td>exact</td></tr>
+        <tr><td>Known hand vs random hand, turn</td><td class="num">45,540</td><td>exact</td></tr>
+        <tr><td>Known hand vs random hand, preflop</td><td class="num">2,097,572,400</td><td>simulation</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Preflop odds for common Hold'em matchups</h2>
+    <p>The table works as a short poker hands odds calculator for the all-in spots that come up most, counted over all 1,712,304 boards. Suits matter a little. The pairs here share no suit with the other hand, so each side keeps its full flush chances.</p>
+    <table>
+      <thead><tr><th>Matchup</th><th class="num">First hand wins</th><th class="num">Second hand wins</th><th class="num">Split</th></tr></thead>
+      <tbody>
+        <tr><td>As Ah vs Kd Kc</td><td class="num">81.06%</td><td class="num">18.55%</td><td class="num">0.38%</td></tr>
+        <tr><td>Qs Qh vs Jd Tc</td><td class="num">84.88%</td><td class="num">14.82%</td><td class="num">0.30%</td></tr>
+        <tr><td>Qs Qh vs Jc Tc</td><td class="num">80.93%</td><td class="num">18.70%</td><td class="num">0.36%</td></tr>
+        <tr><td>Ah Ad vs 8s 7s</td><td class="num">76.83%</td><td class="num">22.87%</td><td class="num">0.29%</td></tr>
+        <tr><td>As Kd vs Ah Qc</td><td class="num">71.72%</td><td class="num">23.69%</td><td class="num">4.59%</td></tr>
+        <tr><td>Ad Kc vs 8s 7s</td><td class="num">57.91%</td><td class="num">41.71%</td><td class="num">0.38%</td></tr>
+        <tr><td>Ah Kh vs 7s 7c</td><td class="num">47.71%</td><td class="num">51.95%</td><td class="num">0.34%</td></tr>
+        <tr><td>Ah Kd vs Qs Qc</td><td class="num">42.66%</td><td class="num">56.99%</td><td class="num">0.34%</td></tr>
+      </tbody>
+    </table>
+    <p>A pair against a lower pair is a little better than 4 to 1. Against two lower cards the pair wins about 85% of the time when they are offsuit, and the same two cards in one suit take away four points of that with their flush chances. Small suited connectors such as 8-7 hold up better still, near 23% even against aces, because none of their straights needs an ace or runs through the pair. Ace-king against a middle pair such as sevens is close to a coin flip, while against queens it is a clear underdog at about 43% equity. Ace-king against ace-queen is the classic case of domination. The shared ace takes most of the queen's winning boards away, and the splits jump to almost 5%.</p>
+
+    <h2>Pocket aces and other hands against random opponents</h2>
+    <p>Against hands you cannot see, the question is how a starting hand does against whatever the others hold. These figures are equity from two million simulated deals for each cell, with a margin under ±0.1 percentage points.</p>
+    <table>
+      <thead><tr><th>Your hand</th><th class="num">1 opponent</th><th class="num">2 opponents</th><th class="num">5 opponents</th></tr></thead>
+      <tbody>
+        <tr><td>A-A</td><td class="num">85.2%</td><td class="num">73.4%</td><td class="num">49.2%</td></tr>
+        <tr><td>K-K</td><td class="num">82.4%</td><td class="num">68.8%</td><td class="num">43.0%</td></tr>
+        <tr><td>A-K suited</td><td class="num">67.0%</td><td class="num">50.7%</td><td class="num">31.1%</td></tr>
+        <tr><td>7-2 offsuit</td><td class="num">34.6%</td><td class="num">20.5%</td><td class="num">8.6%</td></tr>
+      </tbody>
+    </table>
+    <p>Pocket aces lose more than half the time against five callers who all see the river, even though they are the best starting hand. That is still far above the fair share of one in six, 16.7%, which is what the extra callers pay for. Real opponents do not call with random hands, so against someone who only puts money in with strong cards your equity is lower than this table shows. Type a likely hand for them into the calculator to see how much.</p>
+
+    <h2>Outs and the rule of 2 and 4</h2>
+    <p>Outs are the unseen cards that turn your hand into the winner. With a flush draw on the flop you see 4 of the 13 cards in your suit, so 9 remain among the 47 unseen cards. The exact chance of hitting at least one of n outs from the flop to the river is 1 − C(47 − n, 2) / C(47, 2), and from the turn to the river it is n / 46.</p>
+    <p>At the table nobody does that sum. The rule of 2 and 4 multiplies your outs by 4 on the flop, when two cards are to come, and by 2 on the turn. The table compares it with the exact figure:</p>
+    <table>
+      <thead><tr><th>Draw (outs)</th><th class="num">Flop to river, exact</th><th class="num">Rule of 4</th><th class="num">Turn to river, exact</th></tr></thead>
+      <tbody>
+        <tr><td>Pocket pair to a set (2)</td><td class="num">8.4%</td><td class="num">8%</td><td class="num">4.3%</td></tr>
+        <tr><td>Gutshot straight (4)</td><td class="num">16.5%</td><td class="num">16%</td><td class="num">8.7%</td></tr>
+        <tr><td>Open-ended straight (8)</td><td class="num">31.5%</td><td class="num">32%</td><td class="num">17.4%</td></tr>
+        <tr><td>Flush draw (9)</td><td class="num">35.0%</td><td class="num">36%</td><td class="num">19.6%</td></tr>
+        <tr><td>Flush draw and gutshot (12)</td><td class="num">45.0%</td><td class="num">48%</td><td class="num">26.1%</td></tr>
+        <tr><td>Flush and straight draw (15)</td><td class="num">54.1%</td><td class="num">60%</td><td class="num">32.6%</td></tr>
+      </tbody>
+    </table>
+    <p>Up to about 9 outs the shortcut is within a point. Past that it runs high, by 3 points at 12 outs and 6 at 15. The rule of 2 is always a little low, because the turn card leaves 46 unseen cards, not 50. Both versions assume every out wins and that you see both cards, which is only true when someone is all-in. Outs can also be dirty, since a card that completes your flush may pair the board and give an opponent a full house. The calculator counts that automatically, which is why its number for a draw is usually below the outs estimate.</p>
+
+    <h2>From equity to a call</h2>
+    <p>Equity on its own does not tell you whether to call. You compare it with the price. If the pot holds $80 and you must call $20, you put in 20 of a final $100, so you need at least 20% equity for the call to break even when no more betting follows. With a flush draw on the turn, 19.6%, that is almost exactly even. The pot odds and implied odds calculator works this out and adds the chips you might win on later streets.</p>
+    <p>Equity is also not the same thing as expected value in dollars. EV depends on what you risk and what you can win, and equity is one input to it. The guide to expected value in gambling shows the full sum.</p>
+
+    <h2>How the code works and how it was checked</h2>
+    <p>The calculator is one file, <a href="equity.js">equity.js</a>, with no libraries. Each card is a number from 0 to 51. For every player on every board the script finds the best five of seven cards and packs it into one integer: the hand category in the high bits, then the ranks that break ties. A higher number always beats a lower one, so the showdown is a comparison of integers. The same file runs in Node.js:</p>
+    <pre><code>const E = require("./equity.js");
+const hands = [E.parseCards("As Ah"), E.parseCards("Kd Kc")];
+const r = E.run(hands, E.parseCards(""), [], 300000);
+const n = r.result.deals;                       // 1712304, exact
+console.log(r.result.win.map(w =&gt; w / n));      // [0.8106..., 0.1855...]
+console.log(r.result.tie.map(t =&gt; t / n));      // [0.0038..., 0.0038...]</code></pre>
+    <p>Two checks back up the numbers on this page. First, the hand scorer was run over all 133,784,560 seven-card sets in the deck. It finds 23,294,460 high-card hands, 58,627,800 one pairs, 31,433,400 two pairs, 6,461,620 sets, 6,180,020 straights, 4,047,644 flushes, 3,473,184 full houses, 224,848 quads and 41,584 straight flushes, the same counts as the standard <a href="https://en.wikipedia.org/wiki/Poker_probability">poker probability tables</a>. Second, a separate Python script that tries all 21 five-card subsets of each seven-card hand was run on four flop and turn spots, including the three-way hand and a random opponent. It matched the JavaScript result to every digit.</p>
+    <p>The example on the flop shows how small these counts are. With <code>As Ah</code> against <code>Kd Kc</code> on <code>Kh 7c 2s</code>, 45 cards are left, so there are 990 turn and river pairs. The aces win on 85 of them, 8.59%, and the kings on the other 905.</p>
+
+    <h2>What the numbers leave out</h2>
+    <p>An odds calculator answers one question, who wins if the cards are dealt to the end with these hands. Real hands are played against a range of holdings, with betting on every street and folds before the river, so a good decision also depends on what the other player is likely to hold and how they bet. Use the calculator to test those guesses, one likely hand at a time.</p>
+    <p>In a cash game or tournament you play against other players, and the room takes its cut from pots or entry fees. Casino poker games played against the dealer have a built-in house edge, which you can compare game by game in the table of house edge in Ultimate Texas Hold'em and other casino poker. No calculator changes the cards or turns a game with a house edge into a winning one. For Omaha, where each player holds four or five cards, the odds are different again; use the Omaha odds calculator for PLO and PLO5.</p>
+
+    <h2 class="faq">Poker odds calculator questions</h2>
+    <h3>How do you calculate poker odds in Texas Hold'em?</h3>
+    <p>Deal out every card that is still to come, find the best five-card hand of each player on every possible board, and count how often each hand wins or splits. Heads-up before the flop that is 1,712,304 boards, which the script counts in about a fifth of a second in Node.js on a laptop. At the table, outs and the rule of 2 and 4 give a quick estimate.</p>
+    <h3>What are the odds of winning with pocket aces?</h3>
+    <p>All-in before the flop, pocket aces have about 85.2% equity against one random hand, 73.4% against two and 49.2% against five. Against pocket kings with no shared suits they win 81.06% of boards and split 0.38%.</p>
+    <h3>What is the difference between win percentage and equity?</h3>
+    <p>Win percentage counts only the boards where a hand takes the whole pot. Equity adds the share of the pot it gets on ties, so a two-way split counts as half a win. Equity is the number to compare with pot odds.</p>
+    <h3>Is the rule of 2 and 4 accurate?</h3>
+    <p>Close enough for small draws. With 9 outs on the flop the rule of 4 says 36% and the exact figure is 35.0%. With 15 outs it says 60% against an exact 54.1%, so for big draws it overstates your chances.</p>
+    <h3>Can you use a poker odds calculator while playing?</h3>
+    <p>That depends on the room. Each poker site and card room sets its own rules on software that runs during a hand, so read the terms before you keep any tool open at the table. Reviewing hands after a session is the usual way to use one.</p>
+
+    <footer class="foot">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+    </footer>
+  </main>
+  <script src="equity.js"></script>
+  <script>
+    (function () {
+      var E = window.HoldemEquity;
+      function el(id) { return document.getElementById(id); }
+      function p(text, cls) {
+        var x = document.createElement("p");
+        x.textContent = text;
+        if (cls) x.className = cls;
+        return x;
+      }
+      function table(head, rows, numFrom) {
+        var t = document.createElement("table");
+        var thead = document.createElement("thead"), tr = document.createElement("tr");
+        head.forEach(function (h, i) {
+          var th = document.createElement("th"); th.textContent = h;
+          if (i >= numFrom) th.className = "num";
+          tr.appendChild(th);
+        });
+        thead.appendChild(tr); t.appendChild(thead);
+        var tb = document.createElement("tbody");
+        rows.forEach(function (r) {
+          var row = document.createElement("tr");
+          r.forEach(function (c, i) {
+            var td = document.createElement("td"); td.textContent = c;
+            if (i >= numFrom) td.className = "num";
+            row.appendChild(td);
+          });
+          tb.appendChild(row);
+        });
+        t.appendChild(tb);
+        return t;
+      }
+      function pct(x, d) { return (100 * x).toFixed(d == null ? 2 : d) + "%"; }
+      function nPlayers() { return +document.querySelector("input[name=np]:checked").value; }
+      var running = 0;
+
+      function calc() {
+        var out = el("eq-out"), token = ++running;
+        out.replaceChildren();
+        var hands = [], plan;
+        try {
+          for (var i = 1; i <= nPlayers(); i++) {
+            var c = E.parseCards(el("h" + i).value);
+            hands.push(c.length ? c : null);
+          }
+          plan = E.plan(hands, E.parseCards(el("board").value), E.parseCards(el("dead").value), 300000);
+        } catch (err) {
+          out.appendChild(p(err.message));
+          return;
+        }
+        var status = p("Counting…");
+        out.appendChild(status);
+        var labels = hands.map(function (h, i) {
+          return "Hand " + (i + 1) + (h ? " (" + h.map(E.cardName).join(" ") + ")" : " (random)");
+        });
+        (function tick() {
+          if (token !== running) return;
+          var done = plan.job.step(100000);
+          var r = plan.job.result;
+          if (!done) {
+            status.textContent = "Counting… " + Math.round(100 * r.deals / plan.total) + "%";
+            setTimeout(tick, 0);
+            return;
+          }
+          var n = r.deals;
+          out.replaceChildren();
+          var best = 0;
+          r.equity.forEach(function (e, i) { if (e > r.equity[best]) best = i; });
+          out.appendChild(p(labels[best] + " is ahead with " + pct(r.equity[best] / n) + " equity.", "big"));
+          out.appendChild(table(["Hand", "Win", "Tie", "Equity"], hands.map(function (h, i) {
+            return [labels[i], pct(r.win[i] / n), pct(r.tie[i] / n), pct(r.equity[i] / n)];
+          }), 1));
+          if (plan.exact) {
+            out.appendChild(p("Exact: every one of " + n.toLocaleString("en-CA") + " possible deals was counted."));
+          } else {
+            var e = r.equity[best] / n;
+            var moe = 1.96 * Math.sqrt(e * (1 - e) / n) * 100;
+            out.appendChild(p("Simulation of " + n.toLocaleString("en-CA") +
+              " random deals, because the exact count would be too long for a browser. Margin of error about ±" +
+              moe.toFixed(2) + " percentage points. Press the button again for a fresh run."));
+          }
+          var rows = [];
+          for (var k = 8; k >= 0; k--) if (r.cats[0][k]) rows.push([E.CATS[k], pct(r.cats[0][k] / n)]);
+          out.appendChild(p("Hand 1 finishes with:"));
+          out.appendChild(table(["Best five cards", "Share of deals"], rows, 1));
+        })();
+      }
+
+      el("go").addEventListener("click", calc);
+      el("eq-form").addEventListener("keydown", function (ev) { if (ev.key === "Enter") calc(); });
+      el("eq-form").querySelectorAll("button[data-h]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var hs = b.dataset.h.split("|");
+          for (var i = 1; i <= 6; i++) el("h" + i).value = hs[i - 1] || "";
+          document.querySelector("input[name=np][value='" + hs.length + "']").checked = true;
+          el("board").value = b.dataset.b;
+          el("dead").value = "";
+          calc();
+        });
+      });
+      calc();
+    })();
+  </script>
+</body>
+</html>

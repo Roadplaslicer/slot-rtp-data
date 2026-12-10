@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roulette wheel simulator : simulateur gratuit</title>
+  <meta name="description" content="Roulette wheel simulator gratuit : roue à un zéro, la partage, 100 000 tours d'un clic et sorties comparées à la théorie, sans argent ni inscription.">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/fr/simulateur-roulette/">
+  <link rel="alternate" hreflang="en" href="https://roadplaslicer.github.io/slot-rtp-data/free-roulette-simulator/">
+  <link rel="alternate" hreflang="de" href="https://roadplaslicer.github.io/slot-rtp-data/de/roulette-simulator/">
+  <link rel="alternate" hreflang="fr" href="https://roadplaslicer.github.io/slot-rtp-data/fr/simulateur-roulette/">
+  <link rel="alternate" hreflang="pl" href="https://roadplaslicer.github.io/slot-rtp-data/pl/ruletka-symulator/">
+  <link rel="alternate" hreflang="x-default" href="https://roadplaslicer.github.io/slot-rtp-data/free-roulette-simulator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Roulette wheel simulator : simulateur gratuit">
+  <meta property="og:description" content="Roulette wheel simulator gratuit : roue à un zéro, la partage, 100 000 tours d'un clic et sorties comparées à la théorie, sans argent ni inscription.">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/fr/simulateur-roulette/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/fr/simulateur-roulette/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <style>
+    .table-roue { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 20px; align-items: start; }
+    .roue-box { position: relative; max-width: 300px; margin: 0 auto; }
+    .roue-box svg { display: block; width: 100%; height: auto; }
+    #roue-g { transform-origin: 150px 150px; }
+    .fleche { position: absolute; left: 50%; top: -4px; transform: translateX(-50%); width: 0; height: 0;
+              border-left: 10px solid transparent; border-right: 10px solid transparent; border-top: 18px solid #d9a62e; }
+    .resultat { font: 600 15px/1.4 "DejaVu Sans", "Nimbus Sans", sans-serif; min-height: 2.8em; margin: 10px 0 0; text-align: center; }
+    .pastille { display: inline-block; min-width: 2em; padding: 1px 5px; margin: 0 2px 4px 0; border-radius: 3px; text-align: center;
+                color: #fff; font: 600 13px/1.5 "DejaVu Sans", "Nimbus Sans", sans-serif; }
+    .p-r { background: #b5452b; } .p-n { background: #2b2722; } .p-z { background: #1f6f50; }
+    .calc select, .calc input[type="number"] { display: block; width: 100%; margin-top: 4px; padding: 7px; font: 15px/1.3 "DejaVu Sans", "Nimbus Sans", sans-serif;
+                border: 1px solid var(--line); background: #fff; color: var(--ink); }
+    .calc .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: end; }
+    .calc button.main { background: #1f6f50; color: #f6f2e8; border-color: #17563e; }
+    .calc .check { display: block; margin-top: 10px; }
+    .stat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0 0 12px; }
+    .stat-grid div { border: 1px solid var(--line); background: #fff; padding: 8px; font: 13px/1.35 "DejaVu Sans", "Nimbus Sans", sans-serif; }
+    .stat-grid b { display: block; font-size: 18px; }
+    #barres { width: 100%; height: auto; display: block; margin: 8px 0; }
+    @media (max-width: 700px) {
+      .table-roue { grid-template-columns: 1fr; }
+      .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Simulateur de roulette à un zéro",
+  "headline": "Roulette wheel simulator : simulateur de roulette gratuit à un zéro",
+  "description": "Roulette wheel simulator gratuit : roue à un zéro, la partage, 100 000 tours d'un clic et sorties comparées à la théorie, sans argent ni inscription.",
+  "url": "https://roadplaslicer.github.io/slot-rtp-data/fr/simulateur-roulette/",
+  "image": "https://roadplaslicer.github.io/slot-rtp-data/fr/simulateur-roulette/cover.webp",
+  "inLanguage": "fr",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Tout navigateur",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR"
+  },
+  "datePublished": "2026-12-10",
+  "dateModified": "2026-12-10",
+  "author": {
+    "@type": "Organization",
+    "name": "Roadplaslicer"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Roadplaslicer"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Ce simulateur de roulette casino gratuit demande-t-il un compte ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. La roue tourne dans votre navigateur avec des jetons fictifs, sans inscription ni téléchargement. Rien n'est envoyé à un serveur, et le bouton de remise à zéro efface vos statistiques quand vous le souhaitez."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Le roulette wheel simulator est-il vraiment aléatoire ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Chaque tour tire une case avec le générateur cryptographique de votre navigateur, en écartant les valeurs qui favoriseraient certaines cases. Le test du khi-deux affiché sous la roue vous permet de vérifier vous-même que les sorties restent compatibles avec une roue parfaite."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Combien de tours faut-il pour que les statistiques rejoignent la théorie ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Plusieurs milliers. Après 100 tours, la part de rouge peut aller de 38,9 % à 58,5 % sans que la roue soit faussée. Après 10 000 tours, elle reste 95 fois sur 100 entre 47,7 % et 49,6 %, autour de la valeur théorique de 48,65 %."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Un numéro qui n'est pas sorti depuis longtemps a-t-il plus de chances de sortir ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. La roue n'a pas de mémoire, et chaque numéro garde une chance sur 37 à chaque tour. Sur 37 tours, 13 numéros en moyenne ne sortent pas du tout, ce que les joueurs appellent la loi du tiers. C'est le hasard ordinaire, pas un signal."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Peut-on jouer à la roulette en ligne en France ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pas avec de l'argent. Selon l'Autorité nationale des jeux, les jeux de casino ne sont pas autorisés en ligne sur le marché français. La roulette se joue dans les casinos et les clubs de jeux, interdits aux mineurs."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Les jeux d'argent comportent un risque. Jouez de façon responsable.</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">Mise à jour 10.12.2026</p>
+    <p><a href="../">Pages en français</a></p>
+    <h1>Roulette wheel simulator : simulateur de roulette gratuit à un zéro</h1>
+    <p>Ce roulette wheel simulator fait tourner dans votre navigateur une roue européenne à un zéro, celle des casinos français, et compte chaque numéro sorti face à sa probabilité théorique d'une chance sur 37. Vous misez des jetons fictifs sur une chance simple, une douzaine, une colonne ou un plein, ou vous lancez jusqu'à 100 000 tours d'un coup pour voir les écarts se resserrer.</p>
+    <p>Il ne demande ni compte ni téléchargement, et aucun argent n'est en jeu. La règle de la partage est activée par défaut, comme à une table française, et une roue américaine à double zéro est disponible pour comparer.</p>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="Simulateur de roulette : un cylindre de roulette sur le tapis vert devant les toits de Paris">
+
+    <h2>Lancer la roue</h2>
+    <form class="calc" id="jeu" onsubmit="return false">
+      <div class="table-roue">
+        <div>
+          <div class="roue-box">
+            <span class="fleche" aria-hidden="true"></span>
+            <svg id="roue" viewBox="0 0 300 300" role="img" aria-label="Roue de roulette"><g id="roue-g"></g><circle cx="150" cy="150" r="58" fill="#ece5d5" stroke="#d9a62e" stroke-width="3"/></svg>
+          </div>
+          <p class="resultat" id="resultat" aria-live="polite">Choisissez une mise, puis lancez la roue.</p>
+        </div>
+        <div>
+          <div class="fields">
+            <label>Roue
+              <select id="f-roue">
+                <option value="EU" selected>Européenne, un zéro</option>
+                <option value="US">Américaine, 0 et 00</option>
+              </select>
+            </label>
+            <label>Mise
+              <select id="f-mise">
+                <option value="rouge" selected>Rouge</option>
+                <option value="noir">Noir</option>
+                <option value="pair">Pair</option>
+                <option value="impair">Impair</option>
+                <option value="manque">Manque (1 à 18)</option>
+                <option value="passe">Passe (19 à 36)</option>
+                <option value="d1">Première douzaine</option>
+                <option value="d2">Deuxième douzaine</option>
+                <option value="d3">Troisième douzaine</option>
+                <option value="c1">Colonne 1-4-7…34</option>
+                <option value="c2">Colonne 2-5-8…35</option>
+                <option value="c3">Colonne 3-6-9…36</option>
+                <option value="plein">Plein sur un numéro</option>
+              </select>
+            </label>
+            <label>Numéro du plein
+              <input type="number" id="f-plein" min="0" max="36" value="17" disabled>
+            </label>
+            <label>Jetons par tour
+              <select id="f-jetons">
+                <option value="1">1</option>
+                <option value="5">5</option>
+                <option value="10" selected>10</option>
+                <option value="25">25</option>
+              </select>
+            </label>
+            <label>Tours en rafale
+              <select id="f-n">
+                <option value="100">100</option>
+                <option value="1000" selected>1 000</option>
+                <option value="10000">10 000</option>
+                <option value="100000">100 000</option>
+              </select>
+            </label>
+          </div>
+          <label class="check"><input type="checkbox" id="f-partage" checked> La partage : sur le zéro, une chance simple perd la moitié de la mise</label>
+          <label class="check"><input type="checkbox" id="f-anim" checked> Animer la roue</label>
+          <div class="actions">
+            <button type="button" class="main" id="b-lancer">Lancer la roue</button>
+            <button type="button" id="b-rafale">Lancer la rafale</button>
+            <button type="button" id="b-raz">Remettre à zéro</button>
+          </div>
+          <p class="note" id="f-info"></p>
+        </div>
+      </div>
+    </form>
+
+    <div class="out" id="stats">
+      <div class="stat-grid">
+        <div>Tours joués<b id="s-n">0</b></div>
+        <div>Jetons misés<b id="s-mise">0</b></div>
+        <div>Résultat net<b id="s-net">0</b></div>
+        <div>Retour observé<b id="s-ret">–</b></div>
+      </div>
+      <p class="note" id="s-theo"></p>
+      <p><span class="note">Derniers numéros, du plus récent au plus ancien :</span><br><span id="s-hist"></span></p>
+      <table>
+        <thead>
+          <tr><th>Résultat</th><th class="num">Sorties</th><th class="num">Part observée</th><th class="num">Théorie</th></tr>
+        </thead>
+        <tbody id="s-table"></tbody>
+      </table>
+      <svg id="barres" viewBox="0 0 760 190" role="img" aria-label="Nombre de sorties de chaque numéro, avec la valeur attendue en pointillés"></svg>
+      <p class="note">Chaque barre compte les sorties d'un numéro, de 0 à 36 (puis 00). La ligne pointillée marque la moyenne attendue pour une roue parfaite.</p>
+      <p id="s-chaud"></p>
+      <p id="s-khi"></p>
+    </div>
+
+    <h2>Lire les statistiques sous la roue</h2>
+    <p>Le panneau du haut suit votre partie : le nombre de tours, les jetons misés, le résultat net et le retour observé, c'est-à-dire ce que la roue vous a rendu pour 100 jetons joués. En dessous s'affiche le retour théorique de la mise choisie, calculé en parcourant les 37 cases. Pour toute mise d'une roue à un zéro, il vaut 97,30 %, et 98,65 % sur les chances simples quand la partage est activée.</p>
+    <p>Le tableau compare les sorties de rouge, de noir, du zéro et des trois douzaines à ce que prévoit le calcul, soit 18 chances sur 37 pour une couleur, 1 sur 37 pour le zéro et 12 sur 37 pour une douzaine. Les barres font la même chose numéro par numéro. Après quelques dizaines de tours, elles ressemblent à un peigne cassé, et il faut plusieurs milliers de tours pour qu'elles s'alignent autour de la ligne pointillée.</p>
+    <p>La liste des derniers numéros reprend l'affichage des tableaux lumineux posés à côté des tables de casino. Elle sert à voir le hasard, pas à le prédire : la roue n'a pas de mémoire, et le numéro qui vient de sortir a exactement les mêmes chances de ressortir au tour suivant.</p>
+
+    <h2>Combien de tours avant que la théorie apparaisse</h2>
+    <p>Sur un petit nombre de tours, les écarts à la théorie sont normaux et souvent spectaculaires. Le tableau ci-dessous donne, pour une roue parfaitement équilibrée, la fourchette dans laquelle la part de rouge tombe 95 fois sur 100, le nombre moyen de sorties de chaque numéro avec son écart type, et la perte moyenne d'un joueur qui mise 1 jeton sur rouge à chaque tour, sans la partage.</p>
+    <table>
+      <thead>
+        <tr><th class="num">Tours</th><th class="num">Part de rouge, 95 fois sur 100</th><th class="num">Sorties par numéro</th><th class="num">Perte moyenne en jetons</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">100</td><td class="num">38,9 à 58,5 %</td><td class="num">2,7 ± 1,6</td><td class="num">2,7 ± 9,9</td></tr>
+        <tr><td class="num">1 000</td><td class="num">45,6 à 51,8 %</td><td class="num">27,0 ± 5,1</td><td class="num">27,0 ± 31,2</td></tr>
+        <tr><td class="num">10 000</td><td class="num">47,7 à 49,6 %</td><td class="num">270,3 ± 16,2</td><td class="num">270,3 ± 98,6</td></tr>
+        <tr><td class="num">100 000</td><td class="num">48,3 à 49,0 %</td><td class="num">2 702,7 ± 51,3</td><td class="num">2 702,7 ± 311,8</td></tr>
+      </tbody>
+    </table>
+    <p>La dernière colonne explique pourquoi une soirée ne dit rien de l'avantage de la maison. Sur 100 tours, la perte moyenne de 2,7 jetons est noyée dans un écart type de près de 10 jetons, et un joueur sur trois environ termine en gain. Avec une mise sur rouge sans la partage, la probabilité de finir strictement gagnant vaut 34,4 % après 10 tours, 35,5 % après 100, 18,8 % après 1 000 et 0,33 % après 10 000. Plus vous jouez, plus le résultat se rapproche de 2,70 % de pertes sur tout ce que vous avez misé.</p>
+    <p>Ces chiffres viennent de la loi binomiale, avec p = 18/37 pour le rouge et p = 1/37 pour un numéro. L'écart type de la part de rouge vaut √(p(1 − p)/N), et la fourchette s'étend à 1,96 écart type de chaque côté de 48,65 %. Lancez une rafale de 100 tours plusieurs fois de suite, puis une de 100 000 : vous verrez la part de rouge sauter d'un bout à l'autre de la première ligne, puis se fixer sur la dernière.</p>
+
+    <h2>Numéros chauds, numéros froids et loi du tiers</h2>
+    <p>Sous les barres, le simulateur nomme les trois numéros les plus sortis et les trois moins sortis. À la roulette, on parle de numéros chauds et froids, et beaucoup de joueurs notent les sorties dans l'espoir d'y lire une tendance. Sur une roue sans défaut, ces listes changent sans cesse et ne prédisent rien.</p>
+    <p>La loi du tiers, bien connue des habitués des casinos français, décrit le même phénomène. Sur 37 tours, un numéro donné a (36/37)<sup>37</sup>, soit 36,3 % de chances de ne jamais sortir. En moyenne, 13,4 numéros restent absents et 23,6 numéros différents apparaissent, certains deux ou trois fois. Environ un tiers de la roue reste donc muet, ce qui n'a rien d'anormal et ne rend pas ces numéros plus probables au tour suivant.</p>
+    <p>Pour savoir si une série de sorties trahit une roue déséquilibrée, il existe un test standard, le khi-deux d'uniformité. Il additionne, pour chaque case, le carré de l'écart entre sorties observées et attendues, divisé par la valeur attendue. Avec 37 cases, il y a 36 degrés de liberté, et une roue parfaite dépasse la valeur de 51,0 une fois sur vingt. Le simulateur calcule ce test dès que chaque case attend au moins 5 sorties, soit 185 tours sur la roue européenne, et affiche la probabilité d'obtenir un écart au moins aussi grand par le seul hasard. Une probabilité affichée sous 5 % de temps en temps est normale, puisqu'elle arrive justement une fois sur vingt.</p>
+
+    <h2>Comment le simulateur tire un numéro</h2>
+    <p>Chaque tour choisit une case de la roue avec <code>crypto.getRandomValues</code>, le générateur cryptographique que tous les navigateurs récents exposent selon la <a href="https://www.w3.org/TR/WebCryptoAPI/">spécification Web Cryptography du W3C</a>. Le générateur fournit un entier de 32 bits, et le simulateur écarte les quelques valeurs du haut de l'intervalle qui donneraient un léger avantage aux premières cases. Toutes les cases ont ainsi exactement la même probabilité.</p>
+    <pre><code>function tirage(nbCases) {
+  var lim = Math.floor(4294967296 / nbCases) * nbCases, x;
+  do { x = crypto.getRandomValues(new Uint32Array(1))[0]; } while (x &gt;= lim);
+  return x % nbCases;   // indice de la case sur la roue
+}</code></pre>
+    <p>La roue dessinée suit l'ordre réel du cylindre européen, qui part du zéro puis enchaîne 32, 15, 19 et 4, en alternant rouge et noir jusqu'au 26 qui referme le cercle de l'autre côté du zéro. Cet ordre sert aux annonces comme les voisins du zéro ou les orphelins, détaillées sur notre page consacrée à la <a href="../roulette-francaise/">roulette française, la partage et les annonces</a>. Pour le hasard, il ne change rien : la case est tirée d'abord, puis l'animation fait tourner la roue jusqu'à elle.</p>
+    <p>Une vraie table ne fonctionne pas ainsi. Le règlement des jeux des casinos français impose au croupier de lancer le cylindre dans le sens opposé au coup précédent et la bille dans le sens inverse du cylindre, et n'autorise que des roulettes à un seul zéro. Le hasard y vient de la physique de la bille, ici d'un générateur numérique, mais la probabilité de chaque case reste la même, une sur 37.</p>
+
+    <h2>Roue européenne ou américaine : ce que change le double zéro</h2>
+    <p>Passez la roue en américaine et le retour théorique tombe aussitôt de 97,30 % à 94,74 %. La roue compte 38 cases, avec un 00 en plus du 0, mais les paiements ne bougent pas : un plein paie toujours 35 fois la mise, une douzaine 2 fois, une chance simple 1 fois. La maison garde donc 2 cases sur 38 en moyenne, soit 5,26 % de chaque mise, et la partage n'existe pas sur ce cylindre, d'où l'option grisée dans le simulateur.</p>
+    <table>
+      <thead>
+        <tr><th>Table</th><th class="num">Cases</th><th class="num">Chances simples</th><th class="num">Autres mises</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Française, avec la partage</td><td class="num">37</td><td class="num">1,35 %</td><td class="num">2,70 %</td></tr>
+        <tr><td>Européenne, sans la partage</td><td class="num">37</td><td class="num">2,70 %</td><td class="num">2,70 %</td></tr>
+        <tr><td>Américaine</td><td class="num">38</td><td class="num">5,26 %</td><td class="num">5,26 %</td></tr>
+      </tbody>
+    </table>
+    <p>Le tableau donne l'avantage de la maison, la part moyenne de chaque mise qui reste sur la table. La comparaison détaillée des trois variantes, avec la prison et la mise à cinq numéros de la table américaine, se trouve sur notre page consacrée à la <a href="../roulette-casino/">roulette de casino et à l'avantage de la maison</a>. Pour repérer l'emplacement de chaque mise avant de jouer, le schéma du tapis de roulette détaille les cases une à une.</p>
+
+    <h2>Simulateur de roulette casino gratuit, et rien d'autre</h2>
+    <p>Ce simulateur de roulette casino gratuit ne vend rien et ne renvoie vers aucun casino. Les jetons sont fictifs et rien ne quitte votre navigateur. Il sert surtout à découvrir les mises et à essayer une méthode de jeu sur des milliers de tours.</p>
+    <p>Sur ce point, le simulateur donne toujours la même réponse. Doubler après une perte ou suivre les numéros froids ne modifie ni la probabilité de chaque case ni le paiement, donc le retour de chaque mise reste à 97,30 % sur une roue à un zéro. Une méthode peut multiplier les petits gains et rendre les grosses pertes plus rares mais plus lourdes, sans jamais rendre l'espérance positive. Si vous cherchez un jeu de table où vos décisions pèsent vraiment, notre <a href="../simulateur-blackjack/">simulateur de blackjack</a> montre ce que la stratégie de base change à l'avantage de la maison, sans l'effacer.</p>
+    <p>En France, la roulette avec de l'argent ne se joue que dans un casino terrestre ou un club de jeux. Selon l'<a href="https://anj.fr/offre-de-jeu-et-marche/categories-de-jeux-et-canaux-de-distribution">Autorité nationale des jeux</a>, les jeux de casino sont proposés dans 202 établissements répartis sur le territoire et dans huit clubs de jeux à Paris, et ne sont pas autorisés en ligne sur le marché français.</p>
+
+    <h2>Questions fréquentes</h2>
+    <h3>Ce simulateur de roulette casino gratuit demande-t-il un compte ?</h3>
+    <p>Non. La roue tourne dans votre navigateur avec des jetons fictifs, sans inscription ni téléchargement. Rien n'est envoyé à un serveur, et le bouton de remise à zéro efface vos statistiques quand vous le souhaitez.</p>
+    <h3>Le roulette wheel simulator est-il vraiment aléatoire ?</h3>
+    <p>Oui. Chaque tour tire une case avec le générateur cryptographique de votre navigateur, en écartant les valeurs qui favoriseraient certaines cases. Le test du khi-deux affiché sous la roue vous permet de vérifier vous-même que les sorties restent compatibles avec une roue parfaite.</p>
+    <h3>Combien de tours faut-il pour que les statistiques rejoignent la théorie ?</h3>
+    <p>Plusieurs milliers. Après 100 tours, la part de rouge peut aller de 38,9 % à 58,5 % sans que la roue soit faussée. Après 10 000 tours, elle reste 95 fois sur 100 entre 47,7 % et 49,6 %, autour de la valeur théorique de 48,65 %.</p>
+    <h3>Un numéro qui n'est pas sorti depuis longtemps a-t-il plus de chances de sortir ?</h3>
+    <p>Non. La roue n'a pas de mémoire, et chaque numéro garde une chance sur 37 à chaque tour. Sur 37 tours, 13 numéros en moyenne ne sortent pas du tout, ce que les joueurs appellent la loi du tiers. C'est le hasard ordinaire, pas un signal.</p>
+    <h3>Peut-on jouer à la roulette en ligne en France ?</h3>
+    <p>Pas avec de l'argent. Selon l'Autorité nationale des jeux, les jeux de casino ne sont pas autorisés en ligne sur le marché français. La roulette se joue dans les casinos et les clubs de jeux, interdits aux mineurs.</p>
+    <footer class="foot">
+      <p>Les jeux d'argent comportent un risque. Jouez de façon responsable. Si le jeu cause du tort, <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> donne une information et une aide. 18+.</p>
+    </footer>
+  </main>
+  <script>
+  (function () {
+    var ROUES = {
+      EU: [0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8, 23, 10, 5, 24, 16, 33, 1, 20, 14, 31, 9, 22, 18, 29, 7, 28, 12, 35, 3, 26],
+      US: [0, 28, 9, 26, 30, 11, 7, 20, 32, 17, 5, 22, 34, 15, 3, 24, 36, 13, 1, 37, 27, 10, 25, 29, 12, 8, 19, 31, 18, 6, 21, 33, 16, 4, 23, 35, 14, 2]
+    };
+    var ROUGES = [1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36];
+    function estRouge(n) { return ROUGES.indexOf(n) >= 0; }
+    function nom(n) { return n === 37 ? "00" : String(n); }
+
+    // Tirage uniforme d'une case : 32 bits du générateur cryptographique, rejet du reste pour éviter tout biais.
+    function tirage(nbCases, src) {
+      var lim = Math.floor(4294967296 / nbCases) * nbCases, x;
+      do { x = src(); } while (x >= lim);
+      return x % nbCases;
+    }
+    function srcCrypto() { var a = new Uint32Array(1); crypto.getRandomValues(a); return a[0]; }
+
+    // Cases couvertes par chaque mise (00 = 37 n'appartient qu'à la roue américaine).
+    function couvre(mise, n, plein) {
+      if (n === 0 || n === 37) return mise === "plein" && plein === n;
+      switch (mise) {
+        case "rouge": return estRouge(n);
+        case "noir": return !estRouge(n);
+        case "pair": return n % 2 === 0;
+        case "impair": return n % 2 === 1;
+        case "manque": return n <= 18;
+        case "passe": return n >= 19;
+        case "d1": return n <= 12;
+        case "d2": return n >= 13 && n <= 24;
+        case "d3": return n >= 25;
+        case "c1": return n % 3 === 1;
+        case "c2": return n % 3 === 2;
+        case "c3": return n % 3 === 0;
+        case "plein": return plein === n;
+      }
+      return false;
+    }
+    var PAIEMENT = { rouge: 1, noir: 1, pair: 1, impair: 1, manque: 1, passe: 1, d1: 2, d2: 2, d3: 2, c1: 2, c2: 2, c3: 2, plein: 35 };
+    function chanceSimple(mise) { return PAIEMENT[mise] === 1; }
+
+    // Gain net d'une mise de "m" jetons quand le numéro n sort.
+    function gainNet(mise, m, n, plein, partage) {
+      if (couvre(mise, n, plein)) return m * PAIEMENT[mise];
+      if (partage && n === 0 && chanceSimple(mise)) return -m / 2;
+      return -m;
+    }
+
+    // Espérance exacte pour 1 jeton, calculée en parcourant toutes les cases.
+    function esperance(roue, mise, plein, partage) {
+      var cases = ROUES[roue], s = 0;
+      for (var i = 0; i < cases.length; i++) s += gainNet(mise, 1, cases[i], plein, partage && roue === "EU");
+      return s / cases.length;
+    }
+
+    // Khi-deux d'uniformité et probabilité d'un écart au moins aussi grand (fonction gamma incomplète).
+    function khiDeux(compte, total) {
+      var k = compte.length, att = total / k, x = 0;
+      for (var i = 0; i < k; i++) x += (compte[i] - att) * (compte[i] - att) / att;
+      return { x: x, ddl: k - 1, p: gammaQ((k - 1) / 2, x / 2) };
+    }
+    function lnGamma(z) {
+      var c = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5];
+      var y = z, t = z + 5.5, s = 1.000000000190015;
+      t -= (z + 0.5) * Math.log(t);
+      for (var j = 0; j < 6; j++) s += c[j] / ++y;
+      return -t + Math.log(2.5066282746310005 * s / z);
+    }
+    function gammaQ(a, x) {
+      if (x <= 0) return 1;
+      var gl = lnGamma(a);
+      if (x < a + 1) {
+        var ap = a, sum = 1 / a, del = sum;
+        for (var n = 0; n < 500; n++) { ap++; del *= x / ap; sum += del; if (Math.abs(del) < Math.abs(sum) * 1e-14) break; }
+        return 1 - sum * Math.exp(-x + a * Math.log(x) - gl);
+      }
+      var b = x + 1 - a, c = 1e300, d = 1 / b, h = d;
+      for (var i = 1; i < 500; i++) {
+        var an = -i * (i - a); b += 2;
+        d = an * d + b; if (Math.abs(d) < 1e-300) d = 1e-300;
+        c = b + an / c; if (Math.abs(c) < 1e-300) c = 1e-300;
+        d = 1 / d; var del2 = d * c; h *= del2;
+        if (Math.abs(del2 - 1) < 1e-14) break;
+      }
+      return Math.exp(-x + a * Math.log(x) - gl) * h;
+    }
+    var $ = function (id) { return document.getElementById(id); };
+    var SVGNS = "http://www.w3.org/2000/svg";
+    var nf = function (x, d) { return x.toLocaleString("fr-FR", { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); };
+    var NOMS = { rouge: "rouge", noir: "noir", pair: "pair", impair: "impair", manque: "manque", passe: "passe",
+                 d1: "la première douzaine", d2: "la deuxième douzaine", d3: "la troisième douzaine",
+                 c1: "la colonne 1-4-7", c2: "la colonne 2-5-8", c3: "la colonne 3-6-9" };
+    var etat, angle = 0, enCours = false;
+
+    function lireReglages() {
+      var roue = $("f-roue").value, mise = $("f-mise").value;
+      var plein = parseInt($("f-plein").value, 10);
+      if (isNaN(plein) || plein < 0 || plein > 36) { plein = 17; $("f-plein").value = 17; }
+      return { roue: roue, mise: mise, plein: plein, jetons: parseInt($("f-jetons").value, 10),
+               partage: roue === "EU" && $("f-partage").checked };
+    }
+    function raz() {
+      var r = $("f-roue").value;
+      etat = { roue: r, n: 0, mise: 0, net: 0, compte: new Array(ROUES[r].length).fill(0), hist: [] };
+      afficher();
+    }
+    function couleur(n) { return n === 0 || n === 37 ? "p-z" : estRouge(n) ? "p-r" : "p-n"; }
+
+    function dessinerRoue() {
+      var g = $("roue-g"), cases = ROUES[$("f-roue").value], k = cases.length, R = 146, r = 96;
+      while (g.firstChild) g.removeChild(g.firstChild);
+      for (var i = 0; i < k; i++) {
+        var a0 = (i - 0.5) * 2 * Math.PI / k - Math.PI / 2, a1 = (i + 0.5) * 2 * Math.PI / k - Math.PI / 2;
+        var p = document.createElementNS(SVGNS, "path"), n = cases[i];
+        var pt = function (rad, a) { return (150 + rad * Math.cos(a)).toFixed(2) + "," + (150 + rad * Math.sin(a)).toFixed(2); };
+        p.setAttribute("d", "M" + pt(r, a0) + " L" + pt(R, a0) + " A" + R + "," + R + " 0 0,1 " + pt(R, a1) + " L" + pt(r, a1) + " A" + r + "," + r + " 0 0,0 " + pt(r, a0) + " Z");
+        p.setAttribute("fill", n === 0 || n === 37 ? "#1F6F50" : estRouge(n) ? "#B5452B" : "#2b2722");
+        p.setAttribute("stroke", "#d9a62e"); p.setAttribute("stroke-width", "0.6");
+        g.appendChild(p);
+        var t = document.createElementNS(SVGNS, "text"), am = i * 2 * Math.PI / k - Math.PI / 2, rt = (R + r) / 2 + 14;
+        t.setAttribute("x", (150 + rt * Math.cos(am)).toFixed(1)); t.setAttribute("y", (150 + rt * Math.sin(am)).toFixed(1));
+        t.setAttribute("fill", "#fff"); t.setAttribute("font-size", "10"); t.setAttribute("text-anchor", "middle");
+        t.setAttribute("dominant-baseline", "central"); t.setAttribute("font-family", "DejaVu Sans, sans-serif");
+        t.setAttribute("transform", "rotate(" + (i * 360 / k).toFixed(2) + " " + (150 + rt * Math.cos(am)).toFixed(1) + " " + (150 + rt * Math.sin(am)).toFixed(1) + ")");
+        t.textContent = nom(n);
+        g.appendChild(t);
+      }
+      angle = 0; g.style.transition = "none"; g.style.transform = "rotate(0deg)";
+    }
+
+    function jouerUnTour(reg) {
+      var cases = ROUES[reg.roue], i = tirage(cases.length, srcCrypto), n = cases[i];
+      etat.n++; etat.mise += reg.jetons; etat.net += gainNet(reg.mise, reg.jetons, n, reg.plein, reg.partage);
+      etat.compte[n]++; etat.hist.unshift(n); if (etat.hist.length > 24) etat.hist.pop();
+      return { i: i, n: n };
+    }
+
+    function afficher() {
+      var reg = lireReglages(), k = etat.compte.length, N = etat.n;
+      $("s-n").textContent = nf(N); $("s-mise").textContent = nf(etat.mise);
+      $("s-net").textContent = (etat.net > 0 ? "+" : "") + nf(etat.net, etat.net % 1 ? 1 : 0);
+      $("s-ret").textContent = etat.mise ? nf(100 * (etat.mise + etat.net) / etat.mise, 2) + " %" : "–";
+      var e = esperance(reg.roue, reg.mise, reg.plein, reg.partage);
+      $("s-theo").textContent = "Retour théorique de cette mise : " + nf(100 * (1 + e), 2) + " %, soit une perte moyenne de " + nf(-e * 100, 2) + (-e * 100 < 2 ? " jeton" : " jetons") + " pour 100 misés.";
+      $("s-hist").innerHTML = etat.hist.length ? etat.hist.map(function (n) { return '<span class="pastille ' + couleur(n) + '">' + nom(n) + "</span>"; }).join("") : '<span class="note">aucun tour pour l\'instant</span>';
+      var rouge = 0, noir = 0, zero = 0, d = [0, 0, 0];
+      for (var n = 0; n < k; n++) {
+        var c = etat.compte[n];
+        if (n === 0 || n === 37) zero += c; else { if (estRouge(n)) rouge += c; else noir += c; d[Math.floor((n - 1) / 12)] += c; }
+      }
+      var pct = function (c) { return N ? nf(100 * c / N, 2) + " %" : "–"; };
+      var lignes = [["Rouge", rouge, 18 / k], ["Noir", noir, 18 / k], [k === 38 ? "0 et 00" : "Zéro", zero, (k - 36) / k],
+                    ["1re douzaine", d[0], 12 / k], ["2e douzaine", d[1], 12 / k], ["3e douzaine", d[2], 12 / k]];
+      $("s-table").innerHTML = lignes.map(function (l) {
+        return "<tr><td>" + l[0] + '</td><td class="num">' + nf(l[1]) + '</td><td class="num">' + pct(l[1]) + '</td><td class="num">' + nf(100 * l[2], 2) + " %</td></tr>";
+      }).join("");
+      dessinerBarres();
+      if (N >= 20) {
+        var idx = []; for (var j = 0; j < k; j++) idx.push(j);
+        idx.sort(function (a, b) { return etat.compte[b] - etat.compte[a]; });
+        var lst = function (a) { return a.map(function (j) { return nom(j) + " (" + nf(etat.compte[j]) + ")"; }).join(", "); };
+        $("s-chaud").textContent = "Les plus sortis : " + lst(idx.slice(0, 3)) + ". Les moins sortis : " + lst(idx.slice(-3).reverse()) + ".";
+      } else $("s-chaud").textContent = "";
+      if (N >= 5 * k) {
+        var t = khiDeux(etat.compte, N);
+        $("s-khi").textContent = "Khi-deux : " + nf(t.x, 1) + " pour " + t.ddl + " degrés de liberté. Une roue parfaite produit un écart au moins aussi grand dans " + nf(100 * t.p, 1) + " % des cas.";
+      } else $("s-khi").textContent = "Le test du khi-deux s'affiche à partir de " + 5 * k + " tours.";
+    }
+
+    function dessinerBarres() {
+      var svg = $("barres"), k = etat.compte.length, N = etat.n, W = 760, H = 190, bas = 168, haut = 12;
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+      var max = Math.max.apply(null, etat.compte.concat([N / k * 1.4, 1]));
+      var bw = (W - 20) / k;
+      var el = function (tag, at) { var e = document.createElementNS(SVGNS, tag); for (var a in at) e.setAttribute(a, at[a]); svg.appendChild(e); return e; };
+      el("line", { x1: 10, x2: W - 10, y1: bas, y2: bas, stroke: "#d9d1c0" });
+      for (var n = 0; n < k; n++) {
+        var h = (bas - haut) * etat.compte[n] / max, x = 10 + n * bw;
+        el("rect", { x: (x + 1).toFixed(1), y: (bas - h).toFixed(1), width: (bw - 2).toFixed(1), height: h.toFixed(1),
+                     fill: n === 0 || n === 37 ? "#1F6F50" : estRouge(n) ? "#B5452B" : "#2b2722" });
+        var t = el("text", { x: (x + bw / 2).toFixed(1), y: bas + 14, "font-size": 9, "text-anchor": "middle", fill: "#5c574c", "font-family": "DejaVu Sans, sans-serif" });
+        t.textContent = nom(n);
+      }
+      if (N) {
+        var ya = bas - (bas - haut) * (N / k) / max;
+        el("line", { x1: 10, x2: W - 10, y1: ya.toFixed(1), y2: ya.toFixed(1), stroke: "#D9A62E", "stroke-width": 2, "stroke-dasharray": "6 4" });
+      }
+    }
+
+    function texteResultat(n, reg, g) {
+      var c = n === 0 || n === 37 ? "vert" : estRouge(n) ? "rouge" : "noir";
+      var cible = reg.mise === "plein" ? "le plein sur " + reg.plein : NOMS[reg.mise];
+      var issue = g > 0 ? "votre mise sur " + cible + " gagne " + nf(g) + " jetons" :
+                  g === -reg.jetons / 2 ? "la partage vous rend la moitié de la mise sur " + cible : "votre mise sur " + cible + " perd " + nf(reg.jetons) + " jetons";
+      return nom(n) + " " + c + " : " + issue + ".";
+    }
+
+    $("b-lancer").addEventListener("click", function () {
+      if (enCours) return;
+      var reg = lireReglages(), avant = etat.net, r = jouerUnTour(reg), g = etat.net - avant, k = ROUES[reg.roue].length;
+      var anim = $("f-anim").checked && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      var gEl = $("roue-g"), cible = -r.i * 360 / k;
+      var reste = ((angle % 360) + 360) % 360, delta = ((cible - reste) % 360 + 360) % 360;
+      angle = angle + (anim ? 4 * 360 : 0) + delta;
+      if (anim) {
+        enCours = true; $("resultat").textContent = "La bille tourne…";
+        gEl.style.transition = "transform 2.6s cubic-bezier(.17,.67,.2,1)";
+        gEl.style.transform = "rotate(" + angle + "deg)";
+        setTimeout(function () { enCours = false; $("resultat").textContent = texteResultat(r.n, reg, g); afficher(); }, 2700);
+      } else {
+        gEl.style.transition = "none"; gEl.style.transform = "rotate(" + angle + "deg)";
+        $("resultat").textContent = texteResultat(r.n, reg, g); afficher();
+      }
+    });
+    $("b-rafale").addEventListener("click", function () {
+      if (enCours) return;
+      var reg = lireReglages(), N = parseInt($("f-n").value, 10), avant = etat.net, r;
+      for (var j = 0; j < N; j++) r = jouerUnTour(reg);
+      var k = ROUES[reg.roue].length, gEl = $("roue-g");
+      angle = -r.i * 360 / k; gEl.style.transition = "none"; gEl.style.transform = "rotate(" + angle + "deg)";
+      var g = etat.net - avant;
+      $("resultat").textContent = nf(N) + " tours joués, résultat de la rafale : " + (g > 0 ? "+" : "") + nf(g, g % 1 ? 1 : 0) + " jetons. Dernier numéro : " + nom(r.n) + ".";
+      afficher();
+    });
+    $("b-raz").addEventListener("click", function () { if (!enCours) { raz(); $("resultat").textContent = "Statistiques remises à zéro."; } });
+    $("f-roue").addEventListener("change", function () {
+      var us = this.value === "US";
+      $("f-partage").disabled = us;
+      $("f-info").textContent = us ? "Roue américaine : 38 cases, pas de partage. Les statistiques repartent de zéro." : "Roue européenne : 37 cases. Les statistiques repartent de zéro.";
+      dessinerRoue(); raz();
+    });
+    $("f-mise").addEventListener("change", function () { $("f-plein").disabled = this.value !== "plein"; afficher(); });
+    $("f-plein").addEventListener("change", afficher);
+    $("f-partage").addEventListener("change", afficher);
+    $("f-jetons").addEventListener("change", afficher);
+    dessinerRoue(); raz();
+  })();
+  </script>
+</body>
+</html>

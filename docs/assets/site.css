@@ -234,3 +234,6 @@ table { display: block; max-width: 100%; overflow-x: auto; }
 p code, li code, td code { overflow-wrap: anywhere; }
 
 h1, h2 { overflow-wrap: break-word; hyphens: auto; }
+
+.calc .fields > * { min-width: 0; }
+.calc select { width: 100%; max-width: 100%; }
