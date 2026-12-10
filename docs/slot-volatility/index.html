@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slot Volatility Explained with 10,000 Simulated Sessions</title>
+  <meta name="description" content="Slot volatility explained: how widely results swing around the RTP. Three 96% paytables, 10,000 simulated sessions and a simulator you can run yourself.">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/slot-volatility/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Slot Volatility Explained with 10,000 Simulated Sessions">
+  <meta property="og:description" content="Slot volatility explained: how widely results swing around the RTP. Three 96% paytables, 10,000 simulated sessions and a simulator you can run yourself.">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/slot-volatility/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/slot-volatility/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    .bars { margin: 0.8em 0 0; font: 14px/1.4 "DejaVu Sans", "Nimbus Sans", sans-serif; }
+    .bars div { display: grid; grid-template-columns: 9.5em 1fr 4.5em; gap: 8px; align-items: center; margin: 3px 0; }
+    .bars i { display: block; height: 14px; background: #1F6F50; min-width: 1px; }
+    .bars span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+    .calc select { display: block; width: 100%; margin-top: 4px; padding: 8px; font: 16px/1.3 "DejaVu Sans", "Nimbus Sans", sans-serif; border: 1px solid var(--line); background: #fff; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Slot volatility explained: same RTP, very different sessions",
+    "description": "Slot volatility explained: how widely results swing around the RTP. Three 96% paytables, 10,000 simulated sessions and a simulator you can run yourself.",
+    "url": "https://roadplaslicer.github.io/slot-rtp-data/slot-volatility/",
+    "mainEntityOfPage": "https://roadplaslicer.github.io/slot-rtp-data/slot-volatility/",
+    "image": "https://roadplaslicer.github.io/slot-rtp-data/slot-volatility/cover.webp",
+    "inLanguage": "en",
+    "datePublished": "2026-12-07",
+    "dateModified": "2026-12-08",
+    "author": {"@type": "Organization", "name": "Roadplaslicer"},
+    "publisher": {"@type": "Organization", "name": "Roadplaslicer"}
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is slot machine volatility?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It is how far results swing around the game's RTP. Regulators usually express it as the standard deviation of the return per spin. Low volatility means small prizes that land often, high volatility means larger prizes that land rarely, and the long-run average can be exactly the same."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is volatility the same as RTP?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. RTP is the long-run average returned per unit staked, and volatility is the spread around that average. The three test paytables on this page all return 96%, yet the standard deviation of one spin ranges from 1.00 to 4.70 times the stake."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is hit frequency the same as slot volatility?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Hit frequency counts spins that pay anything, including prizes smaller than the stake. NetEnt rates Starburst XXXtreme as high volatility with an 87% hit frequency, and Blood Suckers as medium with 45%."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are low or high volatility slots better?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Neither pays more on average when the RTP is the same. Low volatility keeps a session close to the RTP, so a long session usually ends a little down. High volatility gives more sessions that finish ahead and much deeper losing ones. In both cases the expected result is a loss."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can a demo show a slot's volatility?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Only roughly. On the high-volatility test paytable, the middle 90% of 100-spin sessions land anywhere between 24% and 168% returned. A few hundred demo spins cannot separate medium from high, so the provider's own rating is a better guide."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">Updated 8 December 2026</p>
+    <h1>Slot volatility explained: same RTP, very different sessions</h1>
+    <p>Slot volatility is how widely a game's results swing around its RTP. A low volatility slot pays small prizes often, a high volatility slot pays bigger prizes rarely, and both can return exactly the same percentage in the long run.</p>
+    <p>You will also see it called variance. Below are three paytables built to return 96%, the maths that separates them, 10,000 simulated sessions on each, and a simulator for testing your own numbers. None of them turns the 4% house edge into a profit.</p>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="Slot volatility: session results spreading around the same RTP">
+
+    <h2>What slot machine volatility means</h2>
+    <p>A precise definition comes from the UK Gambling Commission. Its guide to <a href="https://www.gamblingcommission.gov.uk/licensees-and-businesses/guide/live-return-to-player-performance-monitoring-of-games-of-chance">live return to player monitoring</a> says volatility is most commonly expressed as the standard deviation of the game. A high volatility game is made of prizes that are "very large but rare", a low volatility one of prizes that come "small and often".</p>
+    <p>Standard deviation is the square root of variance, which is why players use the two words for the same idea. For a single spin with stake 1, add up every possible payout squared times its probability, subtract the RTP squared, and take the square root. The answer is measured in stakes, so you can compare one game with another.</p>
+    <p>RTP tells you where the long-run average sits, and volatility tells you how far a real session can wander before it gets there. If you want the RTP side first, our guide to <a href="../what-is-rtp/">what RTP means in slots</a> covers the percentage and the house edge.</p>
+
+    <h2>Low, medium and high volatility</h2>
+    <p>Provider pages such as NetEnt's give a word rather than the standard deviation itself, and the labels describe the same spread from the player's side.</p>
+    <p><strong>Low volatility</strong> slots return something on a large share of spins, and the top prize is modest. A balance drifts down slowly with few sharp drops. Our list of low volatility slots by official rating collects games that studios rate this way.</p>
+    <p><strong>Medium volatility</strong> sits between the two. Wins come less often than on a low volatility game, the top prize is larger, and the swings in a session are wider but not extreme.</p>
+    <p><strong>High volatility</strong> slots often save much of their return for rare events such as free spins with multipliers. Long dry runs are normal, and a single feature can pay hundreds of times the stake. The high volatility slot games page lists titles with that rating from the providers themselves.</p>
+
+    <h2>Three paytables, one 96% RTP</h2>
+    <p>Real slots have thousands of outcomes, so the comparison below uses three stripped-down paytables. Each costs 1 credit a spin and returns 0.96 credits on average.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Paytable</th>
+          <th>What a spin can pay</th>
+          <th class="num">Hit frequency</th>
+          <th class="num">SD of one spin</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Low</td>
+          <td>2 credits with chance 12/25, otherwise 0</td>
+          <td class="num">48%</td>
+          <td class="num">1.00 credits</td>
+        </tr>
+        <tr>
+          <td>Frequent-hit</td>
+          <td>0.8 credits with chance 20/25, 8 credits with chance 1/25, otherwise 0</td>
+          <td class="num">84%</td>
+          <td class="num">1.47 credits</td>
+        </tr>
+        <tr>
+          <td>High</td>
+          <td>24 credits with chance 1/25, otherwise 0</td>
+          <td class="num">4%</td>
+          <td class="num">4.70 credits</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Check the high one by hand. The average payout is 24 × 1/25 = 0.96. The average squared payout is 576 × 1/25 = 23.04. Subtract 0.96² = 0.9216, and the square root of 22.1184 is 4.703. The same steps give 0.999 for the low paytable and 1.466 for the frequent-hit one.</p>
+    <p>The frequent-hit paytable shows what a high hit rate can hide. It pays something on 84% of spins, but 80% of all spins return 0.8 credits, less than the 1 credit staked. Those spins count as hits and still lose money.</p>
+
+    <h2>What 10,000 sessions of 100 spins look like</h2>
+    <p>Each paytable was played for 10,000 sessions of 100 spins with a fixed seed. The table shows the session return as a share of the 100 credits staked. Because these paytables are simple, the exact probabilities can also be computed, and they appear in brackets next to the simulated counts.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Session return</th>
+          <th class="num">Low</th>
+          <th class="num">Frequent-hit</th>
+          <th class="num">High</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Worst session</td><td class="num">60.0%</td><td class="num">56.0%</td><td class="num">0.0%</td></tr>
+        <tr><td>5th percentile</td><td class="num">80.0%</td><td class="num">73.6%</td><td class="num">24.0%</td></tr>
+        <tr><td>Median</td><td class="num">96.0%</td><td class="num">95.2%</td><td class="num">96.0%</td></tr>
+        <tr><td>95th percentile</td><td class="num">112.0%</td><td class="num">121.6%</td><td class="num">168.0%</td></tr>
+        <tr><td>Best session</td><td class="num">134.0%</td><td class="num">167.2%</td><td class="num">312.0%</td></tr>
+        <tr><td>Finished ahead</td><td class="num">3,089 (30.82%)</td><td class="num">3,542 (35.81%)</td><td class="num">3,729 (37.11%)</td></tr>
+        <tr><td>Broke even</td><td class="num">704 (7.35%)</td><td class="num">190 (1.76%)</td><td class="num">0 (0%)</td></tr>
+        <tr><td>Finished down</td><td class="num">6,207 (61.84%)</td><td class="num">6,268 (62.42%)</td><td class="num">6,271 (62.89%)</td></tr>
+      </tbody>
+    </table>
+    <p>The middle 90% of low-volatility sessions fit between 80% and 112%. On the high paytable the same 90% stretches from 24% to 168%, and 179 sessions paid nothing at all. That is 1.79% of sessions, close to the exact 1.69% you get from 0.96 to the power of 100. Pooled over all spins, the three paytables returned 95.87%, 95.97% and 95.93%, a normal sampling distance from 96%.</p>
+    <p>A median of 96% is still a loss of 4 credits. On the high paytable four prizes of 24 credits make exactly that, while five prizes make 120%, so a session either finishes 4 credits short or comfortably ahead with nothing in between. In every column more sessions ended down than up.</p>
+    <p>To reproduce the counts, run this from the repository root. It needs only Python 3, and the same seeds print the same numbers.</p>
+    <pre><code>python3 scripts/volatility_sessions.py</code></pre>
+
+    <h2>Longer sessions: where volatility really shows</h2>
+    <p>The gap between the paytables grows with the number of spins. These are exact results for a 1,000-spin session, calculated from the full distribution of outcomes rather than simulated.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>1,000 spins</th>
+          <th class="num">Chance of finishing ahead</th>
+          <th class="num">5th percentile</th>
+          <th class="num">95th percentile</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Low</td><td class="num">9.73%</td><td class="num">90.8%</td><td class="num">101.2%</td></tr>
+        <tr><td>Frequent-hit</td><td class="num">19.04%</td><td class="num">88.6%</td><td class="num">103.8%</td></tr>
+        <tr><td>High</td><td class="num">39.54%</td><td class="num">72.0%</td><td class="num">120.0%</td></tr>
+      </tbody>
+    </table>
+    <p>On a low volatility game the house edge becomes visible fast. After 1,000 spins only about one session in ten is ahead, and just one in twenty returns 90.8% or less. A high volatility game hides the edge for longer, with four sessions in ten still ahead, but one in twenty returns 72% or less. The average loss is the same 40 credits per 1,000 staked on all three.</p>
+    <p>So the choice between low and high volatility is a choice of path, not of result. The average loss stays put, while the size of the swings and the time luck can cover the edge change a lot.</p>
+
+    <h2>Run your own session simulator</h2>
+    <p>Pick a paytable, set the session length and the number of sessions, and the simulator plays them in your browser. Choose "Your own paytable" to enter up to three prizes as multiples of the stake with the chance of each.</p>
+    <form class="calc" id="sim" onsubmit="return false">
+      <div class="fields">
+        <label>Paytable
+          <select id="model">
+            <option value="low">Low (96%)</option>
+            <option value="dense">Frequent-hit (96%)</option>
+            <option value="high" selected>High (96%)</option>
+            <option value="custom">Your own paytable</option>
+          </select>
+        </label>
+        <label>Spins per session
+          <input type="text" id="spins" value="100" inputmode="numeric">
+        </label>
+        <label>Sessions
+          <input type="text" id="sessions" value="10000" inputmode="numeric">
+        </label>
+      </div>
+      <fieldset id="customBox">
+        <legend>Your own paytable (prize in stakes, chance in %)</legend>
+        <div class="fields">
+          <label>Prize 1 <input type="text" id="p1" value="2"></label>
+          <label>Chance 1, % <input type="text" id="c1" value="30"></label>
+          <label>Prize 2 <input type="text" id="p2" value="10"></label>
+          <label>Chance 2, % <input type="text" id="c2" value="2"></label>
+          <label>Prize 3 <input type="text" id="p3" value="100"></label>
+          <label>Chance 3, % <input type="text" id="c3" value="0.16"></label>
+        </div>
+      </fieldset>
+      <div class="presets">
+        <label>Seed <input type="text" id="seed" value="2026"></label>
+        <button type="button" id="run">Run sessions</button>
+      </div>
+    </form>
+    <div class="out" id="out" aria-live="polite">
+      <p>Press "Run sessions" to see the results.</p>
+    </div>
+    <p class="note">The browser uses its own seeded generator, so its counts differ slightly from the Python script while landing on the same probabilities.</p>
+
+    <h2>Hit frequency is not volatility</h2>
+    <p>A common shortcut says a game that hits often must be low volatility. NetEnt prints both the hit frequency and a volatility rating on its game pages, and its own figures show why the shortcut fails.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Game (RTP)</th>
+          <th class="num">Hit frequency</th>
+          <th class="num">Max payout</th>
+          <th>NetEnt volatility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><a href="https://www.netent.com/games/blood-suckers">Blood Suckers</a> (98.00%)</td><td class="num">45%</td><td class="num">900 × bet</td><td>Medium</td></tr>
+        <tr><td><a href="https://www.netent.com/games/starburst">Starburst</a> (96.08%)</td><td class="num">23%</td><td class="num">800 × bet</td><td>Medium</td></tr>
+        <tr><td><a href="https://www.netent.com/games/dead-or-alive">Dead or Alive</a> (96.82%)</td><td class="num">30%</td><td class="num">8,600 × bet</td><td>High</td></tr>
+        <tr><td><a href="https://www.netent.com/games/starburst-xxxtreme">Starburst XXXtreme</a> (96.45%)</td><td class="num">87%</td><td class="num">16,800 × bet</td><td>High</td></tr>
+      </tbody>
+    </table>
+    <p>Starburst XXXtreme pays something on 87% of spins and is still rated high, while Starburst hits on 23% and is rated medium. In this set the maximum payout lines up with the rating far better than the hit rate does. With the RTP fixed, a bigger top prize has to be paid for by smaller or rarer prizes elsewhere in the paytable, which is exactly how the frequent-hit paytable above reaches 84% hits.</p>
+
+    <h2>How to tell a slot game's volatility</h2>
+    <p>Start with the provider's own game page or the info screen inside the game. Studios that rate their games put the rating there, and NetEnt shows it right beside the RTP, as in the table above. Our <a href="../slot-rtp-database/">slot RTP database</a> keeps official RTP figures from studio pages, and the <a href="../gates-of-olympus-rtp/">Gates of Olympus RTP and max win</a> page shows what Pragmatic Play prints for one of its own titles.</p>
+    <p>If no rating is printed, the paytable gives clues. A maximum win in the thousands of stakes, a bonus round that carries most of the excitement and a base game that mostly pays below the stake all point to high volatility. A capped top prize of a few hundred stakes and frequent line wins point the other way.</p>
+    <p>A demo session is a weak test. The 95% range of a 100-spin average is roughly ±20 points on the low paytable and ±92 points on the high one, so a few hundred free spins rarely settle anything.</p>
+
+    <h2>How regulators use the number</h2>
+    <p>The same standard deviation decides how far a game may drift from its RTP and still count as performing as expected. The Gambling Commission guide works through a game with a standard deviation of 5.6 and allows a band of ±4.90862 points after 50,000 games, narrowing to ±1.09760 after 1,000,000.</p>
+    <p>Those figures come straight from a 95% confidence interval. Multiply 1.96 by 5.6, divide by the square root of 50,000 and you get 0.0490862, or 4.90862 points. Apply the same formula to the paytables above over 10,000 spins and the band is ±1.96 points for the low one and ±9.22 for the high one. The guide adds that jackpots are so infrequent and large that measuring their RTP may not be feasible, which is volatility at its extreme.</p>
+
+    <h2>Does the stake change volatility?</h2>
+    <p>No. RTP and standard deviation are both measured per unit staked, so doubling the bet doubles the credits that move in both directions while the percentages stay where they were. A smaller bet gives you more spins from the same budget, which pulls the session closer to the RTP and makes the slow loss more certain.</p>
+    <p>Raising the stake after a loss or stopping after a win does not get around the edge either, because every spin carries the same probabilities as the last. A long dry run on a high volatility game does not make the next feature due. The <a href="../kelly-criterion-calculator/">Kelly criterion calculator</a> shows the same point from the betting side, where the right stake with no edge is zero.</p>
+
+    <h2>Questions</h2>
+    <h3>What is slot machine volatility?</h3>
+    <p>It is how far results swing around the game's RTP. Regulators usually express it as the standard deviation of the return per spin. Low volatility means small prizes that land often, high volatility means larger prizes that land rarely, and the long-run average can be exactly the same.</p>
+    <h3>Is volatility the same as RTP?</h3>
+    <p>No. RTP is the long-run average returned per unit staked, and volatility is the spread around that average. The three test paytables on this page all return 96%, yet the standard deviation of one spin ranges from 1.00 to 4.70 times the stake.</p>
+    <h3>Is hit frequency the same as slot volatility?</h3>
+    <p>No. Hit frequency counts spins that pay anything, including prizes smaller than the stake. NetEnt rates Starburst XXXtreme as high volatility with an 87% hit frequency, and Blood Suckers as medium with 45%.</p>
+    <h3>Are low or high volatility slots better?</h3>
+    <p>Neither pays more on average when the RTP is the same. Low volatility keeps a session close to the RTP, so a long session usually ends a little down. High volatility gives more sessions that finish ahead and much deeper losing ones. In both cases the expected result is a loss.</p>
+    <h3>Can a demo show a slot's volatility?</h3>
+    <p>Only roughly. On the high-volatility test paytable, the middle 90% of 100-spin sessions land anywhere between 24% and 168% returned. A few hundred demo spins cannot separate medium from high, so the provider's own rating is a better guide.</p>
+
+    <footer class="foot">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+    </footer>
+  </main>
+  <script>
+  (function () {
+    "use strict";
+    var PRESETS = {
+      low: [[2, 12 / 25]],
+      dense: [[0.8, 20 / 25], [8, 1 / 25]],
+      high: [[24, 1 / 25]]
+    };
+    var $ = function (id) { return document.getElementById(id); };
+
+    function rng(seed) {
+      var a = seed >>> 0;
+      return function () {
+        a = (a + 0x6D2B79F5) >>> 0;
+        var t = a;
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function num(id) { return parseFloat(String($(id).value).replace(",", ".")); }
+
+    function paytable() {
+      var m = $("model").value;
+      if (m !== "custom") return PRESETS[m];
+      var rows = [], total = 0;
+      for (var i = 1; i <= 3; i++) {
+        var p = num("p" + i), c = num("c" + i);
+        if (!isFinite(p) || !isFinite(c) || p < 0 || c < 0) throw new Error("Enter prizes and chances as positive numbers.");
+        if (p > 0 && c > 0) { rows.push([p, c / 100]); total += c; }
+      }
+      if (!rows.length) throw new Error("Enter at least one prize with a chance above 0.");
+      if (total > 100) throw new Error("The chances add up to more than 100%.");
+      return rows;
+    }
+
+    function theory(rows) {
+      var mean = 0, sq = 0, hit = 0;
+      rows.forEach(function (r) { mean += r[0] * r[1]; sq += r[0] * r[0] * r[1]; hit += r[1]; });
+      return { rtp: mean, sd: Math.sqrt(Math.max(sq - mean * mean, 0)), hit: hit };
+    }
+
+    function simulate(rows, spins, sessions, seed) {
+      var rand = rng(seed), cum = [], acc = 0;
+      rows.forEach(function (r) { acc += r[1]; cum.push([acc, r[0]]); });
+      var results = new Float64Array(sessions), hits = 0, total = 0, zero = 0;
+      for (var s = 0; s < sessions; s++) {
+        var ret = 0, h = 0;
+        for (var k = 0; k < spins; k++) {
+          var u = rand();
+          for (var j = 0; j < cum.length; j++) {
+            if (u < cum[j][0]) { ret += cum[j][1]; h++; break; }
+          }
+        }
+        if (h === 0) zero++;
+        hits += h; total += ret;
+        results[s] = ret / spins;
+      }
+      return { results: results, hitRate: hits / (spins * sessions), pooled: total / (spins * sessions), zero: zero };
+    }
+
+    function pct(x, d) { return (x * 100).toFixed(d === undefined ? 1 : d) + "%"; }
+    function rank(sorted, q) { return sorted[Math.max(Math.ceil(q * sorted.length) - 1, 0)]; }
+
+    function run() {
+      var out = $("out");
+      try {
+        var rows = paytable();
+        var spins = Math.round(num("spins")), sessions = Math.round(num("sessions")), seed = Math.round(num("seed"));
+        if (!(spins >= 1 && spins <= 5000)) throw new Error("Spins per session: 1 to 5,000.");
+        if (!(sessions >= 100 && sessions <= 20000)) throw new Error("Sessions: 100 to 20,000.");
+        if (!(spins * sessions <= 20000000)) throw new Error("Keep spins × sessions at 20 million or less.");
+        if (!isFinite(seed)) seed = 2026;
+        var th = theory(rows), sim = simulate(rows, spins, sessions, seed);
+        var sorted = Array.prototype.slice.call(sim.results).sort(function (a, b) { return a - b; });
+        var eps = 1e-9, ahead = 0, even = 0, down = 0;
+        sorted.forEach(function (r) { if (r > 1 + eps) ahead++; else if (r >= 1 - eps) even++; else down++; });
+        var band = 1.96 * th.sd / Math.sqrt(spins);
+        var bins = [["0%", function (r) { return r < eps; }],
+          ["above 0, under 50%", function (r) { return r >= eps && r < 0.5; }],
+          ["50% to under 80%", function (r) { return r >= 0.5 && r < 0.8; }],
+          ["80% to under 100%", function (r) { return r >= 0.8 && r < 1 - eps; }],
+          ["exactly 100%", function (r) { return r >= 1 - eps && r <= 1 + eps; }],
+          ["above 100%, under 120%", function (r) { return r > 1 + eps && r < 1.2; }],
+          ["120% or more", function (r) { return r >= 1.2; }]];
+        var counts = bins.map(function (b) { return sorted.filter(b[1]).length; });
+        var top = Math.max.apply(null, counts) || 1;
+        var html = "";
+        html += "<p>Paytable: RTP " + pct(th.rtp, 2) + ", hit frequency " + pct(th.hit, 2) + ", standard deviation of one spin " + th.sd.toFixed(3) + " stakes.</p>";
+        html += "<p>Approximate 95% range of a " + spins.toLocaleString("en-CA") + "-spin average: " + pct(Math.max(th.rtp - band, 0)) + " to " + pct(th.rtp + band) + ".</p>";
+        html += "<p>Simulated: pooled return " + pct(sim.pooled, 2) + ", hit rate " + pct(sim.hitRate, 2) + ". 5th percentile " + pct(rank(sorted, 0.05)) + ", median " + pct(rank(sorted, 0.5)) + ", 95th percentile " + pct(rank(sorted, 0.95)) + ".</p>";
+        html += "<p>Sessions ahead " + ahead.toLocaleString("en-CA") + " (" + pct(ahead / sessions) + "), broke even " + even.toLocaleString("en-CA") + ", down " + down.toLocaleString("en-CA") + " (" + pct(down / sessions) + "). Sessions with no win at all: " + sim.zero.toLocaleString("en-CA") + ".</p>";
+        if (th.rtp > 1) html += "<p>This paytable returns more than 100%, which would pay the player on average, so treat it as a maths exercise only.</p>";
+        html += '<div class="bars">';
+        bins.forEach(function (b, i) {
+          html += "<div><span>" + b[0] + "</span><i style=\"width:" + (counts[i] / top * 100).toFixed(1) + "%\"></i><span>" + counts[i].toLocaleString("en-CA") + "</span></div>";
+        });
+        html += "</div>";
+        out.innerHTML = html;
+      } catch (e) {
+        out.innerHTML = "<p>" + e.message + "</p>";
+      }
+    }
+
+    function toggle() { $("customBox").style.display = $("model").value === "custom" ? "" : "none"; }
+    $("model").addEventListener("change", toggle);
+    $("run").addEventListener("click", run);
+    toggle();
+  }());
+  </script>
+</body>
+</html>

@@ -37,6 +37,12 @@ The compilation is ours, under [CC BY 4.0](https://creativecommons.org/licenses/
 
 A casino can load another certified RTP for the same title. The in-game rules are the figure that applies there. Gates of Olympus is 96.50% on the Pragmatic Play page in this file; Sugar Rush is 96.50% and Sugar Rush 1000 is 96.00% on their own pages. Video poker is not included. A short sample of spins is not an RTP.
 
+## Gates of Olympus RTP
+
+Gates of Olympus slot RTP is 96.50% on the Pragmatic Play game page, and the launch announcement calls the game highly volatile. Pragmatic Play does not state a max win for the original. Gates of Olympus 1000 has the same 96.50% and a 15,000x max win, Gates of Olympus 2500 is listed at 96.51% on the game page and 96.52% on the launch page with a 25,000x max win, and Super Scatter has a 50,000x max win and no published RTP.
+
+Version table, session cost calculator and sources: [Gates of Olympus slot RTP](docs/gates-of-olympus-rtp/index.html).
+
 ## What is RTP in slots
 
 RTP in slots is the share of stakes the math is built to pay back over a very long run. It is not what 100 spins return. House edge on a printed figure is 100 minus that figure. A stake pattern does not move the percentage, and the expectation stays a loss while the figure is under 100%.
@@ -44,6 +50,28 @@ RTP in slots is the share of stakes the math is built to pay back over a very lo
 `scripts/rtp_100_spins.py` is a toy, not a commercial slot: a 1-in-5 hit pays 4.8 credits, theoretical RTP 96.00%. With seed 20261207, 997 of 10,000 sessions of 100 spins printed that 96.00%. Session 0 printed 110.40%.
 
 The formula, the seeded runs and the spin simulator are on [What is RTP in slot games](docs/what-is-rtp/index.html).
+
+## Slot volatility
+
+Slot volatility is the spread of results around the long-run RTP, most commonly a standard deviation. It is not the hit frequency, and it is not a higher RTP. Three toys on the page are all built at 96.00%, so the house edge is 4.00 points on each. The low toy pays 2 credits on 48% of spins. The high toy pays 24 credits on 4% of spins. The dense toy hits on 84% of spins, and 80% of spins pay less than the stake.
+
+With 10,000 sessions of 100 spins, more sessions finished down than up on every toy. The medians were 96.00%, 96.00%, and 95.20%, each of them a loss. NetEnt game pages rate volatility as an image: Starburst and Blood Suckers are Medium, Dead or Alive and Starburst XXXtreme are High.
+
+The tables, the seeds and the session simulator are on [Slot volatility explained](docs/slot-volatility/index.html).
+
+## Kelly criterion calculator
+
+A Kelly criterion calculator sizes one win-or-lose bet. The fraction of the bankroll is (b·p − q) / b, where b is the net odds, p is the win probability and q = 1 − p. The page takes decimal, American or fractional odds, shows full, half and quarter Kelly in dollars, and returns a stake of 0 whenever the edge is not positive. Changing the stake does not move a slot's RTP.
+
+On a typed 55% at even money the full fraction is 1/10. On a defined wheel with 37 pockets and 18 winners at even money, the edge is −1/37 and the stake is 0. The form and both tables are on [Kelly criterion calculator](docs/kelly-criterion-calculator/index.html).
+
+From this folder:
+
+```bash
+python3 scripts/kelly_examples.py
+```
+
+The script checks the fractions. It does not download odds and it does not place a bet.
 
 ## Blackjack chart
 

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kelly Criterion Calculator for Bet Sizing</title>
+  <meta name="description" content="Kelly criterion calculator for one bet: enter your win probability and decimal, American or fractional odds to get the full, half and quarter Kelly stake.">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/kelly-criterion-calculator/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Kelly Criterion Calculator for Bet Sizing">
+  <meta property="og:description" content="Kelly criterion calculator for one bet: enter your win probability and decimal, American or fractional odds to get the full, half and quarter Kelly stake.">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/kelly-criterion-calculator/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/kelly-criterion-calculator/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    .calc select {
+      display: block;
+      width: 100%;
+      margin-top: 4px;
+      padding: 8px;
+      font: 16px/1.3 "DejaVu Sans", "Nimbus Sans", sans-serif;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+    }
+    .calc .presets { margin-top: 12px; }
+    .out .big { font-size: 1.15em; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Kelly criterion calculator",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web",
+  "url": "https://roadplaslicer.github.io/slot-rtp-data/kelly-criterion-calculator/",
+  "image": "https://roadplaslicer.github.io/slot-rtp-data/kelly-criterion-calculator/cover.webp",
+  "description": "Kelly criterion calculator for one bet: enter your win probability and decimal, American or fractional odds to get the full, half and quarter Kelly stake.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-08",
+  "author": {"@type": "Organization", "name": "Roadplaslicer"},
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the Kelly criterion formula?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For a bet that either pays net odds b or loses the stake, the Kelly fraction is f* = (b × p − q) / b, where p is your probability of winning and q = 1 − p. With decimal odds d the same formula reads (p × d − 1) / (d − 1). Multiply the fraction by your bankroll to get the stake."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you use the Kelly criterion with American odds?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Turn the price into net odds first. A plus price gives b = A / 100, so +150 is 1.5. A minus price gives b = 100 / |A|, so -110 is 0.909. Then apply (b × p − q) / b. At -110 with a 55% estimate the fraction is 5.5%, or $55 from a $1,000 bankroll."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is half Kelly better than full Kelly?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Full Kelly grows a bankroll fastest only when your probability is exactly right. Half Kelly keeps about three quarters of that growth on a small edge, cuts the swings sharply and still grows if you overestimated your edge by a little. That is why staking half Kelly or less is the usual advice."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the Kelly calculator say to bet 0?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because the bet has no edge at the odds you typed. When your win probability is at or below the implied probability of the price, b × p − q is zero or negative, and any stake lowers the expected growth of your bankroll. Half or quarter Kelly of a negative number is still no bet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can the Kelly criterion beat a casino or a slot's RTP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Casino games are priced with a house edge, so for ordinary play the edge per bet is negative and the Kelly stake is 0. Changing the size of your bets does not change a slot's RTP or a table game's house edge. A slot's RTP is also not a win probability you can type into the formula."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">Updated 8 December 2026 · <a href="../">All pages on Slot RTP data</a></p>
+    <h1>Kelly Criterion Calculator for Bet Sizing</h1>
+    <p>This Kelly criterion calculator tells you what share of your bankroll to put on a single bet, given your own estimate of the win probability and the odds you are offered. The share is f* = (b × p − q) / b, and when that number comes out at zero or below, which happens whenever the odds pay less than your chance of winning deserves, the stake it shows is $0.</p>
+    <p>You can type the odds in decimal, American or fractional form and switch between full, half and quarter Kelly. The result is only as good as the probability you put in, because the calculator has no way of knowing the real chance of the result.</p>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="Kelly criterion calculator: expected bankroll growth rising to a peak at the Kelly stake and turning negative for larger bets">
+
+    <h2>Work out your Kelly stake</h2>
+    <p>Enter your win probability as a percent (55) or as a fraction (18/37), the odds, and your bankroll in dollars. The output shows the edge, the implied probability of the price, the Kelly fraction and the stake.</p>
+    <form class="calc" id="kelly-form" onsubmit="return false">
+      <div class="fields">
+        <label>Win probability, %
+          <input id="prob" type="text" value="55" inputmode="decimal" autocomplete="off">
+        </label>
+        <label>Odds format
+          <select id="format">
+            <option value="decimal">Decimal (1.91)</option>
+            <option value="american" selected>American (-110)</option>
+            <option value="fractional">Fractional (10/11)</option>
+          </select>
+        </label>
+        <label>Odds
+          <input id="odds" type="text" value="-110" inputmode="text" autocomplete="off">
+        </label>
+        <label>Bankroll, $
+          <input id="bank" type="text" value="1000" inputmode="decimal" autocomplete="off">
+        </label>
+      </div>
+      <fieldset>
+        <legend>How much of the Kelly stake</legend>
+        <label><input type="radio" name="mult" value="1" checked> Full Kelly</label>
+        <label><input type="radio" name="mult" value="1/2"> Half Kelly</label>
+        <label><input type="radio" name="mult" value="1/4"> Quarter Kelly</label>
+      </fieldset>
+      <div class="presets">
+        <button type="button" data-prob="55" data-format="american" data-odds="-110">55% at -110</button>
+        <button type="button" data-prob="45" data-format="american" data-odds="+150">45% at +150</button>
+        <button type="button" data-prob="55" data-format="decimal" data-odds="2">55% at 2.00</button>
+        <button type="button" data-prob="60" data-format="decimal" data-odds="1.5">60% at 1.50</button>
+        <button type="button" data-prob="18/37" data-format="fractional" data-odds="evens">18/37 at evens</button>
+      </div>
+    </form>
+    <noscript><p>The calculator needs JavaScript. The formula and the tables below give the same results by hand.</p></noscript>
+    <div id="kelly-out" class="out" aria-live="polite"></div>
+    <p class="note">The example probabilities are typed in for illustration. They are not the real chances of any game or sporting event.</p>
+
+    <h2>The Kelly criterion formula, step by step</h2>
+    <p>The formula needs three numbers. <strong>p</strong> is the probability that the bet wins, <strong>q = 1 − p</strong> is the probability that it loses, and <strong>b</strong> is the net odds, the profit you make on each dollar staked if the bet wins. The losing side costs exactly the stake.</p>
+    <pre><code>f* = (b × p − q) / b = p − q / b</code></pre>
+    <p>The top line, b × p − q, is the edge, your expected profit per dollar staked. Dividing by b scales the edge to the payout, so a long shot with the same edge gets a smaller share of the bankroll than an even-money bet. With decimal odds d, net odds are d − 1 and the same formula reads (p × d − 1) / (d − 1). In trading the same rule is often written as W − (1 − W) / R, with W the win rate and R the ratio of average win to average loss, which is the same thing with R in place of b.</p>
+    <p>Take a common sportsbook price, a point spread at −110, and suppose you think your side wins 55% of the time.</p>
+    <ol>
+      <li>A minus price means you stake |A| to win 100, so b = 100 / 110 = 0.9091.</li>
+      <li>The edge is 0.9091 × 0.55 − 0.45 = 0.05, so five cents of expected profit on every dollar.</li>
+      <li>The Kelly fraction is 0.05 / 0.9091 = 0.055, or 5.5% of the bankroll.</li>
+      <li>On a $1,000 bankroll the full Kelly stake is $55. Half Kelly is $27.50.</li>
+    </ol>
+    <p>For a plus price, b = A / 100, so +150 is 1.5. Fractional odds are already net odds, so 10/11 is b = 0.9091 and evens is 1. The break-even win rate of any price is 1 divided by its decimal odds, 52.38% at −110, and the Kelly stake is positive only if your estimate sits above it. The <a href="../odds-calculator/">odds calculator for payout and implied probability</a> converts prices and shows how much margin a line carries.</p>
+
+    <h2>Where Kelly's formula comes from</h2>
+    <p>John L. Kelly Jr. published the idea in July 1956 in the Bell System Technical Journal (volume 35, pages 917 to 926) under the title <a href="https://doi.org/10.1002/j.1538-7305.1956.tb03809.x">A New Interpretation of Information Rate</a>. His setting was a gambler who receives the results of games over a noisy private wire before they become public, while the original odds are still on offer, and his question was how much of his capital such a gambler should bet each time.</p>
+    <p>Kelly first noted that betting everything on every result he receives maximises the expected amount of money, yet a gambler who keeps doing it will go broke with probability one. He chose instead to maximise the long-run growth rate of capital, which is the expected logarithm of wealth per bet. For an even-money bet that gives a fraction of 2p − 1, the same as (b × p − q) / b with b = 1. In the general case with several outcomes, he showed that when the probability times the odds is below 1 for every outcome, no bets are placed at all. That is the zero you see in the calculator.</p>
+    <p>In the notation used here, the growth per bet, measured in natural logs, is</p>
+    <pre><code>G(f) = p × ln(1 + b × f) + q × ln(1 − f)</code></pre>
+    <p>Setting its derivative to zero gives f* = (b × p − q) / b. The calculator shows G for the stake you choose, so you can see how much growth each bet buys.</p>
+
+    <h2>Why a negative edge means a stake of zero</h2>
+    <p>At a stake of zero the slope of G is exactly the edge, b × p − q. If the edge is negative, the growth curve is already heading down from the first cent you bet, and every larger stake makes it worse. If the edge is zero, the top of the curve sits at zero and any stake still lowers the growth. So the calculator returns $0 for every bet whose edge is not positive, and half or quarter Kelly of that is still nothing.</p>
+    <table>
+      <thead>
+        <tr><th>Bet</th><th class="num">Implied probability</th><th class="num">Edge per $1</th><th class="num">Kelly stake</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>55% at 2.00 (even money)</td><td class="num">50%</td><td class="num">+10¢</td><td class="num">10%</td></tr>
+        <tr><td>45% at +150 (2.50)</td><td class="num">40%</td><td class="num">+12.5¢</td><td class="num">8.33%</td></tr>
+        <tr><td>55% at −110 (1.91)</td><td class="num">52.38%</td><td class="num">+5¢</td><td class="num">5.5%</td></tr>
+        <tr><td>45% at 2.00</td><td class="num">50%</td><td class="num">−10¢</td><td class="num">0</td></tr>
+        <tr><td>60% at 1.50</td><td class="num">66.67%</td><td class="num">−10¢</td><td class="num">0</td></tr>
+        <tr><td>18 of 37 at evens</td><td class="num">50%</td><td class="num">−2.7¢</td><td class="num">0</td></tr>
+      </tbody>
+    </table>
+    <p>Two of these rows are worth a second look. A 60% favourite is not a good bet at 1.50, because that price needs you to win two times in three just to break even. And the last row is red or black on a single-zero roulette wheel, where 18 of the 37 pockets win at even money. Betting a small slice anyway, say 1/37 of the bankroll, leaves an expected wealth ratio of 1368/1369, an average loss of 1/1369 of the bankroll per spin, and a negative growth rate. A smaller bet loses more slowly, but it never turns into a winning one.</p>
+    <p>Casino games are priced the same way, with a house edge built into the payouts, so for ordinary casino bets the honest output of a Kelly criterion calculator is zero. The guide to expected value in gambling shows how that negative edge is worked out for common bets.</p>
+
+    <h2>A slot's RTP is not a win probability</h2>
+    <p>It is tempting to type a slot's RTP, say 96%, into the probability box. That gives a meaningless answer. RTP is the share of all money staked that the game is designed to pay back over a very long run, and the explainer of <a href="../what-is-rtp/">RTP in slot games</a> shows why a few hundred spins can land far from it. The chance that a spin pays anything is the hit frequency, a different number that the guide to <a href="../slot-volatility/">slot volatility</a> covers. A slot also pays dozens of prize sizes, so it is not the win-or-lose bet the formula handles.</p>
+    <p>What carries over is the sign. A slot with an RTP below 100% returns less than a dollar per dollar staked on average, so its edge is negative and the Kelly stake is zero. The official figures published by the game studios are collected in the <a href="../slot-rtp-database/">slot RTP database</a>, and every one of them is below 100%. Raising, lowering or alternating your stake does not move those numbers.</p>
+
+    <h2>Full, half and quarter Kelly compared</h2>
+    <p>Full Kelly is the fastest-growing stake in the long run, and it is also a rough ride. The table takes the 55% even-money bet, where full Kelly is 10% of the bankroll, and shows how other stake sizes compare. The third column is where the bankroll ends after 100 bets with exactly 55 wins and 45 losses. The last column, worked out exactly from every possible order of wins and losses, is the chance that the bankroll halves before it doubles.</p>
+    <table>
+      <thead>
+        <tr><th>Stake</th><th class="num">Growth per bet, % of full</th><th class="num">Bankroll after 55 wins in 100</th><th class="num">Halves before it doubles</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Quarter Kelly, 2.5%</td><td class="num">44%</td><td class="num">× 1.24</td><td class="num">0.7%</td></tr>
+        <tr><td>Half Kelly, 5%</td><td class="num">75%</td><td class="num">× 1.46</td><td class="num">10.4%</td></tr>
+        <tr><td>Full Kelly, 10%</td><td class="num">100%</td><td class="num">× 1.65</td><td class="num">32.1%</td></tr>
+        <tr><td>Double Kelly, 20%</td><td class="num">−3%</td><td class="num">× 0.99</td><td class="num">49.9%</td></tr>
+      </tbody>
+    </table>
+    <p>Half Kelly gives up a quarter of the growth and cuts the chance of a 50% drawdown before a doubling from about one in three to about one in ten. Betting twice the Kelly amount is worse than either. It still has a positive expected profit on every bet, yet the typical bankroll shrinks, because each loss hurts more than the matching win helps. This 55% case is only one example; on other bets the percentages differ, but the shape of the curve, rising to a peak at f* and falling past it, stays the same.</p>
+
+    <h2>What happens when your win probability is wrong</h2>
+    <p>The calculator trusts the probability you type, and that is the weak spot of Kelly betting. Suppose an even-money bet really wins 52% of the time, so the correct full Kelly stake is 4%. The table shows where $1 would typically end after 1,000 such bets, with exactly 520 wins, if your estimate was off.</p>
+    <table>
+      <thead>
+        <tr><th>Your estimate</th><th class="num">Full Kelly stake</th><th class="num">$1 after 1,000 bets at full</th><th class="num">$1 after 1,000 bets at half</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>52% (correct)</td><td class="num">4%</td><td class="num">$2.23</td><td class="num">$1.82</td></tr>
+        <tr><td>53%</td><td class="num">6%</td><td class="num">$1.82</td><td class="num">$2.12</td></tr>
+        <tr><td>55%</td><td class="num">10%</td><td class="num">$0.36</td><td class="num">$2.12</td></tr>
+        <tr><td>60%</td><td class="num">20%</td><td class="num">under $0.01</td><td class="num">$0.36</td></tr>
+      </tbody>
+    </table>
+    <p>Mistaking a 52% bet for a 55% one turns a growing bankroll into a shrinking one at full Kelly, even though every single bet still has a positive expected value. Half Kelly on the same wrong estimate keeps growing. This is the strongest argument for fractional Kelly, because few people know their true probability to within a point or two.</p>
+
+    <h2>What the Kelly criterion assumes</h2>
+    <p>The formula in this calculator is built for one bet with two outcomes, where a loss costs exactly the stake. It assumes you will face the same kind of bet many times, that the results are independent of each other, and that you recalculate the stake from your current bankroll each time, so winnings are reinvested and losses shrink the next bet. Kelly listed reinvestment and control over the amount bet as the essential conditions in his paper.</p>
+    <p>Several real situations break those assumptions. Bets placed at the same time on related games are not independent, and splitting a bankroll across simultaneous bets needs the multi-outcome version of the maths rather than this formula applied to each one. Minimum and maximum bet limits force you off the exact fraction. And a one-off bet you will never repeat gains little from a rule designed for the long run. In every one of these cases, the zero stake on a bet without an edge still holds.</p>
+    <p>Kelly sizing is a way to manage money you have already decided to risk, not a reason to bet. Set a budget you can afford to lose and stop when it is gone.</p>
+
+    <h2 class="faq">Kelly criterion questions</h2>
+    <h3>What is the Kelly criterion formula?</h3>
+    <p>For a bet that either pays net odds b or loses the stake, the Kelly fraction is f* = (b × p − q) / b, where p is your probability of winning and q = 1 − p. With decimal odds d the same formula reads (p × d − 1) / (d − 1). Multiply the fraction by your bankroll to get the stake.</p>
+    <h3>How do you use the Kelly criterion with American odds?</h3>
+    <p>Turn the price into net odds first. A plus price gives b = A / 100, so +150 is 1.5. A minus price gives b = 100 / |A|, so -110 is 0.909. Then apply (b × p − q) / b. At -110 with a 55% estimate the fraction is 5.5%, or $55 from a $1,000 bankroll.</p>
+    <h3>Is half Kelly better than full Kelly?</h3>
+    <p>Full Kelly grows a bankroll fastest only when your probability is exactly right. Half Kelly keeps about three quarters of that growth on a small edge, cuts the swings sharply and still grows if you overestimated your edge by a little. That is why staking half Kelly or less is the usual advice.</p>
+    <h3>Why does the Kelly calculator say to bet 0?</h3>
+    <p>Because the bet has no edge at the odds you typed. When your win probability is at or below the implied probability of the price, b × p − q is zero or negative, and any stake lowers the expected growth of your bankroll. Half or quarter Kelly of a negative number is still no bet.</p>
+    <h3>Can the Kelly criterion beat a casino or a slot's RTP?</h3>
+    <p>No. Casino games are priced with a house edge, so for ordinary play the edge per bet is negative and the Kelly stake is 0. Changing the size of your bets does not change a slot's RTP or a table game's house edge. A slot's RTP is also not a win probability you can type into the formula.</p>
+
+    <footer class="foot">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+    </footer>
+  </main>
+  <script src="kelly.js"></script>
+  <script>
+    (function () {
+      var K = window.KellyCalc;
+      var form = document.getElementById("kelly-form");
+      var out = document.getElementById("kelly-out");
+      var shareName = { "1": "Full Kelly", "1/2": "Half Kelly", "1/4": "Quarter Kelly" };
+      function el(id) { return document.getElementById(id); }
+      function line(text, cls) {
+        var p = document.createElement("p");
+        p.textContent = text;
+        if (cls) p.className = cls;
+        return p;
+      }
+      function money(fr) {
+        return "$" + (fr.n / fr.d).toFixed(2);
+      }
+      function mult() {
+        var picked = form.querySelector("input[name=mult]:checked");
+        return picked ? picked.value : "1";
+      }
+      function draw() {
+        var m = mult();
+        var r = K.compute(el("prob").value, el("odds").value, el("bank").value, m, el("format").value);
+        out.replaceChildren();
+        if (!r.ok) { out.appendChild(line(r.error)); return; }
+        var P = K.fmtPct;
+        if (r.edge.n <= 0) {
+          out.appendChild(line("Stake: $0. This bet has no edge at these odds.", "big"));
+          out.appendChild(line("Your win probability " + P(r.p) + " is not above the implied probability " +
+            P(r.implied) + ". Edge per $1 staked: " + P(r.edge) + ". Kelly fraction: " + P(r.fStar) +
+            ", so half and quarter Kelly are $0 as well."));
+          return;
+        }
+        var stake = r.units ? money(r.units) : "no bankroll entered";
+        out.appendChild(line(shareName[m] + " stake: " + stake + " (" + P(r.applied) + " of the bankroll).", "big"));
+        out.appendChild(line("Decimal odds " + K.fmtNum(r.k, 4) + ", net odds b = " + K.fmtNum(r.b, 4) +
+          ", implied probability " + P(r.implied) + "."));
+        out.appendChild(line("Edge per $1 staked: " + P(r.edge) + ". Full Kelly fraction f* = " + P(r.fStar) + "."));
+        out.appendChild(line("Expected growth of the bankroll per bet at this stake: " + (r.growth * 100).toFixed(3) +
+          "% in log terms, if your " + P(r.p) + " is the true probability."));
+      }
+      form.addEventListener("input", draw);
+      form.addEventListener("change", draw);
+      form.querySelectorAll("button[data-prob]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          el("prob").value = b.dataset.prob;
+          el("format").value = b.dataset.format;
+          el("odds").value = b.dataset.odds;
+          draw();
+        });
+      });
+      draw();
+    })();
+  </script>
+</body>
+</html>
