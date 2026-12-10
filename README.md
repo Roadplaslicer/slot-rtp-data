@@ -55,6 +55,10 @@ The formula, the seeded runs and the spin simulator are on [What is RTP in slot 
 
 Slot volatility is the spread of results around the long-run RTP, most commonly a standard deviation. It is not the hit frequency, and it is not a higher RTP. Three toys on the page are all built at 96.00%, so the house edge is 4.00 points on each. The low toy pays 2 credits on 48% of spins. The high toy pays 24 credits on 4% of spins. The dense toy hits on 84% of spins, and 80% of spins pay less than the stake.
 
+## Penny slots
+
+Penny slots take one cent per line, but the cheapest spin on NetEnt's Starburst is €0.10 and on Blood Suckers €0.25. Nevada's 1-cent machines kept 8.77% of the money played over the 12 months to September 2026, against 6.23% on $1 machines. Minimum spins, the denomination table and the cost calculator are on [Penny slots: real cost per spin and RTP](docs/penny-slots/index.html).
+
 With 10,000 sessions of 100 spins, more sessions finished down than up on every toy. The medians were 96.00%, 96.00%, and 95.20%, each of them a loss. NetEnt game pages rate volatility as an image: Starburst and Blood Suckers are Medium, Dead or Alive and Starburst XXXtreme are High.
 
 The tables, the seeds and the session simulator are on [Slot volatility explained](docs/slot-volatility/index.html).
@@ -112,6 +116,10 @@ Texas Hold'em rules with a diagram of the betting rounds, hand rankings, kickers
 ## Poker odds calculator
 
 [Poker odds calculator](docs/poker-odds-calculator/index.html): exact Texas Hold'em equity for 2 to 6 hands, with dead cards and open JS code.
+
+## Baccarat game
+
+[Baccarat game](docs/baccarat-game/index.html): free baccarat game, card values, the full third-card table, and exact 8-deck odds and house edge counted by script.
 
 ## Blackjack Tabelle
 

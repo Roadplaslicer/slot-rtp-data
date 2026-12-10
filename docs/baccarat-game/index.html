@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Baccarat Game: Rules, Third-Card Table and Odds</title>
+  <meta name="description" content="Baccarat game rules in plain terms: card values, the third-card table, exact Banker, Player and Tie odds for 8 decks, house edge, and a free game to play.">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/baccarat-game/">
+  <link rel="alternate" hreflang="en" href="https://roadplaslicer.github.io/slot-rtp-data/baccarat-game/">
+  <link rel="alternate" hreflang="x-default" href="https://roadplaslicer.github.io/slot-rtp-data/baccarat-game/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Baccarat Game: Rules, Third-Card Table and Odds">
+  <meta property="og:description" content="Baccarat game rules in plain terms: card values, the third-card table, exact Banker, Player and Tie odds for 8 decks, house edge, and a free game to play.">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/baccarat-game/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/baccarat-game/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    #felt { background: #1f6f50; color: #f6f2e8; border-color: #17563e; }
+    #felt .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    #felt .who { margin: 0 0 6px; font: 600 14px/1.3 "DejaVu Sans", "Nimbus Sans", sans-serif; letter-spacing: 0.04em; text-transform: uppercase; }
+    #felt .who span { text-transform: none; letter-spacing: 0; font-weight: 400; }
+    .cards { display: flex; flex-wrap: wrap; gap: 6px; min-height: 74px; }
+    .card { display: inline-flex; align-items: center; justify-content: center; width: 50px; height: 72px; border-radius: 6px;
+            background: #fffdf8; color: #1b1914; font: 600 19px/1 "DejaVu Sans", "Nimbus Sans", sans-serif; box-shadow: 0 2px 0 rgba(0,0,0,0.25); }
+    .card.red { color: #b5452b; }
+    .card.third { transform: rotate(90deg); margin: 0 10px; }
+    .spots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 14px 0 8px; }
+    .spots button { font: 600 15px/1.35 "DejaVu Sans", "Nimbus Sans", sans-serif; padding: 10px 6px; cursor: pointer;
+            background: transparent; color: #f6f2e8; border: 2px solid #f6f2e8; border-radius: 40px; }
+    .spots button span { display: block; font-weight: 400; font-size: 13px; }
+    .spots button.won { background: #d9a62e; color: #1b1914; border-color: #d9a62e; }
+    .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font: 14px/1.3 "DejaVu Sans", "Nimbus Sans", sans-serif; }
+    .bar button, #sim button { font: 15px/1.3 "DejaVu Sans", "Nimbus Sans", sans-serif; padding: 9px 14px; cursor: pointer;
+            background: #f6f2e8; color: #1b1914; border: 1px solid #0f5c4c; }
+    .bar button.main { background: #d9a62e; border-color: #a77c19; font-weight: 600; }
+    .bar button:disabled { opacity: 0.45; cursor: default; }
+    .bar select { padding: 6px; font: 15px/1.3 "DejaVu Sans", "Nimbus Sans", sans-serif; }
+    #felt .msg { margin: 10px 0 4px; font: 15px/1.45 "DejaVu Sans", "Nimbus Sans", sans-serif; min-height: 1.45em; }
+    #felt .why { margin: 0; font: 14px/1.45 "DejaVu Sans", "Nimbus Sans", sans-serif; color: #f2d48a; min-height: 1.45em; }
+    .beads { display: grid; grid-template-columns: repeat(auto-fill, 22px); gap: 4px; margin-top: 10px; }
+    .beads i { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%;
+            font: 600 11px/1 "DejaVu Sans", "Nimbus Sans", sans-serif; font-style: normal; color: #fff; }
+    .beads i.P { background: #2f5d9e; } .beads i.B { background: #b5452b; } .beads i.T { background: #d9a62e; color: #1b1914; }
+    #felt .tally { margin: 10px 0 0; font: 14px/1.45 "DejaVu Sans", "Nimbus Sans", sans-serif; }
+    #sim .bar { margin-bottom: 10px; }
+    #sim button { background: var(--green-2); }
+    table.sheet td.d { background: #e5f3ee; font-weight: 600; }
+    table.sheet td.st { background: #f8e4df; }
+    @media (max-width: 560px) { #felt .row { grid-template-columns: 1fr; } }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Baccarat Game: How to Play, the Third-Card Rule and the Exact Odds",
+  "description": "Baccarat game rules in plain terms: card values, the third-card table, exact Banker, Player and Tie odds for 8 decks, house edge, and a free game to play.",
+  "url": "https://roadplaslicer.github.io/slot-rtp-data/baccarat-game/",
+  "mainEntityOfPage": "https://roadplaslicer.github.io/slot-rtp-data/baccarat-game/",
+  "image": "https://roadplaslicer.github.io/slot-rtp-data/baccarat-game/cover.webp",
+  "inLanguage": "en",
+  "datePublished": "2026-12-10",
+  "dateModified": "2026-12-10",
+  "author": {
+    "@type": "Organization",
+    "name": "Roadplaslicer"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Roadplaslicer"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Free baccarat game with third-card explanations",
+  "description": "Play punto banco baccarat for free with play chips from an 8-deck shoe. Every hand explains why Player or Banker drew a third card, and a fast simulation deals up to a million hands.",
+  "url": "https://roadplaslicer.github.io/slot-rtp-data/baccarat-game/#play",
+  "image": "https://roadplaslicer.github.io/slot-rtp-data/baccarat-game/cover.webp",
+  "inLanguage": "en",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any (runs in the browser)",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CAD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do you play the baccarat game?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bet on Player, Banker or Tie before the deal. The dealer gives each hand two cards, counts only the last digit of each total, and draws a third card for either hand when the fixed rules say so. The hand closer to 9 wins. You never decide whether to draw, so the bet is the only choice you make."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it better to bet on Banker or Player in baccarat?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Banker, by a small margin. With eight decks Banker wins 45.86% of hands and Player 44.62%, and even after the 5% commission the Banker bet costs 1.06% of what you stake against 1.24% for Player. On a no-commission table where a Banker win with 6 pays half, the order flips and Player becomes the cheaper bet. Both bets lose money over time."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does a tie pay in baccarat?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usually 8 to 1, so a winning $10 tie bet returns $90 including your stake. A tie comes up in 9.52% of hands with eight decks, which puts the house edge on the 8 to 1 tie bet at 14.36%. Player and Banker bets are returned when the hands tie."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you play baccarat for free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The game at the top of this page deals punto banco from an 8-deck shoe with 1,000 play chips, no sign-up and no real money. It follows the same third-card rule as a casino table and explains each draw, so it doubles as a way to learn the rules."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is baccarat a game of skill or luck?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In the casino version, punto banco, it is pure luck. The drawing rules are fixed, so two players who bet the same way get exactly the same results. Older forms such as chemin de fer let the person holding the cards choose whether to draw on a few totals, which adds a small decision but does not remove the house edge."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">Updated 10 December 2026 · <a href="../">All pages on Slot RTP data</a></p>
+    <h1>Baccarat Game: How to Play, the Third-Card Rule and the Exact Odds</h1>
+    <p>The baccarat game is a card game in which you bet on which of two hands, Player or Banker, will finish with a total closer to 9, or that the two will tie. The dealer draws every card by a fixed rule, so once your chips are down there is nothing left to decide.</p>
+    <p>That makes baccarat one of the easiest table games to learn and one of the cheapest to play, as long as you skip the tie bet. Below you can deal hands for free, see the complete third-card rule as one table, and check the Banker, Player and Tie odds we counted for an 8-deck shoe, card by card.</p>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="Baccarat game: two fanned hands of cards on a green felt table with autumn leaves">
+
+    <h2 id="play">Play a free baccarat game</h2>
+    <p>You start with 1,000 play chips. Pick a chip size, click Player, Banker or Tie to place it (click again to add more), then press Deal. Banker wins pay 0.95 to 1, a tie pays 8 to 1, and Player and Banker bets are returned on a tie. The shoe holds eight shuffled decks, and a fresh one is used after the cut card, placed 16 cards from the end, comes out.</p>
+    <div class="calc" id="felt">
+      <div class="row">
+        <div>
+          <p class="who">Player <span id="p-tot"></span></p>
+          <div class="cards" id="p-cards"></div>
+        </div>
+        <div>
+          <p class="who">Banker <span id="b-tot"></span></p>
+          <div class="cards" id="b-cards"></div>
+        </div>
+      </div>
+      <div class="spots">
+        <button type="button" id="s-P">Player<span id="v-P">0</span></button>
+        <button type="button" id="s-T">Tie 8 to 1<span id="v-T">0</span></button>
+        <button type="button" id="s-B">Banker<span id="v-B">0</span></button>
+      </div>
+      <div class="bar">
+        <label>Chip <select id="chip"><option>5</option><option selected>10</option><option>25</option><option>100</option></select></label>
+        <button type="button" id="clear">Clear bets</button>
+        <button type="button" id="rebet">Same bets again</button>
+        <button type="button" class="main" id="deal">Deal</button>
+        <span>Balance: <strong id="bal">1,000</strong></span>
+        <button type="button" id="reset">Restart</button>
+      </div>
+      <p class="msg" id="msg">Place a bet to start.</p>
+      <p class="why" id="why"></p>
+      <div class="beads" id="beads" aria-label="Results of recent hands"></div>
+      <p class="tally" id="tally"></p>
+    </div>
+    <p class="note">Play chips only, nothing is stored and no money changes hands. Cards are shuffled in your browser with its built-in random generator. Each hand explains the drawing decision in the yellow line, which is the quickest way to learn the table further down.</p>
+
+    <p>A few dozen hands tell you very little about the odds, because the results swing hard over short runs. The simulation below deals as many hands as you choose from fresh 8-deck shoes, using the same code as the game, and shows what one unit on each bet would have returned.</p>
+    <div class="calc" id="sim">
+      <div class="bar">
+        <label>Hands <select id="sim-n"><option value="10000">10,000</option><option value="100000" selected>100,000</option><option value="1000000">1,000,000</option></select></label>
+        <button type="button" id="sim-go">Run simulation</button>
+      </div>
+      <div id="sim-out"><p class="note">Press the button to deal. A million hands takes a second or two.</p></div>
+    </div>
+
+    <h2>How a hand of baccarat is dealt</h2>
+    <p>The casino form of the game is called punto banco, and every round follows the same steps. The Player and Banker names are just labels for the two hands. You can bet on either one, and the casino is not the Banker in any sense that matters to your bet.</p>
+    <ol>
+      <li><strong>Bets go down.</strong> You choose Player, Banker or Tie, and many tables add side bets such as pairs. The dealer then calls "no more bets".</li>
+      <li><strong>Four cards come out of the shoe.</strong> The first and third go to Player, the second and fourth to Banker, so each hand has two cards.</li>
+      <li><strong>Both totals are announced.</strong> Only the last digit counts, so 7 and 6 make 3, not 13.</li>
+      <li><strong>Naturals end the round.</strong> If either hand has 8 or 9 on its first two cards, nobody draws and the higher total wins.</li>
+      <li><strong>Player's third card.</strong> Without a natural, Player draws on 0 to 5 and stands on 6 or 7.</li>
+      <li><strong>Banker's third card.</strong> Banker's decision depends on its own total and, if Player drew, on the value of Player's third card. Neither hand ever gets a fourth card.</li>
+      <li><strong>Payouts.</strong> Losing bets are collected first, then winners are paid, Player at 1 to 1, Banker at 1 to 1 less 5% commission, Tie at 8 to 1.</li>
+    </ol>
+    <p>At big and midi tables the player with the largest bet on each side is handed that hand's cards to turn over, sometimes very slowly in a ritual known as the squeeze. It is pure theatre, since the cards were fixed the moment they left the shoe.</p>
+
+    <h2>Card values and counting a baccarat hand</h2>
+    <table>
+      <thead><tr><th>Card</th><th class="num">Value</th></tr></thead>
+      <tbody>
+        <tr><td>Ace</td><td class="num">1</td></tr>
+        <tr><td>2 to 9</td><td class="num">face value</td></tr>
+        <tr><td>10, jack, queen, king</td><td class="num">0</td></tr>
+      </tbody>
+    </table>
+    <p>Add the cards and drop the tens digit. Ace, 2 and 4 make 7. Ace, 2 and 9 make 12, which counts as 2. A king and a 5 count as 5, and two face cards make 0, the worst total in the game. The highest possible hand is 9, so a two-card 9 can tie but never lose.</p>
+
+    <h2>The third-card rule in one table</h2>
+    <p>Player's side is short. With 0 to 5 Player draws, with 6 or 7 Player stands, and with 8 or 9 on either hand nobody draws. Banker's side is where people get lost, because it uses the value of Player's third card, not Player's total. Banker always draws on 0, 1 or 2, always stands on 7, and in between follows the table.</p>
+    <div class="legend"><span><b style="background:#e5f3ee">D</b> Banker draws</span><span><b style="background:#f8e4df">S</b> Banker stands</span></div>
+    <div class="sheet-wrap">
+      <table class="sheet">
+        <thead>
+          <tr><th class="hand">Banker total</th><th>Player stood</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="hand">0, 1, 2</td><td class="d">D</td><td class="d">D</td><td class="d">D</td><td class="d">D</td><td class="d">D</td><td class="d">D</td><td class="d">D</td><td class="d">D</td><td class="d">D</td><td class="d">D</td><td class="d">D</td></tr>
+          <tr><td class="hand">3</td><td class="d">D</td><td class="d">D</td><td class="d">D</td><td class="d">D</td><td class="d">D</td><td class="d">D</td><td class="d">D</td><td class="d">D</td><td class="d">D</td><td class="st">S</td><td class="d">D</td></tr>
+          <tr><td class="hand">4</td><td class="d">D</td><td class="st">S</td><td class="st">S</td><td class="d">D</td><td class="d">D</td><td class="d">D</td><td class="d">D</td><td class="d">D</td><td class="d">D</td><td class="st">S</td><td class="st">S</td></tr>
+          <tr><td class="hand">5</td><td class="d">D</td><td class="st">S</td><td class="st">S</td><td class="st">S</td><td class="st">S</td><td class="d">D</td><td class="d">D</td><td class="d">D</td><td class="d">D</td><td class="st">S</td><td class="st">S</td></tr>
+          <tr><td class="hand">6</td><td class="st">S</td><td class="st">S</td><td class="st">S</td><td class="st">S</td><td class="st">S</td><td class="st">S</td><td class="st">S</td><td class="d">D</td><td class="d">D</td><td class="st">S</td><td class="st">S</td></tr>
+          <tr><td class="hand">7</td><td class="st">S</td><td class="st">S</td><td class="st">S</td><td class="st">S</td><td class="st">S</td><td class="st">S</td><td class="st">S</td><td class="st">S</td><td class="st">S</td><td class="st">S</td><td class="st">S</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Columns 0 to 9 are the value of Player's third card. Banker totals of 8 and 9 are naturals and never reach this table. The draw and stand cells match section 629a.10 of the Pennsylvania baccarat rules, which spell out the standard drawing rules in full.</p>
+    <p>Three hands show how it reads. Player holds 2 and 3 for 5 and draws a 7, finishing on 2. Banker holds 4 and a king for 4. Row 4, column 7 says draw, Banker gets a 5 and wins 9 to 2. In the second hand Player has 4 and an ace, draws an 8 and ends on 3, while Banker sits on 6. Row 6, column 8 says stand, and Banker wins 6 to 3 without a card. In the third, Player stands on 7 and Banker has 5. Player did not draw, so the first column applies, Banker draws on 5 and catches a 3 for 8.</p>
+    <p>If you want a memory aid, there is one for Banker's middle rows. With 3 Banker draws unless Player's third card is an 8. With 4 it draws against 2 to 7, with 5 against 4 to 7, with 6 against 6 or 7. In a real casino you never have to apply any of it, because the dealer does, but knowing the table lets you check that a hand was dealt correctly.</p>
+
+    <h2>Banker, Player and Tie odds with eight decks</h2>
+    <p>We counted every ordered way the first six cards can come out of a full 8-deck shoe, 416 cards in all, and applied the drawing rules to each one. That is 4,998,398,275,503,360 sequences, and the split between the three results is exact, not simulated.</p>
+    <table>
+      <thead><tr><th>Result</th><th class="num">Card sequences</th><th class="num">Probability</th><th class="num">Ties removed</th></tr></thead>
+      <tbody>
+        <tr><td>Banker wins</td><td class="num">2,292,252,566,437,888</td><td class="num">45.8597%</td><td class="num">50.6825%</td></tr>
+        <tr><td>Player wins</td><td class="num">2,230,518,282,592,256</td><td class="num">44.6247%</td><td class="num">49.3175%</td></tr>
+        <tr><td>Tie</td><td class="num">475,627,426,473,216</td><td class="num">9.5156%</td><td class="num">-</td></tr>
+      </tbody>
+    </table>
+    <p>Banker wins more often mainly because it acts second, and its drawing rule looks at Player's third card before deciding. That small information advantage is worth about 1.2 percentage points, and the 5% commission exists to take it back. The same count shows how often the cards actually come out. In 34.30% of rounds at least one hand has a natural and nobody draws, Player takes a third card in 50.34% of rounds, Banker in 43.54%, and both hands draw in 31.77%.</p>
+    <p>Six decks barely change the picture. Banker wins 45.8653% of hands, Player 44.6279% and tie 9.5069%. Later in a shoe the odds shift a little with the cards already played, but the effect on the Banker and Player bets is too small to bet on, which is why card counting is not a practical way to beat baccarat.</p>
+
+    <h2>Baccarat payouts and house edge</h2>
+    <p>Odds of winning and the price of a bet are different things. The house edge is the share of each bet the casino keeps on average, and in baccarat it comes from the payout on each bet rather than from the chance of winning alone. Ties are a push for Player and Banker bets, so we keep them in the count as hands where nothing is won or lost.</p>
+    <table>
+      <thead><tr><th>Bet</th><th>Pays</th><th class="num">House edge</th><th class="num">Average loss per $100</th></tr></thead>
+      <tbody>
+        <tr><td>Banker</td><td>1 to 1 less 5% commission</td><td class="num">1.06%</td><td class="num">$1.06</td></tr>
+        <tr><td>Player</td><td>1 to 1</td><td class="num">1.24%</td><td class="num">$1.24</td></tr>
+        <tr><td>Tie</td><td>8 to 1</td><td class="num">14.36%</td><td class="num">$14.36</td></tr>
+        <tr><td>Tie</td><td>9 to 1</td><td class="num">4.84%</td><td class="num">$4.84</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Eight decks, calculated from the probabilities above. Banker: 0.446247 minus 0.95 × 0.458597. Player: 0.458597 minus 0.446247. Tie at 8 to 1: 1 minus 9 × 0.095156.</p>
+    <p>The Player bet is the simplest. It wins 44.62% of the time, loses 45.86%, and the 1.24% gap is the whole edge. Banker wins more but gives up a twentieth of each win, which leaves an edge of 1.06%. Put the other way round, the Banker bet pays back 98.94% of what you stake over the long run, the same idea as the <a href="../what-is-rtp/">return to player, or RTP</a>, printed for slot games. The tie looks tempting at 8 to 1, but true odds are close to 9.5 to 1, and that gap costs you about $14 of every $100 you put on it. A few tables pay 9 to 1, which is cheaper but still more than four times the price of Banker.</p>
+    <p>Many casinos also run commission-free tables. In the most common version, often sold as Super 6, Banker pays even money except that a Banker win on a total of 6 pays only half. Banker wins with 6 in 5.39% of hands, and halving those wins pushes the Banker edge up to 1.46%, so on these tables Player becomes the cheaper bet. Other no-commission games, EZ Baccarat among them, take their cut by pushing a different Banker result instead. Our page on the house edge in baccarat for Banker, Player, Tie and Super 6 has the full numbers for those versions and the side bets. To compare baccarat with other tables, see which casino game has the lowest house edge.</p>
+
+    <h2>Punto banco, mini-baccarat and chemin de fer</h2>
+    <p>The baccarat you find in Canadian casinos and online lobbies is almost always punto banco, in one size or another. Big-table baccarat lets players handle the cards, midi-baccarat keeps that ritual at a smaller table, and mini-baccarat is dealt entirely by the dealer at a blackjack-size table, which makes it faster. Live dealer and digital versions follow the same tableau. The drawing rules are identical and the odds move only with the number of decks, so what really differs is the speed, the limits and sometimes the payout on Banker or Tie.</p>
+    <p>The older European forms are different games. In chemin de fer the bank passes from player to player, and the person holding the cards has a few real choices, most famously whether to draw or stand on 5. Baccarat banque has one permanent banker who plays against two hands and may draw or stand freely. These are mostly found in private clubs now. <a href="https://arxiv.org/abs/1308.1481">Ethier and Lee's paper on the evolution of baccarat</a> traces how the game moved from a three-person parlour game to the version with no decisions at all that casinos deal today.</p>
+
+    <h2>The code behind the numbers</h2>
+    <p>The script counts how many ordered six-card sequences lead to each result. Cards worth 0 are grouped together, since a 10 and a king play exactly the same, so each loop runs over ten values instead of thirteen ranks. Change <code>DECKS</code> to 6 or 1 to see how deck count moves the figures. Python 3, nothing to install.</p>
+<pre><code>from fractions import Fraction as F
+from itertools import product
+
+DECKS = 8
+SHOE = [16 * DECKS] + [4 * DECKS] * 9      # cards worth 0 (10, J, Q, K), then 1 to 9
+N = 52 * DECKS
+
+def banker_draws(b, p3):                    # p3 is None when Player stood
+    if p3 is None: return b &lt;= 5
+    return {0: True, 1: True, 2: True, 3: p3 != 8, 4: 2 &lt;= p3 &lt;= 7,
+            5: 4 &lt;= p3 &lt;= 7, 6: p3 in (6, 7)}.get(b, False)
+
+def deal(left, seq, k):
+    """Ways to draw the cards in seq in order, then any k further cards."""
+    w, c = 1, left[:]
+    for v in seq:
+        w *= c[v]; c[v] -= 1
+    m = N - len(seq)
+    for i in range(k):
+        w *= m - i
+    return w
+
+wins = {"P": 0, "B": 0, "T": 0}
+for p1, b1, p2, b2 in product(range(10), repeat=4):
+    p, b = (p1 + p2) % 10, (b1 + b2) % 10
+    first = [p1, b1, p2, b2]
+    hands = []                              # (ways, player total, banker total)
+    if p &gt;= 8 or b &gt;= 8:
+        hands.append((deal(SHOE, first, 2), p, b))
+    elif p &gt;= 6:
+        if banker_draws(b, None):
+            for b3 in range(10):
+                hands.append((deal(SHOE, first + [b3], 1), p, (b + b3) % 10))
+        else:
+            hands.append((deal(SHOE, first, 2), p, b))
+    else:
+        for p3 in range(10):
+            if banker_draws(b, p3):
+                for b3 in range(10):
+                    hands.append((deal(SHOE, first + [p3, b3], 0), (p + p3) % 10, (b + b3) % 10))
+            else:
+                hands.append((deal(SHOE, first + [p3], 1), (p + p3) % 10, b))
+    for w, pt, bt in hands:
+        wins["P" if pt &gt; bt else "B" if bt &gt; pt else "T"] += w
+
+total = sum(wins.values())
+P, B, T = (F(wins[k], total) for k in "PBT")
+print(wins, total)
+print("banker edge, 5% commission:", float(P - F(95, 100) * B))   # 0.010579
+print("player edge:", float(B - P))                               # 0.012351
+print("tie edge at 8 to 1:", float(1 - 9 * T))                    # 0.143596</code></pre>
+    <p>Every sequence is counted to six cards even when the round uses only four or five, which keeps all of them equally likely and lets the totals add up to 416 × 415 × 414 × 413 × 412 × 411. The results agree with the 8-deck figures usually quoted for punto banco, 1.06% on Banker, 1.24% on Player and 14.36% on the tie.</p>
+
+    <h2>Scorecards, streaks and betting systems</h2>
+    <p>Baccarat tables often have a screen showing past results as a bead plate or a "big road", and some players mark paper scorecards to spot streaks. The hands in a shoe are almost independent of each other. A run of six Banker wins tells you nothing useful about the seventh, and the small dependence that does exist through the cards already played is far too weak to overcome a 1.06% edge.</p>
+    <p>The same goes for progressions. Doubling after a loss, raising after a win or following a pattern changes how your results are spread out, not what each bet costs. Every bet still carries its own negative expected value, and a long session simply adds more of them up. Our page on Martingale odds shows with roulette what happens to a doubling system when the losing streak arrives. If you play, choose the stake you are happy to lose, bet Banker or Player, and leave the tie alone.</p>
+
+    <h2 class="faq">Baccarat questions</h2>
+    <h3>How do you play the baccarat game?</h3>
+    <p>Bet on Player, Banker or Tie before the deal. The dealer gives each hand two cards, counts only the last digit of each total, and draws a third card for either hand when the fixed rules say so. The hand closer to 9 wins. You never decide whether to draw, so the bet is the only choice you make.</p>
+    <h3>Is it better to bet on Banker or Player in baccarat?</h3>
+    <p>Banker, by a small margin. With eight decks Banker wins 45.86% of hands and Player 44.62%, and even after the 5% commission the Banker bet costs 1.06% of what you stake against 1.24% for Player. On a no-commission table where a Banker win with 6 pays half, the order flips and Player becomes the cheaper bet. Both bets lose money over time.</p>
+    <h3>What does a tie pay in baccarat?</h3>
+    <p>Usually 8 to 1, so a winning $10 tie bet returns $90 including your stake. A tie comes up in 9.52% of hands with eight decks, which puts the house edge on the 8 to 1 tie bet at 14.36%. Player and Banker bets are returned when the hands tie.</p>
+    <h3>Can you play baccarat for free?</h3>
+    <p>Yes. The game at the top of this page deals punto banco from an 8-deck shoe with 1,000 play chips, no sign-up and no real money. It follows the same third-card rule as a casino table and explains each draw, so it doubles as a way to learn the rules.</p>
+    <h3>Is baccarat a game of skill or luck?</h3>
+    <p>In the casino version, punto banco, it is pure luck. The drawing rules are fixed, so two players who bet the same way get exactly the same results. Older forms such as chemin de fer let the person holding the cards choose whether to draw on a few totals, which adds a small decision but does not remove the house edge.</p>
+
+    <p class="note">Rules: <a href="https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/058/chapter629a/s629a.10.html">Pennsylvania Code, Title 58, Chapter 629a, Midibaccarat</a> (drawing rules in section 629a.10, payouts and commission in section 629a.12). Probabilities and house edges are our own exact count with the script above.</p>
+
+    <footer class="foot">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+    </footer>
+  </main>
+  <script>
+var Bac = (function () {
+  var RANKS = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+  var SUITS = ['♠','♥','♦','♣'];
+  function rnd(n) {
+    if (typeof crypto !== 'undefined' && crypto.getRandomValues) {
+      var a = new Uint32Array(1), lim = Math.floor(4294967296 / n) * n;
+      do { crypto.getRandomValues(a); } while (a[0] >= lim);
+      return a[0] % n;
+    }
+    return Math.floor(Math.random() * n);
+  }
+  function value(card) { var i = RANKS.indexOf(card.r); return i >= 9 ? 0 : i + 1; }
+  function total(cards) { var s = 0; for (var i = 0; i < cards.length; i++) s += value(cards[i]); return s % 10; }
+  function bankerDraws(b, p3) {
+    if (p3 === null) return b <= 5;
+    if (b <= 2) return true;
+    if (b === 3) return p3 !== 8;
+    if (b === 4) return p3 >= 2 && p3 <= 7;
+    if (b === 5) return p3 >= 4 && p3 <= 7;
+    if (b === 6) return p3 === 6 || p3 === 7;
+    return false;
+  }
+  function newShoe(decks) {
+    var cards = [];
+    for (var d = 0; d < decks; d++) for (var s = 0; s < 4; s++) for (var r = 0; r < 13; r++) cards.push({ r: RANKS[r], s: SUITS[s] });
+    for (var i = cards.length - 1; i > 0; i--) { var j = rnd(i + 1), t = cards[i]; cards[i] = cards[j]; cards[j] = t; }
+    return { cards: cards, pos: 0, cut: cards.length - 16 };
+  }
+  function coup(shoe) {
+    var next = function () { return shoe.cards[shoe.pos++]; };
+    var P = [next()], B = [next()];
+    P.push(next()); B.push(next());
+    var p = total(P), b = total(B), notes = [], p3 = null;
+    notes.push('Player ' + p + ', Banker ' + b + '.');
+    if (p >= 8 || b >= 8) {
+      notes.push('Natural ' + (p >= 8 && b >= 8 ? 'on both hands' : (p >= 8 ? 'for Player' : 'for Banker')) + ', so neither hand draws.');
+    } else {
+      if (p <= 5) {
+        P.push(next()); p3 = value(P[2]);
+        notes.push('Player has ' + p + ' and draws a ' + P[2].r + '.');
+      } else notes.push('Player has ' + p + ' and stands.');
+      if (bankerDraws(b, p3)) {
+        B.push(next());
+        notes.push('Banker has ' + b + (p3 === null ? ' and Player stood, so Banker draws on 0-5' : ' against a Player third card worth ' + p3 + ', which means draw') + ': ' + B[2].r + '.');
+      } else {
+        notes.push('Banker has ' + b + (p3 === null ? ' and Player stood, so Banker stands on 6 or 7' : ' against a Player third card worth ' + p3 + ', which means stand') + '.');
+      }
+    }
+    var pt = total(P), bt = total(B);
+    var res = pt > bt ? 'P' : (bt > pt ? 'B' : 'T');
+    return { P: P, B: B, pt: pt, bt: bt, res: res, notes: notes };
+  }
+  // net win for each bet; tie pays 8 to 1, banker pays 1 to 1 less 5%, player and banker push on a tie
+  function settle(bets, res) {
+    var net = 0;
+    if (res === 'P') net += bets.P - bets.B - bets.T;
+    else if (res === 'B') net += 0.95 * bets.B - bets.P - bets.T;
+    else net += 8 * bets.T;
+    return net;
+  }
+  return { newShoe: newShoe, coup: coup, settle: settle, total: total, bankerDraws: bankerDraws, value: value };
+})();
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var fmt = function (x) { return (Math.round(x * 100) / 100).toLocaleString('en-CA', { maximumFractionDigits: 2 }); };
+  var START = 1000, shoe = Bac.newShoe(8);
+  var bal, bets, prev, hist, tally;
+  function reset() {
+    bal = START; bets = { P: 0, B: 0, T: 0 }; prev = null; hist = []; tally = { n: 0, P: 0, B: 0, T: 0 };
+    $('p-cards').innerHTML = ''; $('b-cards').innerHTML = ''; $('p-tot').textContent = ''; $('b-tot').textContent = '';
+    $('msg').textContent = 'Place a bet to start.'; $('why').textContent = ''; $('beads').innerHTML = '';
+    show();
+  }
+  function cardEl(c, third) {
+    var red = c.s === '♥' || c.s === '♦';
+    return '<span class="card' + (red ? ' red' : '') + (third ? ' third' : '') + '">' + c.r + c.s + '</span>';
+  }
+  function show() {
+    ['P', 'B', 'T'].forEach(function (k) { $('v-' + k).textContent = bets[k] ? fmt(bets[k]) : '0'; });
+    $('bal').textContent = fmt(bal);
+    var staked = bets.P + bets.B + bets.T;
+    $('deal').disabled = staked === 0;
+    $('rebet').disabled = !prev || (prev.P + prev.B + prev.T) > bal + staked;
+    var t = tally;
+    $('tally').textContent = t.n ? ('Hands: ' + t.n + ' · Banker ' + t.B + ' · Player ' + t.P + ' · Tie ' + t.T + ' · Net: ' + (bal - START >= 0 ? '+' : '') + fmt(bal - START)) : '';
+  }
+  function add(k) {
+    var c = +$('chip').value;
+    if (c > bal) { $('msg').textContent = 'Not enough chips left for that bet. Press Restart to begin again.'; return; }
+    bal -= c; bets[k] += c;
+    ['P', 'B', 'T'].forEach(function (x) { $('s-' + x).classList.remove('won'); });
+    show();
+  }
+  ['P', 'B', 'T'].forEach(function (k) { $('s-' + k).addEventListener('click', function () { add(k); }); });
+  $('clear').addEventListener('click', function () { bal += bets.P + bets.B + bets.T; bets = { P: 0, B: 0, T: 0 }; show(); });
+  $('rebet').addEventListener('click', function () {
+    bal += bets.P + bets.B + bets.T;
+    bets = { P: prev.P, B: prev.B, T: prev.T }; bal -= bets.P + bets.B + bets.T; show();
+  });
+  $('reset').addEventListener('click', reset);
+  $('deal').addEventListener('click', function () {
+    var note = '', last = shoe.pos > shoe.cut;
+    var r = Bac.coup(shoe);
+    if (last) { shoe = Bac.newShoe(8); note = ' The cut card was out, so that was the last hand of the shoe. A new shoe is shuffled for the next one.'; }
+    $('p-cards').innerHTML = r.P.map(function (c, i) { return cardEl(c, i === 2); }).join('');
+    $('b-cards').innerHTML = r.B.map(function (c, i) { return cardEl(c, i === 2); }).join('');
+    $('p-tot').textContent = r.pt; $('b-tot').textContent = r.bt;
+    var stake = bets.P + bets.B + bets.T, net = Bac.settle(bets, r.res);
+    bal += stake + net;
+    prev = bets; bets = { P: 0, B: 0, T: 0 };
+    tally.n++; tally[r.res]++;
+    hist.push(r.res); if (hist.length > 60) hist.shift();
+    $('beads').innerHTML = hist.map(function (x) { return '<i class="' + x + '">' + x + '</i>'; }).join('');
+    ['P', 'B', 'T'].forEach(function (x) { $('s-' + x).classList.toggle('won', x === r.res); });
+    var word = r.res === 'P' ? 'Player wins ' + r.pt + ' to ' + r.bt : r.res === 'B' ? 'Banker wins ' + r.bt + ' to ' + r.pt : 'Tie at ' + r.pt;
+    $('msg').textContent = word + '. ' + (net > 0 ? 'You win ' + fmt(net) + '.' : net < 0 ? 'You lose ' + fmt(-net) + '.' : 'Your bet is returned.') + note;
+    $('why').textContent = r.notes.join(' ');
+    show();
+  });
+  $('sim-go').addEventListener('click', function () {
+    var n = +$('sim-n').value, s = Bac.newShoe(8), c = { P: 0, B: 0, T: 0 }, nb = 0, np = 0, nt = 0;
+    for (var i = 0; i < n; i++) {
+      if (s.pos > s.cut) s = Bac.newShoe(8);
+      var r = Bac.coup(s); c[r.res]++;
+      nb += Bac.settle({ P: 0, B: 1, T: 0 }, r.res);
+      np += Bac.settle({ P: 1, B: 0, T: 0 }, r.res);
+      nt += Bac.settle({ P: 0, B: 0, T: 1 }, r.res);
+    }
+    var pc = function (x) { return (x * 100).toFixed(2) + '%'; };
+    $('sim-out').innerHTML = '<table><thead><tr><th>Bet</th><th class="num">Won in simulation</th><th class="num">Exact</th><th class="num">Return per 100 units</th><th class="num">Exact</th></tr></thead><tbody>' +
+      '<tr><td>Banker</td><td class="num">' + pc(c.B / n) + '</td><td class="num">45.86%</td><td class="num">' + fmt(nb / n * 100) + '</td><td class="num">-1.06</td></tr>' +
+      '<tr><td>Player</td><td class="num">' + pc(c.P / n) + '</td><td class="num">44.62%</td><td class="num">' + fmt(np / n * 100) + '</td><td class="num">-1.24</td></tr>' +
+      '<tr><td>Tie 8 to 1</td><td class="num">' + pc(c.T / n) + '</td><td class="num">9.52%</td><td class="num">' + fmt(nt / n * 100) + '</td><td class="num">-14.36</td></tr>' +
+      '</tbody></table><p class="note">' + n.toLocaleString('en-CA') + ' hands from fresh 8-deck shoes. Run it a few times: with 10,000 hands the tie result in particular jumps around, with a million it settles close to the exact figure.</p>';
+  });
+  reset();
+})();
+  </script>
+</body>
+</html>
