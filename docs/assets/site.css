@@ -232,3 +232,5 @@ figure { margin: 1.5rem 0; max-width: 100%; }
 figure svg { max-width: 100%; height: auto; }
 table { display: block; max-width: 100%; overflow-x: auto; }
 p code, li code, td code { overflow-wrap: anywhere; }
+
+h1, h2 { overflow-wrap: break-word; hyphens: auto; }

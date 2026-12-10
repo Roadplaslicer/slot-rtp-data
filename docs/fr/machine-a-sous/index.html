@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Machine à sous : comment fonctionnent RTP et RNG</title>
+  <meta name="description" content="Machine à sous : comment le RNG tire chaque tour, d'où vient le RTP et pourquoi on ne peut pas savoir quand elle va payer. Machine d'essai incluse.">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/fr/machine-a-sous/">
+  <link rel="alternate" hreflang="fr" href="https://roadplaslicer.github.io/slot-rtp-data/fr/machine-a-sous/">
+  <link rel="alternate" hreflang="x-default" href="https://roadplaslicer.github.io/slot-rtp-data/fr/machine-a-sous/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Machine à sous : comment fonctionnent RTP et RNG">
+  <meta property="og:description" content="Machine à sous : comment le RNG tire chaque tour, d'où vient le RTP et pourquoi on ne peut pas savoir quand elle va payer. Machine d'essai incluse.">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/fr/machine-a-sous/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/fr/machine-a-sous/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <style>
+    .reels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 12px; }
+    .reel { background: #1b1914; padding: 6px; }
+    .reel div { background: #fffdf8; text-align: center; padding: 6px 4px; margin: 3px 0; font: 600 16px/1.3 "DejaVu Sans", "Nimbus Sans", sans-serif; color: #5c574c; }
+    .reel div.line { background: #fff6d8; color: #1b1914; font-size: 19px; outline: 2px solid #d9a62e; }
+    .calc select { font: 15px/1.3 "DejaVu Sans", "Nimbus Sans", sans-serif; padding: 6px; margin-left: 6px; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Machine à sous : comment fonctionnent RTP et RNG",
+    "description": "Machine à sous : comment le RNG tire chaque tour, d'où vient le RTP et pourquoi on ne peut pas savoir quand elle va payer. Machine d'essai incluse.",
+    "url": "https://roadplaslicer.github.io/slot-rtp-data/fr/machine-a-sous/",
+    "mainEntityOfPage": "https://roadplaslicer.github.io/slot-rtp-data/fr/machine-a-sous/",
+    "image": "https://roadplaslicer.github.io/slot-rtp-data/fr/machine-a-sous/cover.webp",
+    "inLanguage": "fr",
+    "datePublished": "2026-12-08",
+    "dateModified": "2026-12-08",
+    "author": {"@type": "Organization", "name": "Roadplaslicer"},
+    "publisher": {"@type": "Organization", "name": "Roadplaslicer"}
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Comment savoir si une machine à sous va payer ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "On ne peut pas le savoir. Le générateur de nombres aléatoires tire chaque tour indépendamment des précédents, donc une machine qui n'a rien donné depuis une heure a exactement les mêmes chances au tour suivant qu'une machine qui vient de payer. Ce que vous pouvez connaître à l'avance, c'est le RTP affiché dans les règles du jeu, qui décrit une moyenne sur des millions de tours et pas votre séance."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Que veut dire RTP sur une machine à sous ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "RTP signifie return to player, le taux de retour au joueur. C'est la part des mises que la table de paiement rend en moyenne sur le très long terme : 95 % veut dire 95 crédits rendus pour 100 misés en moyenne, et 5 % d'avantage pour la maison. Sur une séance de quelques centaines de tours, le résultat peut s'en écarter fortement dans les deux sens."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Une machine à sous peut-elle être « chaude » ou « froide » ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Non, pas une machine dont les tours sont tirés de façon indépendante. Une série de gains ou de pertes est une suite de hasards déjà passés : elle ne modifie pas la probabilité du tour suivant. Sur notre machine d'essai, la fréquence de gain juste après dix tours perdants reste, à l'aléa près, la même que sur l'ensemble des tours."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Peut-on jouer aux machines à sous en ligne en France ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Non, pas légalement. L'Autorité nationale des jeux n'agrée en ligne que les paris sportifs, les paris hippiques et le poker. Les machines à sous ne se jouent légalement que dans les casinos physiques."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Miser plus augmente-t-il les chances de gagner à la machine à sous ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Non. Sur une machine classique, la mise multiplie les gains mais ne change ni les probabilités des combinaisons ni le RTP. Une mise plus forte fait seulement perdre davantage en euros, pour la même part de ce qui est joué."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Les jeux d'argent comportent un risque. Jouez de façon responsable.</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">Mise à jour 08.12.2026</p>
+    <p><a href="../">Pages en français</a></p>
+    <h1>Machine à sous : comment fonctionnent RTP et RNG</h1>
+    <p>Une machine à sous tire le résultat de chaque tour avec un générateur de nombres aléatoires (RNG), au moment où vous appuyez sur le bouton, et son taux de retour (RTP) découle de sa table de paiement : c'est une moyenne calculée sur des millions de tours, pas un rendez-vous fixé avec votre séance. Il n'existe donc aucun moyen de savoir quand une machine va payer, puisque chaque tour a exactement les mêmes chances que le précédent.</p>
+    <p>Pour le voir sans miser un centime, vous trouverez plus bas une petite machine à trois rouleaux dont tous les chiffres sont connus, de la composition des rouleaux jusqu'à son RTP de 95 %, et que vous pouvez faire tourner autant que vous voulez. En France, ces appareils ne se trouvent que dans les casinos terrestres : l'<a href="https://anj.fr/offre-de-jeu-et-marche/categories-de-jeux-et-canaux-de-distribution">Autorité nationale des jeux</a> n'agrée en ligne que les paris sportifs, les paris hippiques et le poker, et les machines à sous en ligne n'y sont pas autorisées.</p>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="Machine à sous : une vieille machine à rouleaux et des courbes de gains au mur">
+
+    <h2>Du bouton au résultat : le rôle du générateur aléatoire</h2>
+    <p>Le bandit manchot d'autrefois laissait des rouleaux mécaniques s'arrêter où le hasard les menait. Une machine électronique fonctionne autrement. Un programme, le générateur de nombres aléatoires, fournit des nombres ; quand vous lancez le tour, la machine en prend autant qu'il lui faut et les convertit en positions d'arrêt, une par rouleau. L'animation qui suit ne décide de rien : le résultat est déjà fixé quand les rouleaux commencent à tourner.</p>
+    <p>Chaque rouleau virtuel est une bande de symboles, et la conversion choisit une case de cette bande avec la même probabilité pour toutes. Ce qui rend un symbole rare, c'est le nombre de cases qu'il occupe : un 7 présent une fois sur une bande de 20 sort une fois sur 20 sur ce rouleau, une cerise présente huit fois sort huit fois sur 20. Le concepteur règle ainsi la fréquence de chaque combinaison, puis la table de paiement fixe ce qu'elle rapporte. C'est de ces deux éléments, et d'eux seuls, que sort le RTP.</p>
+    <p>Les normes techniques demandent que ce tirage soit imprévisible et sans mémoire. Celles de la Gambling Commission britannique, par exemple, exigent un résultat « acceptablement aléatoire », démontrable par des tests statistiques ; leur guide d'application ajoute qu'il doit être pratiquement impossible de prédire le nombre suivant sans connaître l'algorithme et sa graine. Elles interdisent aussi le jeu dit compensé, qui ajusterait les chances selon les résultats passés (<a href="https://www.gamblingcommission.gov.uk/manual/remote-gambling-and-software-technical-standards/rts-7-generation-of-random-outcomes">norme RTS 7</a>). Un tirage de ce type ne « sait » pas que la machine n'a rien donné depuis une heure.</p>
+
+    <h2>Le RTP se lit dans la table de paiement</h2>
+    <p>Notre machine d'essai a trois rouleaux identiques de 20 cases : 8 cerises, 5 citrons, 4 cloches, 2 BAR et un seul 7. Une seule ligne compte, celle du milieu. Il existe 20 × 20 × 20 = 8 000 arrêts possibles, tous également probables, ce qui permet de tout compter à la main.</p>
+    <table>
+      <thead>
+        <tr><th>Combinaison sur la ligne</th><th class="num">Paiement (mise comprise)</th><th class="num">Arrêts sur 8 000</th><th class="num">Part du RTP</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>7 7 7</td><td class="num">500</td><td class="num">1</td><td class="num">6,25 %</td></tr>
+        <tr><td>BAR BAR BAR</td><td class="num">60</td><td class="num">8</td><td class="num">6,00 %</td></tr>
+        <tr><td>Cloche cloche cloche</td><td class="num">20</td><td class="num">64</td><td class="num">16,00 %</td></tr>
+        <tr><td>Citron citron citron</td><td class="num">12</td><td class="num">125</td><td class="num">18,75 %</td></tr>
+        <tr><td>Cerise cerise cerise</td><td class="num">6</td><td class="num">512</td><td class="num">38,40 %</td></tr>
+        <tr><td>Cerise cerise, puis autre chose</td><td class="num">1</td><td class="num">768</td><td class="num">9,60 %</td></tr>
+        <tr><td>Tout le reste</td><td class="num">0</td><td class="num">6 522</td><td class="num">0</td></tr>
+      </tbody>
+    </table>
+    <p>Le nombre d'arrêts vient directement des rouleaux : 8 × 8 × 8 = 512 pour trois cerises, 8 × 8 × 12 = 768 pour deux cerises suivies d'un symbole qui n'en est pas une. Si l'on joue une fois chacun des 8 000 arrêts avec une mise d'un crédit, la machine rend 500 + 480 + 1 280 + 1 500 + 3 072 + 768 = 7 600 crédits. Le RTP vaut 7 600 / 8 000, soit 95 %, et l'avantage de la maison 5 %.</p>
+    <p>Le tableau montre aussi où se loge ce retour. Le jackpot de 500 fois la mise, celui qu'on remarque sur la vitrine, ne pèse que 6,25 points sur 95 ; l'essentiel vient des petites combinaisons fréquentes. Et 768 des 1 478 arrêts « gagnants » ne font que rendre la mise : la machine affiche un gain, votre solde ne bouge pas. Sur une machine commerciale, la logique est la même avec cinq rouleaux, des dizaines de lignes, des symboles spéciaux et des tours gratuits, mais le calcul se fait par ordinateur sur des millions de combinaisons.</p>
+
+    <h2>Faites tourner la machine d'essai</h2>
+    <p>La machine ci-dessous est un modèle pédagogique, pas la copie d'un jeu existant : ses rouleaux et sa table de paiement sont ceux du tableau, et chaque arrêt est tiré dans votre navigateur par le générateur cryptographique de celui-ci. Les crédits sont fictifs. Lancez 10 000 tours d'un coup, puis regardez comment le RTP observé se promène autour de 95 % et ce que devient la fréquence de gain après une longue série de pertes.</p>
+    <div class="calc" id="slot">
+      <div class="reels" aria-live="polite">
+        <div class="reel"><div id="r0a">&nbsp;</div><div id="r0b" class="line">&nbsp;</div><div id="r0c">&nbsp;</div></div>
+        <div class="reel"><div id="r1a">&nbsp;</div><div id="r1b" class="line">&nbsp;</div><div id="r1c">&nbsp;</div></div>
+        <div class="reel"><div id="r2a">&nbsp;</div><div id="r2b" class="line">&nbsp;</div><div id="r2c">&nbsp;</div></div>
+      </div>
+      <label>Mise par tour, en crédits fictifs
+        <select id="bet"><option value="1">1</option><option value="2">2</option><option value="5">5</option></select>
+      </label>
+      <div class="presets" style="margin-top:12px">
+        <button type="button" data-n="1">1 tour</button>
+        <button type="button" data-n="100">100 tours</button>
+        <button type="button" data-n="10000">10 000 tours</button>
+        <button type="button" id="reset">Remettre à zéro</button>
+      </div>
+    </div>
+    <div class="out" id="slot-out" aria-live="polite"></div>
+    <table id="slot-table">
+      <thead>
+        <tr><th>Combinaison</th><th class="num">Attendu</th><th class="num">Observé</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <p class="note">Modèle pédagogique : 3 rouleaux de 20 cases, une ligne, RTP théorique 95 %. Aucune somme réelle n'est engagée.</p>
+    <p>Sur 100 tours, l'écart est souvent énorme. Pour une mise d'un crédit, l'écart type d'un tour vaut 6,47 crédits ; celui du RTP observé est donc d'environ 65 points sur 100 tours, encore 20 points sur 1 000 tours, et il ne passe sous un point qu'au-delà de 418 000 tours environ. Changer la mise ne déplace rien : tous les paiements sont multipliés par la mise, et le RTP reste de 95 %.</p>
+
+    <h2>Comment savoir si une machine à sous va payer ?</h2>
+    <p>On ne peut pas le savoir, et aucune astuce n'y change rien. Le 7 7 7 de notre machine a une chance sur 8 000 à chaque tour. Il sort en moyenne une fois tous les 8 000 tours, mais cette moyenne ne crée aucune échéance : après 8 000 tours sans jackpot, le tour suivant a toujours une chance sur 8 000, ni plus ni moins. Ainsi, en jouant 8 000 tours, vous n'avez qu'environ 63 % de chances de le voir au moins une fois, et seulement 12 % sur 1 000 tours.</p>
+    <table>
+      <thead>
+        <tr><th>Tours joués</th><th class="num">Probabilité de voir 7 7 7 au moins une fois</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">100</td><td class="num">1,24 %</td></tr>
+        <tr><td class="num">1 000</td><td class="num">11,75 %</td></tr>
+        <tr><td class="num">8 000</td><td class="num">63,21 %</td></tr>
+        <tr><td class="num">10 000</td><td class="num">71,35 %</td></tr>
+      </tbody>
+    </table>
+    <p>Le calcul est 1 − (7 999/8 000)<sup>n</sup>, où n est le nombre de tours. Les croyances les plus répandues tombent avec lui. Une machine « froide », qui n'a rien donné depuis longtemps, n'est pas plus près de payer ; une machine « chaude », qui vient de payer, n'est pas en train de rembourser sa caisse. Le compteur de la machine d'essai le montre : la fréquence de gain mesurée juste après dix tours perdants ou plus reste, aux fluctuations près, celle de l'ensemble des tours.</p>
+    <p>Le « presque gagné » n'annonce rien non plus. Deux 7 sur la ligne et un troisième symbole différent, cela arrive 57 fois sur 8 000 arrêts, soit 0,71 % des tours, plus de 50 fois plus souvent que le jackpot lui-même. Ce n'est pas un signe que le 7 approche, c'est une combinaison perdante comme les autres. De même, l'heure, le jour, la machine voisine ou la façon d'appuyer sur le bouton n'entrent dans aucun calcul.</p>
+    <p>Ce que vous pouvez connaître avant de jouer, c'est le RTP affiché dans les règles ou l'écran d'aide du jeu. Un chiffre plus élevé est un avantage maison plus faible, rien d'autre. Si vous cherchez un jeu de casino où vos décisions comptent vraiment, le <a href="../blackjack/">blackjack joué en stratégie de base</a> ou le <a href="../video-poker/">vidéo poker, où l'on choisit les cartes à garder</a>, s'y prêtent ; à la machine à sous, il n'y a aucune décision à optimiser une fois la mise choisie.</p>
+
+    <h2>Ce que 95 % de RTP donne sur une séance</h2>
+    <p>Le RTP décrit le centre de la distribution, pas sa forme. Pour notre machine, la distribution exacte d'une séance se calcule tour par tour, en additionnant les paiements possibles. Avec une mise d'un crédit :</p>
+    <table>
+      <thead>
+        <tr><th>Séance</th><th class="num">Fin en gain</th><th class="num">Fin à l'équilibre</th><th class="num">Fin en perte</th><th class="num">Retour médian</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>100 tours (100 crédits misés)</td><td class="num">31,9 %</td><td class="num">1,0 %</td><td class="num">67,1 %</td><td class="num">85 crédits</td></tr>
+        <tr><td>1 000 tours (1 000 crédits misés)</td><td class="num">23,9 %</td><td class="num">0,2 %</td><td class="num">75,9 %</td><td class="num">900 crédits</td></tr>
+      </tbody>
+    </table>
+    <p>Une séance sur trois environ se termine en gain sur 100 tours, et c'est ce qui entretient l'illusion. Le retour médian, 85 crédits, est pourtant sous les 95 de la moyenne : une poignée de grosses séances, portées par un BAR BAR BAR ou un 7 7 7, tire la moyenne vers le haut, et la séance typique perd davantage que 5 %. Plus la séance s'allonge, plus le résultat se resserre autour de 95 %, et plus la part des séances gagnantes diminue.</p>
+    <p>Le détail de l'écart entre RTP théorique et RTP mesuré, avec une simulation de 100 tours répétée 10 000 fois, se trouve dans notre page en anglais sur le RTP et l'avantage maison. La forme des gains, petits et fréquents ou rares et énormes, s'appelle la volatilité : notre page en anglais sur la volatilité des machines à sous compare trois modèles au même RTP.</p>
+
+    <h2>Les taux affichés par les fournisseurs</h2>
+    <p>Pour un jeu commercial, le seul chiffre fiable est celui du fournisseur, dans les règles du jeu ou sur sa page officielle. NetEnt, par exemple, publie pour Starburst un RTP de 96,08 %, une fréquence de gain de 23 % et un gain maximal de 800 fois la mise ; pour Blood Suckers, 98 %, 45 % et 900 fois la mise (fiches <a href="https://netent.com/games/starburst">Starburst</a> et <a href="https://netent.com/games/blood-suckers">Blood Suckers</a> chez NetEnt). Devant une machine, c'est le chiffre de son écran d'aide qu'il faut lire, pas celui d'un classement trouvé ailleurs. D'autres taux, chacun avec sa source chez le fournisseur, sont rassemblés dans notre <a href="../../slot-rtp-database/">base de RTP officiels</a>, en anglais.</p>
+    <p>Aucun de ces chiffres ne change le principe. À 98 % comme à 95 %, l'espérance de chaque tour est négative, et aucune façon de miser, d'arrêter ou de reprendre ne la rend positive. À titre de comparaison, une mise sur une <a href="../roulette-casino/">roulette casino à un zéro</a> coûte 2,70 % en moyenne, soit l'équivalent d'un RTP de 97,30 %.</p>
+
+    <h2>Questions fréquentes</h2>
+    <h3>Comment savoir si une machine à sous va payer ?</h3>
+    <p>On ne peut pas le savoir. Le générateur de nombres aléatoires tire chaque tour indépendamment des précédents, donc une machine qui n'a rien donné depuis une heure a exactement les mêmes chances au tour suivant qu'une machine qui vient de payer. Ce que vous pouvez connaître à l'avance, c'est le RTP affiché dans les règles du jeu, qui décrit une moyenne sur des millions de tours et pas votre séance.</p>
+    <h3>Que veut dire RTP sur une machine à sous ?</h3>
+    <p>RTP signifie return to player, le taux de retour au joueur. C'est la part des mises que la table de paiement rend en moyenne sur le très long terme : 95 % veut dire 95 crédits rendus pour 100 misés en moyenne, et 5 % d'avantage pour la maison. Sur une séance de quelques centaines de tours, le résultat peut s'en écarter fortement dans les deux sens.</p>
+    <h3>Une machine à sous peut-elle être « chaude » ou « froide » ?</h3>
+    <p>Non, pas une machine dont les tours sont tirés de façon indépendante. Une série de gains ou de pertes est une suite de hasards déjà passés : elle ne modifie pas la probabilité du tour suivant. Sur notre machine d'essai, la fréquence de gain juste après dix tours perdants reste, à l'aléa près, la même que sur l'ensemble des tours.</p>
+    <h3>Peut-on jouer aux machines à sous en ligne en France ?</h3>
+    <p>Non, pas légalement. L'Autorité nationale des jeux n'agrée en ligne que les paris sportifs, les paris hippiques et le poker. Les machines à sous ne se jouent légalement que dans les casinos physiques.</p>
+    <h3>Miser plus augmente-t-il les chances de gagner à la machine à sous ?</h3>
+    <p>Non. Sur une machine classique, la mise multiplie les gains mais ne change ni les probabilités des combinaisons ni le RTP. Une mise plus forte fait seulement perdre davantage en euros, pour la même part de ce qui est joué.</p>
+
+    <footer class="foot">
+      <p>Les jeux d'argent comportent un risque. Jouez de façon responsable. Si le jeu cause du tort, <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> donne une information et une aide. 18+.</p>
+    </footer>
+  </main>
+  <script>
+  (function () {
+    var STRIP = ['Cerise','Citron','Cerise','Cloche','Cerise','BAR','Citron','Cerise','Cloche','Citron','7','Cerise','Citron','Cloche','Cerise','BAR','Cerise','Citron','Cloche','Cerise'];
+    var PAY3 = {'7': 500, 'BAR': 60, 'Cloche': 20, 'Citron': 12, 'Cerise': 6};
+    var LINES = [
+      {key: '7', label: '7 7 7', pay: 500, n: 1},
+      {key: 'BAR', label: 'BAR BAR BAR', pay: 60, n: 8},
+      {key: 'Cloche', label: 'Cloche ×3', pay: 20, n: 64},
+      {key: 'Citron', label: 'Citron ×3', pay: 12, n: 125},
+      {key: 'Cerise', label: 'Cerise ×3', pay: 6, n: 512},
+      {key: 'CC', label: 'Cerise cerise + autre', pay: 1, n: 768},
+      {key: 'none', label: 'Aucun gain', pay: 0, n: 6522}
+    ];
+    function payout(a, b, c) {
+      if (a === b && b === c) return PAY3[a];
+      if (a === 'Cerise' && b === 'Cerise') return 1;
+      return 0;
+    }
+    function lineKey(a, b, c) {
+      if (a === b && b === c) return a;
+      if (a === 'Cerise' && b === 'Cerise') return 'CC';
+      return 'none';
+    }
+    var buf = new Uint32Array(1);
+    var LIMIT = Math.floor(4294967296 / 20) * 20;
+    function stop() {
+      do { crypto.getRandomValues(buf); } while (buf[0] >= LIMIT);
+      return buf[0] % 20;
+    }
+    var st;
+    function reset() {
+      st = {spins: 0, staked: 0, back: 0, hits: 0, profitHits: 0, best: 0, run: 0, longest: 0,
+            afterRun: 0, afterRunHits: 0, counts: {}};
+      LINES.forEach(function (l) { st.counts[l.key] = 0; });
+    }
+    function spin(bet) {
+      var s = [stop(), stop(), stop()];
+      var sym = s.map(function (i) { return STRIP[i]; });
+      var p = payout(sym[0], sym[1], sym[2]) * bet;
+      if (st.run >= 10) { st.afterRun++; if (p > 0) st.afterRunHits++; }
+      st.spins++; st.staked += bet; st.back += p;
+      st.counts[lineKey(sym[0], sym[1], sym[2])]++;
+      if (p > 0) { st.hits++; st.run = 0; } else { st.run++; if (st.run > st.longest) st.longest = st.run; }
+      if (p > bet) st.profitHits++;
+      if (p > st.best) st.best = p;
+      return s;
+    }
+    function fmt(x, d) { return x.toLocaleString('fr-FR', {minimumFractionDigits: d, maximumFractionDigits: d}); }
+    function pct(a, b) { return b ? fmt(100 * a / b, 2) + ' %' : '–'; }
+    function show(s) {
+      if (s) {
+        for (var r = 0; r < 3; r++) {
+          document.getElementById('r' + r + 'a').textContent = STRIP[(s[r] + 19) % 20];
+          document.getElementById('r' + r + 'b').textContent = STRIP[s[r]];
+          document.getElementById('r' + r + 'c').textContent = STRIP[(s[r] + 1) % 20];
+        }
+      }
+      var net = st.back - st.staked;
+      document.getElementById('slot-out').innerHTML =
+        '<p><b>Tours joués :</b> ' + fmt(st.spins, 0) + ' · <b>misé :</b> ' + fmt(st.staked, 0) + ' · <b>rendu :</b> ' + fmt(st.back, 0) +
+        ' · <b>résultat net :</b> ' + (net > 0 ? '+' : '') + fmt(net, 0) + ' crédits</p>' +
+        '<p><b>RTP observé :</b> ' + pct(st.back, st.staked) + ' (théorique 95,00 %)</p>' +
+        '<p><b>Tours avec un paiement :</b> ' + pct(st.hits, st.spins) + ' (théorique 18,48 %) · <b>paiement supérieur à la mise :</b> ' + pct(st.profitHits, st.spins) + ' (théorique 8,88 %)</p>' +
+        '<p><b>Plus gros paiement :</b> ' + fmt(st.best, 0) + ' · <b>série perdante en cours :</b> ' + st.run + ' · <b>plus longue série perdante :</b> ' + st.longest + '</p>' +
+        '<p><b>Fréquence de paiement juste après 10 tours perdants ou plus :</b> ' + pct(st.afterRunHits, st.afterRun) + ' sur ' + fmt(st.afterRun, 0) + ' tours</p>';
+      var tb = document.querySelector('#slot-table tbody');
+      tb.innerHTML = LINES.map(function (l) {
+        return '<tr><td>' + l.label + '</td><td class="num">' + fmt(100 * l.n / 8000, 4) + ' %</td><td class="num">' +
+          fmt(st.counts[l.key], 0) + (st.spins ? ' (' + fmt(100 * st.counts[l.key] / st.spins, 4) + ' %)' : '') + '</td></tr>';
+      }).join('');
+    }
+    document.querySelectorAll('#slot button[data-n]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var n = +b.getAttribute('data-n'), bet = +document.getElementById('bet').value, s;
+        for (var i = 0; i < n; i++) s = spin(bet);
+        show(s);
+      });
+    });
+    document.getElementById('reset').addEventListener('click', function () { reset(); show(null); });
+    reset(); show(null);
+  })();
+  </script>
+</body>
+</html>

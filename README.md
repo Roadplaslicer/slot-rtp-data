@@ -53,6 +53,10 @@ python3 scripts/blackjack_chart.py 6 S17
 
 [Blackjack simulator](docs/blackjack-simulator/index.html): a free trainer with strategy hints and a mistake count, and a simulator that deals millions of rounds under your table rules.
 
+## How to play craps
+
+[How to play craps](docs/how-to-play-craps/index.html): table diagram, come-out roll and point, every bet, and the exact house edge of each one including free odds.
+
 ## Odds calculator
 
 Payout, profit and implied probability for decimal, fractional and American odds, plus the overround, the hold and the no-margin price of a two- or three-way line, with every formula shown. Page: [Odds calculator](docs/odds-calculator/index.html).
@@ -119,6 +123,12 @@ The Spanish hub answers what blackjack is, including the search name 21 blackjac
 
 The fractions, the rule effects, and the links to the Spanish chart and simulator are on [Blackjack](docs/es/blackjack/index.html). The same script reprints the fractions. It still does not produce the −0.004304 figure.
 
+## Blackjack po polsku
+
+The Polish hub is the section map for blackjack. A natural is 32/663 from one deck and 192/4043 from six decks. Hard 16 busts with 8/13 in an infinite shoe, because the ace counts as 1. With eight decks, the dealer standing on soft 17, resplits to four hands except aces, and double after split, Wizard of Odds prints −0.004304 per unit, so the house edge is 0.4304% of stake. Insurance in an infinite shoe is −1/13 of the side stake. A 6 to 5 payout removes 1.39 points of player return. Basic strategy does not flip the sign.
+
+The fractions, the rule effects, and the links to the Polish rules, chart, calculator, and simulator are on [Blackjack](docs/pl/blackjack/index.html). The same script reprints the fractions.
+
 ## Tableau blackjack
 
 A French printable chart for European blackjack with no hole card. The dealer takes the second card after the player acts, and a dealer blackjack takes doubles and splits as well as the original stake. The printed grid is the 4-to-8-deck chart: stand on soft 17, double any two cards, double after split, aces may be resplit. UK-21.org prices that six-deck game at 0.55% house edge. Hard 11 against a 10 is a hit, 8s against a 10 or an ace are hits, and aces against an ace are a hit.
@@ -135,9 +145,25 @@ python3 scripts/tableau_blackjack.py
 
 Gambling involves risk. Play responsibly. 18+.
 
+## Roulette Tisch
+
+[Roulette Tisch](docs/de/roulette-tisch/index.html): Felder, Einsätze und Auszahlungen am Tisch mit einer Zero, als Schema zum Anklicken.
+
+## Roulette Simulator (DE)
+
+[Roulette Simulator](docs/de/roulette-simulator/index.html): kostenlos drehen ohne Anmeldung, bis 100.000 Coups, mit Statistik gegen die Theorie.
+
 ## Blackjack Basic Strategy (DE)
 
 Wie stark die Grundstrategie den Hausvorteil senkt und warum das Spiel trotzdem nicht profitabel wird: Simulation von vier Spielweisen, die teuersten Fehler in Euro und ein Rechner für den erwarteten Verlust. Seite: [Blackjack Basic Strategy](docs/de/blackjack-basic-strategy/index.html).
+
+## Machine à sous
+
+[Machine à sous](docs/fr/machine-a-sous/index.html) : générateur aléatoire, table de paiement et RTP d'une machine d'essai à 95 %.
+
+## Vidéo poker gratuit (FR)
+
+[Vidéo poker gratuit](docs/fr/video-poker/index.html) : Jacks or Better sans mise, conseil des cartes à garder et taux de retour de la table 9/6.
 
 ## Règles du blackjack (FR)
 
@@ -146,6 +172,14 @@ Wie stark die Grundstrategie den Hausvorteil senkt und warum das Spiel trotzdem 
 ## Simulateur de blackjack (FR)
 
 [Simulateur de blackjack](docs/fr/simulateur-blackjack/index.html) : table française sans carte cachée ou américaine, conseils de stratégie de base, millions de mains simulées et graphique de bankroll.
+
+## Roulette casino
+
+[Roulette casino](docs/fr/roulette-casino/index.html) : roulette française, européenne et américaine comparées, la partage, en prison, paiements et avantage de la maison.
+
+## Roulette française
+
+[Roulette française](docs/fr/roulette-francaise/index.html) : la partage et la prison calculées, annonces voisins du zéro, tiers et orphelins.
 
 ## Questions
 

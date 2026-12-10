@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roulette Simulator: kostenlos drehen, echte Statistik</title>
+  <meta name="description" content="Roulette Simulator mit einer Zero: kostenlos und ohne Anmeldung drehen, bis 100.000 Coups, Statistik zu Rot, Schwarz, Zero und Zahlen gegen die Theorie.">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/de/roulette-simulator/">
+  <link rel="alternate" hreflang="de" href="https://roadplaslicer.github.io/slot-rtp-data/de/roulette-simulator/">
+  <link rel="alternate" hreflang="pl" href="https://roadplaslicer.github.io/slot-rtp-data/pl/ruletka-symulator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Roulette Simulator: kostenlos drehen, echte Statistik">
+  <meta property="og:description" content="Roulette Simulator mit einer Zero: kostenlos und ohne Anmeldung drehen, bis 100.000 Coups, Statistik zu Rot, Schwarz, Zero und Zahlen gegen die Theorie.">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/de/roulette-simulator/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/de/roulette-simulator/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:locale" content="de_DE">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <style>
+    .sim { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 18px; align-items: start; }
+    @media (max-width: 760px) { .sim { grid-template-columns: 1fr; } }
+    #rad-svg { display: block; width: 100%; max-width: 300px; height: auto; margin: 0 auto; font-family: "DejaVu Sans", "Nimbus Sans", sans-serif; }
+    #rad { transform-origin: 150px 150px; transition: transform 2.2s cubic-bezier(0.17, 0.67, 0.22, 1); }
+    @media (prefers-reduced-motion: reduce) { #rad { transition: none; } }
+    .treffer { text-align: center; font: 600 15px/1.4 "DejaVu Sans", "Nimbus Sans", sans-serif; margin: 6px 0 0; min-height: 1.4em; }
+    .ctl { font: 14px/1.4 "DejaVu Sans", "Nimbus Sans", sans-serif; }
+    .ctl .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin-bottom: 10px; }
+    .ctl label { display: block; }
+    .ctl select, .ctl input[type="text"] { display: block; margin-top: 4px; padding: 7px; font: 15px/1.3 "DejaVu Sans", "Nimbus Sans", sans-serif; border: 1px solid var(--line); background: #fff; color: var(--ink); }
+    .ctl input[type="text"] { width: 7.5em; }
+    .ctl button { font: 14px/1.3 "DejaVu Sans", "Nimbus Sans", sans-serif; background: var(--green-2); color: var(--ink); border: 1px solid var(--green); padding: 8px 10px; cursor: pointer; }
+    .ctl button.go { background: #1F6F50; color: #F6F2E8; font-weight: 600; }
+    .ctl button:disabled { opacity: 0.5; cursor: default; }
+    #slip { list-style: none; padding: 0; margin: 0 0 10px; }
+    #slip li { display: flex; justify-content: space-between; gap: 10px; padding: 5px 8px; border-bottom: 1px solid var(--line); background: #fffdf8; }
+    #slip li button { padding: 1px 8px; }
+    .stats { font: 14px/1.4 "DejaVu Sans", "Nimbus Sans", sans-serif; }
+    .stats table { margin: 0.4em 0 0.8em; }
+    .verlauf { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0 12px; }
+    .verlauf span { min-width: 28px; padding: 3px 4px; text-align: center; color: #F6F2E8; font: 600 13px/1.2 "DejaVu Sans", "Nimbus Sans", sans-serif; border-radius: 3px; }
+    .c-r { background: #B5452B; } .c-b { background: #1b1914; } .c-g { background: #1F6F50; }
+    .histo { position: relative; display: flex; align-items: flex-end; gap: 2px; height: 120px; padding-top: 4px; border-bottom: 1px solid var(--muted); margin-top: 6px; }
+    .histo div { flex: 1 1 0; min-width: 0; }
+    .histo .soll { position: absolute; left: 0; right: 0; border-top: 2px dashed #D9A62E; pointer-events: none; }
+    .hlab { display: flex; gap: 2px; font: 9px/1.2 "DejaVu Sans", "Nimbus Sans", sans-serif; color: var(--muted); }
+    .hlab span { flex: 1 1 0; min-width: 0; text-align: center; overflow: hidden; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Roulette Simulator mit Statistik",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Webbrowser",
+    "inLanguage": "de-DE",
+    "url": "https://roadplaslicer.github.io/slot-rtp-data/de/roulette-simulator/",
+    "image": "https://roadplaslicer.github.io/slot-rtp-data/de/roulette-simulator/cover.webp",
+    "description": "Roulette Simulator mit einer Zero: kostenlos und ohne Anmeldung drehen, bis 100.000 Coups, Statistik zu Rot, Schwarz, Zero und Zahlen gegen die Theorie.",
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
+    "author": {"@type": "Organization", "name": "Roadplaslicer"},
+    "datePublished": "2026-12-08",
+    "dateModified": "2026-12-08"
+  }
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Ist der Roulette Simulator kostenlos und ohne Anmeldung?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Du setzt Spielchips, die keinen Geldwert haben, und brauchst weder Konto noch Einzahlung. Es gibt nichts zu gewinnen und nichts auszuzahlen. Der Simulator läuft komplett in deinem Browser und speichert keine Ergebnisse."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie viele Coups braucht der Roulette Simulator, bis die Statistik stimmt?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bei einem Satz auf Rot liegt dein Ergebnis nach 100 Coups noch mit gut 35 % Wahrscheinlichkeit im Plus. Nach 10.000 Coups sind es 0,33 %, und das Ergebnis liegt mit 95 % Wahrscheinlichkeit zwischen −4,7 % und −0,7 % des Einsatzes. Nach 100.000 Coups liegt es mit 95 % Wahrscheinlichkeit zwischen −3,3 % und −2,1 %."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kann ein Roulette Simulator die nächste Zahl vorhersagen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein. Jeder Coup ist unabhängig von den vorherigen, jede Zahl hat bei einer Zero immer 1 zu 37. Auch nach zehnmal Schwarz bleibt die Chance auf Schwarz beim nächsten Coup 18 von 37, also 48,65 %. Heiße und kalte Zahlen in der Statistik beschreiben nur die Vergangenheit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wird der Roulette Simulator manipuliert?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Der Code steht offen im Quelltext der Seite. Die Zahl kommt aus crypto.getRandomValues des Browsers oder, wenn du einen Startwert einträgst, aus einem einfachen Zufallsgenerator, dessen Serie du wiederholen kannst. Jedes der 37 Fächer hat dieselbe Chance, und die Statistik zeigt dir, ob die Verteilung zum Zufall passt."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Glücksspiel kann süchtig machen. Spiele verantwortungsbewusst.</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">Stand 08.12.2026</p>
+    <p><a href="../">Übersicht der deutschen Seiten</a></p>
+    <h1>Roulette Simulator: kostenlos drehen, echte Statistik</h1>
+    <p>Dieser Roulette Simulator dreht einen europäischen Kessel mit einer Zero, kostenlos, ohne Anmeldung und ohne echtes Geld, einzeln oder in Serien bis 100.000 Coups. Nach jedem Dreh siehst du, wie oft Rot, Schwarz und Zero gefallen sind, welche Zahlen heiß oder kalt waren und wie weit dein Ergebnis in Spielchips von den theoretischen −2,70 % entfernt liegt.</p>
+    <p>Du kannst mehrere Sätze gleichzeitig legen, die Partage-Regel für die einfachen Chancen einschalten und mit einem Startwert eine Serie exakt wiederholen. Der komplette Code steht im Quelltext dieser Seite.</p>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="Roulette Simulator: ein Roulettekessel aus Holz auf grünem Filz von oben">
+
+    <h2>Der Simulator</h2>
+    <div class="sim">
+      <div>
+        <svg id="rad-svg" viewBox="0 0 300 300" role="img" aria-labelledby="rad-t"><title id="rad-t">Roulette Kessel mit 37 Fächern in der Reihenfolge des europäischen Rads</title><circle cx="150" cy="150" r="146" fill="#D9A62E"/><g id="rad"></g><circle cx="150" cy="150" r="62" fill="#F6F2E8" stroke="#D9A62E" stroke-width="4"/><text id="rad-zahl" x="150" y="162" text-anchor="middle" font-size="36" font-weight="700" fill="#1b1914">–</text><path d="M150 22 L140 2 L160 2 Z" fill="#1b1914"/></svg>
+        <p class="treffer" id="treffer" aria-live="polite">Noch nicht gedreht</p>
+      </div>
+      <div class="ctl">
+        <div class="row">
+          <label for="satz">Satz
+            <select id="satz">
+              <optgroup label="Einfache Chancen, 1 : 1">
+                <option value="rouge">Rot (Rouge)</option>
+                <option value="noir">Schwarz (Noir)</option>
+                <option value="pair">Gerade (Pair)</option>
+                <option value="impair">Ungerade (Impair)</option>
+                <option value="manque">1 bis 18 (Manque)</option>
+                <option value="passe">19 bis 36 (Passe)</option>
+              </optgroup>
+              <optgroup label="Dutzende, 2 : 1">
+                <option value="d1">1 bis 12 (P12)</option>
+                <option value="d2">13 bis 24 (M12)</option>
+                <option value="d3">25 bis 36 (D12)</option>
+              </optgroup>
+              <optgroup label="Kolonnen, 2 : 1">
+                <option value="k1">Kolonne 1, 4 … 34</option>
+                <option value="k2">Kolonne 2, 5 … 35</option>
+                <option value="k3">Kolonne 3, 6 … 36</option>
+              </optgroup>
+              <optgroup label="Plein, 35 : 1">
+                <option value="plein">eine Zahl von 0 bis 36</option>
+              </optgroup>
+            </select>
+          </label>
+          <label for="zahl">Zahl (nur Plein)
+            <input id="zahl" type="text" value="17" inputmode="numeric" autocomplete="off">
+          </label>
+          <label for="chips">Spielchips
+            <input id="chips" type="text" value="10" inputmode="numeric" autocomplete="off">
+          </label>
+          <button type="button" id="add">Satz legen</button>
+        </div>
+        <ul id="slip"></ul>
+        <div class="row">
+          <label><input type="checkbox" id="partage"> Partage: bei Zero halber Einsatz zurück auf einfache Chancen</label>
+        </div>
+        <div class="row">
+          <label for="seed">Startwert (leer = echter Zufall)
+            <input id="seed" type="text" value="" autocomplete="off">
+          </label>
+        </div>
+        <div class="row">
+          <button type="button" class="go" id="spin1">Drehen</button>
+          <button type="button" data-n="100">100 Coups</button>
+          <button type="button" data-n="1000">1.000</button>
+          <button type="button" data-n="10000">10.000</button>
+          <button type="button" data-n="100000">100.000</button>
+          <button type="button" id="reset">Zurücksetzen</button>
+        </div>
+        <p class="note" id="theorie"></p>
+      </div>
+    </div>
+    <noscript><p>Der Simulator braucht JavaScript. Die Tabellen weiter unten sind vorab berechnet und funktionieren auch ohne.</p></noscript>
+    <div class="out stats" id="stats" aria-live="polite"><p>Lege einen Satz und drücke auf Drehen. Voreingestellt sind 10 Spielchips auf Rot.</p></div>
+
+    <h2>So bedienst du den Simulator</h2>
+    <p>Wähle im Feld „Satz“ eine Chance, trage die Spielchips ein und klicke auf „Satz legen“. Bis zu zehn Sätze liegen gleichzeitig auf dem Tisch, und jeder wird bei jedem Coup abgerechnet. Mit dem Kreuz nimmst du einen Satz wieder weg. Der Knopf „Drehen“ lässt den Kessel einmal laufen, die Serienknöpfe rechnen 100 bis 100.000 Coups ohne Animation durch und zeigen danach die Summe.</p>
+    <p>Spielchips sind reine Zähler. Es gibt kein Guthaben, das ausgeht, und keinen Höchsteinsatz, damit lange Serien nicht abbrechen. Die Zeile „Ergebnis in Chips“ zeigt deshalb, wie viele Chips du gegenüber dem Start gewonnen oder verloren hättest. Welche Felder es am echten Tisch noch gibt, von Cheval bis Transversale, und was sie zahlen, erklärt die Seite zum <a href="../roulette-tisch/">Roulette Tisch mit allen Feldern</a>.</p>
+    <p>Die Partage gilt nur für Rot, Schwarz, Gerade, Ungerade, 1 bis 18 und 19 bis 36. Fällt die Zero, verlierst du auf diesen Sätzen nur die Hälfte. Der Hausvorteil darauf sinkt von 1/37 auf 1/74, also von 2,70 % auf 1,35 %. Dutzende, Kolonnen und Plein verlieren bei Zero ganz, auch mit Partage. Was jeder Satz bei Zero bringt, steht in der Roulette Gewinntabelle.</p>
+
+    <h2>Roulette Wheel Simulator: der Kessel im Bild</h2>
+    <p>Das Rad oben ist ein Roulette Wheel Simulator im wörtlichen Sinn. Die 37 Fächer liegen in der Reihenfolge des europäischen Kessels, von der Zero über 32, 15, 19 und 4 bis zur 26, rot und schwarz im Wechsel. Beim einzelnen Dreh rollt das Rad aus, bis die gezogene Zahl unter dem Zeiger steht. Bei Serien springt es gleich auf die letzte Zahl.</p>
+    <p>Die Animation zeigt das Ergebnis nur an. Gezogen wird die Zahl vorher, mit gleicher Chance für jedes der 37 Fächer. Ein Online Roulette Wheel Simulator hat keine Bauteile, die sich abnutzen, deshalb bleibt das auch nach Millionen Coups so. Warum die Zahlen im Rad gerade so verteilt sind und was Kesselsätze wie Voisins du zéro abdecken, zeigt die Seite zum Roulette Kessel und seiner Zahlenfolge.</p>
+
+    <h2>Was die Statistik dir sagt</h2>
+    <p>Die Tabelle unter dem Simulator stellt jedes Ergebnis seiner Theorie gegenüber. Rot und Schwarz fallen auf Dauer je in 18 von 37 Coups, also zu 48,65 %, die Zero in einem von 37, also zu 2,70 %. Für deine Sätze zeigt die Tabelle außerdem, wie viel du im Mittel verlieren würdest und in welchem Bereich das Ergebnis in 19 von 20 Serien dieser Länge landet.</p>
+    <p>Gemessen am Einsatz wird dieser Bereich mit jedem Coup schmaler, in Chips gerechnet aber breiter. Die Tabelle zeigt das für 10 Spielchips pro Coup auf Rot.</p>
+    <table>
+      <thead>
+        <tr><th class="num">Coups</th><th class="num">Erwartet</th><th class="num">95-%-Bereich in % des Einsatzes</th><th class="num">Chance, im Plus zu sein</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">100</td><td class="num">−27 Chips</td><td class="num">−22,3 % bis +16,9 %</td><td class="num">35,5 %</td></tr>
+        <tr><td class="num">1.000</td><td class="num">−270 Chips</td><td class="num">−8,9 % bis +3,5 %</td><td class="num">18,8 %</td></tr>
+        <tr><td class="num">10.000</td><td class="num">−2.703 Chips</td><td class="num">−4,7 % bis −0,7 %</td><td class="num">0,33 %</td></tr>
+        <tr><td class="num">100.000</td><td class="num">−27.027 Chips</td><td class="num">−3,3 % bis −2,1 %</td><td class="num">unter 0,0001 %</td></tr>
+      </tbody>
+    </table>
+    <p>Die letzte Spalte ist die exakte Binomialwahrscheinlichkeit, mehr als die Hälfte der Coups auf Rot zu gewinnen. Ein Abend mit 100 Coups endet also in gut einem Drittel der Fälle mit Gewinn, und wer nur solche Abende kennt, hält den Hausvorteil leicht für reine Theorie. Über 10.000 Coups liegt nur noch eine von 300 Serien im Plus. Mit einem Plein schwankt das Ergebnis etwa sechsmal so stark wie mit Rot, die Standardabweichung pro Coup liegt bei 5,84 statt 1,00 Einsätzen. Der Erwartungswert ist aber derselbe.</p>
+    <p>Für die Verteilung der Zahlen rechnet der Simulator einen Chi-Quadrat-Wert über alle 37 Fächer. Bei echtem Zufall liegt er in 95 % der Serien unter 51,0 und in 99 % unter 58,6. Ein Wert darüber kommt also auch bei einem fairen Rad vor, nur selten. Die gestrichelte Linie im Säulendiagramm zeigt, wie oft jede Zahl im Schnitt fallen müsste.</p>
+
+    <h2>Heiße Zahlen sagen nichts voraus</h2>
+    <p>Nach 1.000 Coups müsste jede Zahl im Schnitt 27-mal gefallen sein. Tatsächlich hat die heißeste Zahl in 8 von 10 Serien zwischen 36 und 42 Treffer, die kälteste zwischen 14 und 19. So hat es der Simulator selbst in 2.000 Testserien gezählt. Das ist kein Muster, sondern die normale Streuung von 37 Zählern, und in der nächsten Serie sind heiß und kalt andere Zahlen.</p>
+    <p>Jeder Coup ist unabhängig vom vorigen. Zehnmal Rot hintereinander kommt bei einer Zero etwa einmal in 1.347 Serien von zehn Coups vor, die Wahrscheinlichkeit ist (18/37)¹⁰ = 0,074 %. Steht die Serie aber schon, hat der elfte Coup wieder 18/37 für Rot, wie jeder andere. Der Simulator zählt die längste Serie von Rot und Schwarz mit, damit du siehst, wie lang solche Strähnen bei reinem Zufall werden.</p>
+    <p>Aus dem gleichen Grund ändert auch kein Progressionssystem den Hausvorteil. Martingale, Fibonacci und d'Alembert verteilen die Verluste nur anders, auf viele kleine Gewinne folgt ab und zu ein großer Verlust. Wie das über viele Serien aussieht, zeigt die Simulation der Roulette Strategien.</p>
+
+    <h2>Wie die Zahl im Code entsteht</h2>
+    <p>Ohne Startwert nimmt der Simulator 32-Bit-Zufallszahlen aus crypto.getRandomValues, dem kryptografischen Generator deines Browsers. Weil 2³² nicht glatt durch 37 teilbar ist, verwirft der Code die wenigen Werte oberhalb des letzten vollen Blocks. Sonst kämen die Zahlen 0 bis 6 einen Hauch häufiger vor als der Rest.</p>
+    <pre><code>var LIMIT = 4294967296 - (4294967296 % 37);
+function ziehe(rng) {
+  var x;
+  do { x = rng(); } while (x &gt;= LIMIT);
+  return x % 37;   // 0 bis 36, jede Zahl mit 1/37
+}</code></pre>
+    <p>Mit einem Startwert, etwa 2026, wechselt der Simulator auf den kleinen Generator Mulberry32. Gleicher Startwert und gleiche Sätze ergeben exakt dieselbe Serie, auch auf einem anderen Rechner, und wenn du den Startwert änderst, beginnt die Statistik von vorn. So kannst du eine auffällige Serie wiederholen oder mit jemandem vergleichen. Abgerechnet wird jeder Satz in einer Zeile Code. Ein Treffer bringt Einsatz mal Quote, bei Zero mit Partage verlierst du auf einfachen Chancen den halben Einsatz, sonst den ganzen.</p>
+
+    <h2>Roulette Online Simulator, Demo und Echtgeld</h2>
+    <p>Ein Roulette Game Simulator wie dieser verlangt keinen Einsatz und zahlt nichts aus. Nach § 3 Abs. 1 des Glücksspielstaatsvertrags 2021 liegt Glücksspiel erst vor, wenn für den Erwerb einer Gewinnchance ein Entgelt verlangt wird und der Zufall über den Gewinn entscheidet.</p>
+    <p>Erlaubte Anbieter in Deutschland dürfen einen Roulette Online Simulator nicht ohne Anmeldung bereitstellen. Nach <a href="https://www.gesetze-bayern.de/Content/Document/StVGlueStV2021-6j">§ 6j GlüStV 2021</a> sind kostenlose Spiele bei ihnen nur für Spieler mit Spielkonto zugänglich. Bildet eine solche Demo ein bestimmtes Casinospiel nach, muss sie ihm auch in Gewinnwahrscheinlichkeit und Auszahlungsquote entsprechen.</p>
+    <p>Roulette mit Echtgeld im Internet zählt als Online-Casinospiel. Das darf jedes Bundesland nach § 22c GlüStV 2021 für sein Gebiet selbst veranstalten oder per Konzession zulassen. Zuständig sind also die Länder, nicht die Gemeinsame Glücksspielbehörde. Welche Anbieter eine Erlaubnis haben, kannst du trotzdem in der <a href="https://www.gluecksspiel-behoerde.de/de/fuer-spielende/uebersicht-erlaubter-anbieter-whitelist">Whitelist der GGL</a> prüfen. Minderjährige dürfen daran nach § 4 Abs. 3 GlüStV 2021 nicht teilnehmen.</p>
+
+    <h2>Häufige Fragen</h2>
+    <h3>Ist der Roulette Simulator kostenlos und ohne Anmeldung?</h3>
+    <p>Ja. Du setzt Spielchips, die keinen Geldwert haben, und brauchst weder Konto noch Einzahlung. Es gibt nichts zu gewinnen und nichts auszuzahlen. Der Simulator läuft komplett in deinem Browser und speichert keine Ergebnisse.</p>
+    <h3>Wie viele Coups braucht der Roulette Simulator, bis die Statistik stimmt?</h3>
+    <p>Bei einem Satz auf Rot liegt dein Ergebnis nach 100 Coups noch mit gut 35 % Wahrscheinlichkeit im Plus. Nach 10.000 Coups sind es 0,33 %, und das Ergebnis liegt mit 95 % Wahrscheinlichkeit zwischen −4,7 % und −0,7 % des Einsatzes. Nach 100.000 Coups liegt es mit 95 % Wahrscheinlichkeit zwischen −3,3 % und −2,1 %.</p>
+    <h3>Kann ein Roulette Simulator die nächste Zahl vorhersagen?</h3>
+    <p>Nein. Jeder Coup ist unabhängig von den vorherigen, jede Zahl hat bei einer Zero immer 1 zu 37. Auch nach zehnmal Schwarz bleibt die Chance auf Schwarz beim nächsten Coup 18 von 37, also 48,65 %. Heiße und kalte Zahlen in der Statistik beschreiben nur die Vergangenheit.</p>
+    <h3>Wird der Roulette Simulator manipuliert?</h3>
+    <p>Der Code steht offen im Quelltext der Seite. Die Zahl kommt aus crypto.getRandomValues des Browsers oder, wenn du einen Startwert einträgst, aus einem einfachen Zufallsgenerator, dessen Serie du wiederholen kannst. Jedes der 37 Fächer hat dieselbe Chance, und die Statistik zeigt dir, ob die Verteilung zum Zufall passt.</p>
+
+    <footer class="foot">
+      <p>Glücksspiel kann süchtig machen. Spiele verantwortungsbewusst. Hilfe bietet <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a>. 18+.</p>
+      <p><a href="../">Übersicht der deutschen Seiten</a> · <a href="../../">Slot RTP data</a></p>
+    </footer>
+  </main>
+  <script>
+(function () {
+  // --- Rechenkern (auch im Test benutzt) ---
+  var ORDER = [0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8, 23, 10, 5, 24, 16, 33, 1, 20, 14, 31, 9, 22, 18, 29, 7, 28, 12, 35, 3, 26];
+  var RED = {};
+  [1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36].forEach(function (n) { RED[n] = true; });
+  function farbe(n) { return n === 0 ? "g" : (RED[n] ? "r" : "b"); }
+  var SIMPLE = { rouge: 1, noir: 1, pair: 1, impair: 1, manque: 1, passe: 1 };
+  function quote(k) { return SIMPLE[k] ? 1 : (k === "plein" ? 35 : 2); }
+  function covers(b, n) {
+    switch (b.k) {
+      case "rouge": return n > 0 && !!RED[n];
+      case "noir": return n > 0 && !RED[n];
+      case "pair": return n > 0 && n % 2 === 0;
+      case "impair": return n % 2 === 1;
+      case "manque": return n >= 1 && n <= 18;
+      case "passe": return n >= 19;
+      case "d1": return n >= 1 && n <= 12;
+      case "d2": return n >= 13 && n <= 24;
+      case "d3": return n >= 25;
+      case "k1": return n > 0 && n % 3 === 1;
+      case "k2": return n > 0 && n % 3 === 2;
+      case "k3": return n > 0 && n % 3 === 0;
+      case "plein": return n === b.n;
+    }
+    return false;
+  }
+  function netto(b, n, partage) {
+    if (covers(b, n)) return b.s * quote(b.k);
+    if (n === 0 && partage && SIMPLE[b.k]) return -b.s / 2;
+    return -b.s;
+  }
+  function theorie(bets, partage) {
+    var sum = 0, sq = 0, stake = 0;
+    bets.forEach(function (b) { stake += b.s; });
+    for (var n = 0; n < 37; n++) {
+      var x = 0;
+      bets.forEach(function (b) { x += netto(b, n, partage); });
+      sum += x; sq += x * x;
+    }
+    var mu = sum / 37;
+    return { mu: mu, sd: Math.sqrt(sq / 37 - mu * mu), stake: stake, edge: stake ? -mu / stake : 0 };
+  }
+  var LIMIT = 4294967296 - (4294967296 % 37);
+  function ziehe(rng) {
+    var x;
+    do { x = rng(); } while (x >= LIMIT);
+    return x % 37;
+  }
+  function mulberry32(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      var t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return (t ^ (t >>> 14)) >>> 0;
+    };
+  }
+  function seedZahl(str) {
+    var h = 2166136261;
+    for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  function cryptoRng(c) {
+    var buf = new Uint32Array(1024), i = buf.length;
+    return function () {
+      if (i >= buf.length) { c.getRandomValues(buf); i = 0; }
+      return buf[i++];
+    };
+  }
+  function neu() {
+    var cnt = [];
+    for (var i = 0; i < 37; i++) cnt.push(0);
+    return { N: 0, einsatz: 0, netto: 0, erw: 0, varianz: 0, cnt: cnt, rot: 0, schwarz: 0, zero: 0, lauf: "", laufLen: 0, maxRot: 0, maxSchwarz: 0, last: [] };
+  }
+  function spiele(st, bets, partage, n, rng) {
+    var th = theorie(bets, partage), stake = th.stake;
+    st.erw += th.mu * n; st.varianz += th.sd * th.sd * n;
+    for (var i = 0; i < n; i++) {
+      var z = ziehe(rng), f = farbe(z);
+      st.N++; st.einsatz += stake; st.cnt[z]++;
+      for (var j = 0; j < bets.length; j++) st.netto += netto(bets[j], z, partage);
+      if (f === "r") st.rot++; else if (f === "b") st.schwarz++; else st.zero++;
+      if (f === st.lauf) st.laufLen++; else { st.lauf = f; st.laufLen = 1; }
+      if (f === "r" && st.laufLen > st.maxRot) st.maxRot = st.laufLen;
+      if (f === "b" && st.laufLen > st.maxSchwarz) st.maxSchwarz = st.laufLen;
+      st.last.push(z);
+      if (st.last.length > 20) st.last.shift();
+    }
+    return z;
+  }
+  function chiQuadrat(cnt, N) {
+    var e = N / 37, s = 0;
+    for (var i = 0; i < 37; i++) s += (cnt[i] - e) * (cnt[i] - e) / e;
+    return s;
+  }
+  // --- Ende Rechenkern ---
+  if (typeof document === "undefined") {
+    module.exports = { ORDER: ORDER, farbe: farbe, covers: covers, netto: netto, theorie: theorie, ziehe: ziehe, mulberry32: mulberry32,
+      seedZahl: seedZahl, neu: neu, spiele: spiele, chiQuadrat: chiQuadrat, LIMIT: LIMIT };
+    return;
+  }
+
+  var NAMEN = { rouge: "Rot", noir: "Schwarz", pair: "Gerade", impair: "Ungerade", manque: "1 bis 18", passe: "19 bis 36",
+    d1: "Dutzend 1 bis 12", d2: "Dutzend 13 bis 24", d3: "Dutzend 25 bis 36", k1: "Kolonne 1, 4 … 34", k2: "Kolonne 2, 5 … 35", k3: "Kolonne 3, 6 … 36" };
+  function name(b) { return b.k === "plein" ? "Plein " + b.n : NAMEN[b.k]; }
+  function de(x, d) {
+    var s = Math.abs(x).toFixed(d || 0).split(".");
+    s[0] = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    return (x < 0 && Math.abs(x) >= Math.pow(10, -(d || 0)) / 2 ? "−" : "") + s.join(",");
+  }
+  function plus(x, d) { var t = de(x, d); return x > 0 && t !== de(0, d) ? "+" + t : t; }
+
+  var $ = function (id) { return document.getElementById(id); };
+  var rad = $("rad"), STEP = 360 / 37, NS = "http://www.w3.org/2000/svg";
+  var FILL = { r: "#B5452B", b: "#1b1914", g: "#1F6F50" };
+  ORDER.forEach(function (z, i) {
+    var a0 = (i - 0.5) * STEP * Math.PI / 180, a1 = (i + 0.5) * STEP * Math.PI / 180;
+    function pt(r, a) { return (150 + r * Math.sin(a)).toFixed(2) + " " + (150 - r * Math.cos(a)).toFixed(2); }
+    var p = document.createElementNS(NS, "path");
+    p.setAttribute("d", "M" + pt(140, a0) + " A140 140 0 0 1 " + pt(140, a1) + " L" + pt(92, a1) + " A92 92 0 0 0 " + pt(92, a0) + " Z");
+    p.setAttribute("fill", FILL[farbe(z)]);
+    p.setAttribute("stroke", "#D9A62E");
+    p.setAttribute("stroke-width", "1");
+    rad.appendChild(p);
+    var t = document.createElementNS(NS, "text");
+    t.setAttribute("x", "150"); t.setAttribute("y", "28");
+    t.setAttribute("text-anchor", "middle"); t.setAttribute("font-size", "12"); t.setAttribute("fill", "#F6F2E8");
+    t.setAttribute("transform", "rotate(" + (i * STEP).toFixed(3) + " 150 150)");
+    t.textContent = String(z);
+    rad.appendChild(t);
+  });
+  var rot = 0;
+  function zeigeRad(z, anim) {
+    var i = ORDER.indexOf(z), ziel = -i * STEP;
+    var delta = ((ziel - rot) % 360 + 360) % 360;
+    rot += delta + (anim ? 720 : 0);
+    rad.style.transition = anim ? "" : "none";
+    rad.style.transform = "rotate(" + rot + "deg)";
+    $("rad-zahl").textContent = String(z);
+    $("rad-zahl").setAttribute("fill", FILL[farbe(z)] === "#1b1914" ? "#1b1914" : FILL[farbe(z)]);
+  }
+
+  var bets = [{ k: "rouge", s: 10 }];
+  var st = neu(), rng = null, rngSeed = null;
+  function holeRng() {
+    var s = $("seed").value.trim();
+    if (s !== rngSeed || !rng) {
+      if (rng && s !== rngSeed) st = neu();
+      rngSeed = s;
+      rng = s ? mulberry32(seedZahl(s)) : cryptoRng(window.crypto || window.msCrypto);
+    }
+    return rng;
+  }
+  function slip() {
+    var ul = $("slip");
+    ul.innerHTML = "";
+    bets.forEach(function (b, idx) {
+      var li = document.createElement("li");
+      li.innerHTML = "<span>" + name(b) + ", " + de(b.s) + " Spielchips</span>";
+      var x = document.createElement("button");
+      x.type = "button"; x.textContent = "×"; x.setAttribute("aria-label", "Satz entfernen");
+      x.addEventListener("click", function () { bets.splice(idx, 1); slip(); });
+      li.appendChild(x);
+      ul.appendChild(li);
+    });
+    if (!bets.length) ul.innerHTML = "<li><span>Kein Satz gelegt</span></li>";
+    var th = theorie(bets, $("partage").checked);
+    $("theorie").textContent = bets.length ? "Einsatz pro Coup " + de(th.stake) + " Chips, erwarteter Verlust " + de(-th.mu, 3) +
+      " Chips pro Coup, Hausvorteil " + de(th.edge * 100, 2) + " %." : "";
+    Array.prototype.forEach.call(document.querySelectorAll(".ctl .row button[data-n], #spin1"), function (bt) { bt.disabled = !bets.length; });
+  }
+  $("add").addEventListener("click", function () {
+    var k = $("satz").value, s = parseInt($("chips").value, 10), b = { k: k, s: s };
+    if (!(s >= 1 && s <= 1000000)) { $("chips").value = "10"; return; }
+    if (k === "plein") {
+      var n = parseInt($("zahl").value, 10);
+      if (!(n >= 0 && n <= 36)) { $("zahl").value = "17"; return; }
+      b.n = n;
+    }
+    if (bets.length >= 10) return;
+    bets.push(b); slip();
+  });
+  $("partage").addEventListener("change", function () { slip(); render(); });
+
+  function render() {
+    if (!st.N) { $("stats").innerHTML = "<p>Lege einen Satz und drücke auf Drehen. Voreingestellt sind 10 Spielchips auf Rot.</p>"; return; }
+    var N = st.N, exp = st.erw, r = 1.96 * Math.sqrt(st.varianz);
+    var maxI = 0, minI = 0;
+    for (var i = 1; i < 37; i++) { if (st.cnt[i] > st.cnt[maxI]) maxI = i; if (st.cnt[i] < st.cnt[minI]) minI = i; }
+    var chi = chiQuadrat(st.cnt, N);
+    var h = "<table><thead><tr><th></th><th class=\"num\">Simuliert</th><th class=\"num\">Theorie</th></tr></thead><tbody>" +
+      "<tr><td>Coups</td><td class=\"num\">" + de(N) + "</td><td class=\"num\"></td></tr>" +
+      "<tr><td>Einsatz gesamt</td><td class=\"num\">" + de(st.einsatz) + "</td><td class=\"num\"></td></tr>" +
+      "<tr><td>Ergebnis in Chips</td><td class=\"num\">" + plus(st.netto, st.netto % 1 ? 1 : 0) + "</td><td class=\"num\">erwartet " + de(exp, 1) + "</td></tr>" +
+      "<tr><td>Ergebnis in % des Einsatzes</td><td class=\"num\">" + plus(st.netto / st.einsatz * 100, 2) + " %</td><td class=\"num\">" + de(exp / st.einsatz * 100, 2) + " %</td></tr>" +
+      "<tr><td>95-%-Bereich in Chips</td><td class=\"num\"></td><td class=\"num\">" + plus(exp - r, 0) + " bis " + plus(exp + r, 0) + "</td></tr>" +
+      "<tr><td>Rot</td><td class=\"num\">" + de(st.rot) + " (" + de(st.rot / N * 100, 2) + " %)</td><td class=\"num\">48,65 %</td></tr>" +
+      "<tr><td>Schwarz</td><td class=\"num\">" + de(st.schwarz) + " (" + de(st.schwarz / N * 100, 2) + " %)</td><td class=\"num\">48,65 %</td></tr>" +
+      "<tr><td>Zero</td><td class=\"num\">" + de(st.zero) + " (" + de(st.zero / N * 100, 2) + " %)</td><td class=\"num\">2,70 %</td></tr>" +
+      "<tr><td>Heißeste / kälteste Zahl</td><td class=\"num\">" + maxI + " (" + de(st.cnt[maxI]) + "×) / " + minI + " (" + de(st.cnt[minI]) + "×)</td><td class=\"num\">je " + de(N / 37, 1) + "×</td></tr>" +
+      "<tr><td>Längste Serie Rot / Schwarz</td><td class=\"num\">" + st.maxRot + " / " + st.maxSchwarz + "</td><td class=\"num\"></td></tr>" +
+      "<tr><td>Chi-Quadrat, 36 Freiheitsgrade</td><td class=\"num\">" + de(chi, 1) + "</td><td class=\"num\">" + (N < 185 ? "ab 185 Coups, also 5 je Zahl, aussagekräftig" : "unter 51,0 in 95 % der Serien") + "</td></tr>" +
+      "</tbody></table><p><strong>Letzte Zahlen</strong></p><div class=\"verlauf\">";
+    st.last.slice().reverse().forEach(function (z) { h += "<span class=\"c-" + farbe(z) + "\">" + z + "</span>"; });
+    h += "</div><p><strong>Treffer je Zahl</strong></p><div class=\"histo\" role=\"img\" aria-label=\"Säulendiagramm der Treffer je Zahl von 0 bis 36\">";
+    var top = Math.max(st.cnt[maxI], N / 37) || 1;
+    for (i = 0; i < 37; i++) h += "<div class=\"c-" + farbe(i) + "\" style=\"height:" + (st.cnt[i] / top * 100).toFixed(1) + "%\" title=\"" + i + ": " + st.cnt[i] + "\"></div>";
+    h += "<span class=\"soll\" style=\"bottom:" + (N / 37 / top * 100).toFixed(1) + "%\"></span></div><div class=\"hlab\">";
+    for (i = 0; i < 37; i++) h += "<span>" + (i % 3 === 0 ? i : "") + "</span>";
+    $("stats").innerHTML = h + "</div>";
+  }
+  function lauf(n) {
+    if (!bets.length) return;
+    var r = holeRng();
+    var z = spiele(st, bets, $("partage").checked, n, r);
+    zeigeRad(z, n === 1);
+    var won = 0;
+    if (n === 1) { bets.forEach(function (b) { won += netto(b, z, $("partage").checked); }); }
+    $("treffer").textContent = n === 1 ? z + " " + { r: "Rot", b: "Schwarz", g: "Zero" }[farbe(z)] + ", " + plus(won, won % 1 ? 1 : 0) + " Chips"
+      : de(n) + " Coups gedreht, letzte Zahl " + z;
+    render();
+  }
+  $("spin1").addEventListener("click", function () { lauf(1); });
+  Array.prototype.forEach.call(document.querySelectorAll(".ctl button[data-n]"), function (bt) {
+    bt.addEventListener("click", function () { lauf(parseInt(bt.getAttribute("data-n"), 10)); });
+  });
+  $("reset").addEventListener("click", function () {
+    st = neu(); rng = null; $("treffer").textContent = "Noch nicht gedreht"; $("rad-zahl").textContent = "–"; render();
+  });
+  slip();
+}());
+  </script>
+</body>
+</html>

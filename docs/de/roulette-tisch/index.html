@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roulette Tisch: Felder, Einsätze und Auszahlungen</title>
+  <meta name="description" content="Roulette Tisch mit einer Zero zum Anklicken: Plein, Cheval, Carré, Dutzend, Kolonne und Rot/Schwarz mit Trefferchance, Auszahlung und Hausvorteil.">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/de/roulette-tisch/">
+  <link rel="alternate" hreflang="de" href="https://roadplaslicer.github.io/slot-rtp-data/de/roulette-tisch/">
+  <link rel="alternate" hreflang="x-default" href="https://roadplaslicer.github.io/slot-rtp-data/de/roulette-tisch/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Roulette Tisch: Felder, Einsätze und Auszahlungen">
+  <meta property="og:description" content="Roulette Tisch mit einer Zero zum Anklicken: Plein, Cheval, Carré, Dutzend, Kolonne und Rot/Schwarz mit Trefferchance, Auszahlung und Hausvorteil.">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/de/roulette-tisch/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/de/roulette-tisch/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:locale" content="de_DE">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <style>
+    .tisch-wrap { overflow-x: auto; margin: 1em 0 0.6em; }
+    #tisch { display: block; width: 100%; min-width: 640px; height: auto; font-family: "DejaVu Sans", "Nimbus Sans", sans-serif; user-select: none; }
+    #tisch .felt { fill: #1F6F50; }
+    #tisch .f rect, #tisch .f path { stroke: #F6F2E8; stroke-width: 1.5; cursor: pointer; }
+    #tisch .f.r rect { fill: #B5452B; }
+    #tisch .f.b rect { fill: #1b1914; }
+    #tisch .f.z path { fill: #0f5c4c; }
+    #tisch .f.o rect { fill: #1F6F50; }
+    #tisch .dia.r { fill: #B5452B; stroke: #F6F2E8; }
+    #tisch .dia.b { fill: #1b1914; stroke: #F6F2E8; }
+    #tisch .t { fill: #F6F2E8; font-size: 18px; text-anchor: middle; pointer-events: none; }
+    #tisch .t.s { font-size: 14px; }
+    #tisch .f.on rect, #tisch .f.on path { fill: #D9A62E; }
+    #tisch .f.on .t { fill: #1b1914; font-weight: 700; }
+    #tisch .f.on .dia { fill-opacity: 0.35; }
+    #tisch .h { fill: #F6F2E8; fill-opacity: 0; cursor: pointer; }
+    #tisch .h:hover { fill-opacity: 0.55; }
+    #tisch #chip { fill: #F6F2E8; stroke: #B5452B; stroke-width: 4; stroke-dasharray: 5 3; pointer-events: none; }
+    .wahl { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font: 14px/1.4 "DejaVu Sans", "Nimbus Sans", sans-serif; }
+    .wahl select { font: inherit; padding: 6px; max-width: 100%; }
+    .out dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 0.5em 0 0; font: 15px/1.45 "DejaVu Sans", "Nimbus Sans", sans-serif; }
+    .out dt { color: var(--muted); }
+    .out dd { margin: 0; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Roulette Tisch: Felder, Einsätze und Auszahlungen",
+    "description": "Roulette Tisch mit einer Zero zum Anklicken: Plein, Cheval, Carré, Dutzend, Kolonne und Rot/Schwarz mit Trefferchance, Auszahlung und Hausvorteil.",
+    "url": "https://roadplaslicer.github.io/slot-rtp-data/de/roulette-tisch/",
+    "mainEntityOfPage": "https://roadplaslicer.github.io/slot-rtp-data/de/roulette-tisch/",
+    "image": "https://roadplaslicer.github.io/slot-rtp-data/de/roulette-tisch/cover.webp",
+    "inLanguage": "de-DE",
+    "datePublished": "2026-12-08",
+    "dateModified": "2026-12-08",
+    "author": {"@type": "Organization", "name": "Roadplaslicer"},
+    "publisher": {"@type": "Organization", "name": "Roadplaslicer"}
+  }
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Wie ist ein Roulette Tisch aufgebaut?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Er hat 37 Zahlenfelder. Die Zero liegt am Kopfende, dahinter stehen die Zahlen 1 bis 36 in zwölf Querreihen zu je drei Zahlen. Daneben liegen drei Kolonnen, drei Dutzende (P12, M12, D12) und sechs Felder für die einfachen Chancen: Rouge, Noir, Pair, Impair, Manque und Passe."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was zahlt welches Feld auf dem Roulette Tisch?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Plein zahlt 35 : 1, Cheval 17 : 1, Transversale pleine 11 : 1, Carré 8 : 1 und Transversale simple 5 : 1. Dutzend und Kolonne zahlen 2 : 1, die einfachen Chancen 1 : 1. Bei einem Treffer bekommst du den Einsatz zusätzlich zurück."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Welcher Satz hat am Roulette Tisch die besten Chancen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Am häufigsten trifft ein Satz auf zwei Dutzende oder zwei Kolonnen, er deckt 24 von 37 Zahlen ab und zahlt als Gewinn dafür nur den halben Einsatz. Der Hausvorteil ist bei jedem Satz derselbe, 2,70 % am Tisch mit einer Zero. Nur die einfachen Chancen kommen mit Partage oder en prison auf etwa 1,35 bis 1,39 %."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was bedeuten P12, M12 und D12 auf dem Roulette Tisch?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Das sind die drei Dutzende, premier für 1 bis 12, milieu für 13 bis 24 und dernier für 25 bis 36. Jedes Dutzend zahlt 2 : 1 und verliert, wenn die Kugel auf die Zero fällt."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Glücksspiel kann süchtig machen. Spiele verantwortungsbewusst.</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">Stand 08.12.2026</p>
+    <p><a href="../">Übersicht der deutschen Seiten</a></p>
+    <h1>Roulette Tisch: Felder, Einsätze und Auszahlungen</h1>
+    <p>Ein Roulette Tisch mit einer Zero hat 37 Zahlenfelder, nämlich die Zero und die Zahlen 1 bis 36 in zwölf Querreihen zu je drei, dazu die Felder für Kolonnen, Dutzende und die einfachen Chancen. Jeder Satz auf diesem Tisch zahlt genau so viel, dass du auf lange Sicht 1/37 deines Einsatzes verlierst, also 2,70 %, ob du auf eine einzelne Zahl setzt oder auf Rot.</p>
+    <p>Im Schema unten klickst du ein Feld, eine Linie oder eine Ecke an. Der Tisch markiert dann die Zahlen, die dein Jeton abdeckt, und zeigt Trefferchance, Auszahlung und Erwartungswert dieses Satzes.</p>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="Roulette Tisch: Kessel und Jetons auf grünem Filz vor Fachwerkhäusern">
+
+    <h2>Der Roulette Tisch zum Anklicken</h2>
+    <p>Ein Klick in die Mitte einer Zahl ist ein Plein. Auf der Linie zwischen zwei Zahlen liegt ein Cheval, auf dem Kreuzungspunkt von vier Zahlen ein Carré. Am unteren Rand des Zahlenfelds setzt du auf eine ganze Querreihe (Transversale pleine) oder, genau auf der Ecke zwischen zwei Reihen, auf sechs Zahlen (Transversale simple). Die hellen Punkte erscheinen, wenn du mit der Maus über eine Linie fährst.</p>
+    <div class="tisch-wrap">
+<svg id="tisch" viewBox="0 0 860 292" role="img" aria-labelledby="tisch-t"><title id="tisch-t">Roulette Tisch mit einer Zero: Zahlenfeld 0 bis 36, Kolonnen, Dutzende und einfache Chancen</title><rect class="felt" x="0" y="0" width="860" height="292" rx="10"/><g class="f z" data-k="Plein" data-n="0" data-cell="0"><path d="M70 10 L70 190 L28 190 L10 100.0 L28 10 Z"/><text class="t" x="44.0" y="106.0">0</text></g><g class="f r" data-k="Plein" data-n="3" data-cell="3"><rect x="70" y="10" width="60" height="60"/><text class="t" x="100.0" y="46.0">3</text></g><g class="f b" data-k="Plein" data-n="2" data-cell="2"><rect x="70" y="70" width="60" height="60"/><text class="t" x="100.0" y="106.0">2</text></g><g class="f r" data-k="Plein" data-n="1" data-cell="1"><rect x="70" y="130" width="60" height="60"/><text class="t" x="100.0" y="166.0">1</text></g><g class="f b" data-k="Plein" data-n="6" data-cell="6"><rect x="130" y="10" width="60" height="60"/><text class="t" x="160.0" y="46.0">6</text></g><g class="f r" data-k="Plein" data-n="5" data-cell="5"><rect x="130" y="70" width="60" height="60"/><text class="t" x="160.0" y="106.0">5</text></g><g class="f b" data-k="Plein" data-n="4" data-cell="4"><rect x="130" y="130" width="60" height="60"/><text class="t" x="160.0" y="166.0">4</text></g><g class="f r" data-k="Plein" data-n="9" data-cell="9"><rect x="190" y="10" width="60" height="60"/><text class="t" x="220.0" y="46.0">9</text></g><g class="f b" data-k="Plein" data-n="8" data-cell="8"><rect x="190" y="70" width="60" height="60"/><text class="t" x="220.0" y="106.0">8</text></g><g class="f r" data-k="Plein" data-n="7" data-cell="7"><rect x="190" y="130" width="60" height="60"/><text class="t" x="220.0" y="166.0">7</text></g><g class="f r" data-k="Plein" data-n="12" data-cell="12"><rect x="250" y="10" width="60" height="60"/><text class="t" x="280.0" y="46.0">12</text></g><g class="f b" data-k="Plein" data-n="11" data-cell="11"><rect x="250" y="70" width="60" height="60"/><text class="t" x="280.0" y="106.0">11</text></g><g class="f b" data-k="Plein" data-n="10" data-cell="10"><rect x="250" y="130" width="60" height="60"/><text class="t" x="280.0" y="166.0">10</text></g><g class="f b" data-k="Plein" data-n="15" data-cell="15"><rect x="310" y="10" width="60" height="60"/><text class="t" x="340.0" y="46.0">15</text></g><g class="f r" data-k="Plein" data-n="14" data-cell="14"><rect x="310" y="70" width="60" height="60"/><text class="t" x="340.0" y="106.0">14</text></g><g class="f b" data-k="Plein" data-n="13" data-cell="13"><rect x="310" y="130" width="60" height="60"/><text class="t" x="340.0" y="166.0">13</text></g><g class="f r" data-k="Plein" data-n="18" data-cell="18"><rect x="370" y="10" width="60" height="60"/><text class="t" x="400.0" y="46.0">18</text></g><g class="f b" data-k="Plein" data-n="17" data-cell="17"><rect x="370" y="70" width="60" height="60"/><text class="t" x="400.0" y="106.0">17</text></g><g class="f r" data-k="Plein" data-n="16" data-cell="16"><rect x="370" y="130" width="60" height="60"/><text class="t" x="400.0" y="166.0">16</text></g><g class="f r" data-k="Plein" data-n="21" data-cell="21"><rect x="430" y="10" width="60" height="60"/><text class="t" x="460.0" y="46.0">21</text></g><g class="f b" data-k="Plein" data-n="20" data-cell="20"><rect x="430" y="70" width="60" height="60"/><text class="t" x="460.0" y="106.0">20</text></g><g class="f r" data-k="Plein" data-n="19" data-cell="19"><rect x="430" y="130" width="60" height="60"/><text class="t" x="460.0" y="166.0">19</text></g><g class="f b" data-k="Plein" data-n="24" data-cell="24"><rect x="490" y="10" width="60" height="60"/><text class="t" x="520.0" y="46.0">24</text></g><g class="f r" data-k="Plein" data-n="23" data-cell="23"><rect x="490" y="70" width="60" height="60"/><text class="t" x="520.0" y="106.0">23</text></g><g class="f b" data-k="Plein" data-n="22" data-cell="22"><rect x="490" y="130" width="60" height="60"/><text class="t" x="520.0" y="166.0">22</text></g><g class="f r" data-k="Plein" data-n="27" data-cell="27"><rect x="550" y="10" width="60" height="60"/><text class="t" x="580.0" y="46.0">27</text></g><g class="f b" data-k="Plein" data-n="26" data-cell="26"><rect x="550" y="70" width="60" height="60"/><text class="t" x="580.0" y="106.0">26</text></g><g class="f r" data-k="Plein" data-n="25" data-cell="25"><rect x="550" y="130" width="60" height="60"/><text class="t" x="580.0" y="166.0">25</text></g><g class="f r" data-k="Plein" data-n="30" data-cell="30"><rect x="610" y="10" width="60" height="60"/><text class="t" x="640.0" y="46.0">30</text></g><g class="f b" data-k="Plein" data-n="29" data-cell="29"><rect x="610" y="70" width="60" height="60"/><text class="t" x="640.0" y="106.0">29</text></g><g class="f b" data-k="Plein" data-n="28" data-cell="28"><rect x="610" y="130" width="60" height="60"/><text class="t" x="640.0" y="166.0">28</text></g><g class="f b" data-k="Plein" data-n="33" data-cell="33"><rect x="670" y="10" width="60" height="60"/><text class="t" x="700.0" y="46.0">33</text></g><g class="f r" data-k="Plein" data-n="32" data-cell="32"><rect x="670" y="70" width="60" height="60"/><text class="t" x="700.0" y="106.0">32</text></g><g class="f b" data-k="Plein" data-n="31" data-cell="31"><rect x="670" y="130" width="60" height="60"/><text class="t" x="700.0" y="166.0">31</text></g><g class="f r" data-k="Plein" data-n="36" data-cell="36"><rect x="730" y="10" width="60" height="60"/><text class="t" x="760.0" y="46.0">36</text></g><g class="f b" data-k="Plein" data-n="35" data-cell="35"><rect x="730" y="70" width="60" height="60"/><text class="t" x="760.0" y="106.0">35</text></g><g class="f r" data-k="Plein" data-n="34" data-cell="34"><rect x="730" y="130" width="60" height="60"/><text class="t" x="760.0" y="166.0">34</text></g><g class="f o" data-k="Colonne 36" data-n="3,6,9,12,15,18,21,24,27,30,33,36"><rect x="790" y="10" width="60" height="60"/><text class="t s" x="820.0" y="45.0">2 : 1</text></g><g class="f o" data-k="Colonne 35" data-n="2,5,8,11,14,17,20,23,26,29,32,35"><rect x="790" y="70" width="60" height="60"/><text class="t s" x="820.0" y="105.0">2 : 1</text></g><g class="f o" data-k="Colonne 34" data-n="1,4,7,10,13,16,19,22,25,28,31,34"><rect x="790" y="130" width="60" height="60"/><text class="t s" x="820.0" y="165.0">2 : 1</text></g><g class="f o" data-k="Douzaine P12" data-n="1,2,3,4,5,6,7,8,9,10,11,12"><rect x="70" y="190" width="240" height="46"/><text class="t" x="190" y="219.0">P12</text></g><g class="f o" data-k="Douzaine M12" data-n="13,14,15,16,17,18,19,20,21,22,23,24"><rect x="310" y="190" width="240" height="46"/><text class="t" x="430" y="219.0">M12</text></g><g class="f o" data-k="Douzaine D12" data-n="25,26,27,28,29,30,31,32,33,34,35,36"><rect x="550" y="190" width="240" height="46"/><text class="t" x="670" y="219.0">D12</text></g><g class="f o" data-k="Manque" data-n="1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18"><rect x="70" y="236" width="120" height="46"/><text class="t s" x="130" y="264.0">Manque</text><title>Manque</title></g><g class="f o" data-k="Pair" data-n="2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36"><rect x="190" y="236" width="120" height="46"/><text class="t s" x="250" y="264.0">Pair</text><title>Pair</title></g><g class="f o" data-k="Rouge" data-n="1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36"><rect x="310" y="236" width="120" height="46"/><path class="dia r" d="M370 244 L396 259.0 L370 274 L344 259.0 Z"/><title>Rouge</title></g><g class="f o" data-k="Noir" data-n="2,4,6,8,10,11,13,15,17,20,22,24,26,28,29,31,33,35"><rect x="430" y="236" width="120" height="46"/><path class="dia b" d="M490 244 L516 259.0 L490 274 L464 259.0 Z"/><title>Noir</title></g><g class="f o" data-k="Impair" data-n="1,3,5,7,9,11,13,15,17,19,21,23,25,27,29,31,33,35"><rect x="550" y="236" width="120" height="46"/><text class="t s" x="610" y="264.0">Impair</text><title>Impair</title></g><g class="f o" data-k="Passe" data-n="19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36"><rect x="670" y="236" width="120" height="46"/><text class="t s" x="730" y="264.0">Passe</text><title>Passe</title></g><g id="hs"><circle class="h" cx="100.0" cy="190" r="12" data-k="Transversale pleine" data-n="1,2,3"/><circle class="h" cx="100.0" cy="70" r="12" data-k="Cheval" data-n="2,3"/><circle class="h" cx="100.0" cy="130" r="12" data-k="Cheval" data-n="1,2"/><circle class="h" cx="130" cy="40.0" r="12" data-k="Cheval" data-n="3,6"/><circle class="h" cx="130" cy="100.0" r="12" data-k="Cheval" data-n="2,5"/><circle class="h" cx="130" cy="160.0" r="12" data-k="Cheval" data-n="1,4"/><circle class="h" cx="130" cy="70" r="12" data-k="Carré" data-n="2,3,5,6"/><circle class="h" cx="130" cy="130" r="12" data-k="Carré" data-n="1,2,4,5"/><circle class="h" cx="130" cy="190" r="12" data-k="Transversale simple" data-n="1,2,3,4,5,6"/><circle class="h" cx="160.0" cy="190" r="12" data-k="Transversale pleine" data-n="4,5,6"/><circle class="h" cx="160.0" cy="70" r="12" data-k="Cheval" data-n="5,6"/><circle class="h" cx="160.0" cy="130" r="12" data-k="Cheval" data-n="4,5"/><circle class="h" cx="190" cy="40.0" r="12" data-k="Cheval" data-n="6,9"/><circle class="h" cx="190" cy="100.0" r="12" data-k="Cheval" data-n="5,8"/><circle class="h" cx="190" cy="160.0" r="12" data-k="Cheval" data-n="4,7"/><circle class="h" cx="190" cy="70" r="12" data-k="Carré" data-n="5,6,8,9"/><circle class="h" cx="190" cy="130" r="12" data-k="Carré" data-n="4,5,7,8"/><circle class="h" cx="190" cy="190" r="12" data-k="Transversale simple" data-n="4,5,6,7,8,9"/><circle class="h" cx="220.0" cy="190" r="12" data-k="Transversale pleine" data-n="7,8,9"/><circle class="h" cx="220.0" cy="70" r="12" data-k="Cheval" data-n="8,9"/><circle class="h" cx="220.0" cy="130" r="12" data-k="Cheval" data-n="7,8"/><circle class="h" cx="250" cy="40.0" r="12" data-k="Cheval" data-n="9,12"/><circle class="h" cx="250" cy="100.0" r="12" data-k="Cheval" data-n="8,11"/><circle class="h" cx="250" cy="160.0" r="12" data-k="Cheval" data-n="7,10"/><circle class="h" cx="250" cy="70" r="12" data-k="Carré" data-n="8,9,11,12"/><circle class="h" cx="250" cy="130" r="12" data-k="Carré" data-n="7,8,10,11"/><circle class="h" cx="250" cy="190" r="12" data-k="Transversale simple" data-n="7,8,9,10,11,12"/><circle class="h" cx="280.0" cy="190" r="12" data-k="Transversale pleine" data-n="10,11,12"/><circle class="h" cx="280.0" cy="70" r="12" data-k="Cheval" data-n="11,12"/><circle class="h" cx="280.0" cy="130" r="12" data-k="Cheval" data-n="10,11"/><circle class="h" cx="310" cy="40.0" r="12" data-k="Cheval" data-n="12,15"/><circle class="h" cx="310" cy="100.0" r="12" data-k="Cheval" data-n="11,14"/><circle class="h" cx="310" cy="160.0" r="12" data-k="Cheval" data-n="10,13"/><circle class="h" cx="310" cy="70" r="12" data-k="Carré" data-n="11,12,14,15"/><circle class="h" cx="310" cy="130" r="12" data-k="Carré" data-n="10,11,13,14"/><circle class="h" cx="310" cy="190" r="12" data-k="Transversale simple" data-n="10,11,12,13,14,15"/><circle class="h" cx="340.0" cy="190" r="12" data-k="Transversale pleine" data-n="13,14,15"/><circle class="h" cx="340.0" cy="70" r="12" data-k="Cheval" data-n="14,15"/><circle class="h" cx="340.0" cy="130" r="12" data-k="Cheval" data-n="13,14"/><circle class="h" cx="370" cy="40.0" r="12" data-k="Cheval" data-n="15,18"/><circle class="h" cx="370" cy="100.0" r="12" data-k="Cheval" data-n="14,17"/><circle class="h" cx="370" cy="160.0" r="12" data-k="Cheval" data-n="13,16"/><circle class="h" cx="370" cy="70" r="12" data-k="Carré" data-n="14,15,17,18"/><circle class="h" cx="370" cy="130" r="12" data-k="Carré" data-n="13,14,16,17"/><circle class="h" cx="370" cy="190" r="12" data-k="Transversale simple" data-n="13,14,15,16,17,18"/><circle class="h" cx="400.0" cy="190" r="12" data-k="Transversale pleine" data-n="16,17,18"/><circle class="h" cx="400.0" cy="70" r="12" data-k="Cheval" data-n="17,18"/><circle class="h" cx="400.0" cy="130" r="12" data-k="Cheval" data-n="16,17"/><circle class="h" cx="430" cy="40.0" r="12" data-k="Cheval" data-n="18,21"/><circle class="h" cx="430" cy="100.0" r="12" data-k="Cheval" data-n="17,20"/><circle class="h" cx="430" cy="160.0" r="12" data-k="Cheval" data-n="16,19"/><circle class="h" cx="430" cy="70" r="12" data-k="Carré" data-n="17,18,20,21"/><circle class="h" cx="430" cy="130" r="12" data-k="Carré" data-n="16,17,19,20"/><circle class="h" cx="430" cy="190" r="12" data-k="Transversale simple" data-n="16,17,18,19,20,21"/><circle class="h" cx="460.0" cy="190" r="12" data-k="Transversale pleine" data-n="19,20,21"/><circle class="h" cx="460.0" cy="70" r="12" data-k="Cheval" data-n="20,21"/><circle class="h" cx="460.0" cy="130" r="12" data-k="Cheval" data-n="19,20"/><circle class="h" cx="490" cy="40.0" r="12" data-k="Cheval" data-n="21,24"/><circle class="h" cx="490" cy="100.0" r="12" data-k="Cheval" data-n="20,23"/><circle class="h" cx="490" cy="160.0" r="12" data-k="Cheval" data-n="19,22"/><circle class="h" cx="490" cy="70" r="12" data-k="Carré" data-n="20,21,23,24"/><circle class="h" cx="490" cy="130" r="12" data-k="Carré" data-n="19,20,22,23"/><circle class="h" cx="490" cy="190" r="12" data-k="Transversale simple" data-n="19,20,21,22,23,24"/><circle class="h" cx="520.0" cy="190" r="12" data-k="Transversale pleine" data-n="22,23,24"/><circle class="h" cx="520.0" cy="70" r="12" data-k="Cheval" data-n="23,24"/><circle class="h" cx="520.0" cy="130" r="12" data-k="Cheval" data-n="22,23"/><circle class="h" cx="550" cy="40.0" r="12" data-k="Cheval" data-n="24,27"/><circle class="h" cx="550" cy="100.0" r="12" data-k="Cheval" data-n="23,26"/><circle class="h" cx="550" cy="160.0" r="12" data-k="Cheval" data-n="22,25"/><circle class="h" cx="550" cy="70" r="12" data-k="Carré" data-n="23,24,26,27"/><circle class="h" cx="550" cy="130" r="12" data-k="Carré" data-n="22,23,25,26"/><circle class="h" cx="550" cy="190" r="12" data-k="Transversale simple" data-n="22,23,24,25,26,27"/><circle class="h" cx="580.0" cy="190" r="12" data-k="Transversale pleine" data-n="25,26,27"/><circle class="h" cx="580.0" cy="70" r="12" data-k="Cheval" data-n="26,27"/><circle class="h" cx="580.0" cy="130" r="12" data-k="Cheval" data-n="25,26"/><circle class="h" cx="610" cy="40.0" r="12" data-k="Cheval" data-n="27,30"/><circle class="h" cx="610" cy="100.0" r="12" data-k="Cheval" data-n="26,29"/><circle class="h" cx="610" cy="160.0" r="12" data-k="Cheval" data-n="25,28"/><circle class="h" cx="610" cy="70" r="12" data-k="Carré" data-n="26,27,29,30"/><circle class="h" cx="610" cy="130" r="12" data-k="Carré" data-n="25,26,28,29"/><circle class="h" cx="610" cy="190" r="12" data-k="Transversale simple" data-n="25,26,27,28,29,30"/><circle class="h" cx="640.0" cy="190" r="12" data-k="Transversale pleine" data-n="28,29,30"/><circle class="h" cx="640.0" cy="70" r="12" data-k="Cheval" data-n="29,30"/><circle class="h" cx="640.0" cy="130" r="12" data-k="Cheval" data-n="28,29"/><circle class="h" cx="670" cy="40.0" r="12" data-k="Cheval" data-n="30,33"/><circle class="h" cx="670" cy="100.0" r="12" data-k="Cheval" data-n="29,32"/><circle class="h" cx="670" cy="160.0" r="12" data-k="Cheval" data-n="28,31"/><circle class="h" cx="670" cy="70" r="12" data-k="Carré" data-n="29,30,32,33"/><circle class="h" cx="670" cy="130" r="12" data-k="Carré" data-n="28,29,31,32"/><circle class="h" cx="670" cy="190" r="12" data-k="Transversale simple" data-n="28,29,30,31,32,33"/><circle class="h" cx="700.0" cy="190" r="12" data-k="Transversale pleine" data-n="31,32,33"/><circle class="h" cx="700.0" cy="70" r="12" data-k="Cheval" data-n="32,33"/><circle class="h" cx="700.0" cy="130" r="12" data-k="Cheval" data-n="31,32"/><circle class="h" cx="730" cy="40.0" r="12" data-k="Cheval" data-n="33,36"/><circle class="h" cx="730" cy="100.0" r="12" data-k="Cheval" data-n="32,35"/><circle class="h" cx="730" cy="160.0" r="12" data-k="Cheval" data-n="31,34"/><circle class="h" cx="730" cy="70" r="12" data-k="Carré" data-n="32,33,35,36"/><circle class="h" cx="730" cy="130" r="12" data-k="Carré" data-n="31,32,34,35"/><circle class="h" cx="730" cy="190" r="12" data-k="Transversale simple" data-n="31,32,33,34,35,36"/><circle class="h" cx="760.0" cy="190" r="12" data-k="Transversale pleine" data-n="34,35,36"/><circle class="h" cx="760.0" cy="70" r="12" data-k="Cheval" data-n="35,36"/><circle class="h" cx="760.0" cy="130" r="12" data-k="Cheval" data-n="34,35"/><circle class="h" cx="70" cy="40.0" r="12" data-k="Cheval" data-n="0,3"/><circle class="h" cx="70" cy="100.0" r="12" data-k="Cheval" data-n="0,2"/><circle class="h" cx="70" cy="160.0" r="12" data-k="Cheval" data-n="0,1"/><circle class="h" cx="70" cy="130" r="12" data-k="Les trois premiers" data-n="0,1,2"/><circle class="h" cx="70" cy="190" r="12" data-k="Les quatre premiers" data-n="0,1,2,3"/><circle class="h" cx="310" cy="213.0" r="12" data-k="Douzaine à cheval" data-n="1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24"/><circle class="h" cx="550" cy="213.0" r="12" data-k="Douzaine à cheval" data-n="13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36"/><circle class="h" cx="820.0" cy="70" r="12" data-k="Colonne à cheval" data-n="2,3,5,6,8,9,11,12,14,15,17,18,20,21,23,24,26,27,29,30,32,33,35,36"/><circle class="h" cx="820.0" cy="130" r="12" data-k="Colonne à cheval" data-n="1,2,4,5,7,8,10,11,13,14,16,17,19,20,22,23,25,26,28,29,31,32,34,35"/></g><circle id="chip" r="11" cx="-50" cy="-50"/></svg>
+    </div>
+    <div class="wahl">
+      <label for="liste">Oder Satz aus der Liste wählen:</label>
+      <select id="liste"></select>
+    </div>
+    <div id="out" class="out" aria-live="polite">
+      <p><strong>Noch kein Feld gewählt.</strong> Klick auf eine Zahl, eine Linie oder ein Außenfeld.</p>
+    </div>
+
+    <h2>So ist das Tableau aufgebaut</h2>
+    <p>Das Spielfeld auf dem Tisch heißt Tableau. Die Zahlen 1 bis 36 stehen in drei Längsreihen zu zwölf Zahlen, und jede Querreihe enthält drei aufeinanderfolgende Zahlen: 1, 2, 3, dann 4, 5, 6 und so weiter bis 34, 35, 36. Die Zero liegt am Kopfende vor den Zahlen 1, 2 und 3 und gehört weder zu Rot noch zu Schwarz.</p>
+    <p>Rot und Schwarz sind je 18 Zahlen. Die Merkregel lautet, dass von 1 bis 10 und von 19 bis 28 die ungeraden Zahlen rot sind, von 11 bis 18 und von 29 bis 36 die geraden.</p>
+    <table>
+      <thead>
+        <tr><th>Bereich</th><th>Rote Zahlen</th><th>Schwarze Zahlen</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1 bis 10</td><td>1, 3, 5, 7, 9</td><td>2, 4, 6, 8, 10</td></tr>
+        <tr><td>11 bis 18</td><td>12, 14, 16, 18</td><td>11, 13, 15, 17</td></tr>
+        <tr><td>19 bis 28</td><td>19, 21, 23, 25, 27</td><td>20, 22, 24, 26, 28</td></tr>
+        <tr><td>29 bis 36</td><td>30, 32, 34, 36</td><td>29, 31, 33, 35</td></tr>
+      </tbody>
+    </table>
+    <p>Neben dem Zahlenfeld liegen die Außenfelder. Am französischen Tisch tragen die drei Dutzende die Kürzel P12 (premier, 1 bis 12), M12 (milieu, 13 bis 24) und D12 (dernier, 25 bis 36). Die drei Kolonnen werden nach ihrer letzten Zahl benannt, also Colonne 34, Colonne 35 und Colonne 36. Dazu kommen sechs Felder für die einfachen Chancen: Rouge und Noir, Pair und Impair, Manque und Passe.</p>
+    <p>Am klassischen französischen Tisch läuft das Zahlenfeld vom Spieler aus gesehen längs, mit der Zero oben. Das Schema auf dieser Seite ist quer gedreht, wie man es von den meisten Bildschirmtischen kennt. Die Nachbarschaften zwischen den Zahlen bleiben dabei gleich, und damit auch jeder mögliche Satz.</p>
+
+    <h2>Innere Einsätze: Plein bis Transversale simple</h2>
+    <p>Innere Einsätze liegen direkt auf dem Zahlenfeld. Je weniger Zahlen ein Jeton abdeckt, desto höher die Auszahlung und desto seltener der Treffer.</p>
+    <table>
+      <thead>
+        <tr><th>Satz</th><th>Wo der Jeton liegt</th><th class="num">Zahlen</th><th class="num">Auszahlung</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Plein</td><td>mitten auf einer Zahl, auch auf der Zero</td><td class="num">1</td><td class="num">35 : 1</td></tr>
+        <tr><td>Cheval</td><td>auf der Linie zwischen zwei benachbarten Zahlen, etwa 17/20 oder 0/2</td><td class="num">2</td><td class="num">17 : 1</td></tr>
+        <tr><td>Transversale pleine</td><td>am Rand einer Querreihe, etwa 13, 14, 15</td><td class="num">3</td><td class="num">11 : 1</td></tr>
+        <tr><td>Les trois premiers</td><td>auf dem Punkt, an dem Zero, 1 und 2 zusammenstoßen</td><td class="num">3</td><td class="num">11 : 1</td></tr>
+        <tr><td>Carré</td><td>auf dem Kreuzungspunkt von vier Zahlen, etwa 17, 18, 20, 21</td><td class="num">4</td><td class="num">8 : 1</td></tr>
+        <tr><td>Les quatre premiers</td><td>am Rand zwischen der Zero und der Reihe 1, 2, 3</td><td class="num">4</td><td class="num">8 : 1</td></tr>
+        <tr><td>Transversale simple</td><td>am Rand genau zwischen zwei Querreihen, etwa 4 bis 9</td><td class="num">6</td><td class="num">5 : 1</td></tr>
+      </tbody>
+    </table>
+    <p>Bei 17 : 1 bekommst du auf 10 € Einsatz 170 € Gewinn, und dein Jeton bleibt dir. Gruppensätze werden über die niedrigste und die höchste Zahl angesagt, also „Transversale 4 bis 9“ oder „Carré 17 bis 21“.</p>
+
+    <h2>Außenfelder: Dutzend, Kolonne und einfache Chancen</h2>
+    <p>Die Außenfelder decken 12, 18 oder 24 Zahlen ab, die Zero aber nie. Fällt die Kugel auf die 0, verlieren Dutzend und Kolonne ganz. Für die einfachen Chancen gilt am französischen Tisch eine eigene Regel, die weiter unten steht.</p>
+    <table>
+      <thead>
+        <tr><th>Satz</th><th>Zahlen</th><th class="num">Auszahlung</th><th class="num">Trefferchance</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Douzaine (P12, M12, D12)</td><td>12 Zahlen am Stück</td><td class="num">2 : 1</td><td class="num">32,43 %</td></tr>
+        <tr><td>Colonne (34, 35, 36)</td><td>12 Zahlen einer Längsreihe</td><td class="num">2 : 1</td><td class="num">32,43 %</td></tr>
+        <tr><td>Douzaine à cheval</td><td>zwei benachbarte Dutzende, 24 Zahlen</td><td class="num">½ : 1</td><td class="num">64,86 %</td></tr>
+        <tr><td>Colonne à cheval</td><td>zwei benachbarte Kolonnen, 24 Zahlen</td><td class="num">½ : 1</td><td class="num">64,86 %</td></tr>
+        <tr><td>Rouge / Noir</td><td>18 rote oder 18 schwarze Zahlen</td><td class="num">1 : 1</td><td class="num">48,65 %</td></tr>
+        <tr><td>Pair / Impair</td><td>18 gerade oder 18 ungerade Zahlen</td><td class="num">1 : 1</td><td class="num">48,65 %</td></tr>
+        <tr><td>Manque / Passe</td><td>1 bis 18 oder 19 bis 36</td><td class="num">1 : 1</td><td class="num">48,65 %</td></tr>
+      </tbody>
+    </table>
+    <p>Den Satz auf zwei Dutzende oder zwei Kolonnen legst du auf die Trennlinie zwischen den beiden Feldern. Er zahlt den halben Einsatz als Gewinn, aus 10 € werden bei einem Treffer also 15 €. So steht er zum Beispiel in den <a href="https://asset.montecarlosbm.com/2018-09/rules-of-games-european-roulette-EN.pdf" rel="nofollow noopener">Spielregeln für europäisches Roulette des Casinos Monte-Carlo</a>. Ob ein Tisch ihn annimmt, steht in seinen Spielregeln.</p>
+
+    <h2>Roulette Table: die englischen Namen</h2>
+    <p>An Bildschirmtischen und in Spielanleitungen steht oft das englische Layout, der „roulette table“. Felder und Auszahlungen sind dieselben, nur die Beschriftung ändert sich. Die Dutzende heißen dort 1st 12, 2nd 12 und 3rd 12, die Kolonnenfelder tragen die Aufschrift „2 to 1“.</p>
+    <table>
+      <thead>
+        <tr><th>Französisch am deutschen Tisch</th><th>Englisch</th><th>Deutsch</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Plein</td><td>Straight up</td><td>eine Zahl</td></tr>
+        <tr><td>Cheval</td><td>Split</td><td>zwei Zahlen</td></tr>
+        <tr><td>Transversale pleine</td><td>Street</td><td>Querreihe</td></tr>
+        <tr><td>Carré</td><td>Corner</td><td>vier Zahlen im Quadrat</td></tr>
+        <tr><td>Les quatre premiers</td><td>First four</td><td>0, 1, 2, 3</td></tr>
+        <tr><td>Transversale simple</td><td>Six line</td><td>zwei Querreihen</td></tr>
+        <tr><td>Douzaine</td><td>Dozen</td><td>Dutzend</td></tr>
+        <tr><td>Colonne</td><td>Column</td><td>Kolonne</td></tr>
+        <tr><td>Rouge / Noir</td><td>Red / Black</td><td>Rot / Schwarz</td></tr>
+        <tr><td>Pair / Impair</td><td>Even / Odd</td><td>Gerade / Ungerade</td></tr>
+        <tr><td>Manque / Passe</td><td>1–18 / 19–36</td><td>Niedrig / Hoch</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Warum jeder Satz 2,70 % kostet</h2>
+    <p>Die Auszahlungen folgen einer einzigen Formel. Deckt ein Satz n Zahlen ab, zahlt er 36/n − 1 zu 1: für eine Zahl 35, für zwei 17, für zwölf 2, für 24 Zahlen ½. Das wäre ein faires Spiel, wenn das Rad 36 Fächer hätte. Es hat aber 37, und das 37. Fach, die Zero, ist der Vorteil der Bank.</p>
+    <p>Multipliziert man die Trefferchance n/37 mit dem Gewinn (36/n − 1) und zieht die Verlustchance (37 − n)/37 ab, bleibt für jedes n genau −1/37. Zählt man alle 160 möglichen Sätze auf dem Tisch mit einer Zero durch, vom Plein auf die 0 bis zur Colonne à cheval, kommt überall derselbe Wert heraus, −2,70 % des Einsatzes.</p>
+    <p>Nimm als Beispiel 37 Coups, in denen jede Zahl genau einmal fällt. Setzt du jedes Mal 10 € Plein auf die 17, zahlst du 370 € ein und bekommst beim einen Treffer 360 € zurück, 350 € Gewinn plus deinen Jeton. Setzt du stattdessen jedes Mal 10 € auf Rouge, gewinnst du 18-mal 10 € und verlierst 18-mal, dazu noch einmal bei der Zero. In beiden Fällen fehlen am Ende 10 €, ein Siebenunddreißigstel der Summe. Die Sätze unterscheiden sich nur darin, wie stark das Ergebnis schwankt.</p>
+    <p>Daran ändert auch die Reihenfolge der Einsätze nichts. Warum Martingale und andere Progressionen den Vorteil nicht schlagen, rechnet die Seite zur Roulette Strategie mit Simulation durch.</p>
+
+    <h2>Was bei Zero mit den einfachen Chancen passiert</h2>
+    <p>Am französischen Tisch verlieren Rouge, Noir, Pair, Impair, Manque und Passe bei Zero nicht sofort. Der Einsatz wird gesperrt (en prison) und im nächsten Coup frei, wenn die gesetzte Chance trifft, oder der Spieler nimmt mit der Partage die Hälfte zurück. Mit Partage sinkt der Hausvorteil auf diesen Sätzen auf 1/74, also 1,35 %, mit einfachem Gefängnis auf 19/1369, etwa 1,39 %. Für alle anderen Sätze bleibt es bei 2,70 %. Was jeder Satz bei Zero auszahlt, zeigt die Roulette Gewinntabelle mit Quoten.</p>
+
+    <h2>Französischer Tisch, Einfachtisch und Doppel-Null</h2>
+    <p>Französisches Roulette wurde klassisch am Doppeltisch gespielt. Dabei steht der Kessel in der Mitte, und links und rechts liegt je ein Tableau. Heute ist der Einfachtisch häufiger, mit dem Kessel an einem Ende und einem einzigen Tableau. In welcher Reihenfolge die Zahlen im Rad liegen und wie Kesselsätze wie Voisins du zéro funktionieren, steht auf der Seite zum Roulette Kessel und seiner Zahlenfolge.</p>
+    <p>Amerikanische Tische haben neben der 0 ein zweites grünes Feld, die 00. Die Auszahlungen bleiben gleich, aber es gibt 38 Fächer. Der Hausvorteil steigt damit auf 2/38, also 5,26 %, fast das Doppelte. Ob ein Tisch eine oder zwei Nullen hat, siehst du am Kopfende des Tableaus.</p>
+
+    <h2>Roulette Tisch für zu Hause</h2>
+    <p>Wer einen Roulette Tisch oder ein Spieltuch für den Spieleabend kauft, sollte drei Dinge prüfen. Das Tuch hat nur eine Zero, die Farben stimmen mit der Liste oben überein, und der Kessel hat genauso viele Nullen wie das Tableau. Ein Tuch mit 0 und 00 zu einem Kessel mit nur einer Zero passt nicht zusammen. Wer das Drehen erst ohne Tisch und ohne Geld ausprobieren möchte, kann den <a href="../roulette-simulator/">Roulette Simulator mit Statistik</a> nutzen.</p>
+
+    <h2>Roulette online in Deutschland</h2>
+    <p>Online-Roulette gilt nach dem Glücksspielstaatsvertrag 2021 als Online-Casinospiel und ist nur dort erlaubt, wo ein Bundesland es selbst veranstaltet oder per Konzession zulässt (§ 22c GlüStV 2021). Die <a href="https://www.gluecksspiel-behoerde.de/de/fuer-spielende/erlaubnisfaehiges-gluecksspiel">Gemeinsame Glücksspielbehörde der Länder</a> ist für diese Erlaubnisse nicht zuständig, führt die zugelassenen Anbieter aber in ihrer <a href="https://www.gluecksspiel-behoerde.de/de/fuer-spielende/uebersicht-erlaubter-anbieter-whitelist">Whitelist</a>.</p>
+
+    <h2>Häufige Fragen</h2>
+    <h3>Wie ist ein Roulette Tisch aufgebaut?</h3>
+    <p>Er hat 37 Zahlenfelder. Die Zero liegt am Kopfende, dahinter stehen die Zahlen 1 bis 36 in zwölf Querreihen zu je drei Zahlen. Daneben liegen drei Kolonnen, drei Dutzende (P12, M12, D12) und sechs Felder für die einfachen Chancen: Rouge, Noir, Pair, Impair, Manque und Passe.</p>
+    <h3>Was zahlt welches Feld auf dem Roulette Tisch?</h3>
+    <p>Plein zahlt 35 : 1, Cheval 17 : 1, Transversale pleine 11 : 1, Carré 8 : 1 und Transversale simple 5 : 1. Dutzend und Kolonne zahlen 2 : 1, die einfachen Chancen 1 : 1. Bei einem Treffer bekommst du den Einsatz zusätzlich zurück.</p>
+    <h3>Welcher Satz hat am Roulette Tisch die besten Chancen?</h3>
+    <p>Am häufigsten trifft ein Satz auf zwei Dutzende oder zwei Kolonnen, er deckt 24 von 37 Zahlen ab und zahlt als Gewinn dafür nur den halben Einsatz. Der Hausvorteil ist bei jedem Satz derselbe, 2,70 % am Tisch mit einer Zero. Nur die einfachen Chancen kommen mit Partage oder en prison auf etwa 1,35 bis 1,39 %.</p>
+    <h3>Was bedeuten P12, M12 und D12 auf dem Roulette Tisch?</h3>
+    <p>Das sind die drei Dutzende, premier für 1 bis 12, milieu für 13 bis 24 und dernier für 25 bis 36. Jedes Dutzend zahlt 2 : 1 und verliert, wenn die Kugel auf die Zero fällt.</p>
+
+    <footer class="foot">
+      <p>Glücksspiel kann süchtig machen. Spiele verantwortungsbewusst. Hilfe bietet <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a>. 18+.</p>
+      <p><a href="../">Übersicht der deutschen Seiten</a> · <a href="../../">Slot RTP data</a></p>
+    </footer>
+  </main>
+  <script>
+(function () {
+  // --- Rechenkern (auch im Test benutzt) ---
+  function fmt(x, d) { return x.toFixed(d).replace(".", ",").replace("-", "−"); }
+  function quote(n) {
+    var q = 36 / n - 1;
+    return q === 0.5 ? "½ : 1" : q + " : 1";
+  }
+  function betInfo(nums, stake) {
+    var n = nums.length, q = 36 / n - 1, p = n / 37;
+    var ev = p * q * stake - (1 - p) * stake;
+    return { n: n, p: p, quote: quote(n), win: q * stake, ev: ev, edge: -ev / stake };
+  }
+  // --- Ende Rechenkern ---
+  var NAMES = {
+    "Plein": "Plein, eine Zahl",
+    "Cheval": "Cheval, zwei benachbarte Zahlen",
+    "Transversale pleine": "Transversale pleine, eine Querreihe",
+    "Les trois premiers": "Les trois premiers, 0, 1 und 2",
+    "Carré": "Carré, vier Zahlen",
+    "Les quatre premiers": "Les quatre premiers, 0, 1, 2 und 3",
+    "Transversale simple": "Transversale simple, zwei Querreihen",
+    "Douzaine à cheval": "Douzaine à cheval, zwei Dutzende",
+    "Colonne à cheval": "Colonne à cheval, zwei Kolonnen",
+    "Rouge": "Rouge, alle roten Zahlen", "Noir": "Noir, alle schwarzen Zahlen",
+    "Pair": "Pair, alle geraden Zahlen", "Impair": "Impair, alle ungeraden Zahlen",
+    "Manque": "Manque, 1 bis 18", "Passe": "Passe, 19 bis 36"
+  };
+  var SIMPLE = { "Rouge": 1, "Noir": 1, "Pair": 1, "Impair": 1, "Manque": 1, "Passe": 1 };
+  function label(k) {
+    if (NAMES[k]) return NAMES[k];
+    if (k.indexOf("Douzaine") === 0) return k + ", ein Dutzend";
+    if (k.indexOf("Colonne") === 0) return k + ", eine Kolonne";
+    return k;
+  }
+  function numText(k, nums) {
+    if (nums.length <= 6) return nums.join(", ");
+    if (k.indexOf("Colonne ") === 0) return nums[0] + ", " + nums[1] + ", " + nums[2] + " … " + nums[nums.length - 1];
+    return "12 bis 24 Zahlen, siehe Markierung";
+  }
+  if (typeof document === "undefined") { module.exports = { betInfo: betInfo, quote: quote, fmt: fmt }; return; }
+
+  var svg = document.getElementById("tisch");
+  var out = document.getElementById("out");
+  var list = document.getElementById("liste");
+  var chip = document.getElementById("chip");
+  var cells = {};
+  Array.prototype.forEach.call(svg.querySelectorAll("[data-cell]"), function (g) { cells[g.getAttribute("data-cell")] = g; });
+  var targets = Array.prototype.slice.call(svg.querySelectorAll(".f[data-k], .h"));
+  var current = null;
+
+  function show(el) {
+    var k = el.getAttribute("data-k");
+    var nums = el.getAttribute("data-n").split(",").map(Number);
+    Array.prototype.forEach.call(svg.querySelectorAll(".on"), function (x) { x.classList.remove("on"); });
+    if (el.classList.contains("f") && nums.length > 6) el.classList.add("on");
+    nums.forEach(function (n) { if (cells[n]) cells[n].classList.add("on"); });
+    var b = el.getBBox();
+    if (el.tagName.toLowerCase() === "circle") { chip.setAttribute("cx", el.getAttribute("cx")); chip.setAttribute("cy", el.getAttribute("cy")); }
+    else { chip.setAttribute("cx", b.x + b.width - 14); chip.setAttribute("cy", el.hasAttribute("data-cell") ? b.y + 14 : b.y + b.height / 2); }
+    var i = betInfo(nums, 10);
+    var name = label(k);
+    var title = (nums.length <= 6 && k !== "Plein" ? k + " " + nums.join("/") : (k === "Plein" ? "Plein " + nums[0] : k));
+    var html = "<p><strong>" + title + "</strong></p><dl>" +
+      "<dt>Satz</dt><dd>" + name + "</dd>" +
+      "<dt>Zahlen</dt><dd>" + numText(k, nums) + "</dd>" +
+      "<dt>Trefferchance</dt><dd>" + i.n + " von 37 = " + fmt(i.p * 100, 2) + " %</dd>" +
+      "<dt>Auszahlung</dt><dd>" + i.quote + ", auf 10 € Einsatz " + fmt(i.win, 2) + " € Gewinn plus Einsatz zurück</dd>" +
+      "<dt>Erwartungswert</dt><dd>" + fmt(i.ev, 2) + " € je 10 € Einsatz</dd>" +
+      "<dt>Hausvorteil</dt><dd>" + fmt(i.edge * 100, 2) + " %" + (SIMPLE[k] ? ", mit Partage bei Zero 1,35 %" : "") + "</dd></dl>";
+    out.innerHTML = html;
+    current = el;
+    list.value = String(targets.indexOf(el));
+  }
+
+  var groups = {};
+  targets.forEach(function (el, idx) {
+    var k = el.getAttribute("data-k");
+    var g = k.indexOf("Douzaine ") === 0 && k.indexOf("à") < 0 ? "Douzaine" : (k.indexOf("Colonne ") === 0 && k.indexOf("à") < 0 ? "Colonne" : k);
+    if (!groups[g]) { groups[g] = document.createElement("optgroup"); groups[g].label = g; }
+    var o = document.createElement("option");
+    o.value = String(idx);
+    var nums = el.getAttribute("data-n").split(",");
+    o.textContent = nums.length <= 6 ? k + " " + nums.join("/") : k;
+    groups[g].appendChild(o);
+    el.addEventListener("click", function (ev) { ev.stopPropagation(); show(el); });
+  });
+  var first = document.createElement("option");
+  first.value = ""; first.textContent = "Satz wählen …";
+  list.appendChild(first);
+  ["Plein", "Cheval", "Transversale pleine", "Les trois premiers", "Carré", "Les quatre premiers", "Transversale simple",
+   "Douzaine", "Colonne", "Douzaine à cheval", "Colonne à cheval", "Rouge", "Noir", "Pair", "Impair", "Manque", "Passe"].forEach(function (g) {
+    if (groups[g]) list.appendChild(groups[g]);
+  });
+  list.addEventListener("change", function () { if (list.value !== "") show(targets[Number(list.value)]); });
+}());
+  </script>
+</body>
+</html>
