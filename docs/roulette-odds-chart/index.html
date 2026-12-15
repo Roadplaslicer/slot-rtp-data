@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roulette Odds Chart: Payouts and House Edge</title>
+  <meta name="description" content="Roulette odds chart for every bet on the European and American wheel: payout, chance of winning, true odds and house edge. Print it or download the CSV.">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/roulette-odds-chart/">
+  <link rel="alternate" hreflang="en" href="https://roadplaslicer.github.io/slot-rtp-data/roulette-odds-chart/">
+  <link rel="alternate" hreflang="x-default" href="https://roadplaslicer.github.io/slot-rtp-data/roulette-odds-chart/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Roulette Odds Chart: Payouts and House Edge">
+  <meta property="og:description" content="Roulette odds chart for every bet on the European and American wheel: payout, chance of winning, true odds and house edge. Print it or download the CSV.">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/roulette-odds-chart/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/roulette-odds-chart/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    .tools { display: flex; flex-wrap: wrap; gap: 10px; margin: 0.4em 0 1em; font: 14px/1.3 "DejaVu Sans", "Nimbus Sans", sans-serif; }
+    .tools button, .tools a.dl { background: var(--green-2); color: var(--ink); border: 1px solid var(--green); padding: 8px 12px; cursor: pointer; text-decoration: none; font: inherit; }
+    table.sheet td.bet { text-align: left; white-space: nowrap; font-weight: 600; }
+    table.sheet td.na { color: var(--muted); }
+    table.sheet tr.grp td { background: #f7f4ec; font-weight: 600; text-align: left; }
+    .chip { font: 14px/1.4 "DejaVu Sans", "Nimbus Sans", sans-serif; margin: 0.6em 0; }
+    .chip input { width: 7em; padding: 6px; font: 16px/1.2 "DejaVu Sans Mono", ui-monospace, monospace; border: 1px solid var(--line); }
+    @media print {
+      body { background: #fff; font-size: 11pt; }
+      .age, header, .tools, .banner, .updated { display: none; }
+      body.only-chart main > *:not(#chart) { display: none; }
+      body.only-chart #chart .foot-print { display: block; }
+      table, table.sheet { display: table; min-width: 0; font-size: 9pt; background: #fff; }
+      tr:hover td { background: none; }
+      main { padding: 0; max-width: none; }
+      h2 { border-top: 0; }
+    }
+    .foot-print { display: none; font: 9pt/1.4 "DejaVu Sans", sans-serif; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Roulette Odds Chart: Payouts, Chances and House Edge for Every Bet",
+  "description": "Roulette odds chart for every bet on the European and American wheel: payout, chance of winning, true odds and house edge. Print it or download the CSV.",
+  "url": "https://roadplaslicer.github.io/slot-rtp-data/roulette-odds-chart/",
+  "mainEntityOfPage": "https://roadplaslicer.github.io/slot-rtp-data/roulette-odds-chart/",
+  "image": "https://roadplaslicer.github.io/slot-rtp-data/roulette-odds-chart/cover.webp",
+  "inLanguage": "en",
+  "datePublished": "2026-12-14",
+  "dateModified": "2026-12-14",
+  "author": {
+    "@type": "Organization",
+    "name": "Roadplaslicer"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Roadplaslicer"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Roulette odds chart: payouts, probabilities and house edge",
+  "description": "Every standard roulette bet on a single-zero and a double-zero wheel with the numbers it covers, the payout, the probability of winning, the true odds against and the house edge.",
+  "url": "https://roadplaslicer.github.io/slot-rtp-data/roulette-odds-chart/",
+  "creator": {
+    "@type": "Organization",
+    "name": "Roadplaslicer"
+  },
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://roadplaslicer.github.io/slot-rtp-data/roulette-odds-chart/roulette-odds-chart.csv"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What are roulette payouts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A single number pays 35 to 1, a split 17 to 1, a street or trio 11 to 1, a corner or the first four 8 to 1, a six line 5 to 1, a dozen or column 2 to 1, and red, black, odd, even, 1–18 and 19–36 pay 1 to 1. The American top line on 0-00-1-2-3 pays 6 to 1. In every case you also get your stake back."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the payout odds in roulette?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Payout odds tell you the profit per unit staked. They are always a little shorter than the true odds. A single number pays 35 to 1, while the true odds against it are 36 to 1 on a European wheel and 37 to 1 on an American one. That gap is where the 2.70% and 5.26% house edge comes from."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are roulette payouts the same on European and American tables?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, the standard bets pay the same on both. What changes is the chance of winning, because the American wheel has 38 pockets instead of 37. The same 35 to 1 bet wins 2.70% of spins on a single-zero wheel and 2.63% on a double-zero wheel."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which bet on the roulette odds chart is the worst?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The five-number top line on an American table. It covers 0, 00, 1, 2 and 3 and pays 6 to 1, which leaves the house 7.89% of every bet. Every other bet on that table costs 5.26%, and on a single-zero table 2.70%."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">Updated 14 December 2026 · <a href="../">All pages on Slot RTP data</a></p>
+    <h1>Roulette Odds Chart: Payouts, Chances and House Edge for Every Bet</h1>
+    <p>This roulette odds chart puts every bet on the European and American wheel in one table, with what it pays, how often it wins, the true odds against it and the share the house keeps. A straight-up number, for example, pays 35 to 1 on both tables but wins 1 spin in 37 on a single-zero wheel and 1 in 38 on a double-zero one.</p>
+    <p>The chart fits on one sheet of paper. Print it with the button below, or download the same numbers as a CSV file for a spreadsheet.</p>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="Roulette odds chart: chips on a green roulette betting layout">
+
+    <section id="chart">
+      <h2>Roulette odds chart for European and American roulette</h2>
+      <div class="tools">
+        <button type="button" id="print-chart">Print the chart</button>
+        <a class="dl" href="roulette-odds-chart.csv" download>Download CSV</a>
+      </div>
+      <div class="sheet-wrap">
+        <table class="sheet">
+          <thead>
+            <tr>
+              <th class="hand">Bet</th><th>Numbers</th><th>Pays</th>
+              <th>European chance</th><th>European true odds</th>
+              <th>American chance</th><th>American true odds</th>
+              <th>House edge EU / US</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="grp"><td colspan="8">Inside bets</td></tr>
+            <tr><td class="bet">Straight up</td><td>1</td><td>35 to 1</td><td>2.70%</td><td>36 to 1</td><td>2.63%</td><td>37 to 1</td><td>2.70% / 5.26%</td></tr>
+            <tr><td class="bet">Split</td><td>2</td><td>17 to 1</td><td>5.41%</td><td>17.5 to 1</td><td>5.26%</td><td>18 to 1</td><td>2.70% / 5.26%</td></tr>
+            <tr><td class="bet">Street</td><td>3</td><td>11 to 1</td><td>8.11%</td><td>11.33 to 1</td><td>7.89%</td><td>11.67 to 1</td><td>2.70% / 5.26%</td></tr>
+            <tr><td class="bet">Trio (with a zero)</td><td>3</td><td>11 to 1</td><td>8.11%</td><td>11.33 to 1</td><td>7.89%</td><td>11.67 to 1</td><td>2.70% / 5.26%</td></tr>
+            <tr><td class="bet">Corner</td><td>4</td><td>8 to 1</td><td>10.81%</td><td>8.25 to 1</td><td>10.53%</td><td>8.5 to 1</td><td>2.70% / 5.26%</td></tr>
+            <tr><td class="bet">First four 0-1-2-3</td><td>4</td><td>8 to 1</td><td>10.81%</td><td>8.25 to 1</td><td class="na">–</td><td class="na">–</td><td>2.70% / –</td></tr>
+            <tr><td class="bet">Top line 0-00-1-2-3</td><td>5</td><td>6 to 1</td><td class="na">–</td><td class="na">–</td><td>13.16%</td><td>6.6 to 1</td><td>– / 7.89%</td></tr>
+            <tr><td class="bet">Six line</td><td>6</td><td>5 to 1</td><td>16.22%</td><td>5.17 to 1</td><td>15.79%</td><td>5.33 to 1</td><td>2.70% / 5.26%</td></tr>
+            <tr class="grp"><td colspan="8">Outside bets</td></tr>
+            <tr><td class="bet">Dozen</td><td>12</td><td>2 to 1</td><td>32.43%</td><td>2.08 to 1</td><td>31.58%</td><td>2.17 to 1</td><td>2.70% / 5.26%</td></tr>
+            <tr><td class="bet">Column</td><td>12</td><td>2 to 1</td><td>32.43%</td><td>2.08 to 1</td><td>31.58%</td><td>2.17 to 1</td><td>2.70% / 5.26%</td></tr>
+            <tr><td class="bet">Two dozens or two columns*</td><td>24</td><td>1 to 2</td><td>64.86%</td><td>13 to 24</td><td>63.16%</td><td>7 to 12</td><td>2.70% / 5.26%</td></tr>
+            <tr><td class="bet">Red, black, odd, even, 1–18, 19–36</td><td>18</td><td>1 to 1</td><td>48.65%</td><td>1.06 to 1</td><td>47.37%</td><td>1.11 to 1</td><td>2.70% / 5.26%</td></tr>
+            <tr><td class="bet">Same, French table with la partage</td><td>18</td><td>1 to 1</td><td>48.65%</td><td>1.06 to 1</td><td class="na">–</td><td class="na">–</td><td>1.35% / –</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Chance = numbers covered ÷ 37 (European) or ÷ 38 (American). True odds = losing pockets to winning pockets. A dash means the bet does not exist on that wheel. *The bet on two dozens or two columns at once is found on French-style tables and pays half your stake; the American figures apply only where a double-zero table offers it.</p>
+      <p class="foot-print">Roulette odds chart · roadplaslicer.github.io/slot-rtp-data/roulette-odds-chart/ · 18+ · Gambling involves risk. No bet on this chart has a positive expected value.</p>
+    </section>
+
+    <h2>How to read the roulette odds chart</h2>
+    <p>Start with the <b>Numbers</b> column, because everything else follows from it. A bet that covers <i>n</i> numbers wins on <i>n</i> of the 37 pockets of a European wheel, so its chance is <i>n</i>/37. On the American wheel the green 00 adds a 38th pocket and every chance shrinks a little.</p>
+    <p>The <b>Pays</b> column is set as if the wheel had only 36 numbers. Divide 36 by the numbers covered and subtract one, and you get the payout of every standard bet. One number gives 36/1 − 1 = 35, two give 17, twelve give 2. The zero pockets are not counted, and that is the casino's whole margin. The <b>True odds</b> columns show what a fair payout would be. Where the true odds are longer than the payout, the difference goes to the house, and the last column shows how big that difference is per unit bet.</p>
+    <p>Two rows break the pattern. The American top line would need 6.2 to 1 to fit the 36-number rule and pays 6 to 1, so it costs 7.89% instead of 5.26%. The French la partage row is cheaper than everything else on the sheet, because a zero takes only half of an even-money bet. The proof that all the other rows cost exactly the same is worked through on the <a href="../roulette-odds/">roulette odds page</a>.</p>
+
+    <h2>What are roulette payouts?</h2>
+    <p>Roulette payouts are quoted "to 1", which means profit for each unit you bet. A $5 chip on a winning number at 35 to 1 earns $175, and the dealer leaves your $5 on the table, so $180 is yours in total. Players who read 35 to 1 as "35 times the bet back" undercount by one chip every time.</p>
+    <p>Type your chip value below and the table shows the profit and the full amount returned for each bet. The payouts are the same on European and American tables.</p>
+    <div class="chip">
+      <label for="chip-size">Chip value: <input type="text" id="chip-size" value="5" inputmode="decimal"></label>
+    </div>
+    <table id="payouts">
+      <thead>
+        <tr><th>Bet</th><th class="num">Pays</th><th class="num">Profit on a win</th><th class="num">Back in total</th></tr>
+      </thead>
+      <tbody>
+        <tr data-pay="35"><td>Straight up</td><td class="num">35 to 1</td><td class="num">175</td><td class="num">180</td></tr>
+        <tr data-pay="17"><td>Split</td><td class="num">17 to 1</td><td class="num">85</td><td class="num">90</td></tr>
+        <tr data-pay="11"><td>Street or trio</td><td class="num">11 to 1</td><td class="num">55</td><td class="num">60</td></tr>
+        <tr data-pay="8"><td>Corner or first four</td><td class="num">8 to 1</td><td class="num">40</td><td class="num">45</td></tr>
+        <tr data-pay="6"><td>Top line (American)</td><td class="num">6 to 1</td><td class="num">30</td><td class="num">35</td></tr>
+        <tr data-pay="5"><td>Six line</td><td class="num">5 to 1</td><td class="num">25</td><td class="num">30</td></tr>
+        <tr data-pay="2"><td>Dozen or column</td><td class="num">2 to 1</td><td class="num">10</td><td class="num">15</td></tr>
+        <tr data-pay="1"><td>Red, black, odd, even, 1–18, 19–36</td><td class="num">1 to 1</td><td class="num">5</td><td class="num">10</td></tr>
+        <tr data-pay="0.5"><td>Two dozens or two columns</td><td class="num">1 to 2</td><td class="num">2.50</td><td class="num">7.50</td></tr>
+      </tbody>
+    </table>
+    <p class="note" id="chip-msg">Showing a 5-unit chip.</p>
+    <p>For several chips at once, such as a number plus a dozen plus red, the roulette odds calculator adds up every possible result of the spin and its probability.</p>
+
+    <h2>Roulette payout odds versus the odds of winning</h2>
+    <p>The payout odds in roulette are what the table pays, and the true odds are what it would have to pay for a fair game. On a single-zero wheel a straight-up bet has 36 losing pockets and 1 winning one, so fair would be 36 to 1. The table pays 35 to 1. On a 38-pocket wheel fair would be 37 to 1, and the payout stays at 35 to 1.</p>
+    <p>Put differently, a payout of 35 to 1 is priced for a 1-in-36 chance, while the real chance is 1 in 37 or 1 in 38. Read the payout odds as the casino's price and the chance columns as what you actually get. The gap between them never favours you, and no betting pattern closes it. Each chip carries the cost shown in its row of the chart, however you combine them.</p>
+    <p>For the double-zero table bet by bet, including the 0 and 00 splits and the top line, see the guide to American roulette odds.</p>
+
+    <h2>The same chart with French bet names</h2>
+    <p>French-style single-zero tables name the bets in French. The <a href="https://asset.montecarlosbm.com/2018-09/rules-of-games-european-roulette-EN.pdf" rel="nofollow noopener">Monte-Carlo European roulette rules</a> list the bets under these names with the same payouts as the chart above.</p>
+    <table>
+      <thead>
+        <tr><th>French name</th><th>English name</th><th class="num">Numbers</th><th class="num">Pays</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Plein</td><td>Straight up</td><td class="num">1</td><td class="num">35 to 1</td></tr>
+        <tr><td>Cheval</td><td>Split</td><td class="num">2</td><td class="num">17 to 1</td></tr>
+        <tr><td>Transversale pleine</td><td>Street</td><td class="num">3</td><td class="num">11 to 1</td></tr>
+        <tr><td>Carré</td><td>Corner</td><td class="num">4</td><td class="num">8 to 1</td></tr>
+        <tr><td>Quatre premiers</td><td>First four</td><td class="num">4</td><td class="num">8 to 1</td></tr>
+        <tr><td>Sixain, transversale simple</td><td>Six line</td><td class="num">6</td><td class="num">5 to 1</td></tr>
+        <tr><td>Douzaine, colonne</td><td>Dozen, column</td><td class="num">12</td><td class="num">2 to 1</td></tr>
+        <tr><td>Douzaine or colonne à cheval</td><td>Two dozens or two columns</td><td class="num">24</td><td class="num">1 to 2</td></tr>
+        <tr><td>Rouge, noir, pair, impair, manque, passe</td><td>Red, black, even, odd, 1–18, 19–36</td><td class="num">18</td><td class="num">1 to 1</td></tr>
+      </tbody>
+    </table>
+    <p>The same rules explain the zero rule behind the cheaper row of the chart. When 0 comes up, bets on the even chances lose half their value, and the player either takes back the other half or leaves the bet barred for one more spin. Taking the half back sets the edge on those bets at 1/74, or 1.35%. All other bets still lose in full on zero. The roulette house edge page compares la partage, en prison and the double-zero wheel in more detail.</p>
+
+    <h2>Call bets: voisins, tiers and orphelins</h2>
+    <p>Some single-zero tables also take announced bets, groups of chips placed on a section of the wheel rather than of the layout. They are built from ordinary splits, trios, corners and straight bets, so they use the payouts in the chart and keep the 2.70% edge. What changes is how many numbers you cover and how much one hit returns.</p>
+    <table>
+      <thead>
+        <tr><th>Call bet</th><th class="num">Chips</th><th class="num">Numbers covered</th><th class="num">Chance of a hit</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Voisins du zéro</td><td class="num">9</td><td class="num">17</td><td class="num">45.95%</td></tr>
+        <tr><td>Tiers du cylindre</td><td class="num">6</td><td class="num">12</td><td class="num">32.43%</td></tr>
+        <tr><td>Orphelins</td><td class="num">5</td><td class="num">8</td><td class="num">21.62%</td></tr>
+      </tbody>
+    </table>
+    <p>Voisins du zéro puts two chips on the 0-2-3 trio, two on the 25-26-28-29 corner and one on each of five splits. A hit on 0, 2 or 3 nets 15 chips, any other number in the group 9. Tiers is six splits and nets 12 chips on any of its numbers. Orphelins is a straight bet on 1 plus four splits, and because 17 sits in two of those splits, 1 and 17 net 31 chips while the other six numbers net 13. Run all 37 pockets through any of the three and the average loss comes out at 1/37 of the chips staked. Many tables don't accept call bets at all, so ask the dealer first.</p>
+
+    <h2>Download the roulette odds chart as CSV</h2>
+    <p>The <a href="roulette-odds-chart.csv" download>CSV file</a> holds the same rows as the printed chart, with six decimal places instead of rounded percentages. It opens in Excel, Numbers, LibreOffice or Google Sheets, and the columns are:</p>
+    <ul>
+      <li><code>bet</code>, <code>french_name</code>, <code>covers</code> and <code>numbers</code> describe the bet;</li>
+      <li><code>payout_to_1</code> is the profit per unit, so 0.5 for the two-dozen bet;</li>
+      <li><code>eu_probability</code>, <code>eu_true_odds_against_to_1</code> and <code>eu_house_edge</code> are for the 37-pocket wheel;</li>
+      <li>the <code>us_</code> columns are the same three figures for the 38-pocket wheel, left blank where the bet doesn't exist.</li>
+    </ul>
+    <p>Every figure is a count of pockets, with no simulation behind it. The same table can be rebuilt from code in the open-source <a href="https://github.com/Roadplaslicer/roulette-odds-calculator" rel="noopener">roulette odds calculator on GitHub</a>, where <code>npm run example</code> prints the chance and edge of each bet for both wheels, and the test suite checks the edge on 1,000 random combinations of bets.</p>
+    <p>If you'd rather see the chart in action, the <a href="../free-roulette-simulator/">free roulette simulator</a> repeats your layout up to 1,000 spins at a time with play chips and shows how far real results drift from the expected ones.</p>
+
+    <h2 class="faq">Roulette payout odds questions</h2>
+    <h3>What are roulette payouts?</h3>
+    <p>A single number pays 35 to 1, a split 17 to 1, a street or trio 11 to 1, a corner or the first four 8 to 1, a six line 5 to 1, a dozen or column 2 to 1, and red, black, odd, even, 1–18 and 19–36 pay 1 to 1. The American top line on 0-00-1-2-3 pays 6 to 1. In every case you also get your stake back.</p>
+    <h3>What are the payout odds in roulette?</h3>
+    <p>Payout odds tell you the profit per unit staked. They are always a little shorter than the true odds. A single number pays 35 to 1, while the true odds against it are 36 to 1 on a European wheel and 37 to 1 on an American one. That gap is where the 2.70% and 5.26% house edge comes from.</p>
+    <h3>Are roulette payouts the same on European and American tables?</h3>
+    <p>Yes, the standard bets pay the same on both. What changes is the chance of winning, because the American wheel has 38 pockets instead of 37. The same 35 to 1 bet wins 2.70% of spins on a single-zero wheel and 2.63% on a double-zero wheel.</p>
+    <h3>Which bet on the roulette odds chart is the worst?</h3>
+    <p>The five-number top line on an American table. It covers 0, 00, 1, 2 and 3 and pays 6 to 1, which leaves the house 7.89% of every bet. Every other bet on that table costs 5.26%, and on a single-zero table 2.70%.</p>
+    <footer class="foot">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+    </footer>
+  </main>
+  <script>
+  (function () {
+    var btn = document.getElementById("print-chart");
+    btn.addEventListener("click", function () {
+      document.body.classList.add("only-chart");
+      window.print();
+    });
+    window.addEventListener("afterprint", function () {
+      document.body.classList.remove("only-chart");
+    });
+
+    function money(x) {
+      return Math.abs(x - Math.round(x)) < 1e-9 ? String(Math.round(x)) : x.toFixed(2);
+    }
+    var input = document.getElementById("chip-size");
+    var msg = document.getElementById("chip-msg");
+    var rows = document.querySelectorAll("#payouts tbody tr");
+    function update() {
+      var chip = parseFloat(String(input.value).replace(",", "."));
+      if (!(chip > 0) || chip > 1e9) {
+        msg.textContent = "Enter a chip value above zero.";
+        return;
+      }
+      for (var i = 0; i < rows.length; i++) {
+        var pay = parseFloat(rows[i].getAttribute("data-pay"));
+        var cells = rows[i].getElementsByTagName("td");
+        cells[2].textContent = money(chip * pay);
+        cells[3].textContent = money(chip * (pay + 1));
+      }
+      msg.textContent = "Showing a " + money(chip) + "-unit chip.";
+    }
+    input.addEventListener("input", update);
+  }());
+  </script>
+</body>
+</html>

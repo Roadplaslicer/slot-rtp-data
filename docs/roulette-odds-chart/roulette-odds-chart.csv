@@ -1,0 +1,14 @@
+﻿bet,french_name,covers,numbers,payout_to_1,eu_probability,eu_true_odds_against_to_1,eu_house_edge,us_probability,us_true_odds_against_to_1,us_house_edge
+Straight up,plein,any single number,1,35,0.027027,36.0000,0.027027,0.026316,37.0000,0.052632
+Split,cheval,two touching numbers; 0-00 on American,2,17,0.054054,17.5000,0.027027,0.052632,18.0000,0.052632
+Street,transversale pleine,row of three,3,11,0.081081,11.3333,0.027027,0.078947,11.6667,0.052632
+Trio,,0-1-2 or 0-2-3; American also 0-00-2 and 00-2-3,3,11,0.081081,11.3333,0.027027,0.078947,11.6667,0.052632
+Corner,carré,block of four,4,8,0.108108,8.2500,0.027027,0.105263,8.5000,0.052632
+First four,quatre premiers,"0-1-2-3, single-zero only",4,8,0.108108,8.2500,0.027027,,,
+Top line,,"0-00-1-2-3, double-zero only",5,6,,,,0.131579,6.6000,0.078947
+Six line,sixain,two rows of three,6,5,0.162162,5.1667,0.027027,0.157895,5.3333,0.052632
+Dozen,douzaine,"1-12, 13-24 or 25-36",12,2,0.324324,2.0833,0.027027,0.315789,2.1667,0.052632
+Column,colonne,12 numbers in one column,12,2,0.324324,2.0833,0.027027,0.315789,2.1667,0.052632
+Two dozens or two columns,douzaine/colonne à cheval,24 numbers,24,0.5,0.648649,0.5417,0.027027,0.631579,0.5833,0.052632
+"Red, black, odd, even, 1-18, 19-36",chances simples,18 numbers,18,1,0.486486,1.0556,0.027027,0.473684,1.1111,0.052632
+Even money with la partage (French),"chances simples, partage",18 numbers,18,1,0.486486,1.0556,0.013514,,,

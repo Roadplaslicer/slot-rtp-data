@@ -97,6 +97,10 @@ python3 scripts/blackjack_chart.py 6 S17
 
 [Blackjack odds: win, lose and push probabilities](docs/blackjack-odds/index.html): 43.35% wins, 8.77% pushes and 47.88% losses per round on a 6-deck S17 game, with odds by dealer upcard and starting hand.
 
+## Free Bet Blackjack
+
+[Free Bet Blackjack: rules and true house edge](docs/free-bet-blackjack/index.html): free doubles on hard 9 to 11, free splits, the push on a dealer 22, and a house edge of 1.01% on the standard 6-deck H17 table, checked by exact calculation and simulation.
+
 ## How to play craps
 
 [How to play craps](docs/how-to-play-craps/index.html): table diagram, come-out roll and point, every bet, and the exact house edge of each one including free odds.
@@ -112,6 +116,10 @@ Payout, profit and implied probability for decimal, fractional and American odds
 ## Roulette odds
 
 [Roulette odds for every bet](docs/roulette-odds/index.html): chance of winning, true odds against the payout and the proof that each bet on a single-zero wheel keeps 2.70%.
+
+## Roulette odds chart
+
+[Roulette odds chart](docs/roulette-odds-chart/index.html): every bet on the European and American wheel in one printable table, with payouts, chances, true odds, house edge and a CSV download.
 
 ## Blackjack basic strategy
 
