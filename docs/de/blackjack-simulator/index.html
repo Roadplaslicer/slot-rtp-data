@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blackjack Simulator: Millionen Hände, echter Hausvorteil</title>
+  <meta name="description" content="Blackjack Simulator kostenlos im Browser: Regeln wählen, bis zu 5 Millionen Hände durchspielen und den echten Hausvorteil sehen, dazu ganze Spielabende.">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/de/blackjack-simulator/">
+  <link rel="alternate" hreflang="de" href="https://roadplaslicer.github.io/slot-rtp-data/de/blackjack-simulator/">
+  <link rel="alternate" hreflang="en" href="https://roadplaslicer.github.io/slot-rtp-data/blackjack-simulator/">
+  <link rel="alternate" hreflang="es" href="https://roadplaslicer.github.io/slot-rtp-data/es/simulador-blackjack/">
+  <link rel="alternate" hreflang="fr" href="https://roadplaslicer.github.io/slot-rtp-data/fr/simulateur-blackjack/">
+  <link rel="alternate" hreflang="x-default" href="https://roadplaslicer.github.io/slot-rtp-data/blackjack-simulator/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Blackjack Simulator: Millionen Hände, echter Hausvorteil">
+  <meta property="og:description" content="Blackjack Simulator kostenlos im Browser: Regeln wählen, bis zu 5 Millionen Hände durchspielen und den echten Hausvorteil sehen, dazu ganze Spielabende.">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/de/blackjack-simulator/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/de/blackjack-simulator/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <style>
+    .rules { display: flex; flex-wrap: wrap; gap: 0 18px; }
+    .rules fieldset { flex: 1 1 200px; }
+    #trainer { background: #1f6f50; color: #f6f2e8; border-color: #17563e; }
+    #trainer .zone { min-height: 104px; margin-bottom: 8px; }
+    #trainer .who { margin: 0 0 6px; font: 600 14px/1.3 "DejaVu Sans", "Nimbus Sans", sans-serif; letter-spacing: 0.04em; text-transform: uppercase; }
+    #trainer .who span { text-transform: none; letter-spacing: 0; font-weight: 400; }
+    .cards, .hand { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .hand { padding: 6px; margin: 0 0 6px; border: 2px solid transparent; border-radius: 6px; }
+    .hand.active { border-color: #d9a62e; }
+    .card { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 74px; border-radius: 6px;
+            background: #fffdf8; color: #1b1914; font: 600 20px/1 "DejaVu Sans", "Nimbus Sans", sans-serif; box-shadow: 0 2px 0 rgba(0,0,0,0.25); }
+    .card.red { color: #b5452b; }
+    .card.back { background: repeating-linear-gradient(45deg, #b5452b 0 6px, #c9603f 6px 12px); }
+    .tot { margin-left: 6px; font: 15px/1.3 "DejaVu Sans", "Nimbus Sans", sans-serif; }
+    #trainer .msg, #trainer .hint { margin: 6px 0; font: 15px/1.4 "DejaVu Sans", "Nimbus Sans", sans-serif; min-height: 1.4em; }
+    #trainer .hint { color: #f2d48a; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; font: 14px/1.3 "DejaVu Sans", "Nimbus Sans", sans-serif; }
+    .actions button, #b-reset, #sim button, #ses button { font: 15px/1.3 "DejaVu Sans", "Nimbus Sans", sans-serif; padding: 9px 14px; cursor: pointer;
+            background: #f6f2e8; color: #1b1914; border: 1px solid #0f5c4c; }
+    .actions button.main { background: #d9a62e; border-color: #a77c19; font-weight: 600; }
+    .actions button:disabled { opacity: 0.45; cursor: default; }
+    .actions select { margin-left: 4px; padding: 6px; font: 15px/1.3 "DejaVu Sans", "Nimbus Sans", sans-serif; }
+    .actions .check { display: inline-flex; gap: 6px; align-items: center; }
+    #sim select, #ses select { display: block; width: 100%; margin-top: 4px; padding: 8px; font: 16px/1.3 "DejaVu Sans", "Nimbus Sans", sans-serif; border: 1px solid var(--line); background: #fff; color: var(--ink); }
+    #sim button, #ses button { display: block; width: 100%; margin-top: 4px; background: var(--green-2); }
+    table.stats th { text-transform: none; letter-spacing: 0; font-size: 14px; }
+    ul.missed { font: 14px/1.5 "DejaVu Sans", "Nimbus Sans", sans-serif; margin-top: 0; }
+    #b-reset.plain { background: transparent; border-color: var(--line); font-size: 14px; padding: 6px 10px; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Blackjack Simulator",
+  "headline": "Blackjack Simulator: Millionen Hände, echter Hausvorteil",
+  "description": "Blackjack Simulator kostenlos im Browser: Regeln wählen, bis zu 5 Millionen Hände durchspielen und den echten Hausvorteil sehen, dazu ganze Spielabende.",
+  "url": "https://roadplaslicer.github.io/slot-rtp-data/de/blackjack-simulator/",
+  "image": "https://roadplaslicer.github.io/slot-rtp-data/de/blackjack-simulator/cover.webp",
+  "inLanguage": "de",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Browser",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR"
+  },
+  "datePublished": "2026-12-16",
+  "dateModified": "2026-12-16",
+  "author": {
+    "@type": "Organization",
+    "name": "Roadplaslicer"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Roadplaslicer"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Ist der Blackjack Simulator kostenlos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Er läuft komplett in deinem Browser, ohne Anmeldung und ohne Download, und gespielt wird nur mit Spielgeld. Die Berechnung findet auf deinem Gerät statt, es wird nichts an einen Server geschickt."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie viele Hände braucht ein Blackjack Simulator für ein genaues Ergebnis?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mehr, als die meisten denken. Weil eine Runde um etwa 1,15 Einsätze schwankt, liegt die Schätzung nach 100.000 Runden in 95 von 100 Läufen noch bis zu 0,71 Prozentpunkte daneben, nach einer Million bis zu 0,23 und nach fünf Millionen bis zu 0,10 Prozentpunkte."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Warum habe ich im Simulator gewonnen, obwohl das Casino im Vorteil ist?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Weil ein kurzer Abend vom Zufall bestimmt wird. In unseren Läufen mit 6 Decks und 3:2 endeten 47,7 % aller Abende mit 100 Runden im Plus. Erst über viele tausend Runden setzt sich der Hausvorteil durch, und das erwartete Ergebnis bleibt bei jeder Rundenzahl negativ."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Welche Blackjack Regeln sind am günstigsten?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Möglichst wenige Decks, ein Dealer, der auf weicher 17 steht, Verdoppeln nach dem Teilen, Late Surrender und vor allem 3:2 für den Blackjack. In unseren Simulationen kostete 6:5 statt 3:2 rund 1,36 Prozentpunkte, mehr als H17 und fehlendes Verdoppeln nach dem Teilen zusammen. Mit sechs Decks und guten Regeln bleibt dem Casino etwa 0,4 % jedes Einsatzes."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Glücksspiel kann süchtig machen. Spiele verantwortungsbewusst.</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">Stand 16.12.2026</p>
+    <p><a href="../">Übersicht der deutschen Seiten</a></p>
+    <h1>Blackjack Simulator: Millionen Hände, echter Hausvorteil</h1>
+    <p>Dieser Blackjack Simulator spielt in deinem Browser bis zu fünf Millionen Hände nach den Tischregeln, die du einstellst, und zeigt dir, wie viel Prozent jedes Einsatzes das Casino dabei im Schnitt behält. Jede Hand wird fehlerfrei nach der Grundstrategie gespielt, das Ergebnis misst also den Preis der Regeln und nicht dein Glück.</p>
+    <p>Er ist kostenlos, ohne Anmeldung und ohne Download, gespielt wird nur mit Spielgeld. Weiter unten kannst du ganze Spielabende durchrechnen lassen oder selbst Hände spielen, alle drei Werkzeuge nutzen dieselben Regeln.</p>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="Blackjack Simulator: Kartenstapel neben einem Notizbuch mit Strichlisten">
+
+    <h2>Die Tischregeln, die du wählst</h2>
+    <form class="calc rules" id="rules">
+      <fieldset>
+        <legend>Decks im Schuh</legend>
+        <label><input type="radio" name="decks" value="1"> 1</label>
+        <label><input type="radio" name="decks" value="2"> 2</label>
+        <label><input type="radio" name="decks" value="4"> 4</label>
+        <label><input type="radio" name="decks" value="6" checked> 6</label>
+        <label><input type="radio" name="decks" value="8"> 8</label>
+      </fieldset>
+      <fieldset>
+        <legend>Dealer bei weicher 17</legend>
+        <label><input type="radio" name="soft" value="S17" checked> steht (S17)</label>
+        <label><input type="radio" name="soft" value="H17"> zieht (H17)</label>
+      </fieldset>
+      <fieldset>
+        <legend>Verdoppeln nach dem Teilen</legend>
+        <label><input type="radio" name="das" value="DAS" checked> erlaubt</label>
+        <label><input type="radio" name="das" value="noDAS"> nicht erlaubt</label>
+      </fieldset>
+      <fieldset>
+        <legend>Aufgeben</legend>
+        <label><input type="radio" name="ls" value="noLS" checked> nein</label>
+        <label><input type="radio" name="ls" value="LS"> Late Surrender</label>
+      </fieldset>
+      <fieldset>
+        <legend>Blackjack zahlt</legend>
+        <label><input type="radio" name="pay" value="3:2" checked> 3:2</label>
+        <label><input type="radio" name="pay" value="6:5"> 6:5</label>
+      </fieldset>
+    </form>
+    <p>Fünf Schalter reichen, um die meisten Tische zu beschreiben, die du in Spielbanken und Online-Casinos findest. Die Zahl der Decks steht meist auf dem Tischschild oder in den Spielregeln des Online-Tischs. Bei S17 bleibt der Dealer mit einer weichen 17 stehen, also etwa mit Ass und Sechs, bei H17 nimmt er noch eine Karte. „Verdoppeln nach dem Teilen“ heißt, dass du nach dem Teilen eines Paares jede neue Hand auf zwei Karten noch verdoppeln darfst. Late Surrender erlaubt dir, die ersten zwei Karten gegen die Hälfte des Einsatzes abzugeben, nachdem der Dealer auf Blackjack geprüft hat. Der letzte Schalter betrifft die Auszahlung für einen Blackjack aus den ersten zwei Karten, bei 3:2 bekommst du auf 10 € Einsatz 15 €, bei 6:5 nur 12 €.</p>
+    <p class="note">Alles andere ist fest eingestellt. Der Dealer schaut bei Ass oder Zehnerkarte offen unter seine verdeckte Karte, du darfst auf jede Starthand verdoppeln und bis zu vier Hände teilen, geteilte Asse bekommen je eine Karte und werden nicht noch einmal geteilt. Gemischt wird, sobald drei Viertel des Schuhs ausgeteilt sind. Versicherung gibt es nicht.</p>
+
+    <h2>Millionen Hände durchspielen lassen</h2>
+    <p>Wähle die Zahl der Runden und starte. Der Simulator teilt aus einem gemischten Schuh aus, spielt jede Hand so, wie es die <a href="../blackjack-tabelle/">Blackjack Tabelle für deine Deckzahl und Dealerregel</a> vorgibt, und zählt jeden Euro mit.</p>
+    <form class="calc" id="sim">
+      <div class="fields">
+        <label>Runden
+          <select id="sim-n">
+            <option value="100000">100.000</option>
+            <option value="1000000" selected>1.000.000</option>
+            <option value="5000000">5.000.000</option>
+          </select>
+        </label>
+        <label>&nbsp;
+          <button type="submit" id="sim-run">Simulation starten</button>
+        </label>
+      </div>
+    </form>
+    <div class="out" aria-live="polite">
+      <p id="sim-status">Drück auf den Knopf. Eine Million Runden dauern auf einem aktuellen Laptop ein bis zwei Sekunden, fünf Millionen etwa zehn.</p>
+      <table id="sim-table" hidden>
+        <tbody>
+          <tr><th scope="row">Hausvorteil</th><td class="num" id="sim-edge"></td></tr>
+          <tr><th scope="row">95-%-Bereich der Schätzung</th><td class="num" id="sim-range"></td></tr>
+          <tr><th scope="row">Runden gewonnen · unentschieden · verloren</th><td class="num" id="sim-wpl"></td></tr>
+          <tr><th scope="row">Ergebnis je 100 Runden à 10 €</th><td class="num" id="sim-cost"></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>So liest du die Statistik</h2>
+    <p><strong>Hausvorteil</strong> ist der Anteil deines Grundeinsatzes, den das Casino pro Runde im Durchschnitt behält. Verdoppelte und geteilte Einsätze stecken im Ergebnis, gerechnet wird aber immer auf den ersten Einsatz einer Runde. Ein Minuszeichen bedeutet, dass der Spieler vorn liegt. Über viele Millionen Runden passiert das hier nur mit einem Deck und günstigen Regeln, bei kürzeren Läufen steckt meist die Unschärfe dahinter.</p>
+    <p><strong>Der 95-%-Bereich</strong> zeigt, wie genau die Schätzung ist. Eine Blackjack-Runde schwankt stark, ihre Standardabweichung liegt bei etwa 1,15 Einsätzen. Daraus folgt eine Unschärfe von rund ±0,71 Prozentpunkten nach 100.000 Runden, ±0,23 nach einer Million und ±0,10 nach fünf Millionen. Lässt du dieselben Regeln zweimal mit 100.000 Runden laufen und kommt einmal 0,1 % und einmal 1,0 % heraus, ist das kein Fehler, sondern genau diese Unschärfe.</p>
+    <p><strong>Gewonnen, unentschieden, verloren</strong> zählt Runden, nicht Hände. Eine Runde gilt als gewonnen, wenn am Ende ein Plus steht. Teilst du und gewinnst eine Hand, während die andere verliert, ist die Runde unentschieden. Mit den Grundeinstellungen verlierst du rund 48 % der Runden und gewinnst nur gut 43 %, trotzdem liegt der Hausvorteil unter einem halben Prozent. Den Unterschied holst du vor allem über die 3:2-Auszahlung beim Blackjack und über Verdopplungen zurück, bei denen du doppelt gewinnst.</p>
+    <p><strong>Ergebnis je 100 Runden à 10 €</strong> rechnet den Hausvorteil in Geld um. 100 Runden mal 10 € ergeben 1.000 € Umsatz, und bei 0,43 % Hausvorteil fehlen davon im Schnitt 4,30 €. Warum ein einzelner Abend davon fast immer weit abweicht, zeigt der Abschnitt über Spielabende.</p>
+
+    <h2>Was jeder Schalter kostet</h2>
+    <p>Wir haben dieselbe Funktion in Node.js mit je 20 Millionen Runden laufen lassen und dabei immer nur einen Schalter gegenüber der Grundeinstellung (6 Decks, S17, Verdoppeln nach dem Teilen, kein Surrender, 3:2) verändert. Die exakten Werte stammen aus den <a href="https://wizardofodds.com/games/blackjack/appendix/9/6ds17r4/" rel="noopener">Erwartungswerttabellen von Michael Shackleford auf Wizard of Odds</a> für sechs Decks.</p>
+    <table>
+      <thead>
+        <tr><th>Regeln</th><th class="num">Simuliert</th><th class="num">Exakt</th><th class="num">Änderung</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Grundeinstellung: 6 Decks, S17, Verdoppeln nach dem Teilen, 3:2</td><td class="num">0,43 % (±0,05)</td><td class="num">0,40 %</td><td class="num">–</td></tr>
+        <tr><td>Dealer zieht auf weicher 17 (H17)</td><td class="num">0,65 % (±0,05)</td><td class="num">0,62 %</td><td class="num">+0,22 Pkt.</td></tr>
+        <tr><td>kein Verdoppeln nach dem Teilen</td><td class="num">0,56 % (±0,05)</td><td class="num">0,54 %</td><td class="num">+0,13 Pkt.</td></tr>
+        <tr><td>mit Late Surrender</td><td class="num">0,36 % (±0,05)</td><td class="num">–</td><td class="num">−0,07 Pkt.</td></tr>
+        <tr><td>Blackjack zahlt 6:5</td><td class="num">1,79 % (±0,05)</td><td class="num">–</td><td class="num">+1,36 Pkt.</td></tr>
+        <tr><td>8 Decks</td><td class="num">0,44 % (±0,05)</td><td class="num">–</td><td class="num">+0,01 Pkt.</td></tr>
+        <tr><td>2 Decks</td><td class="num">0,24 % (±0,05)</td><td class="num">–</td><td class="num">−0,18 Pkt.</td></tr>
+        <tr><td>1 Deck</td><td class="num">−0,03 % (±0,05)</td><td class="num">–</td><td class="num">−0,46 Pkt.</td></tr>
+        <tr><td>8 Decks, H17, kein Verdoppeln nach dem Teilen, 6:5</td><td class="num">2,16 % (±0,05)</td><td class="num">–</td><td class="num">+1,73 Pkt.</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Simuliert mit Schnittkarte bei 75 % des Schuhs, der ±-Wert ist die 95-%-Unschärfe der Simulation. Die exakten Werte gelten für einen voll gemischten Schuh in jeder Runde. Die Spalte „Änderung“ vergleicht die simulierten Werte mit der Grundeinstellung.</p>
+    <p>Mit Abstand am teuersten ist die Auszahlung von 6:5. Sie hebt den Hausvorteil um rund 1,36 Punkte und vervierfacht ihn damit, obwohl am Tisch sonst alles gleich bleibt. Ein Dealer, der auf weicher 17 zieht, kostet dich gut 0,2 Punkte, das fehlende Verdoppeln nach dem Teilen gut 0,1. Late Surrender ist die einzige Zusatzregel in der Liste, die dir hilft, der Gewinn liegt aber nur bei einigen Hundertstelpunkten. Kommen die schlechten Regeln zusammen, behält der Tisch 2,16 % jedes Einsatzes, fünfmal so viel wie die Grundeinstellung.</p>
+    <p>Bei der Deckzahl zählt vor allem der Schritt nach unten. Acht statt sechs Decks ändern kaum etwas, zwei Decks senken den Vorteil um knapp 0,2 Punkte, und mit einem einzigen Deck liegt das Ergebnis bei diesen Regeln praktisch bei null. Die simulierten Werte für sechs Decks liegen 0,02 bis 0,04 Punkte über den exakten. Der Simulator teilt wie am echten Tisch bis zur Schnittkarte aus, die exakten Werte rechnen dagegen jede Runde mit einem frisch gemischten Schuh.</p>
+
+    <h2>Ganze Spielabende simulieren</h2>
+    <p>Der Hausvorteil ist ein Durchschnitt über sehr viele Runden. Was an einem einzelnen Abend passiert, zeigt dieses zweite Werkzeug. Es spielt hunderte oder tausende Abende mit flachen Einsätzen von 10 € nach denselben Regeln und sortiert die Ergebnisse.</p>
+    <form class="calc" id="ses">
+      <div class="fields">
+        <label>Runden pro Abend
+          <select id="ses-len">
+            <option value="50">50</option>
+            <option value="100" selected>100</option>
+            <option value="500">500</option>
+            <option value="1000">1.000</option>
+            <option value="5000">5.000</option>
+          </select>
+        </label>
+        <label>Zahl der Abende
+          <select id="ses-n">
+            <option value="1000">1.000</option>
+            <option value="10000" selected>10.000</option>
+          </select>
+        </label>
+        <label>&nbsp;
+          <button type="submit" id="ses-run">Abende spielen</button>
+        </label>
+      </div>
+    </form>
+    <div class="out" aria-live="polite">
+      <p id="ses-status">Drück auf den Knopf. 10.000 Abende zu je 100 Runden sind eine Million Runden und dauern ein bis zwei Sekunden.</p>
+      <table id="ses-table" hidden>
+        <tbody>
+          <tr><th scope="row">Abende im Plus · bei null · im Minus</th><td class="num" id="ses-up"></td></tr>
+          <tr><th scope="row">Durchschnitt aller Abende</th><td class="num" id="ses-mean"></td></tr>
+          <tr><th scope="row">Mittlerer Abend (Median)</th><td class="num" id="ses-mid"></td></tr>
+          <tr><th scope="row">90 % der Abende liegen zwischen</th><td class="num" id="ses-range"></td></tr>
+          <tr><th scope="row">Schlechtester / bester Abend</th><td class="num" id="ses-ext"></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Warum ein kurzer Abend nicht der Theorie folgt</h2>
+    <p>Bei 100 Runden à 10 € erwartest du in der Grundeinstellung einen Verlust von rund 4 €. Die Standardabweichung über 100 Runden liegt aber bei etwa 115 €, mehr als 25-mal so viel. Der Hausvorteil geht in diesem Rauschen unter, und deshalb endet knapp die Hälfte aller kurzen Abende im Plus. Mit mehr Runden dreht sich das Verhältnis, denn der erwartete Verlust wächst mit der Rundenzahl, die Schwankung nur mit ihrer Wurzel.</p>
+    <p>So sah das in unseren eigenen Läufen mit 6 Decks, S17, Verdoppeln nach dem Teilen und 3:2 aus:</p>
+    <table>
+      <thead>
+        <tr><th>Runden pro Abend</th><th class="num">Im Plus</th><th class="num">Median</th><th class="num">90 % der Abende zwischen</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>100</td><td class="num">47,7 %</td><td class="num">−5 €</td><td class="num">−190 € bis +190 €</td></tr>
+        <tr><td>1.000</td><td class="num">45,1 %</td><td class="num">−45 €</td><td class="num">−645 € bis +560 €</td></tr>
+        <tr><td>10.000</td><td class="num">35,3 %</td><td class="num">−460 €</td><td class="num">−2.355 € bis +1.530 €</td></tr>
+      </tbody>
+    </table>
+    <p>Bei 100 Runden liegt der mittlere Abend bei −5 €, und die Spanne der mittleren 90 % ist auf beiden Seiten gleich breit. Bei 10.000 Runden sieht es anders aus. Der Median rutscht auf −460 €, das untere Ende der Spanne liegt weiter von null entfernt als das obere, und nur noch gut ein Drittel der Abende endet im Plus. Der Durchschnitt aller 10.000-Runden-Abende lag in diesem Lauf bei −436 €, sehr nah an den 430 €, die ein Hausvorteil von 0,43 % auf 100.000 € Umsatz ergibt. Mit dem Werkzeug oben kannst du dasselbe für deine eigenen Regeln nachspielen.</p>
+    <p>Daraus folgt auch, was ein Blackjack Sim nicht leisten kann. Eine Gewinnserie im Simulator beweist so wenig wie eine im Casino, dass eine Spielweise funktioniert. Wer prüfen will, ob ein System etwas taugt, braucht Millionen Runden, und dort landet jede Spielweise ohne Kartenzählen beim Hausvorteil der Grundstrategie oder darüber. Wie stark falsches Spiel den Vorteil erhöht, vergleicht die Seite zur <a href="../blackjack-basic-strategy/">Blackjack Basic Strategy und anderen Spielweisen</a>.</p>
+
+    <h2>Blackjack online Simulator: selbst Hände spielen</h2>
+    <p>Wenn du lieber selbst entscheidest, teile hier Hand für Hand mit Spielchips aus. Auf Wunsch zeigt das Feld vorher den Zug aus der Strategietabelle, und die Statistik darunter zählt, wie oft du davon abweichst.</p>
+    <p class="note" id="t-rules" aria-live="polite"></p>
+    <div class="out table" id="trainer">
+      <div class="zone">
+        <p class="who">Dealer <span id="t-dealer-total"></span></p>
+        <div class="cards" id="t-dealer"></div>
+      </div>
+      <div class="zone">
+        <p class="who">Du</p>
+        <div id="t-player"></div>
+      </div>
+      <p class="msg" id="t-msg" aria-live="polite">Drück auf Geben, um anzufangen.</p>
+      <p class="hint" id="t-hint" aria-live="polite"></p>
+      <div class="actions">
+        <button type="button" id="b-hit" disabled>Ziehen</button>
+        <button type="button" id="b-stand" disabled>Stehen</button>
+        <button type="button" id="b-double" disabled>Verdoppeln</button>
+        <button type="button" id="b-split" disabled>Teilen</button>
+        <button type="button" id="b-surr" disabled>Aufgeben</button>
+      </div>
+      <div class="actions">
+        <label>Einsatz
+          <select id="t-bet">
+            <option value="5">5</option>
+            <option value="10" selected>10</option>
+            <option value="25">25</option>
+          </select>
+        </label>
+        <button type="button" id="b-deal" class="main">Geben</button>
+        <label class="check"><input type="checkbox" id="t-hint-on"> Zug aus der Tabelle vorher zeigen</label>
+      </div>
+    </div>
+    <table class="stats">
+      <tbody>
+        <tr><th scope="row">Chips</th><td class="num" id="s-chips">1.000</td><th scope="row">Runden</th><td class="num" id="s-rounds">0</td></tr>
+        <tr><th scope="row">Ergebnis</th><td class="num" id="s-net">0</td><th scope="row">Entscheidungen</th><td class="num" id="s-dec">0</td></tr>
+        <tr><th scope="row">Nach Tabelle</th><td class="num" id="s-acc">–</td><th scope="row">Abweichungen</th><td class="num" id="s-mis">0</td></tr>
+      </tbody>
+    </table>
+    <div id="s-missed-wrap" hidden>
+      <p class="note">Hände, bei denen du anders gespielt hast, mit dem Zug aus der Tabelle:</p>
+      <ul class="missed" id="s-missed"></ul>
+    </div>
+    <p><button type="button" id="b-reset" class="plain">Statistik löschen</button></p>
+    <p>Hier gelten dieselben Regeln wie oben, eine Regeländerung greift ab der nächsten Runde. Gehen die Chips zur Neige, füllt der Tisch sie um 1.000 auf und zählt dein Ergebnis weiter. Wenn du gezielt die Felder üben willst, die du oft falsch spielst, ist der Blackjack Trainer mit Abfrage einzelner Situationen das passendere Werkzeug, und wer die Grundregeln noch einmal nachlesen will, findet sie unter Blackjack Regeln Schritt für Schritt.</p>
+
+    <h2>Wo das Modell aufhört</h2>
+    <p>Der Simulator setzt immer gleich viel und zählt keine Karten. Er zeigt also, was die Regeln einen Spieler kosten, der die Grundstrategie fehlerfrei spielt und sonst nichts tut. Wie sich der Vorteil mit Kartenzählen verschiebt, erklärt der Text zum Kartenzählen beim Blackjack.</p>
+    <p>Nebenwetten, Versicherung und Varianten mit geänderten Regeln fehlen ebenfalls. Dazu gehört das europäische Spiel ohne Hole Card, bei dem der Dealer seine zweite Karte erst nach dir bekommt und ein Dealer-Blackjack auch verdoppelte und geteilte Einsätze nimmt. Wenn dein Tisch so spielt, liegt der echte Hausvorteil etwas über dem Wert, den der Simulator für die übrigen Regeln ausgibt.</p>
+
+    <h2 class="faq">Häufige Fragen zum Blackjack Simulator</h2>
+    <h3>Ist der Blackjack Simulator kostenlos?</h3>
+    <p>Ja. Er läuft komplett in deinem Browser, ohne Anmeldung und ohne Download, und gespielt wird nur mit Spielgeld. Die Berechnung findet auf deinem Gerät statt, es wird nichts an einen Server geschickt.</p>
+    <h3>Wie viele Hände braucht ein Blackjack Simulator für ein genaues Ergebnis?</h3>
+    <p>Mehr, als die meisten denken. Weil eine Runde um etwa 1,15 Einsätze schwankt, liegt die Schätzung nach 100.000 Runden in 95 von 100 Läufen noch bis zu 0,71 Prozentpunkte daneben, nach einer Million bis zu 0,23 und nach fünf Millionen bis zu 0,10 Prozentpunkte.</p>
+    <h3>Warum habe ich im Simulator gewonnen, obwohl das Casino im Vorteil ist?</h3>
+    <p>Weil ein kurzer Abend vom Zufall bestimmt wird. In unseren Läufen mit 6 Decks und 3:2 endeten 47,7 % aller Abende mit 100 Runden im Plus. Erst über viele tausend Runden setzt sich der Hausvorteil durch, und das erwartete Ergebnis bleibt bei jeder Rundenzahl negativ.</p>
+    <h3>Welche Blackjack Regeln sind am günstigsten?</h3>
+    <p>Möglichst wenige Decks, ein Dealer, der auf weicher 17 steht, Verdoppeln nach dem Teilen, Late Surrender und vor allem 3:2 für den Blackjack. In unseren Simulationen kostete 6:5 statt 3:2 rund 1,36 Prozentpunkte, mehr als H17 und fehlendes Verdoppeln nach dem Teilen zusammen. Mit sechs Decks und guten Regeln bleibt dem Casino etwa 0,4 % jedes Einsatzes.</p>
+    <footer class="foot">
+      <p>Glücksspiel kann süchtig machen. Spiele verantwortungsbewusst. Hilfe bietet <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a>. 18+.</p>
+      <p><a href="../">Übersicht der deutschen Seiten</a> · <a href="../../">Slot RTP data</a></p>
+    </footer>
+  </main>
+  <script type="application/json" id="chart-data">{"1|S17|DAS-noLS":{"hard":[["5–7",["H","H","H","H","H","H","H","H","H","H"]],["8",["H","H","H","D","D","H","H","H","H","H"]],["9",["D","D","D","D","D","H","H","H","H","H"]],["10",["D","D","D","D","D","D","D","D","H","H"]],["11",["D","D","D","D","D","D","D","D","D","D"]],["12",["H","H","S","S","S","H","H","H","H","H"]],["13",["S","S","S","S","S","H","H","H","H","H"]],["14",["S","S","S","S","S","H","H","H","H","H"]],["15",["S","S","S","S","S","H","H","H","H","H"]],["16",["S","S","S","S","S","H","H","H","H","H"]],["17",["S","S","S","S","S","S","S","S","S","S"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["H","H","D","D","D","H","H","H","H","H"]],["A,3",["H","H","D","D","D","H","H","H","H","H"]],["A,4",["H","H","D","D","D","H","H","H","H","H"]],["A,5",["H","H","D","D","D","H","H","H","H","H"]],["A,6",["D","D","D","D","D","H","H","H","H","H"]],["A,7",["S","Ds","Ds","Ds","Ds","S","S","H","H","S"]],["A,8",["S","S","S","S","Ds","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["P","P","P","P","P","P","P","P","P","P"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["P","P","P","P","P","S","P","P","S","S"]],["8,8",["P","P","P","P","P","P","P","P","P","P"]],["7,7",["P","P","P","P","P","P","P","H","S","H"]],["6,6",["P","P","P","P","P","P","H","H","H","H"]],["5,5",["D","D","D","D","D","D","D","D","H","H"]],["4,4",["H","H","P","P","P","H","H","H","H","H"]],["3,3",["P","P","P","P","P","P","P","H","H","H"]],["2,2",["P","P","P","P","P","P","H","H","H","H"]]]},"1|S17|DAS-LS":{"hard":[["5–7",["H","H","H","H","H","H","H","H","H","H"]],["8",["H","H","H","D","D","H","H","H","H","H"]],["9",["D","D","D","D","D","H","H","H","H","H"]],["10",["D","D","D","D","D","D","D","D","H","H"]],["11",["D","D","D","D","D","D","D","D","D","D"]],["12",["H","H","S","S","S","H","H","H","H","H"]],["13",["S","S","S","S","S","H","H","H","H","H"]],["14",["S","S","S","S","S","H","H","H","H","H"]],["15",["S","S","S","S","S","H","H","H","H","H"]],["16",["S","S","S","S","S","H","H","H","Rh","Rh"]],["17",["S","S","S","S","S","S","S","S","S","S"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["H","H","D","D","D","H","H","H","H","H"]],["A,3",["H","H","D","D","D","H","H","H","H","H"]],["A,4",["H","H","D","D","D","H","H","H","H","H"]],["A,5",["H","H","D","D","D","H","H","H","H","H"]],["A,6",["D","D","D","D","D","H","H","H","H","H"]],["A,7",["S","Ds","Ds","Ds","Ds","S","S","H","H","S"]],["A,8",["S","S","S","S","Ds","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["P","P","P","P","P","P","P","P","P","P"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["P","P","P","P","P","S","P","P","S","S"]],["8,8",["P","P","P","P","P","P","P","P","P","P"]],["7,7",["P","P","P","P","P","P","P","H","Rs","H"]],["6,6",["P","P","P","P","P","P","H","H","H","H"]],["5,5",["D","D","D","D","D","D","D","D","H","H"]],["4,4",["H","H","P","P","P","H","H","H","H","H"]],["3,3",["P","P","P","P","P","P","P","H","H","H"]],["2,2",["P","P","P","P","P","P","H","H","H","H"]]]},"1|S17|noDAS-noLS":{"hard":[["5–7",["H","H","H","H","H","H","H","H","H","H"]],["8",["H","H","H","D","D","H","H","H","H","H"]],["9",["D","D","D","D","D","H","H","H","H","H"]],["10",["D","D","D","D","D","D","D","D","H","H"]],["11",["D","D","D","D","D","D","D","D","D","D"]],["12",["H","H","S","S","S","H","H","H","H","H"]],["13",["S","S","S","S","S","H","H","H","H","H"]],["14",["S","S","S","S","S","H","H","H","H","H"]],["15",["S","S","S","S","S","H","H","H","H","H"]],["16",["S","S","S","S","S","H","H","H","H","H"]],["17",["S","S","S","S","S","S","S","S","S","S"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["H","H","D","D","D","H","H","H","H","H"]],["A,3",["H","H","D","D","D","H","H","H","H","H"]],["A,4",["H","H","D","D","D","H","H","H","H","H"]],["A,5",["H","H","D","D","D","H","H","H","H","H"]],["A,6",["D","D","D","D","D","H","H","H","H","H"]],["A,7",["S","Ds","Ds","Ds","Ds","S","S","H","H","S"]],["A,8",["S","S","S","S","Ds","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["P","P","P","P","P","P","P","P","P","P"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["P","P","P","P","P","S","P","P","S","S"]],["8,8",["P","P","P","P","P","P","P","P","P","P"]],["7,7",["P","P","P","P","P","P","H","H","S","H"]],["6,6",["P","P","P","P","P","H","H","H","H","H"]],["5,5",["D","D","D","D","D","D","D","D","H","H"]],["4,4",["H","H","H","D","D","H","H","H","H","H"]],["3,3",["H","H","P","P","P","P","H","H","H","H"]],["2,2",["H","P","P","P","P","P","H","H","H","H"]]]},"1|S17|noDAS-LS":{"hard":[["5–7",["H","H","H","H","H","H","H","H","H","H"]],["8",["H","H","H","D","D","H","H","H","H","H"]],["9",["D","D","D","D","D","H","H","H","H","H"]],["10",["D","D","D","D","D","D","D","D","H","H"]],["11",["D","D","D","D","D","D","D","D","D","D"]],["12",["H","H","S","S","S","H","H","H","H","H"]],["13",["S","S","S","S","S","H","H","H","H","H"]],["14",["S","S","S","S","S","H","H","H","H","H"]],["15",["S","S","S","S","S","H","H","H","H","H"]],["16",["S","S","S","S","S","H","H","H","Rh","Rh"]],["17",["S","S","S","S","S","S","S","S","S","S"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["H","H","D","D","D","H","H","H","H","H"]],["A,3",["H","H","D","D","D","H","H","H","H","H"]],["A,4",["H","H","D","D","D","H","H","H","H","H"]],["A,5",["H","H","D","D","D","H","H","H","H","H"]],["A,6",["D","D","D","D","D","H","H","H","H","H"]],["A,7",["S","Ds","Ds","Ds","Ds","S","S","H","H","S"]],["A,8",["S","S","S","S","Ds","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["P","P","P","P","P","P","P","P","P","P"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["P","P","P","P","P","S","P","P","S","S"]],["8,8",["P","P","P","P","P","P","P","P","P","P"]],["7,7",["P","P","P","P","P","P","H","H","Rs","H"]],["6,6",["P","P","P","P","P","H","H","H","H","H"]],["5,5",["D","D","D","D","D","D","D","D","H","H"]],["4,4",["H","H","H","D","D","H","H","H","H","H"]],["3,3",["H","H","P","P","P","P","H","H","H","H"]],["2,2",["H","P","P","P","P","P","H","H","H","H"]]]},"1|H17|DAS-noLS":{"hard":[["5–7",["H","H","H","H","H","H","H","H","H","H"]],["8",["H","H","H","D","D","H","H","H","H","H"]],["9",["D","D","D","D","D","H","H","H","H","H"]],["10",["D","D","D","D","D","D","D","D","H","H"]],["11",["D","D","D","D","D","D","D","D","D","D"]],["12",["H","H","S","S","S","H","H","H","H","H"]],["13",["S","S","S","S","S","H","H","H","H","H"]],["14",["S","S","S","S","S","H","H","H","H","H"]],["15",["S","S","S","S","S","H","H","H","H","H"]],["16",["S","S","S","S","S","H","H","H","H","H"]],["17",["S","S","S","S","S","S","S","S","S","S"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["H","H","D","D","D","H","H","H","H","H"]],["A,3",["H","H","D","D","D","H","H","H","H","H"]],["A,4",["H","H","D","D","D","H","H","H","H","H"]],["A,5",["H","H","D","D","D","H","H","H","H","H"]],["A,6",["D","D","D","D","D","H","H","H","H","H"]],["A,7",["S","Ds","Ds","Ds","Ds","S","S","H","H","H"]],["A,8",["S","S","S","S","Ds","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["P","P","P","P","P","P","P","P","P","P"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["P","P","P","P","P","S","P","P","S","P"]],["8,8",["P","P","P","P","P","P","P","P","P","P"]],["7,7",["P","P","P","P","P","P","P","H","S","H"]],["6,6",["P","P","P","P","P","P","H","H","H","H"]],["5,5",["D","D","D","D","D","D","D","D","H","H"]],["4,4",["H","H","P","P","P","H","H","H","H","H"]],["3,3",["P","P","P","P","P","P","P","H","H","H"]],["2,2",["P","P","P","P","P","P","H","H","H","H"]]]},"1|H17|DAS-LS":{"hard":[["5–7",["H","H","H","H","H","H","H","H","H","H"]],["8",["H","H","H","D","D","H","H","H","H","H"]],["9",["D","D","D","D","D","H","H","H","H","H"]],["10",["D","D","D","D","D","D","D","D","H","H"]],["11",["D","D","D","D","D","D","D","D","D","D"]],["12",["H","H","S","S","S","H","H","H","H","H"]],["13",["S","S","S","S","S","H","H","H","H","H"]],["14",["S","S","S","S","S","H","H","H","H","H"]],["15",["S","S","S","S","S","H","H","H","H","Rh"]],["16",["S","S","S","S","S","H","H","H","Rh","Rh"]],["17",["S","S","S","S","S","S","S","S","S","Rs"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["H","H","D","D","D","H","H","H","H","H"]],["A,3",["H","H","D","D","D","H","H","H","H","H"]],["A,4",["H","H","D","D","D","H","H","H","H","H"]],["A,5",["H","H","D","D","D","H","H","H","H","H"]],["A,6",["D","D","D","D","D","H","H","H","H","H"]],["A,7",["S","Ds","Ds","Ds","Ds","S","S","H","H","H"]],["A,8",["S","S","S","S","Ds","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["P","P","P","P","P","P","P","P","P","P"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["P","P","P","P","P","S","P","P","S","P"]],["8,8",["P","P","P","P","P","P","P","P","P","P"]],["7,7",["P","P","P","P","P","P","P","H","Rs","Rh"]],["6,6",["P","P","P","P","P","P","H","H","H","H"]],["5,5",["D","D","D","D","D","D","D","D","H","H"]],["4,4",["H","H","P","P","P","H","H","H","H","H"]],["3,3",["P","P","P","P","P","P","P","H","H","H"]],["2,2",["P","P","P","P","P","P","H","H","H","H"]]]},"1|H17|noDAS-noLS":{"hard":[["5–7",["H","H","H","H","H","H","H","H","H","H"]],["8",["H","H","H","D","D","H","H","H","H","H"]],["9",["D","D","D","D","D","H","H","H","H","H"]],["10",["D","D","D","D","D","D","D","D","H","H"]],["11",["D","D","D","D","D","D","D","D","D","D"]],["12",["H","H","S","S","S","H","H","H","H","H"]],["13",["S","S","S","S","S","H","H","H","H","H"]],["14",["S","S","S","S","S","H","H","H","H","H"]],["15",["S","S","S","S","S","H","H","H","H","H"]],["16",["S","S","S","S","S","H","H","H","H","H"]],["17",["S","S","S","S","S","S","S","S","S","S"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["H","H","D","D","D","H","H","H","H","H"]],["A,3",["H","H","D","D","D","H","H","H","H","H"]],["A,4",["H","H","D","D","D","H","H","H","H","H"]],["A,5",["H","H","D","D","D","H","H","H","H","H"]],["A,6",["D","D","D","D","D","H","H","H","H","H"]],["A,7",["S","Ds","Ds","Ds","Ds","S","S","H","H","H"]],["A,8",["S","S","S","S","Ds","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["P","P","P","P","P","P","P","P","P","P"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["P","P","P","P","P","S","P","P","S","S"]],["8,8",["P","P","P","P","P","P","P","P","P","P"]],["7,7",["P","P","P","P","P","P","H","H","S","H"]],["6,6",["P","P","P","P","P","H","H","H","H","H"]],["5,5",["D","D","D","D","D","D","D","D","H","H"]],["4,4",["H","H","H","D","D","H","H","H","H","H"]],["3,3",["H","H","P","P","P","P","H","H","H","H"]],["2,2",["H","P","P","P","P","P","H","H","H","H"]]]},"1|H17|noDAS-LS":{"hard":[["5–7",["H","H","H","H","H","H","H","H","H","H"]],["8",["H","H","H","D","D","H","H","H","H","H"]],["9",["D","D","D","D","D","H","H","H","H","H"]],["10",["D","D","D","D","D","D","D","D","H","H"]],["11",["D","D","D","D","D","D","D","D","D","D"]],["12",["H","H","S","S","S","H","H","H","H","H"]],["13",["S","S","S","S","S","H","H","H","H","H"]],["14",["S","S","S","S","S","H","H","H","H","H"]],["15",["S","S","S","S","S","H","H","H","H","Rh"]],["16",["S","S","S","S","S","H","H","H","Rh","Rh"]],["17",["S","S","S","S","S","S","S","S","S","Rs"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["H","H","D","D","D","H","H","H","H","H"]],["A,3",["H","H","D","D","D","H","H","H","H","H"]],["A,4",["H","H","D","D","D","H","H","H","H","H"]],["A,5",["H","H","D","D","D","H","H","H","H","H"]],["A,6",["D","D","D","D","D","H","H","H","H","H"]],["A,7",["S","Ds","Ds","Ds","Ds","S","S","H","H","H"]],["A,8",["S","S","S","S","Ds","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["P","P","P","P","P","P","P","P","P","P"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["P","P","P","P","P","S","P","P","S","S"]],["8,8",["P","P","P","P","P","P","P","P","P","P"]],["7,7",["P","P","P","P","P","P","H","H","Rs","Rh"]],["6,6",["P","P","P","P","P","H","H","H","H","H"]],["5,5",["D","D","D","D","D","D","D","D","H","H"]],["4,4",["H","H","H","D","D","H","H","H","H","H"]],["3,3",["H","H","P","P","P","P","H","H","H","H"]],["2,2",["H","P","P","P","P","P","H","H","H","H"]]]},"2|S17|DAS-noLS":{"hard":[["5–7",["H","H","H","H","H","H","H","H","H","H"]],["8",["H","H","H","H","H","H","H","H","H","H"]],["9",["D","D","D","D","D","H","H","H","H","H"]],["10",["D","D","D","D","D","D","D","D","H","H"]],["11",["D","D","D","D","D","D","D","D","D","D"]],["12",["H","H","S","S","S","H","H","H","H","H"]],["13",["S","S","S","S","S","H","H","H","H","H"]],["14",["S","S","S","S","S","H","H","H","H","H"]],["15",["S","S","S","S","S","H","H","H","H","H"]],["16",["S","S","S","S","S","H","H","H","H","H"]],["17",["S","S","S","S","S","S","S","S","S","S"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["H","H","H","D","D","H","H","H","H","H"]],["A,3",["H","H","H","D","D","H","H","H","H","H"]],["A,4",["H","H","D","D","D","H","H","H","H","H"]],["A,5",["H","H","D","D","D","H","H","H","H","H"]],["A,6",["H","D","D","D","D","H","H","H","H","H"]],["A,7",["S","Ds","Ds","Ds","Ds","S","S","H","H","H"]],["A,8",["S","S","S","S","S","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["P","P","P","P","P","P","P","P","P","P"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["P","P","P","P","P","S","P","P","S","S"]],["8,8",["P","P","P","P","P","P","P","P","P","P"]],["7,7",["P","P","P","P","P","P","P","H","H","H"]],["6,6",["P","P","P","P","P","P","H","H","H","H"]],["5,5",["D","D","D","D","D","D","D","D","H","H"]],["4,4",["H","H","H","P","P","H","H","H","H","H"]],["3,3",["P","P","P","P","P","P","H","H","H","H"]],["2,2",["P","P","P","P","P","P","H","H","H","H"]]]},"2|S17|DAS-LS":{"hard":[["5–7",["H","H","H","H","H","H","H","H","H","H"]],["8",["H","H","H","H","H","H","H","H","H","H"]],["9",["D","D","D","D","D","H","H","H","H","H"]],["10",["D","D","D","D","D","D","D","D","H","H"]],["11",["D","D","D","D","D","D","D","D","D","D"]],["12",["H","H","S","S","S","H","H","H","H","H"]],["13",["S","S","S","S","S","H","H","H","H","H"]],["14",["S","S","S","S","S","H","H","H","H","H"]],["15",["S","S","S","S","S","H","H","H","Rh","H"]],["16",["S","S","S","S","S","H","H","H","Rh","Rh"]],["17",["S","S","S","S","S","S","S","S","S","S"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["H","H","H","D","D","H","H","H","H","H"]],["A,3",["H","H","H","D","D","H","H","H","H","H"]],["A,4",["H","H","D","D","D","H","H","H","H","H"]],["A,5",["H","H","D","D","D","H","H","H","H","H"]],["A,6",["H","D","D","D","D","H","H","H","H","H"]],["A,7",["S","Ds","Ds","Ds","Ds","S","S","H","H","H"]],["A,8",["S","S","S","S","S","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["P","P","P","P","P","P","P","P","P","P"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["P","P","P","P","P","S","P","P","S","S"]],["8,8",["P","P","P","P","P","P","P","P","P","P"]],["7,7",["P","P","P","P","P","P","P","H","H","H"]],["6,6",["P","P","P","P","P","P","H","H","H","H"]],["5,5",["D","D","D","D","D","D","D","D","H","H"]],["4,4",["H","H","H","P","P","H","H","H","H","H"]],["3,3",["P","P","P","P","P","P","H","H","H","H"]],["2,2",["P","P","P","P","P","P","H","H","H","H"]]]},"2|S17|noDAS-noLS":{"hard":[["5–7",["H","H","H","H","H","H","H","H","H","H"]],["8",["H","H","H","H","H","H","H","H","H","H"]],["9",["D","D","D","D","D","H","H","H","H","H"]],["10",["D","D","D","D","D","D","D","D","H","H"]],["11",["D","D","D","D","D","D","D","D","D","D"]],["12",["H","H","S","S","S","H","H","H","H","H"]],["13",["S","S","S","S","S","H","H","H","H","H"]],["14",["S","S","S","S","S","H","H","H","H","H"]],["15",["S","S","S","S","S","H","H","H","H","H"]],["16",["S","S","S","S","S","H","H","H","H","H"]],["17",["S","S","S","S","S","S","S","S","S","S"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["H","H","H","D","D","H","H","H","H","H"]],["A,3",["H","H","H","D","D","H","H","H","H","H"]],["A,4",["H","H","D","D","D","H","H","H","H","H"]],["A,5",["H","H","D","D","D","H","H","H","H","H"]],["A,6",["H","D","D","D","D","H","H","H","H","H"]],["A,7",["S","Ds","Ds","Ds","Ds","S","S","H","H","H"]],["A,8",["S","S","S","S","S","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["P","P","P","P","P","P","P","P","P","P"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["P","P","P","P","P","S","P","P","S","S"]],["8,8",["P","P","P","P","P","P","P","P","P","P"]],["7,7",["P","P","P","P","P","P","H","H","H","H"]],["6,6",["P","P","P","P","P","H","H","H","H","H"]],["5,5",["D","D","D","D","D","D","D","D","H","H"]],["4,4",["H","H","H","H","H","H","H","H","H","H"]],["3,3",["H","H","P","P","P","P","H","H","H","H"]],["2,2",["H","H","P","P","P","P","H","H","H","H"]]]},"2|S17|noDAS-LS":{"hard":[["5–7",["H","H","H","H","H","H","H","H","H","H"]],["8",["H","H","H","H","H","H","H","H","H","H"]],["9",["D","D","D","D","D","H","H","H","H","H"]],["10",["D","D","D","D","D","D","D","D","H","H"]],["11",["D","D","D","D","D","D","D","D","D","D"]],["12",["H","H","S","S","S","H","H","H","H","H"]],["13",["S","S","S","S","S","H","H","H","H","H"]],["14",["S","S","S","S","S","H","H","H","H","H"]],["15",["S","S","S","S","S","H","H","H","Rh","H"]],["16",["S","S","S","S","S","H","H","H","Rh","Rh"]],["17",["S","S","S","S","S","S","S","S","S","S"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["H","H","H","D","D","H","H","H","H","H"]],["A,3",["H","H","H","D","D","H","H","H","H","H"]],["A,4",["H","H","D","D","D","H","H","H","H","H"]],["A,5",["H","H","D","D","D","H","H","H","H","H"]],["A,6",["H","D","D","D","D","H","H","H","H","H"]],["A,7",["S","Ds","Ds","Ds","Ds","S","S","H","H","H"]],["A,8",["S","S","S","S","S","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["P","P","P","P","P","P","P","P","P","P"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["P","P","P","P","P","S","P","P","S","S"]],["8,8",["P","P","P","P","P","P","P","P","P","P"]],["7,7",["P","P","P","P","P","P","H","H","H","H"]],["6,6",["P","P","P","P","P","H","H","H","H","H"]],["5,5",["D","D","D","D","D","D","D","D","H","H"]],["4,4",["H","H","H","H","H","H","H","H","H","H"]],["3,3",["H","H","P","P","P","P","H","H","H","H"]],["2,2",["H","H","P","P","P","P","H","H","H","H"]]]},"2|H17|DAS-noLS":{"hard":[["5–7",["H","H","H","H","H","H","H","H","H","H"]],["8",["H","H","H","H","H","H","H","H","H","H"]],["9",["D","D","D","D","D","H","H","H","H","H"]],["10",["D","D","D","D","D","D","D","D","H","H"]],["11",["D","D","D","D","D","D","D","D","D","D"]],["12",["H","H","S","S","S","H","H","H","H","H"]],["13",["S","S","S","S","S","H","H","H","H","H"]],["14",["S","S","S","S","S","H","H","H","H","H"]],["15",["S","S","S","S","S","H","H","H","H","H"]],["16",["S","S","S","S","S","H","H","H","H","H"]],["17",["S","S","S","S","S","S","S","S","S","S"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["H","H","H","D","D","H","H","H","H","H"]],["A,3",["H","H","D","D","D","H","H","H","H","H"]],["A,4",["H","H","D","D","D","H","H","H","H","H"]],["A,5",["H","H","D","D","D","H","H","H","H","H"]],["A,6",["H","D","D","D","D","H","H","H","H","H"]],["A,7",["Ds","Ds","Ds","Ds","Ds","S","S","H","H","H"]],["A,8",["S","S","S","S","Ds","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["P","P","P","P","P","P","P","P","P","P"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["P","P","P","P","P","S","P","P","S","S"]],["8,8",["P","P","P","P","P","P","P","P","P","P"]],["7,7",["P","P","P","P","P","P","P","H","H","H"]],["6,6",["P","P","P","P","P","P","H","H","H","H"]],["5,5",["D","D","D","D","D","D","D","D","H","H"]],["4,4",["H","H","H","P","P","H","H","H","H","H"]],["3,3",["P","P","P","P","P","P","H","H","H","H"]],["2,2",["P","P","P","P","P","P","H","H","H","H"]]]},"2|H17|DAS-LS":{"hard":[["5–7",["H","H","H","H","H","H","H","H","H","H"]],["8",["H","H","H","H","H","H","H","H","H","H"]],["9",["D","D","D","D","D","H","H","H","H","H"]],["10",["D","D","D","D","D","D","D","D","H","H"]],["11",["D","D","D","D","D","D","D","D","D","D"]],["12",["H","H","S","S","S","H","H","H","H","H"]],["13",["S","S","S","S","S","H","H","H","H","H"]],["14",["S","S","S","S","S","H","H","H","H","H"]],["15",["S","S","S","S","S","H","H","H","Rh","Rh"]],["16",["S","S","S","S","S","H","H","H","Rh","Rh"]],["17",["S","S","S","S","S","S","S","S","S","Rs"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["H","H","H","D","D","H","H","H","H","H"]],["A,3",["H","H","D","D","D","H","H","H","H","H"]],["A,4",["H","H","D","D","D","H","H","H","H","H"]],["A,5",["H","H","D","D","D","H","H","H","H","H"]],["A,6",["H","D","D","D","D","H","H","H","H","H"]],["A,7",["Ds","Ds","Ds","Ds","Ds","S","S","H","H","H"]],["A,8",["S","S","S","S","Ds","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["P","P","P","P","P","P","P","P","P","P"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["P","P","P","P","P","S","P","P","S","S"]],["8,8",["P","P","P","P","P","P","P","P","P","P"]],["7,7",["P","P","P","P","P","P","P","H","H","H"]],["6,6",["P","P","P","P","P","P","H","H","H","H"]],["5,5",["D","D","D","D","D","D","D","D","H","H"]],["4,4",["H","H","H","P","P","H","H","H","H","H"]],["3,3",["P","P","P","P","P","P","H","H","H","H"]],["2,2",["P","P","P","P","P","P","H","H","H","H"]]]},"2|H17|noDAS-noLS":{"hard":[["5–7",["H","H","H","H","H","H","H","H","H","H"]],["8",["H","H","H","H","H","H","H","H","H","H"]],["9",["D","D","D","D","D","H","H","H","H","H"]],["10",["D","D","D","D","D","D","D","D","H","H"]],["11",["D","D","D","D","D","D","D","D","D","D"]],["12",["H","H","S","S","S","H","H","H","H","H"]],["13",["S","S","S","S","S","H","H","H","H","H"]],["14",["S","S","S","S","S","H","H","H","H","H"]],["15",["S","S","S","S","S","H","H","H","H","H"]],["16",["S","S","S","S","S","H","H","H","H","H"]],["17",["S","S","S","S","S","S","S","S","S","S"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["H","H","H","D","D","H","H","H","H","H"]],["A,3",["H","H","D","D","D","H","H","H","H","H"]],["A,4",["H","H","D","D","D","H","H","H","H","H"]],["A,5",["H","H","D","D","D","H","H","H","H","H"]],["A,6",["H","D","D","D","D","H","H","H","H","H"]],["A,7",["Ds","Ds","Ds","Ds","Ds","S","S","H","H","H"]],["A,8",["S","S","S","S","Ds","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["P","P","P","P","P","P","P","P","P","P"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["P","P","P","P","P","S","P","P","S","S"]],["8,8",["P","P","P","P","P","P","P","P","P","P"]],["7,7",["P","P","P","P","P","P","H","H","H","H"]],["6,6",["P","P","P","P","P","H","H","H","H","H"]],["5,5",["D","D","D","D","D","D","D","D","H","H"]],["4,4",["H","H","H","H","H","H","H","H","H","H"]],["3,3",["H","H","P","P","P","P","H","H","H","H"]],["2,2",["H","H","P","P","P","P","H","H","H","H"]]]},"2|H17|noDAS-LS":{"hard":[["5–7",["H","H","H","H","H","H","H","H","H","H"]],["8",["H","H","H","H","H","H","H","H","H","H"]],["9",["D","D","D","D","D","H","H","H","H","H"]],["10",["D","D","D","D","D","D","D","D","H","H"]],["11",["D","D","D","D","D","D","D","D","D","D"]],["12",["H","H","S","S","S","H","H","H","H","H"]],["13",["S","S","S","S","S","H","H","H","H","H"]],["14",["S","S","S","S","S","H","H","H","H","H"]],["15",["S","S","S","S","S","H","H","H","Rh","Rh"]],["16",["S","S","S","S","S","H","H","H","Rh","Rh"]],["17",["S","S","S","S","S","S","S","S","S","Rs"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["H","H","H","D","D","H","H","H","H","H"]],["A,3",["H","H","D","D","D","H","H","H","H","H"]],["A,4",["H","H","D","D","D","H","H","H","H","H"]],["A,5",["H","H","D","D","D","H","H","H","H","H"]],["A,6",["H","D","D","D","D","H","H","H","H","H"]],["A,7",["Ds","Ds","Ds","Ds","Ds","S","S","H","H","H"]],["A,8",["S","S","S","S","Ds","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["P","P","P","P","P","P","P","P","P","P"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["P","P","P","P","P","S","P","P","S","S"]],["8,8",["P","P","P","P","P","P","P","P","P","Rp"]],["7,7",["P","P","P","P","P","P","H","H","H","H"]],["6,6",["P","P","P","P","P","H","H","H","H","H"]],["5,5",["D","D","D","D","D","D","D","D","H","H"]],["4,4",["H","H","H","H","H","H","H","H","H","H"]],["3,3",["H","H","P","P","P","P","H","H","H","H"]],["2,2",["H","H","P","P","P","P","H","H","H","H"]]]},"4-8|S17|DAS-noLS":{"hard":[["5–7",["H","H","H","H","H","H","H","H","H","H"]],["8",["H","H","H","H","H","H","H","H","H","H"]],["9",["H","D","D","D","D","H","H","H","H","H"]],["10",["D","D","D","D","D","D","D","D","H","H"]],["11",["D","D","D","D","D","D","D","D","D","H"]],["12",["H","H","S","S","S","H","H","H","H","H"]],["13",["S","S","S","S","S","H","H","H","H","H"]],["14",["S","S","S","S","S","H","H","H","H","H"]],["15",["S","S","S","S","S","H","H","H","H","H"]],["16",["S","S","S","S","S","H","H","H","H","H"]],["17",["S","S","S","S","S","S","S","S","S","S"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["H","H","H","D","D","H","H","H","H","H"]],["A,3",["H","H","H","D","D","H","H","H","H","H"]],["A,4",["H","H","D","D","D","H","H","H","H","H"]],["A,5",["H","H","D","D","D","H","H","H","H","H"]],["A,6",["H","D","D","D","D","H","H","H","H","H"]],["A,7",["S","Ds","Ds","Ds","Ds","S","S","H","H","H"]],["A,8",["S","S","S","S","S","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["P","P","P","P","P","P","P","P","P","P"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["P","P","P","P","P","S","P","P","S","S"]],["8,8",["P","P","P","P","P","P","P","P","P","P"]],["7,7",["P","P","P","P","P","P","H","H","H","H"]],["6,6",["P","P","P","P","P","H","H","H","H","H"]],["5,5",["D","D","D","D","D","D","D","D","H","H"]],["4,4",["H","H","H","P","P","H","H","H","H","H"]],["3,3",["P","P","P","P","P","P","H","H","H","H"]],["2,2",["P","P","P","P","P","P","H","H","H","H"]]]},"4-8|S17|DAS-LS":{"hard":[["5–7",["H","H","H","H","H","H","H","H","H","H"]],["8",["H","H","H","H","H","H","H","H","H","H"]],["9",["H","D","D","D","D","H","H","H","H","H"]],["10",["D","D","D","D","D","D","D","D","H","H"]],["11",["D","D","D","D","D","D","D","D","D","H"]],["12",["H","H","S","S","S","H","H","H","H","H"]],["13",["S","S","S","S","S","H","H","H","H","H"]],["14",["S","S","S","S","S","H","H","H","H","H"]],["15",["S","S","S","S","S","H","H","H","Rh","H"]],["16",["S","S","S","S","S","H","H","Rh","Rh","Rh"]],["17",["S","S","S","S","S","S","S","S","S","S"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["H","H","H","D","D","H","H","H","H","H"]],["A,3",["H","H","H","D","D","H","H","H","H","H"]],["A,4",["H","H","D","D","D","H","H","H","H","H"]],["A,5",["H","H","D","D","D","H","H","H","H","H"]],["A,6",["H","D","D","D","D","H","H","H","H","H"]],["A,7",["S","Ds","Ds","Ds","Ds","S","S","H","H","H"]],["A,8",["S","S","S","S","S","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["P","P","P","P","P","P","P","P","P","P"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["P","P","P","P","P","S","P","P","S","S"]],["8,8",["P","P","P","P","P","P","P","P","P","P"]],["7,7",["P","P","P","P","P","P","H","H","H","H"]],["6,6",["P","P","P","P","P","H","H","H","H","H"]],["5,5",["D","D","D","D","D","D","D","D","H","H"]],["4,4",["H","H","H","P","P","H","H","H","H","H"]],["3,3",["P","P","P","P","P","P","H","H","H","H"]],["2,2",["P","P","P","P","P","P","H","H","H","H"]]]},"4-8|S17|noDAS-noLS":{"hard":[["5–7",["H","H","H","H","H","H","H","H","H","H"]],["8",["H","H","H","H","H","H","H","H","H","H"]],["9",["H","D","D","D","D","H","H","H","H","H"]],["10",["D","D","D","D","D","D","D","D","H","H"]],["11",["D","D","D","D","D","D","D","D","D","H"]],["12",["H","H","S","S","S","H","H","H","H","H"]],["13",["S","S","S","S","S","H","H","H","H","H"]],["14",["S","S","S","S","S","H","H","H","H","H"]],["15",["S","S","S","S","S","H","H","H","H","H"]],["16",["S","S","S","S","S","H","H","H","H","H"]],["17",["S","S","S","S","S","S","S","S","S","S"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["H","H","H","D","D","H","H","H","H","H"]],["A,3",["H","H","H","D","D","H","H","H","H","H"]],["A,4",["H","H","D","D","D","H","H","H","H","H"]],["A,5",["H","H","D","D","D","H","H","H","H","H"]],["A,6",["H","D","D","D","D","H","H","H","H","H"]],["A,7",["S","Ds","Ds","Ds","Ds","S","S","H","H","H"]],["A,8",["S","S","S","S","S","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["P","P","P","P","P","P","P","P","P","P"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["P","P","P","P","P","S","P","P","S","S"]],["8,8",["P","P","P","P","P","P","P","P","P","P"]],["7,7",["P","P","P","P","P","P","H","H","H","H"]],["6,6",["H","P","P","P","P","H","H","H","H","H"]],["5,5",["D","D","D","D","D","D","D","D","H","H"]],["4,4",["H","H","H","H","H","H","H","H","H","H"]],["3,3",["H","H","P","P","P","P","H","H","H","H"]],["2,2",["H","H","P","P","P","P","H","H","H","H"]]]},"4-8|S17|noDAS-LS":{"hard":[["5–7",["H","H","H","H","H","H","H","H","H","H"]],["8",["H","H","H","H","H","H","H","H","H","H"]],["9",["H","D","D","D","D","H","H","H","H","H"]],["10",["D","D","D","D","D","D","D","D","H","H"]],["11",["D","D","D","D","D","D","D","D","D","H"]],["12",["H","H","S","S","S","H","H","H","H","H"]],["13",["S","S","S","S","S","H","H","H","H","H"]],["14",["S","S","S","S","S","H","H","H","H","H"]],["15",["S","S","S","S","S","H","H","H","Rh","H"]],["16",["S","S","S","S","S","H","H","Rh","Rh","Rh"]],["17",["S","S","S","S","S","S","S","S","S","S"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["H","H","H","D","D","H","H","H","H","H"]],["A,3",["H","H","H","D","D","H","H","H","H","H"]],["A,4",["H","H","D","D","D","H","H","H","H","H"]],["A,5",["H","H","D","D","D","H","H","H","H","H"]],["A,6",["H","D","D","D","D","H","H","H","H","H"]],["A,7",["S","Ds","Ds","Ds","Ds","S","S","H","H","H"]],["A,8",["S","S","S","S","S","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["P","P","P","P","P","P","P","P","P","P"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["P","P","P","P","P","S","P","P","S","S"]],["8,8",["P","P","P","P","P","P","P","P","P","P"]],["7,7",["P","P","P","P","P","P","H","H","H","H"]],["6,6",["H","P","P","P","P","H","H","H","H","H"]],["5,5",["D","D","D","D","D","D","D","D","H","H"]],["4,4",["H","H","H","H","H","H","H","H","H","H"]],["3,3",["H","H","P","P","P","P","H","H","H","H"]],["2,2",["H","H","P","P","P","P","H","H","H","H"]]]},"4-8|H17|DAS-noLS":{"hard":[["5–7",["H","H","H","H","H","H","H","H","H","H"]],["8",["H","H","H","H","H","H","H","H","H","H"]],["9",["H","D","D","D","D","H","H","H","H","H"]],["10",["D","D","D","D","D","D","D","D","H","H"]],["11",["D","D","D","D","D","D","D","D","D","D"]],["12",["H","H","S","S","S","H","H","H","H","H"]],["13",["S","S","S","S","S","H","H","H","H","H"]],["14",["S","S","S","S","S","H","H","H","H","H"]],["15",["S","S","S","S","S","H","H","H","H","H"]],["16",["S","S","S","S","S","H","H","H","H","H"]],["17",["S","S","S","S","S","S","S","S","S","S"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["H","H","H","D","D","H","H","H","H","H"]],["A,3",["H","H","H","D","D","H","H","H","H","H"]],["A,4",["H","H","D","D","D","H","H","H","H","H"]],["A,5",["H","H","D","D","D","H","H","H","H","H"]],["A,6",["H","D","D","D","D","H","H","H","H","H"]],["A,7",["Ds","Ds","Ds","Ds","Ds","S","S","H","H","H"]],["A,8",["S","S","S","S","Ds","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["P","P","P","P","P","P","P","P","P","P"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["P","P","P","P","P","S","P","P","S","S"]],["8,8",["P","P","P","P","P","P","P","P","P","P"]],["7,7",["P","P","P","P","P","P","H","H","H","H"]],["6,6",["P","P","P","P","P","H","H","H","H","H"]],["5,5",["D","D","D","D","D","D","D","D","H","H"]],["4,4",["H","H","H","P","P","H","H","H","H","H"]],["3,3",["P","P","P","P","P","P","H","H","H","H"]],["2,2",["P","P","P","P","P","P","H","H","H","H"]]]},"4-8|H17|DAS-LS":{"hard":[["5–7",["H","H","H","H","H","H","H","H","H","H"]],["8",["H","H","H","H","H","H","H","H","H","H"]],["9",["H","D","D","D","D","H","H","H","H","H"]],["10",["D","D","D","D","D","D","D","D","H","H"]],["11",["D","D","D","D","D","D","D","D","D","D"]],["12",["H","H","S","S","S","H","H","H","H","H"]],["13",["S","S","S","S","S","H","H","H","H","H"]],["14",["S","S","S","S","S","H","H","H","H","H"]],["15",["S","S","S","S","S","H","H","H","Rh","Rh"]],["16",["S","S","S","S","S","H","H","Rh","Rh","Rh"]],["17",["S","S","S","S","S","S","S","S","S","Rs"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["H","H","H","D","D","H","H","H","H","H"]],["A,3",["H","H","H","D","D","H","H","H","H","H"]],["A,4",["H","H","D","D","D","H","H","H","H","H"]],["A,5",["H","H","D","D","D","H","H","H","H","H"]],["A,6",["H","D","D","D","D","H","H","H","H","H"]],["A,7",["Ds","Ds","Ds","Ds","Ds","S","S","H","H","H"]],["A,8",["S","S","S","S","Ds","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["P","P","P","P","P","P","P","P","P","P"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["P","P","P","P","P","S","P","P","S","S"]],["8,8",["P","P","P","P","P","P","P","P","P","Rp"]],["7,7",["P","P","P","P","P","P","H","H","H","H"]],["6,6",["P","P","P","P","P","H","H","H","H","H"]],["5,5",["D","D","D","D","D","D","D","D","H","H"]],["4,4",["H","H","H","P","P","H","H","H","H","H"]],["3,3",["P","P","P","P","P","P","H","H","H","H"]],["2,2",["P","P","P","P","P","P","H","H","H","H"]]]},"4-8|H17|noDAS-noLS":{"hard":[["5–7",["H","H","H","H","H","H","H","H","H","H"]],["8",["H","H","H","H","H","H","H","H","H","H"]],["9",["H","D","D","D","D","H","H","H","H","H"]],["10",["D","D","D","D","D","D","D","D","H","H"]],["11",["D","D","D","D","D","D","D","D","D","D"]],["12",["H","H","S","S","S","H","H","H","H","H"]],["13",["S","S","S","S","S","H","H","H","H","H"]],["14",["S","S","S","S","S","H","H","H","H","H"]],["15",["S","S","S","S","S","H","H","H","H","H"]],["16",["S","S","S","S","S","H","H","H","H","H"]],["17",["S","S","S","S","S","S","S","S","S","S"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["H","H","H","D","D","H","H","H","H","H"]],["A,3",["H","H","H","D","D","H","H","H","H","H"]],["A,4",["H","H","D","D","D","H","H","H","H","H"]],["A,5",["H","H","D","D","D","H","H","H","H","H"]],["A,6",["H","D","D","D","D","H","H","H","H","H"]],["A,7",["Ds","Ds","Ds","Ds","Ds","S","S","H","H","H"]],["A,8",["S","S","S","S","Ds","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["P","P","P","P","P","P","P","P","P","P"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["P","P","P","P","P","S","P","P","S","S"]],["8,8",["P","P","P","P","P","P","P","P","P","P"]],["7,7",["P","P","P","P","P","P","H","H","H","H"]],["6,6",["H","P","P","P","P","H","H","H","H","H"]],["5,5",["D","D","D","D","D","D","D","D","H","H"]],["4,4",["H","H","H","H","H","H","H","H","H","H"]],["3,3",["H","H","P","P","P","P","H","H","H","H"]],["2,2",["H","H","P","P","P","P","H","H","H","H"]]]},"4-8|H17|noDAS-LS":{"hard":[["5–7",["H","H","H","H","H","H","H","H","H","H"]],["8",["H","H","H","H","H","H","H","H","H","H"]],["9",["H","D","D","D","D","H","H","H","H","H"]],["10",["D","D","D","D","D","D","D","D","H","H"]],["11",["D","D","D","D","D","D","D","D","D","D"]],["12",["H","H","S","S","S","H","H","H","H","H"]],["13",["S","S","S","S","S","H","H","H","H","H"]],["14",["S","S","S","S","S","H","H","H","H","H"]],["15",["S","S","S","S","S","H","H","H","Rh","Rh"]],["16",["S","S","S","S","S","H","H","Rh","Rh","Rh"]],["17",["S","S","S","S","S","S","S","S","S","Rs"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["H","H","H","D","D","H","H","H","H","H"]],["A,3",["H","H","H","D","D","H","H","H","H","H"]],["A,4",["H","H","D","D","D","H","H","H","H","H"]],["A,5",["H","H","D","D","D","H","H","H","H","H"]],["A,6",["H","D","D","D","D","H","H","H","H","H"]],["A,7",["Ds","Ds","Ds","Ds","Ds","S","S","H","H","H"]],["A,8",["S","S","S","S","Ds","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["P","P","P","P","P","P","P","P","P","P"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["P","P","P","P","P","S","P","P","S","S"]],["8,8",["P","P","P","P","P","P","P","P","P","Rp"]],["7,7",["P","P","P","P","P","P","H","H","H","H"]],["6,6",["H","P","P","P","P","H","H","H","H","H"]],["5,5",["D","D","D","D","D","D","D","D","H","H"]],["4,4",["H","H","H","H","H","H","H","H","H","H"]],["3,3",["H","H","P","P","P","P","H","H","H","H"]],["2,2",["H","H","P","P","P","P","H","H","H","H"]]]}}</script>
+  <script>
+  // Blackjack-Engine (dieselbe wie auf der englischen Seite), keine Bibliotheken.
+  // Kartenwerte: 1 = Ass, 2..10 (Bube, Dame, König zählen 10). Strategie aus der Tabellen-JSON.
+  var BJ = (function () {
+    var CHART = null;
+
+    function setChart(data) { CHART = data; }
+
+    function chartKey(r) {
+      var d = r.decks >= 4 ? "4-8" : String(r.decks);
+      return d + "|" + (r.h17 ? "H17" : "S17") + "|" + (r.das ? "DAS" : "noDAS") + "-" + (r.ls ? "LS" : "noLS");
+    }
+
+    function total(cards) { // [best total, soft?]
+      var s = 0, ace = false, i;
+      for (i = 0; i < cards.length; i++) { s += cards[i]; if (cards[i] === 1) ace = true; }
+      if (ace && s + 10 <= 21) return [s + 10, true];
+      return [s, false];
+    }
+
+    function row(section, label, chart) {
+      var rows = chart[section], i;
+      for (i = 0; i < rows.length; i++) if (rows[i][0] === label) return rows[i][1];
+      return null;
+    }
+
+    // Raw chart cell for a hand: returns { code, section, label }.
+    // ctx: { canSplit }
+    function cell(cards, up, rules, ctx) {
+      var chart = CHART[chartKey(rules)], col = up === 1 ? 9 : up - 2;
+      var tt = total(cards), tot = tt[0], soft = tt[1], label, r;
+      if (cards.length === 2 && cards[0] === cards[1] && ctx.canSplit) {
+        label = cards[0] === 1 ? "A,A" : cards[0] + "," + cards[0];
+        r = row("pairs", label, chart);
+        return { code: r[col], section: "pairs", label: label };
+      }
+      if (soft) {
+        if (tot >= 21) return { code: "S", section: "soft", label: "soft 21" };
+        if (tot <= 12) return { code: "H", section: "soft", label: "soft 12" };
+        label = "A," + (tot - 11);
+        return { code: row("soft", label, chart)[col], section: "soft", label: label };
+      }
+      label = tot <= 7 ? "5–7" : tot >= 18 ? "18+" : String(tot);
+      if (tot >= 21) return { code: "S", section: "hard", label: "21" };
+      return { code: row("hard", label, chart)[col], section: "hard", label: label };
+    }
+
+    // The play you can actually make: "H", "S", "D", "P" or "R".
+    // ctx: { canSplit, canDouble, canSurrender }
+    function decide(cards, up, rules, ctx) {
+      var c = cell(cards, up, rules, ctx).code;
+      if (c === "D") return ctx.canDouble ? "D" : "H";
+      if (c === "Ds") return ctx.canDouble ? "D" : "S";
+      if (c === "Rh") return ctx.canSurrender ? "R" : "H";
+      if (c === "Rs") return ctx.canSurrender ? "R" : "S";
+      if (c === "Rp") return ctx.canSurrender ? "R" : "P";
+      return c; // H, S, P
+    }
+
+    function rng(seed) { // mulberry32
+      var a = seed >>> 0;
+      return function () {
+        a = (a + 0x6D2B79F5) >>> 0;
+        var x = Math.imul(a ^ (a >>> 15), 1 | a);
+        x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x;
+        return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    // Shoe of ranks 1..13; value() maps a rank to its blackjack value.
+    function Shoe(decks, rand, pen) {
+      var cards = [], i, r;
+      for (i = 0; i < decks * 4; i++) for (r = 1; r <= 13; r++) cards.push(r);
+      this.cards = cards; this.pos = cards.length; this.rand = rand;
+      this.cut = Math.floor(cards.length * pen);
+    }
+    Shoe.prototype.shuffle = function () {
+      var c = this.cards, i, j, t;
+      for (i = c.length - 1; i > 0; i--) { j = Math.floor(this.rand() * (i + 1)); t = c[i]; c[i] = c[j]; c[j] = t; }
+      this.pos = 0;
+    };
+    // A long round can use up a small shoe before the cut card matters; then it is reshuffled.
+    Shoe.prototype.draw = function () { if (this.pos >= this.cards.length) this.shuffle(); return this.cards[this.pos++]; };
+    function value(rank) { return rank > 10 ? 10 : rank; }
+
+    function dealerPlays(hand, rules, draw) {
+      var tt = total(hand);
+      while (tt[0] < 17 || (rules.h17 && tt[0] === 17 && tt[1])) { hand.push(draw()); tt = total(hand); }
+      return tt[0];
+    }
+
+    // One round played by the chart. Returns net result in units of the first bet.
+    // Dealer peeks with an ace or ten up, split to 4 hands, no resplitting aces,
+    // split aces get one card, late surrender only on the first two cards.
+    function round(shoe, rules) {
+      var d = function () { return value(shoe.draw()); };
+      var p1 = d(), u = d(), p2 = d(), hole = d();
+      var dealer = [u, hole];
+      var pBJ = total([p1, p2])[0] === 21, dBJ = total(dealer)[0] === 21;
+      if (dBJ) return pBJ ? 0 : -1;
+      if (pBJ) return rules.bj;
+      var hands = [{ c: [p1, p2], bet: 1, split: false, aces: false }], i = 0, h, a, n;
+      while (i < hands.length) {
+        h = hands[i];
+        if (h.c.length === 1) {
+          h.c.push(d());
+          if (h.aces) { i++; continue; }
+        }
+        var two = h.c.length === 2;
+        a = decide(h.c, u, rules, {
+          canSplit: two && hands.length < 4 && !(h.c[0] === 1 && h.split),
+          canDouble: two && (!h.split || rules.das),
+          canSurrender: rules.ls && two && hands.length === 1
+        });
+        if (a === "R") return -0.5;
+        if (a === "P") {
+          n = { c: [h.c[1]], bet: 1, split: true, aces: h.c[0] === 1 };
+          h.c = [h.c[0]]; h.split = true; h.aces = n.aces;
+          hands.splice(i + 1, 0, n);
+          continue;
+        }
+        if (a === "D") { h.c.push(d()); h.bet = 2; i++; continue; }
+        if (a === "H") { h.c.push(d()); if (total(h.c)[0] >= 21) i++; continue; }
+        i++;
+      }
+      var live = false, net = 0, k, pt, dt;
+      for (k = 0; k < hands.length; k++) if (total(hands[k].c)[0] <= 21) live = true;
+      dt = live ? dealerPlays(dealer, rules, d) : 0;
+      for (k = 0; k < hands.length; k++) {
+        pt = total(hands[k].c)[0];
+        if (pt > 21) net -= hands[k].bet;
+        else if (dt > 21 || pt > dt) net += hands[k].bet;
+        else if (pt < dt) net -= hands[k].bet;
+      }
+      return net;
+    }
+
+    // Run n rounds; acc lets the browser add results up in chunks.
+    function run(rules, n, seed, acc) {
+      var rand = rng(seed), shoe = new Shoe(rules.decks, rand, rules.pen === undefined ? 0.75 : rules.pen), i, r;
+      acc = acc || { n: 0, net: 0, sq: 0, win: 0, push: 0, lose: 0 };
+      shoe.shuffle();
+      for (i = 0; i < n; i++) {
+        if (shoe.pos >= shoe.cut) shoe.shuffle();
+        r = round(shoe, rules);
+        acc.n++; acc.net += r; acc.sq += r * r;
+        if (r > 0) acc.win++; else if (r < 0) acc.lose++; else acc.push++;
+      }
+      return acc;
+    }
+
+    return { setChart: setChart, chartKey: chartKey, total: total, cell: cell, decide: decide,
+             rng: rng, Shoe: Shoe, value: value, dealerPlays: dealerPlays, round: round, run: run };
+  })();
+
+  // Ganze Spielabende: count Sitzungen zu je len Runden, jede Hand nach der Tabelle gespielt.
+  // Gibt die Ergebnisse in Einheiten des Grundeinsatzes zurück.
+  var SES = (function () {
+    function play(r, len, count, shoe, out) {
+      var s, i, net;
+      for (s = 0; s < count; s++) {
+        net = 0;
+        for (i = 0; i < len; i++) {
+          if (shoe.pos >= shoe.cut) shoe.shuffle();
+          net += BJ.round(shoe, r);
+        }
+        out.push(net);
+      }
+      return out;
+    }
+    function quantile(sorted, q) { return sorted[Math.floor(q * (sorted.length - 1))]; }
+    function summary(res) {
+      var a = res.slice().sort(function (x, y) { return x - y; }), up = 0, zero = 0, sum = 0, k;
+      for (k = 0; k < a.length; k++) { sum += a[k]; if (a[k] > 0) up++; else if (a[k] === 0) zero++; }
+      return { n: a.length, up: up / a.length, zero: zero / a.length, down: (a.length - up - zero) / a.length,
+               mean: sum / a.length, p05: quantile(a, 0.05), p50: quantile(a, 0.5), p95: quantile(a, 0.95),
+               min: a[0], max: a[a.length - 1] };
+    }
+    return { play: play, summary: summary };
+  })();
+
+  (function () {
+    BJ.setChart(JSON.parse(document.getElementById("chart-data").textContent));
+    var $ = function (id) { return document.getElementById(id); };
+    var form = $("rules");
+    var NAMES = { H: "Ziehen", S: "Stehen", D: "Verdoppeln", P: "Teilen", R: "Aufgeben" };
+    var SUITS = ["♠", "♥", "♦", "♣"], FACES = { 1: "A", 11: "B", 12: "D", 13: "K" };
+
+    function rules() {
+      var v = function (n) { return form.querySelector('[name="' + n + '"]:checked').value; };
+      return { decks: parseInt(v("decks"), 10), h17: v("soft") === "H17", das: v("das") === "DAS",
+               ls: v("ls") === "LS", bj: v("pay") === "6:5" ? 1.2 : 1.5, pen: 0.75 };
+    }
+    function rulesText(r) {
+      return r.decks + (r.decks === 1 ? " Deck" : " Decks") + ", Dealer " + (r.h17 ? "zieht" : "steht") +
+        " auf weicher 17, Verdoppeln nach dem Teilen " + (r.das ? "erlaubt" : "nicht erlaubt") + ", " +
+        (r.ls ? "Late Surrender" : "kein Surrender") + ", Blackjack zahlt " + (r.bj === 1.5 ? "3:2" : "6:5");
+    }
+    function num(x) { return Math.abs(x).toLocaleString("de-DE"); }
+    function money(x) { return (x < 0 ? "−" : "") + num(x); }
+    function euro(x) { return (x < 0 ? "−" : x > 0 ? "+" : "") + num(x) + " €"; }
+    function pct(x, d) { return (x < 0 ? "−" : "") + Math.abs(x * 100).toFixed(d).replace(".", ",") + " %"; }
+
+    // ---------- Hände selbst spielen ----------
+    var T = { r: null, shoe: null, pos: 0, cut: 0, rand: BJ.rng((Date.now() ^ Math.floor(Math.random() * 4294967296)) >>> 0),
+              chips: 1000, net: 0, rounds: 0, decisions: 0, mistakes: 0, missed: {}, hands: [], i: 0, dealer: [], up: 0,
+              live: false, hint: false, bet: 10 };
+
+    function newShoe() {
+      var c = [], k;
+      for (k = 0; k < T.r.decks * 52; k++) c.push(k % 52);
+      for (k = c.length - 1; k > 0; k--) { var j = Math.floor(T.rand() * (k + 1)), t = c[k]; c[k] = c[j]; c[j] = t; }
+      T.shoe = c; T.pos = 0; T.cut = Math.floor(c.length * T.r.pen);
+    }
+    function draw() { if (T.pos >= T.shoe.length) newShoe(); var x = T.shoe[T.pos++]; return { rank: x % 13 + 1, suit: Math.floor(x / 13) }; }
+    function vals(cards) { return cards.map(function (c) { return BJ.value(c.rank); }); }
+
+    function cardEl(c, hidden) {
+      var s = document.createElement("span");
+      s.className = "card" + (hidden ? " back" : (c.suit === 1 || c.suit === 2 ? " red" : ""));
+      s.textContent = hidden ? "" : (FACES[c.rank] || c.rank) + SUITS[c.suit];
+      if (hidden) s.setAttribute("aria-label", "verdeckte Karte");
+      return s;
+    }
+    function totalText(cards) {
+      var t = BJ.total(vals(cards));
+      return t[0] > 21 ? t[0] + ", überkauft" : (t[1] && t[0] < 21 ? "weiche " : "") + t[0];
+    }
+
+    function ctxFor(h) {
+      var v = vals(h.c), two = v.length === 2;
+      return { canSplit: two && v[0] === v[1] && T.hands.length < 4 && !(v[0] === 1 && h.split),
+               canDouble: two && (!h.split || T.r.das),
+               canSurrender: T.r.ls && two && T.hands.length === 1 };
+    }
+    function handName(h) {
+      var v = vals(h.c), ctx = ctxFor(h), cell = BJ.cell(v, BJ.value(T.up.rank), T.r, ctx), t = BJ.total(v);
+      if (cell.section === "pairs") return v[0] === 1 ? "Paar Asse" : "Paar " + v[0] + "er";
+      return (t[1] ? "weiche " : "harte ") + t[0];
+    }
+    function upName() { var u = BJ.value(T.up.rank); return u === 1 ? "ein Ass" : "eine " + u; }
+
+    function render() {
+      var dz = $("t-dealer"), pz = $("t-player");
+      dz.innerHTML = "";
+      T.dealer.forEach(function (c, n) { dz.appendChild(cardEl(c, n === 1 && T.live)); });
+      $("t-dealer-total").textContent = T.dealer.length ? (T.live ? "zeigt " + (FACES[T.up.rank] || T.up.rank) : totalText(T.dealer)) : "";
+      pz.innerHTML = "";
+      T.hands.forEach(function (h, n) {
+        var box = document.createElement("div");
+        box.className = "hand" + (T.live && n === T.i ? " active" : "");
+        h.c.forEach(function (c) { box.appendChild(cardEl(c, false)); });
+        var lab = document.createElement("span");
+        lab.className = "tot";
+        lab.textContent = totalText(h.c) + (h.bet > T.bet ? ", verdoppelt" : "") + (h.res ? " · " + h.res : "");
+        box.appendChild(lab);
+        pz.appendChild(box);
+      });
+      var h = T.live ? T.hands[T.i] : null, ctx = h ? ctxFor(h) : null;
+      $("b-hit").disabled = !h;
+      $("b-stand").disabled = !h;
+      $("b-double").disabled = !h || !ctx.canDouble;
+      $("b-split").disabled = !h || !ctx.canSplit;
+      $("b-surr").disabled = !h || !ctx.canSurrender;
+      $("b-deal").disabled = T.live;
+      $("b-reset").disabled = T.live;
+      $("t-hint").textContent = h && T.hint ? "Tabelle: " + NAMES[BJ.decide(vals(h.c), BJ.value(T.up.rank), T.r, ctx)] : "";
+      $("s-chips").textContent = money(T.chips);
+      $("s-net").textContent = money(T.net);
+      $("s-rounds").textContent = money(T.rounds);
+      $("s-dec").textContent = money(T.decisions);
+      $("s-mis").textContent = money(T.mistakes);
+      $("s-acc").textContent = T.decisions ? pct((T.decisions - T.mistakes) / T.decisions, 1) : "–";
+      var list = $("s-missed"), keys = Object.keys(T.missed).sort(function (a, b) { return T.missed[b].n - T.missed[a].n; });
+      list.innerHTML = "";
+      keys.slice(0, 8).forEach(function (key) {
+        var li = document.createElement("li");
+        li.textContent = T.missed[key].name + ": " + T.missed[key].play + " (" + T.missed[key].n + "-mal abweichend)";
+        list.appendChild(li);
+      });
+      $("s-missed-wrap").hidden = !keys.length;
+    }
+
+    function deal() {
+      var r = rules(), key = JSON.stringify(r);
+      if (!T.r || T.rkey !== key) {
+        var newDecks = !T.r || T.r.decks !== r.decks;
+        T.r = r; T.rkey = key;
+        if (newDecks) newShoe();
+        $("t-rules").textContent = rulesText(r);
+      }
+      T.bet = parseInt($("t-bet").value, 10);
+      if (T.chips < T.bet * 8) T.chips += 1000;
+      var msg = "";
+      if (T.pos >= T.cut) { newShoe(); msg = "Neuer Schuh gemischt. "; }
+      var p1 = draw(); T.up = draw(); var p2 = draw(), hole = draw();
+      T.dealer = [T.up, hole];
+      T.hands = [{ c: [p1, p2], bet: T.bet, split: false, aces: false, res: "" }];
+      T.i = 0; T.chips -= T.bet; T.live = true;
+      var pv = BJ.total(vals([p1, p2]))[0] === 21, dv = BJ.total(vals(T.dealer))[0] === 21;
+      if (dv || pv) {
+        T.live = false;
+        if (dv && pv) finish(msg + "Du und der Dealer habt beide Blackjack. Unentschieden.", [0]);
+        else if (dv) finish(msg + "Der Dealer hat unter seine verdeckte Karte geschaut und hat Blackjack.", [-1]);
+        else finish(msg + "Blackjack! Er wird " + (T.r.bj === 1.5 ? "3:2 ausgezahlt." : "6:5 ausgezahlt."), [T.r.bj]);
+        return;
+      }
+      say(msg + "Du bist dran. Der Dealer " + (BJ.value(T.up.rank) === 1 || BJ.value(T.up.rank) === 10 ? "hat auf Blackjack geprüft und hat keinen." : "zeigt " + upName() + "."));
+      render();
+    }
+
+    function say(t) { $("t-msg").textContent = t; }
+
+    function act(a) {
+      if (!T.live) return;
+      var h = T.hands[T.i], ctx = ctxFor(h), v = vals(h.c), up = BJ.value(T.up.rank);
+      var right = BJ.decide(v, up, T.r, ctx), note;
+      T.decisions++;
+      if (a !== right) {
+        T.mistakes++;
+        var key = handName(h) + " gegen " + (up === 1 ? "A" : up) + (v.length > 2 ? ", drei oder mehr Karten" : "");
+        T.missed[key + NAMES[right]] = T.missed[key + NAMES[right]] || { n: 0, play: NAMES[right], name: key };
+        key = key + NAMES[right];
+        T.missed[key].n++;
+        note = "Abweichung: Die Tabelle sagt " + NAMES[right] + " bei " + handName(h) + " gegen " + upName() + ".";
+      } else note = "Richtig: " + NAMES[a] + ".";
+      if (a === "R") {
+        h.res = "aufgegeben"; h.surr = true; T.live = false;
+        finish(note, [-0.5]); return;
+      }
+      if (a === "P") {
+        var n = { c: [h.c[1]], bet: T.bet, split: true, aces: v[0] === 1, res: "" };
+        T.chips -= T.bet;
+        h.c = [h.c[0]]; h.split = true; h.aces = n.aces;
+        T.hands.splice(T.i + 1, 0, n);
+        h.c.push(draw());
+        if (h.aces) { n.c.push(draw()); T.i = T.hands.length; }
+        say(note); return next();
+      }
+      if (a === "D") { T.chips -= T.bet; h.bet *= 2; h.c.push(draw()); T.i++; say(note); return next(); }
+      if (a === "H") { h.c.push(draw()); if (BJ.total(vals(h.c))[0] >= 21) T.i++; say(note); return next(); }
+      T.i++; say(note); next();
+    }
+
+    function next() {
+      while (T.i < T.hands.length) {
+        var h = T.hands[T.i];
+        if (h.c.length === 1) {
+          h.c.push(draw());
+          if (h.aces) { T.i++; continue; }
+        }
+        if (BJ.total(vals(h.c))[0] >= 21) { T.i++; continue; }
+        break;
+      }
+      if (T.i < T.hands.length) { render(); return; }
+      T.live = false;
+      var live = T.hands.some(function (h) { return BJ.total(vals(h.c))[0] <= 21; });
+      if (live) {
+        var dv = vals(T.dealer);
+        var tt = BJ.total(dv);
+        while (tt[0] < 17 || (T.r.h17 && tt[0] === 17 && tt[1])) { var c = draw(); T.dealer.push(c); dv.push(BJ.value(c.rank)); tt = BJ.total(dv); }
+      }
+      var dt = BJ.total(vals(T.dealer))[0];
+      finish($("t-msg").textContent, T.hands.map(function (h) {
+        var pt = BJ.total(vals(h.c))[0], m = h.bet / T.bet;
+        if (pt > 21) return -m;
+        if (!live) return -m;
+        if (dt > 21 || pt > dt) return m;
+        return pt < dt ? -m : 0;
+      }));
+    }
+
+    function finish(note, results) {
+      var sum = 0;
+      results.forEach(function (x, n) {
+        var h = T.hands[n];
+        if (!h.surr) h.res = x > 0 ? "gewonnen" : x < 0 ? "verloren" : "unentschieden";
+        sum += x;
+        T.chips += T.bet * (h.bet / T.bet) + x * T.bet;
+      });
+      T.net += sum * T.bet; T.rounds++;
+      render();
+      say(note + " Ergebnis der Runde: " + (sum > 0 ? "+" : "") + money(sum * T.bet) + " Chips.");
+    }
+
+    $("b-deal").addEventListener("click", deal);
+    $("b-hit").addEventListener("click", function () { act("H"); });
+    $("b-stand").addEventListener("click", function () { act("S"); });
+    $("b-double").addEventListener("click", function () { act("D"); });
+    $("b-split").addEventListener("click", function () { act("P"); });
+    $("b-surr").addEventListener("click", function () { act("R"); });
+    $("t-hint-on").addEventListener("change", function () { T.hint = this.checked; render(); });
+    $("b-reset").addEventListener("click", function () {
+      if (T.live) return;
+      T.chips = 1000; T.net = 0; T.rounds = 0; T.decisions = 0; T.mistakes = 0; T.missed = {};
+      T.hands = []; T.dealer = []; say("Statistik gelöscht. Drück auf Geben, um anzufangen.");
+      render();
+    });
+    form.addEventListener("change", function () {
+      var r = rules();
+      $("t-rules").textContent = rulesText(r) + (T.live ? " (ab der nächsten Runde)" : "");
+    });
+    $("t-rules").textContent = rulesText(rules());
+    T.r = rules(); T.rkey = JSON.stringify(T.r); newShoe();
+    render();
+
+    // ---------- Millionen Hände ----------
+    var busy = false;
+    $("sim").addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (busy) return;
+      busy = true;
+      var r = rules(), n = parseInt($("sim-n").value, 10), chunk = 50000, done = 0, acc = null;
+      var seed = (Date.now() ^ Math.floor(Math.random() * 4294967296)) >>> 0;
+      $("sim-table").hidden = true;
+      function step() {
+        var m = Math.min(chunk, n - done);
+        acc = BJ.run(r, m, (seed + done * 7919) >>> 0, acc);
+        done += m;
+        $("sim-status").textContent = num(done) + " von " + num(n) + " Runden gespielt …";
+        if (done < n) { setTimeout(step, 0); return; }
+        var mean = acc.net / acc.n, sd = Math.sqrt(acc.sq / acc.n - mean * mean), half = 1.96 * sd / Math.sqrt(acc.n);
+        $("sim-edge").textContent = pct(-mean, 2);
+        $("sim-range").textContent = pct(-mean - half, 2) + " bis " + pct(-mean + half, 2);
+        $("sim-wpl").textContent = pct(acc.win / acc.n, 1) + " · " + pct(acc.push / acc.n, 1) + " · " + pct(acc.lose / acc.n, 1);
+        $("sim-cost").textContent = (Math.abs(mean) * 1000).toFixed(2).replace(".", ",") + " €" + (mean > 0 ? " Gewinn" : " Verlust");
+        $("sim-status").textContent = num(n) + " Runden: " + rulesText(r) + ".";
+        $("sim-table").hidden = false;
+        busy = false;
+      }
+      setTimeout(step, 0);
+    });
+
+    // ---------- Spielabende ----------
+    var sbusy = false;
+    $("ses").addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (sbusy) return;
+      sbusy = true;
+      var r = rules(), len = parseInt($("ses-len").value, 10), count = parseInt($("ses-n").value, 10), bet = 10;
+      var seed = (Date.now() ^ Math.floor(Math.random() * 4294967296)) >>> 0;
+      var shoe = new BJ.Shoe(r.decks, BJ.rng(seed), r.pen), res = [], per = Math.max(1, Math.floor(100000 / len));
+      shoe.shuffle();
+      $("ses-table").hidden = true;
+      function step() {
+        SES.play(r, len, Math.min(per, count - res.length), shoe, res);
+        $("ses-status").textContent = num(res.length) + " von " + num(count) + " Abenden gespielt …";
+        if (res.length < count) { setTimeout(step, 0); return; }
+        var s = SES.summary(res);
+        $("ses-up").textContent = pct(s.up, 1) + " · " + pct(s.zero, 1) + " · " + pct(s.down, 1);
+        $("ses-mean").textContent = euro(Math.round(s.mean * bet * 100) / 100);
+        $("ses-mid").textContent = euro(s.p50 * bet);
+        $("ses-range").textContent = euro(s.p05 * bet) + " bis " + euro(s.p95 * bet);
+        $("ses-ext").textContent = euro(s.min * bet) + " / " + euro(s.max * bet);
+        $("ses-status").textContent = num(count) + " Abende zu je " + num(len) + " Runden à 10 €: " + rulesText(r) + ".";
+        $("ses-table").hidden = false;
+        sbusy = false;
+      }
+      setTimeout(step, 0);
+    });
+  })();
+  </script>
+</body>
+</html>

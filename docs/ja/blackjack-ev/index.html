@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ブラックジャック 期待値：手札別の期待値表とゲーム全体の数字</title>
+  <meta name="description" content="ブラックジャックの期待値を、手札とディーラーのアップカードの組み合わせごとに表にしました。スタンド・ヒット・ダブル・スプリットそれぞれの期待値と最善手、6デッキS17でベーシックストラテジーどおりに打ったときのゲーム全体の期待値約-0.4%も確認できます。">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/ja/blackjack-ev/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="ブラックジャック 期待値：手札別の期待値表とゲーム全体の数字">
+  <meta property="og:description" content="ブラックジャックの期待値を、手札とディーラーのアップカードの組み合わせごとに表にしました。スタンド・ヒット・ダブル・スプリットそれぞれの期待値と最善手、6デッキS17でベーシックストラテジーどおりに打ったときのゲーム全体の期待値約-0.4%も確認できます。">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/ja/blackjack-ev/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/ja/blackjack-ev/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ブラックジャック 期待値：手札別の期待値表とゲーム全体の数字">
+  <meta name="twitter:description" content="ブラックジャックの期待値を、手札とディーラーのアップカードの組み合わせごとに表にしました。スタンド・ヒット・ダブル・スプリットそれぞれの期待値と最善手、6デッキS17でベーシックストラテジーどおりに打ったときのゲーム全体の期待値約-0.4%も確認できます。">
+  <meta name="twitter:image" content="https://roadplaslicer.github.io/slot-rtp-data/ja/blackjack-ev/cover.webp">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <style>
+    table.ev caption { text-align: left; font-weight: 600; padding: 0 0 4px; }
+    table.ev td { font-size: 13px; white-space: nowrap; }
+    .legend b.s { background: #e5f3ee; } .legend b.z { background: #f7f4ec; }
+    .legend b.v { background: #fff6d8; } .legend b.t { background: #e4eaf6; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "ブラックジャック 期待値：手札別の期待値表とゲーム全体の数字",
+      "description": "ブラックジャックの期待値を、手札とディーラーのアップカードの組み合わせごとに表にしました。スタンド・ヒット・ダブル・スプリットそれぞれの期待値と最善手、6デッキS17でベーシックストラテジーどおりに打ったときのゲーム全体の期待値約-0.4%も確認できます。",
+      "url": "https://roadplaslicer.github.io/slot-rtp-data/ja/blackjack-ev/",
+      "mainEntityOfPage": "https://roadplaslicer.github.io/slot-rtp-data/ja/blackjack-ev/",
+      "image": "https://roadplaslicer.github.io/slot-rtp-data/ja/blackjack-ev/cover.webp",
+      "inLanguage": "ja",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "author": {
+        "@type": "Organization",
+        "name": "Slot RTP data"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ブラックジャックの期待値は何%ですか",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "6デッキ、ディーラーはソフト17で止まる（S17）、ブラックジャック配当3:2、スプリット後のダブル可という一般的なルールで、ベーシックストラテジーどおりに打った場合の期待値は約-0.41%です。ハウスエッジに直すと0.41%、還元率でいえば約99.6%になります。手札の組み合わせまで見て最善手を選ぶと-0.40%まで縮みます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ブラックジャックで期待値がプラスになる場面はありますか",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "あります。この表の320マスのうち160マスは、最善手を選べば期待値がプラスです。たとえば10と10でディーラーが8なら+0.790、11でディーラーが6ならダブルで+0.683です。ただしディーラーがAや10を見せる不利な場面も同じように配られるので、ゲーム全体ではマイナスに戻ります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "16でディーラーが10のときはヒットとスタンドのどちらが得ですか",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "10と6の16なら、ヒットの期待値が-0.535、スタンドが-0.541で、ヒットのほうが1回あたり0.006だけ損が小さくなります。どちらを選んでも賭け金の半分以上を失う計算で、表の中で最も期待値が低いマスです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "6:5配当のテーブルでは期待値はどれくらい下がりますか",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ほかのルールが同じ6デッキS17なら、ブラックジャックの配当が3:2から6:5に下がるだけで、ゲーム全体の期待値は-0.40%から-1.76%になります。ルールによる違いの中で一番大きく効く項目です。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>ギャンブルにはリスクがある。責任を持って遊ぶ。</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">更新 16.12.2026</p>
+    <p><a href="../">日本語のページ</a></p>
+    <h1>ブラックジャック 期待値：手札別の期待値表</h1>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="ブラックジャック 期待値：緑のテーブルに置かれた表とカード2枚">
+    <p>ブラックジャックの期待値は、6デッキでディーラーがソフト17で止まり、ブラックジャックが3:2で払われるテーブルなら、ベーシックストラテジーどおりに打って1回の賭けあたり約-0.41%、手札の中身まで見て最善手を選んでも-0.40%です。1,000円賭けるごとに平均で約4円ずつ減る計算ですが、手札とディーラーのアップカードの組み合わせごとに見ると、+0.79から-0.53まで大きく開きます。</p>
+    <p>下の表は、その組み合わせごとにスタンド・ヒット・ダブル・スプリットの期待値を並べたものです。どの手を選ぶと損が一番小さいか、どの場面で賭け金が増えやすいかが数字でわかります。</p>
+
+    <h2>期待値の意味と計算のしかた</h2>
+    <p>期待値は、同じ場面を何万回もくり返したときに1回あたり平均でいくら増えるか減るかを、賭け金1に対する数字で表したものです。ブラックジャックの1ハンドなら、次の式で求めます。</p>
+    <pre><code>期待値 = ブラックジャック以外で勝つ確率 × 1 + ブラックジャックの確率 × 1.5 − 負ける確率 × 1
+（引き分けは0。ダブルとスプリットは賭け金が増えるぶんを掛ける）</code></pre>
+    <p>表の+0.500は「1,000円賭けると平均で500円増える」、-0.250は「平均で250円減る」という意味です。ダブルは賭け金を2倍にするので、期待値も最初の賭け金に対して最大で2倍まで振れます。1回ごとの結果は勝ち、負け、引き分けのどれかにしかならず、期待値はあくまで長くくり返したときの平均です。</p>
+    <p>ハウスエッジや還元率も同じ数字の言いかえです。ゲーム全体の期待値が-0.40%なら、ハウスエッジは0.40%、還元率は約99.6%です。カードの点数や1ゲームの流れはブラックジャックのルールとハウスエッジの解説にまとめています。</p>
+
+    <h2>表の前提にしたテーブルのルール</h2>
+    <p>期待値はルールで変わるので、どのテーブルの数字かを先に決めておきます。表は次のルールで計算しました。</p>
+    <ul>
+      <li>6デッキ（312枚）から配る</li>
+      <li>ディーラーは17以上で止まり、ソフト17でも止まる（S17）</li>
+      <li>ディーラーはAか10を見せたとき裏のカードを確認し、ブラックジャックならその時点で精算する（ピーク）</li>
+      <li>最初の2枚ならどの合計でもダブルできる。スプリット後のダブルも可</li>
+      <li>スプリットは4ハンドまで。Aのスプリットは1回だけで、各ハンドに1枚ずつ配って終わり</li>
+      <li>ブラックジャックは3:2、サレンダーはなし</li>
+    </ul>
+    <p>表の数字は、ディーラーがブラックジャックではないとわかったあとの期待値です。ディーラーのAや10の列で最初の賭けがブラックジャックで没収される場面は、どの手を選んでも結果が同じなので表から外しています。計算は配られた3枚を抜いた残りの山から、ディーラーが引く順番をすべてたどる方法で行い、Wizard of Oddsが公開している<a href="https://wizardofodds.com/games/blackjack/appendix/9/6ds17r4/">6デッキS17の手札別期待値表</a>と、スタンド・ヒット・ダブルは小数第6位まで一致しています。計算に使った<a href="https://github.com/Roadplaslicer/blackjack-calculator">ブラックジャック計算エンジンのソースコード</a>も公開しています。</p>
+
+    <h2>手札とアップカード別の期待値表</h2>
+    <p>行がプレイヤーの最初の2枚、列がディーラーのアップカードです。各マスには最善手と、その手を選んだときの期待値が入っています。表示を切り替えると、スタンドだけ、ヒットだけといった手ごとの期待値や、最善手と2番目の手の差も見られます。賭け金を入れると、期待値が円に直ります。</p>
+    <div class="calc" id="evtool">
+      <div class="fields">
+        <label>表示する数字
+          <select id="view">
+            <option value="best">最善手とその期待値</option>
+            <option value="stand">スタンドの期待値</option>
+            <option value="hit">ヒットの期待値</option>
+            <option value="double">ダブルの期待値</option>
+            <option value="split">スプリットの期待値（ペアのみ）</option>
+            <option value="gap">最善手と2番目の手の差</option>
+          </select>
+        </label>
+        <label>1回の賭け金（円、空欄なら賭け金1あたり）
+          <input type="text" id="bet" inputmode="numeric" placeholder="例 1000">
+        </label>
+      </div>
+    </div>
+    <p class="legend"><b class="s">S</b>スタンド <b class="z">H</b>ヒット <b class="v">D</b>ダブル <b class="t">P</b>スプリット</p>
+<div class="sheet-wrap"><table class="sheet ev" data-g="hard"><caption>ハードハンド（Aを含まない手）</caption>
+<thead><tr><th class="hand">合計（2枚の例）</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>A</th></tr></thead><tbody>
+<tr><td class="hand">5（3,2）</td><td class="z">H -0.129</td><td class="z">H -0.095</td><td class="z">H -0.058</td><td class="z">H -0.017</td><td class="z">H +0.002</td><td class="z">H -0.119</td><td class="z">H -0.187</td><td class="z">H -0.266</td><td class="z">H -0.313</td><td class="z">H -0.281</td></tr>
+<tr><td class="hand">6（4,2）</td><td class="z">H -0.142</td><td class="z">H -0.107</td><td class="z">H -0.070</td><td class="z">H -0.028</td><td class="z">H -0.009</td><td class="z">H -0.154</td><td class="z">H -0.220</td><td class="z">H -0.294</td><td class="z">H -0.339</td><td class="z">H -0.309</td></tr>
+<tr><td class="hand">7（5,2）</td><td class="z">H -0.108</td><td class="z">H -0.074</td><td class="z">H -0.038</td><td class="z">H +0.003</td><td class="z">H +0.036</td><td class="z">H -0.069</td><td class="z">H -0.212</td><td class="z">H -0.285</td><td class="z">H -0.320</td><td class="z">H -0.314</td></tr>
+<tr><td class="hand">8（6,2）</td><td class="z">H -0.020</td><td class="z">H +0.011</td><td class="z">H +0.045</td><td class="z">H +0.080</td><td class="z">H +0.118</td><td class="z">H +0.084</td><td class="z">H -0.059</td><td class="z">H -0.210</td><td class="z">H -0.250</td><td class="z">H -0.202</td></tr>
+<tr><td class="hand">9（6,3）</td><td class="z">H +0.077</td><td class="v">D +0.132</td><td class="v">D +0.199</td><td class="v">D +0.266</td><td class="v">D +0.327</td><td class="z">H +0.176</td><td class="z">H +0.101</td><td class="z">H -0.052</td><td class="z">H -0.151</td><td class="z">H -0.068</td></tr>
+<tr><td class="hand">10（6,4）</td><td class="v">D +0.371</td><td class="v">D +0.424</td><td class="v">D +0.480</td><td class="v">D +0.538</td><td class="v">D +0.590</td><td class="v">D +0.406</td><td class="v">D +0.292</td><td class="v">D +0.148</td><td class="z">H +0.027</td><td class="z">H +0.081</td></tr>
+<tr><td class="hand">11（6,5）</td><td class="v">D +0.486</td><td class="v">D +0.535</td><td class="v">D +0.588</td><td class="v">D +0.641</td><td class="v">D +0.683</td><td class="v">D +0.470</td><td class="v">D +0.353</td><td class="v">D +0.230</td><td class="v">D +0.178</td><td class="z">H +0.148</td></tr>
+<tr><td class="hand">12（10,2）</td><td class="z">H -0.252</td><td class="z">H -0.231</td><td class="z">H -0.210</td><td class="s">S -0.164</td><td class="s">S -0.155</td><td class="z">H -0.213</td><td class="z">H -0.272</td><td class="z">H -0.341</td><td class="z">H -0.376</td><td class="z">H -0.350</td></tr>
+<tr><td class="hand">13（10,3）</td><td class="s">S -0.296</td><td class="s">S -0.254</td><td class="s">S -0.209</td><td class="s">S -0.163</td><td class="s">S -0.154</td><td class="z">H -0.269</td><td class="z">H -0.324</td><td class="z">H -0.383</td><td class="z">H -0.420</td><td class="z">H -0.396</td></tr>
+<tr><td class="hand">14（10,4）</td><td class="s">S -0.295</td><td class="s">S -0.252</td><td class="s">S -0.208</td><td class="s">S -0.163</td><td class="s">S -0.154</td><td class="z">H -0.325</td><td class="z">H -0.370</td><td class="z">H -0.428</td><td class="z">H -0.463</td><td class="z">H -0.441</td></tr>
+<tr><td class="hand">15（10,5）</td><td class="s">S -0.293</td><td class="s">S -0.252</td><td class="s">S -0.208</td><td class="s">S -0.162</td><td class="s">S -0.154</td><td class="z">H -0.369</td><td class="z">H -0.417</td><td class="z">H -0.472</td><td class="z">H -0.504</td><td class="z">H -0.483</td></tr>
+<tr><td class="hand">16（10,6）</td><td class="s">S -0.294</td><td class="s">S -0.252</td><td class="s">S -0.208</td><td class="s">S -0.163</td><td class="s">S -0.158</td><td class="z">H -0.409</td><td class="z">H -0.453</td><td class="z">H -0.504</td><td class="z">H -0.535</td><td class="z">H -0.516</td></tr>
+<tr><td class="hand">17（10,7）</td><td class="s">S -0.154</td><td class="s">S -0.117</td><td class="s">S -0.078</td><td class="s">S -0.045</td><td class="s">S +0.008</td><td class="s">S -0.109</td><td class="s">S -0.384</td><td class="s">S -0.422</td><td class="s">S -0.418</td><td class="s">S -0.476</td></tr>
+<tr><td class="hand">18（10,8）</td><td class="s">S +0.121</td><td class="s">S +0.148</td><td class="s">S +0.174</td><td class="s">S +0.200</td><td class="s">S +0.281</td><td class="s">S +0.398</td><td class="s">S +0.104</td><td class="s">S -0.185</td><td class="s">S -0.174</td><td class="s">S -0.097</td></tr>
+</tbody></table></div>
+<div class="sheet-wrap"><table class="sheet ev" data-g="soft"><caption>ソフトハンド（Aを11と数える手）</caption>
+<thead><tr><th class="hand">手札</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>A</th></tr></thead><tbody>
+<tr><td class="hand">A,2</td><td class="z">H +0.045</td><td class="z">H +0.074</td><td class="z">H +0.104</td><td class="v">D +0.140</td><td class="v">D +0.188</td><td class="z">H +0.120</td><td class="z">H +0.052</td><td class="z">H -0.034</td><td class="z">H -0.102</td><td class="z">H -0.059</td></tr>
+<tr><td class="hand">A,3</td><td class="z">H +0.021</td><td class="z">H +0.050</td><td class="z">H +0.082</td><td class="v">D +0.138</td><td class="v">D +0.186</td><td class="z">H +0.076</td><td class="z">H +0.017</td><td class="z">H -0.073</td><td class="z">H -0.137</td><td class="z">H -0.096</td></tr>
+<tr><td class="hand">A,4</td><td class="z">H -0.002</td><td class="z">H +0.028</td><td class="v">D +0.062</td><td class="v">D +0.134</td><td class="v">D +0.183</td><td class="z">H +0.036</td><td class="z">H -0.028</td><td class="z">H -0.112</td><td class="z">H -0.173</td><td class="z">H -0.134</td></tr>
+<tr><td class="hand">A,5</td><td class="z">H -0.023</td><td class="z">H +0.007</td><td class="v">D +0.059</td><td class="v">D +0.129</td><td class="v">D +0.186</td><td class="z">H -0.008</td><td class="z">H -0.069</td><td class="z">H -0.151</td><td class="z">H -0.210</td><td class="z">H -0.172</td></tr>
+<tr><td class="hand">A,6</td><td class="z">H +0.001</td><td class="v">D +0.058</td><td class="v">D +0.124</td><td class="v">D +0.198</td><td class="v">D +0.259</td><td class="z">H +0.055</td><td class="z">H -0.072</td><td class="z">H -0.147</td><td class="z">H -0.196</td><td class="z">H -0.183</td></tr>
+<tr><td class="hand">A,7</td><td class="s">S +0.124</td><td class="v">D +0.179</td><td class="v">D +0.249</td><td class="v">D +0.304</td><td class="v">D +0.383</td><td class="s">S +0.402</td><td class="s">S +0.108</td><td class="z">H -0.099</td><td class="z">H -0.143</td><td class="z">H -0.095</td></tr>
+<tr><td class="hand">A,8</td><td class="s">S +0.389</td><td class="s">S +0.407</td><td class="s">S +0.422</td><td class="s">S +0.443</td><td class="s">S +0.494</td><td class="s">S +0.616</td><td class="s">S +0.596</td><td class="s">S +0.288</td><td class="s">S +0.063</td><td class="s">S +0.280</td></tr>
+<tr><td class="hand">A,9</td><td class="s">S +0.642</td><td class="s">S +0.649</td><td class="s">S +0.660</td><td class="s">S +0.672</td><td class="s">S +0.703</td><td class="s">S +0.773</td><td class="s">S +0.791</td><td class="s">S +0.759</td><td class="s">S +0.555</td><td class="s">S +0.660</td></tr>
+</tbody></table></div>
+<div class="sheet-wrap"><table class="sheet ev" data-g="pair"><caption>ペア</caption>
+<thead><tr><th class="hand">手札</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>A</th></tr></thead><tbody>
+<tr><td class="hand">A,A</td><td class="t">P +0.486</td><td class="t">P +0.533</td><td class="t">P +0.583</td><td class="t">P +0.634</td><td class="t">P +0.683</td><td class="t">P +0.476</td><td class="t">P +0.360</td><td class="t">P +0.238</td><td class="t">P +0.182</td><td class="t">P +0.127</td></tr>
+<tr><td class="hand">2,2</td><td class="t">P -0.078</td><td class="t">P -0.006</td><td class="t">P +0.070</td><td class="t">P +0.174</td><td class="t">P +0.240</td><td class="t">P +0.009</td><td class="z">H -0.157</td><td class="z">H -0.238</td><td class="z">H -0.287</td><td class="z">H -0.254</td></tr>
+<tr><td class="hand">3,3</td><td class="t">P -0.133</td><td class="t">P -0.049</td><td class="t">P +0.050</td><td class="t">P +0.154</td><td class="t">P +0.217</td><td class="t">P -0.051</td><td class="z">H -0.219</td><td class="z">H -0.295</td><td class="z">H -0.339</td><td class="z">H -0.309</td></tr>
+<tr><td class="hand">4,4</td><td class="z">H -0.020</td><td class="z">H +0.012</td><td class="z">H +0.048</td><td class="t">P +0.112</td><td class="t">P +0.168</td><td class="z">H +0.087</td><td class="z">H -0.059</td><td class="z">H -0.210</td><td class="z">H -0.248</td><td class="z">H -0.199</td></tr>
+<tr><td class="hand">5,5</td><td class="v">D +0.373</td><td class="v">D +0.426</td><td class="v">D +0.481</td><td class="v">D +0.540</td><td class="v">D +0.599</td><td class="v">D +0.405</td><td class="v">D +0.293</td><td class="v">D +0.149</td><td class="z">H +0.027</td><td class="z">H +0.083</td></tr>
+<tr><td class="hand">6,6</td><td class="t">P -0.197</td><td class="t">P -0.098</td><td class="t">P +0.005</td><td class="t">P +0.113</td><td class="t">P +0.159</td><td class="z">H -0.221</td><td class="z">H -0.279</td><td class="z">H -0.347</td><td class="z">H -0.382</td><td class="z">H -0.356</td></tr>
+<tr><td class="hand">7,7</td><td class="t">P -0.119</td><td class="t">P -0.028</td><td class="t">P +0.072</td><td class="t">P +0.160</td><td class="t">P +0.249</td><td class="t">P -0.049</td><td class="z">H -0.378</td><td class="z">H -0.438</td><td class="z">H -0.474</td><td class="z">H -0.449</td></tr>
+<tr><td class="hand">8,8</td><td class="t">P +0.082</td><td class="t">P +0.155</td><td class="t">P +0.223</td><td class="t">P +0.304</td><td class="t">P +0.406</td><td class="t">P +0.319</td><td class="t">P -0.029</td><td class="t">P -0.390</td><td class="t">P -0.475</td><td class="t">P -0.364</td></tr>
+<tr><td class="hand">9,9</td><td class="t">P +0.198</td><td class="t">P +0.252</td><td class="t">P +0.320</td><td class="t">P +0.394</td><td class="t">P +0.464</td><td class="s">S +0.400</td><td class="t">P +0.230</td><td class="t">P -0.082</td><td class="s">S -0.171</td><td class="s">S -0.093</td></tr>
+<tr><td class="hand">10,10</td><td class="s">S +0.638</td><td class="s">S +0.648</td><td class="s">S +0.658</td><td class="s">S +0.671</td><td class="s">S +0.703</td><td class="s">S +0.772</td><td class="s">S +0.790</td><td class="s">S +0.756</td><td class="s">S +0.559</td><td class="s">S +0.655</td></tr>
+</tbody></table></div>
+    <p class="note">ハードハンドは合計ごとに代表的な2枚を1組選んで計算しています。同じ16でも10と6と9と7では山に残るカードが変わるので、期待値は小数第3位あたりで少しずれます。10と6、9と7の16はディーラー10に対してどちらもヒットが上で、差はそれぞれ0.006と0.001です。</p>
+
+    <h2>表から読み取れること</h2>
+    <h3>ディーラーが2〜6なら、12〜16のスタンドは同じくらいの数字になる</h3>
+    <p>ハードの12〜16でスタンドすると、プレイヤーが勝てるのはディーラーがバーストしたときだけです。そのためディーラー5に対するスタンドは、13でも16でも-0.163前後とほぼ同じ値になります。ディーラー7以上ではバーストしにくくなり、16のスタンドは-0.54前後まで下がるので、ヒットで-0.41〜-0.53に抑えるのが最善になります。</p>
+    <h3>16でディーラーが10なら、どちらを選んでも負けが大きい</h3>
+    <p>10と6でディーラーが10を見せている場面は、ヒットが-0.535、スタンドが-0.541で、表の中で最善手の期待値が最も低いマスです。ヒットを選んでも1,000円あたり平均535円を失う計算で、差はわずか6円です。迷いやすい場面ですが、期待値で見ればどちらを選んでも結果はほとんど変わりません。</p>
+    <h3>差が0.01未満の「どちらでもいい」場面は9マスだけ</h3>
+    <p>「最善手と2番目の手の差」に切り替えると、320マスのうち差が0.01未満のマスは9つしかありません。10・2でディーラーが4のとき（ヒット-0.2104、スタンド-0.2111）や、A,7でディーラーが2のとき（スタンド+0.124、ダブル+0.121）などです。それ以外の場面では、正しい手と間違った手の差が1,000円あたり10円以上あり、ベーシックストラテジーを覚える意味はここにあります。手ごとの行動だけを一覧にしたものはブラックジャックのベーシックストラテジー表で見られます。</p>
+
+    <h2>ダブルとスプリットで期待値はどう変わるか</h2>
+    <p>ダブルは有利な場面で賭け金を2倍にする手です。11でディーラーが6なら、ヒットの期待値+0.341に対してダブルは+0.683と、ほぼ2倍になります。ディーラーが10のときもダブルが+0.178でヒットの+0.119を上回りますが、ディーラーがAならヒットの+0.148がダブルの+0.130より上です。9や10でどこまでダブルするか、ソフトハンドのダブルの使いどころはダブルダウンの使う場面と期待値で詳しく扱っています。</p>
+    <p>スプリットは、ペアを2つのハンドに分けて悪い手を良い手に変える選択です。8,8でディーラーが10のとき、16のままスタンドすると-0.537ですが、スプリットすれば2ハンド合わせて-0.475まで損が縮みます。A,Aはどのアップカードでもスプリットが最善で、ディーラー6なら+0.683です。反対に10,10はスタンドで+0.56〜+0.79あり、ディーラー6でもスプリット（+0.445）より20点を守るほうが0.26ほど上です。</p>
+
+    <h2>ディーラーのアップカード別の期待値</h2>
+    <p>最初の2枚が配られた時点で、ディーラーのアップカードを見ればそのハンドの有利不利はかなり決まります。下の表は、プレイヤーの手札すべてについて最善手で打ったときの平均を、アップカードごとに出したものです。ディーラーのブラックジャックで没収される分とプレイヤーのブラックジャックの3:2も含めています。</p>
+    <table>
+      <thead><tr><th>ディーラーのアップカード</th><th class="num">1ハンドの平均期待値</th></tr></thead>
+      <tbody>
+<tr><td>2</td><td class="num">+9.27%</td></tr>
+<tr><td>3</td><td class="num">+12.63%</td></tr>
+<tr><td>4</td><td class="num">+16.28%</td></tr>
+<tr><td>5</td><td class="num">+20.33%</td></tr>
+<tr><td>6</td><td class="num">+23.58%</td></tr>
+<tr><td>7</td><td class="num">+14.46%</td></tr>
+<tr><td>8</td><td class="num">+5.76%</td></tr>
+<tr><td>9</td><td class="num">-4.11%</td></tr>
+<tr><td>10</td><td class="num">-17.31%</td></tr>
+<tr><td>A</td><td class="num">-34.17%</td></tr>
+      </tbody>
+    </table>
+    <p>ディーラーが6を見せたハンドは平均+23.58%、Aを見せたハンドは平均-34.17%です。Aの列が大きくマイナスなのは、10の札が裏にある確率が約31%あり、その場合はプレイヤーがブラックジャックでない限り賭け金がすぐに没収されるからです。アップカードになるカードは13種類のうち4種類（10・J・Q・K）が10の札なので、不利な10の列がいちばんよく配られます。</p>
+
+    <h2>ゲーム全体の期待値：ベーシックストラテジーで約-0.4%</h2>
+    <p>手札とアップカードの組み合わせごとの期待値に、その組み合わせが配られる確率を掛けて合計すると、ゲーム全体の期待値になります。上のルールで表の最善手どおりに打つと-0.4026%で、Wizard of Oddsが同じ表の冒頭に載せているゲーム全体の値と一致します。手札の合計だけで手を決めるふつうのベーシックストラテジーなら、Wizard of Oddsの比較で-0.4062%と、差は0.0031ポイントしかありません。1,000円のハンドを100回打つと、平均の損は約403〜406円です（ダブルやスプリットで実際に賭けた額が増えるぶん、手元の損は少し大きくなります）。</p>
+    <p>勝ち負けの割合でいうと、Wizard of Oddsの<a href="https://wizardofodds.com/games/blackjack/appendix/4/">ラウンドごとの結果の確率</a>では、6デッキS17で、サレンダーやAの再スプリットも認めるルールの場合、勝ち42.43%、引き分け8.48%、負け49.09%です。負ける回数のほうが多いのに期待値のマイナスが1%に満たないのは、ブラックジャックの3:2配当と、有利な場面でのダブルやスプリットで賭け金を増やせるからです。</p>
+    <p>同じ計算でルールだけを変え、表と同じく最善手どおりに打った場合、ゲーム全体の期待値は次のように動きます。</p>
+    <table>
+      <thead><tr><th>ルール（ほかは表と同じ）</th><th class="num">ゲーム全体の期待値</th></tr></thead>
+      <tbody>
+        <tr><td>表の前提（6デッキ、S17、3:2）</td><td class="num">-0.40%</td></tr>
+        <tr><td>ディーラーがソフト17で引く（H17）</td><td class="num">-0.62%</td></tr>
+        <tr><td>ブラックジャックの配当が6:5</td><td class="num">-1.76%</td></tr>
+        <tr><td>レイトサレンダーあり</td><td class="num">-0.33%</td></tr>
+      </tbody>
+    </table>
+    <p>デッキ数やスプリットの条件を含めたルールごとの比較は、S17・H17・6:5などカジノのルールの違いで扱っています。</p>
+
+    <h2>期待値をプラスにする方法はあるか</h2>
+    <p>ベーシックストラテジーは、手札の合計とアップカードごとに期待値が最も高い手を選ぶ方法です。それでもゲーム全体の期待値は約-0.4%で、山に残ったカードを追わない限り、打ち方の工夫でこれより大きく上げることはできません。ベットの額を増やしたり減らしたりする方法も、1回ごとの期待値を変えないので、結果は賭けた総額×期待値に近づいていきます。</p>
+    <p>例外は、使ったカードを覚えて山の残りが有利になったときだけ賭け金を上げるカードカウンティングです。山に10やAが多く残ると表の数字そのものが上に動きますが、その効果はわずかで、多くのカジノでは歓迎されません。実際にどれくらい効くかはHi-Loカウンティングの実際の効果で数字を出しています。ふつうに遊ぶなら、表の期待値は「負けを小さくする目安」として使い、使う金額と時間を先に決めておくのが現実的です。</p>
+
+    <h2>よくある質問</h2>
+    <h3>ブラックジャックの期待値は何%ですか</h3>
+    <p>6デッキ、ディーラーはソフト17で止まる（S17）、ブラックジャック配当3:2、スプリット後のダブル可という一般的なルールで、ベーシックストラテジーどおりに打った場合の期待値は約-0.41%です。ハウスエッジに直すと0.41%、還元率でいえば約99.6%になります。手札の組み合わせまで見て最善手を選ぶと-0.40%まで縮みます。</p>
+    <h3>ブラックジャックで期待値がプラスになる場面はありますか</h3>
+    <p>あります。この表の320マスのうち160マスは、最善手を選べば期待値がプラスです。たとえば10と10でディーラーが8なら+0.790、11でディーラーが6ならダブルで+0.683です。ただしディーラーがAや10を見せる不利な場面も同じように配られるので、ゲーム全体ではマイナスに戻ります。</p>
+    <h3>16でディーラーが10のときはヒットとスタンドのどちらが得ですか</h3>
+    <p>10と6の16なら、ヒットの期待値が-0.535、スタンドが-0.541で、ヒットのほうが1回あたり0.006だけ損が小さくなります。どちらを選んでも賭け金の半分以上を失う計算で、表の中で最も期待値が低いマスです。</p>
+    <h3>6:5配当のテーブルでは期待値はどれくらい下がりますか</h3>
+    <p>ほかのルールが同じ6デッキS17なら、ブラックジャックの配当が3:2から6:5に下がるだけで、ゲーム全体の期待値は-0.40%から-1.76%になります。ルールによる違いの中で一番大きく効く項目です。</p>
+
+    <footer class="foot">
+      <p>ギャンブルにはリスクがある。責任を持って遊ぶ。害が出ているときは <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> が相談先を案内している。18+。</p>
+    </footer>
+  </main>
+  <script>
+  (function () {
+    var DATA = [{"g":"hard","ev":[{"a":{"stand":-0.2925,"hit":-0.1286,"double":-0.585},"b":"hit"},{"a":{"stand":-0.251,"hit":-0.0954,"double":-0.502},"b":"hit"},{"a":{"stand":-0.2053,"hit":-0.0581,"double":-0.4107},"b":"hit"},{"a":{"stand":-0.1575,"hit":-0.017,"double":-0.3151},"b":"hit"},{"a":{"stand":-0.1486,"hit":0.0022,"double":-0.2972},"b":"hit"},{"a":{"stand":-0.4743,"hit":-0.1195,"double":-0.9486},"b":"hit"},{"a":{"stand":-0.5109,"hit":-0.1872,"double":-1.0218},"b":"hit"},{"a":{"stand":-0.5416,"hit":-0.266,"double":-1.0831},"b":"hit"},{"a":{"stand":-0.5415,"hit":-0.3127,"double":-1.083},"b":"hit"},{"a":{"stand":-0.6658,"hit":-0.2811,"double":-1.3315},"b":"hit"}]},{"g":"hard","ev":[{"a":{"stand":-0.2922,"hit":-0.142,"double":-0.5628},"b":"hit"},{"a":{"stand":-0.2487,"hit":-0.1068,"double":-0.4768},"b":"hit"},{"a":{"stand":-0.2049,"hit":-0.07,"double":-0.3897},"b":"hit"},{"a":{"stand":-0.1571,"hit":-0.0282,"double":-0.2957},"b":"hit"},{"a":{"stand":-0.1483,"hit":-0.0086,"double":-0.2714},"b":"hit"},{"a":{"stand":-0.4739,"hit":-0.1537,"double":-0.8902},"b":"hit"},{"a":{"stand":-0.5123,"hit":-0.2197,"double":-1.0047},"b":"hit"},{"a":{"stand":-0.5415,"hit":-0.2945,"double":-1.0643},"b":"hit"},{"a":{"stand":-0.5414,"hit":-0.3391,"double":-1.064},"b":"hit"},{"a":{"stand":-0.6655,"hit":-0.3092,"double":-1.3031},"b":"hit"}]},{"g":"hard","ev":[{"a":{"stand":-0.2898,"hit":-0.1077,"double":-0.4302},"b":"hit"},{"a":{"stand":-0.2482,"hit":-0.074,"double":-0.3513},"b":"hit"},{"a":{"stand":-0.2045,"hit":-0.0377,"double":-0.2684},"b":"hit"},{"a":{"stand":-0.1568,"hit":0.0026,"double":-0.1825},"b":"hit"},{"a":{"stand":-0.1479,"hit":0.0357,"double":-0.1259},"b":"hit"},{"a":{"stand":-0.4754,"hit":-0.0687,"double":-0.5854},"b":"hit"},{"a":{"stand":-0.5123,"hit":-0.2117,"double":-0.8479},"b":"hit"},{"a":{"stand":-0.5414,"hit":-0.2854,"double":-0.9523},"b":"hit"},{"a":{"stand":-0.5413,"hit":-0.3195,"double":-0.9514},"b":"hit"},{"a":{"stand":-0.6652,"hit":-0.3137,"double":-1.1293},"b":"hit"}]},{"g":"hard","ev":[{"a":{"stand":-0.2903,"hit":-0.0202,"double":-0.1978},"b":"hit"},{"a":{"stand":-0.2487,"hit":0.0107,"double":-0.1267},"b":"hit"},{"a":{"stand":-0.205,"hit":0.0454,"double":-0.0524},"b":"hit"},{"a":{"stand":-0.1575,"hit":0.0801,"double":0.0231},"b":"hit"},{"a":{"stand":-0.1518,"hit":0.1181,"double":0.0936},"b":"hit"},{"a":{"stand":-0.4762,"hit":0.0839,"double":-0.1809},"b":"hit"},{"a":{"stand":-0.5129,"hit":-0.0592,"double":-0.4499},"b":"hit"},{"a":{"stand":-0.542,"hit":-0.2099,"double":-0.7141},"b":"hit"},{"a":{"stand":-0.5422,"hit":-0.2496,"double":-0.7467},"b":"hit"},{"a":{"stand":-0.6627,"hit":-0.2017,"double":-0.809},"b":"hit"}]},{"g":"hard","ev":[{"a":{"stand":-0.2903,"hit":0.0775,"double":0.0696},"b":"hit"},{"a":{"stand":-0.2484,"hit":0.1073,"double":0.1319},"b":"double"},{"a":{"stand":-0.2026,"hit":0.138,"double":0.1989},"b":"double"},{"a":{"stand":-0.157,"hit":0.17,"double":0.2661},"b":"double"},{"a":{"stand":-0.1515,"hit":0.2018,"double":0.3273},"b":"double"},{"a":{"stand":-0.4758,"hit":0.1761,"double":0.116},"b":"hit"},{"a":{"stand":-0.5126,"hit":0.1012,"double":-0.0201},"b":"hit"},{"a":{"stand":-0.5435,"hit":-0.052,"double":-0.2989},"b":"hit"},{"a":{"stand":-0.5421,"hit":-0.1512,"double":-0.4635},"b":"hit"},{"a":{"stand":-0.6625,"hit":-0.068,"double":-0.428},"b":"hit"}]},{"g":"hard","ev":[{"a":{"stand":-0.2899,"hit":0.1882,"double":0.3709},"b":"double"},{"a":{"stand":-0.246,"hit":0.2132,"double":0.4242},"b":"double"},{"a":{"stand":-0.2022,"hit":0.2402,"double":0.4804},"b":"double"},{"a":{"stand":-0.1566,"hit":0.269,"double":0.5381},"b":"double"},{"a":{"stand":-0.1511,"hit":0.2949,"double":0.5898},"b":"double"},{"a":{"stand":-0.4755,"hit":0.2616,"double":0.406},"b":"double"},{"a":{"stand":-0.514,"hit":0.1996,"double":0.2916},"b":"double"},{"a":{"stand":-0.5434,"hit":0.1167,"double":0.1478},"b":"double"},{"a":{"stand":-0.542,"hit":0.0268,"double":-0.0056},"b":"hit"},{"a":{"stand":-0.6622,"hit":0.0813,"double":-0.0042},"b":"hit"}]},{"g":"hard","ev":[{"a":{"stand":-0.2876,"hit":0.2457,"double":0.4861},"b":"double"},{"a":{"stand":-0.2456,"hit":0.2688,"double":0.5355},"b":"double"},{"a":{"stand":-0.2018,"hit":0.2937,"double":0.5875},"b":"double"},{"a":{"stand":-0.1563,"hit":0.3206,"double":0.6413},"b":"double"},{"a":{"stand":-0.1508,"hit":0.3413,"double":0.6827},"b":"double"},{"a":{"stand":-0.477,"hit":0.2934,"double":0.4697},"b":"double"},{"a":{"stand":-0.514,"hit":0.2302,"double":0.3535},"b":"double"},{"a":{"stand":-0.5433,"hit":0.1574,"double":0.23},"b":"double"},{"a":{"stand":-0.5419,"hit":0.1186,"double":0.1785},"b":"double"},{"a":{"stand":-0.6619,"hit":0.1476,"double":0.1297},"b":"hit"}]},{"g":"hard","ev":[{"a":{"stand":-0.2958,"hit":-0.2519,"double":-0.5037},"b":"hit"},{"a":{"stand":-0.2545,"hit":-0.2314,"double":-0.4627},"b":"hit"},{"a":{"stand":-0.2111,"hit":-0.2104,"double":-0.4207},"b":"hit"},{"a":{"stand":-0.1636,"hit":-0.1886,"double":-0.3772},"b":"stand"},{"a":{"stand":-0.1547,"hit":-0.1688,"double":-0.3375},"b":"stand"},{"a":{"stand":-0.4749,"hit":-0.2126,"double":-0.5049},"b":"hit"},{"a":{"stand":-0.5116,"hit":-0.272,"double":-0.6173},"b":"hit"},{"a":{"stand":-0.5406,"hit":-0.3407,"double":-0.7388},"b":"hit"},{"a":{"stand":-0.5403,"hit":-0.3757,"double":-0.7878},"b":"hit"},{"a":{"stand":-0.6681,"hit":-0.3502,"double":-0.8264},"b":"hit"}]},{"g":"hard","ev":[{"a":{"stand":-0.2958,"hit":-0.3071,"double":-0.6143},"b":"stand"},{"a":{"stand":-0.2542,"hit":-0.2898,"double":-0.5796},"b":"stand"},{"a":{"stand":-0.2088,"hit":-0.2715,"double":-0.5431},"b":"stand"},{"a":{"stand":-0.1632,"hit":-0.2539,"double":-0.5078},"b":"stand"},{"a":{"stand":-0.1543,"hit":-0.2346,"double":-0.4693},"b":"stand"},{"a":{"stand":-0.4746,"hit":-0.2693,"double":-0.5866},"b":"hit"},{"a":{"stand":-0.5113,"hit":-0.3244,"double":-0.6933},"b":"hit"},{"a":{"stand":-0.5421,"hit":-0.3827,"double":-0.799},"b":"hit"},{"a":{"stand":-0.5402,"hit":-0.4202,"double":-0.8587},"b":"hit"},{"a":{"stand":-0.6678,"hit":-0.3963,"double":-0.8771},"b":"hit"}]},{"g":"hard","ev":[{"a":{"stand":-0.2955,"hit":-0.3631,"double":-0.7263},"b":"stand"},{"a":{"stand":-0.2519,"hit":-0.3497,"double":-0.6995},"b":"stand"},{"a":{"stand":-0.2084,"hit":-0.3352,"double":-0.6704},"b":"stand"},{"a":{"stand":-0.1628,"hit":-0.3204,"double":-0.6407},"b":"stand"},{"a":{"stand":-0.154,"hit":-0.302,"double":-0.6039},"b":"stand"},{"a":{"stand":-0.4743,"hit":-0.3246,"double":-0.6742},"b":"hit"},{"a":{"stand":-0.5127,"hit":-0.3696,"double":-0.762},"b":"hit"},{"a":{"stand":-0.542,"hit":-0.4282,"double":-0.8721},"b":"hit"},{"a":{"stand":-0.5402,"hit":-0.4631,"double":-0.932},"b":"hit"},{"a":{"stand":-0.6675,"hit":-0.4407,"double":-0.9317},"b":"hit"}]},{"g":"hard","ev":[{"a":{"stand":-0.2931,"hit":-0.4197,"double":-0.8394},"b":"stand"},{"a":{"stand":-0.2515,"hit":-0.4099,"double":-0.8198},"b":"stand"},{"a":{"stand":-0.208,"hit":-0.3992,"double":-0.7985},"b":"stand"},{"a":{"stand":-0.1624,"hit":-0.3878,"double":-0.7756},"b":"stand"},{"a":{"stand":-0.1537,"hit":-0.3693,"double":-0.7386},"b":"stand"},{"a":{"stand":-0.4757,"hit":-0.3689,"double":-0.7469},"b":"hit"},{"a":{"stand":-0.5126,"hit":-0.4169,"double":-0.8419},"b":"hit"},{"a":{"stand":-0.5419,"hit":-0.4722,"double":-0.949},"b":"hit"},{"a":{"stand":-0.5401,"hit":-0.5039,"double":-1.0078},"b":"hit"},{"a":{"stand":-0.6673,"hit":-0.4829,"double":-0.9876},"b":"hit"}]},{"g":"hard","ev":[{"a":{"stand":-0.2936,"hit":-0.4701,"double":-0.9402},"b":"stand"},{"a":{"stand":-0.252,"hit":-0.4634,"double":-0.9268},"b":"stand"},{"a":{"stand":-0.2084,"hit":-0.4561,"double":-0.9121},"b":"stand"},{"a":{"stand":-0.1631,"hit":-0.4488,"double":-0.8976},"b":"stand"},{"a":{"stand":-0.1575,"hit":-0.4254,"double":-0.8509},"b":"stand"},{"a":{"stand":-0.4765,"hit":-0.4086,"double":-0.8172},"b":"hit"},{"a":{"stand":-0.5133,"hit":-0.4531,"double":-0.9063},"b":"hit"},{"a":{"stand":-0.5425,"hit":-0.5045,"double":-1.0091},"b":"hit"},{"a":{"stand":-0.541,"hit":-0.5347,"double":-1.0694},"b":"hit"},{"a":{"stand":-0.6648,"hit":-0.5158,"double":-1.0316},"b":"hit"}]},{"g":"hard","ev":[{"a":{"stand":-0.1538,"hit":-0.5365,"double":-1.073},"b":"stand"},{"a":{"stand":-0.1175,"hit":-0.5325,"double":-1.0649},"b":"stand"},{"a":{"stand":-0.078,"hit":-0.5283,"double":-1.0566},"b":"stand"},{"a":{"stand":-0.0446,"hit":-0.5182,"double":-1.0364},"b":"stand"},{"a":{"stand":0.0083,"hit":-0.5046,"double":-1.0093},"b":"stand"},{"a":{"stand":-0.1089,"hit":-0.4784,"double":-0.9568},"b":"stand"},{"a":{"stand":-0.3842,"hit":-0.501,"double":-1.0019},"b":"stand"},{"a":{"stand":-0.4222,"hit":-0.5494,"double":-1.0988},"b":"stand"},{"a":{"stand":-0.4185,"hit":-0.5801,"double":-1.1601},"b":"stand"},{"a":{"stand":-0.4763,"hit":-0.557,"double":-1.1141},"b":"stand"}]},{"g":"hard","ev":[{"a":{"stand":0.1212,"hit":-0.6241,"double":-1.2481},"b":"stand"},{"a":{"stand":0.1479,"hit":-0.6222,"double":-1.2444},"b":"stand"},{"a":{"stand":0.1741,"hit":-0.6142,"double":-1.2284},"b":"stand"},{"a":{"stand":0.2001,"hit":-0.6114,"double":-1.2227},"b":"stand"},{"a":{"stand":0.281,"hit":-0.6041,"double":-1.2081},"b":"stand"},{"a":{"stand":0.3977,"hit":-0.5873,"double":-1.1747},"b":"stand"},{"a":{"stand":0.1041,"hit":-0.587,"double":-1.174},"b":"stand"},{"a":{"stand":-0.1852,"hit":-0.6128,"double":-1.2257},"b":"stand"},{"a":{"stand":-0.1745,"hit":-0.6437,"double":-1.2875},"b":"stand"},{"a":{"stand":-0.0973,"hit":-0.6275,"double":-1.2551},"b":"stand"}]},{"g":"soft","ev":[{"a":{"stand":-0.2912,"hit":0.0455,"double":-0.0666},"b":"hit"},{"a":{"stand":-0.25,"hit":0.0737,"double":-0.0008},"b":"hit"},{"a":{"stand":-0.2068,"hit":0.1037,"double":0.068},"b":"hit"},{"a":{"stand":-0.1594,"hit":0.1373,"double":0.1399},"b":"double"},{"a":{"stand":-0.1473,"hit":0.1627,"double":0.1879},"b":"double"},{"a":{"stand":-0.4732,"hit":0.1202,"double":-0.1795},"b":"hit"},{"a":{"stand":-0.51,"hit":0.0518,"double":-0.3141},"b":"hit"},{"a":{"stand":-0.5391,"hit":-0.0341,"double":-0.4432},"b":"hit"},{"a":{"stand":-0.5402,"hit":-0.1023,"double":-0.5086},"b":"hit"},{"a":{"stand":-0.6662,"hit":-0.0594,"double":-0.6195},"b":"hit"}]},{"g":"soft","ev":[{"a":{"stand":-0.2912,"hit":0.0215,"double":-0.0672},"b":"hit"},{"a":{"stand":-0.2498,"hit":0.0499,"double":-0.0034},"b":"hit"},{"a":{"stand":-0.2044,"hit":0.0817,"double":0.0669},"b":"hit"},{"a":{"stand":-0.159,"hit":0.1157,"double":0.1384},"b":"double"},{"a":{"stand":-0.147,"hit":0.1402,"double":0.1864},"b":"double"},{"a":{"stand":-0.4729,"hit":0.0765,"double":-0.1822},"b":"hit"},{"a":{"stand":-0.5097,"hit":0.0165,"double":-0.3051},"b":"hit"},{"a":{"stand":-0.5405,"hit":-0.0727,"double":-0.4464},"b":"hit"},{"a":{"stand":-0.5401,"hit":-0.1371,"double":-0.5087},"b":"hit"},{"a":{"stand":-0.666,"hit":-0.0956,"double":-0.6199},"b":"hit"}]},{"g":"soft","ev":[{"a":{"stand":-0.2909,"hit":-0.0019,"double":-0.0709},"b":"hit"},{"a":{"stand":-0.2474,"hit":0.0281,"double":-0.0053},"b":"hit"},{"a":{"stand":-0.204,"hit":0.0594,"double":0.0624},"b":"double"},{"a":{"stand":-0.1586,"hit":0.0944,"double":0.1337},"b":"double"},{"a":{"stand":-0.1466,"hit":0.1184,"double":0.1829},"b":"double"},{"a":{"stand":-0.4725,"hit":0.0364,"double":-0.1772},"b":"hit"},{"a":{"stand":-0.5111,"hit":-0.0284,"double":-0.3143},"b":"hit"},{"a":{"stand":-0.5405,"hit":-0.1124,"double":-0.451},"b":"hit"},{"a":{"stand":-0.54,"hit":-0.1732,"double":-0.5112},"b":"hit"},{"a":{"stand":-0.6657,"hit":-0.1343,"double":-0.6237},"b":"hit"}]},{"g":"soft","ev":[{"a":{"stand":-0.2885,"hit":-0.0228,"double":-0.0734},"b":"hit"},{"a":{"stand":-0.247,"hit":0.0071,"double":-0.0091},"b":"hit"},{"a":{"stand":-0.2036,"hit":0.0394,"double":0.0586},"b":"double"},{"a":{"stand":-0.1582,"hit":0.0746,"double":0.129},"b":"double"},{"a":{"stand":-0.1463,"hit":0.1015,"double":0.1856},"b":"double"},{"a":{"stand":-0.474,"hit":-0.0079,"double":-0.1843},"b":"hit"},{"a":{"stand":-0.511,"hit":-0.0694,"double":-0.3172},"b":"hit"},{"a":{"stand":-0.5404,"hit":-0.1514,"double":-0.4558},"b":"hit"},{"a":{"stand":-0.5399,"hit":-0.2101,"double":-0.5176},"b":"hit"},{"a":{"stand":-0.6654,"hit":-0.1723,"double":-0.6293},"b":"hit"}]},{"g":"soft","ev":[{"a":{"stand":-0.1496,"hit":0.0007,"double":-0.004},"b":"hit"},{"a":{"stand":-0.1134,"hit":0.0301,"double":0.058},"b":"double"},{"a":{"stand":-0.0737,"hit":0.062,"double":0.1241},"b":"double"},{"a":{"stand":-0.0373,"hit":0.0989,"double":0.1978},"b":"double"},{"a":{"stand":0.012,"hit":0.1293,"double":0.2585},"b":"double"},{"a":{"stand":-0.1038,"hit":0.0547,"double":-0.0089},"b":"hit"},{"a":{"stand":-0.3826,"hit":-0.0717,"double":-0.2513},"b":"hit"},{"a":{"stand":-0.4206,"hit":-0.1473,"double":-0.3922},"b":"hit"},{"a":{"stand":-0.4196,"hit":-0.1956,"double":-0.4546},"b":"hit"},{"a":{"stand":-0.4788,"hit":-0.183,"double":-0.536},"b":"hit"}]},{"g":"soft","ev":[{"a":{"stand":0.124,"hit":0.0633,"double":0.121},"b":"stand"},{"a":{"stand":0.1511,"hit":0.0907,"double":0.1793},"b":"double"},{"a":{"stand":0.1802,"hit":0.1244,"double":0.2488},"b":"double"},{"a":{"stand":0.2031,"hit":0.152,"double":0.3041},"b":"double"},{"a":{"stand":0.2805,"hit":0.1914,"double":0.3828},"b":"double"},{"a":{"stand":0.4019,"hit":0.1719,"double":0.2237},"b":"stand"},{"a":{"stand":0.1081,"hit":0.041,"double":-0.0282},"b":"stand"},{"a":{"stand":-0.1826,"hit":-0.0985,"double":-0.2848},"b":"hit"},{"a":{"stand":-0.1796,"hit":-0.1429,"double":-0.3427},"b":"hit"},{"a":{"stand":-0.1003,"hit":-0.0953,"double":-0.3623},"b":"hit"}]},{"g":"soft","ev":[{"a":{"stand":0.3886,"hit":0.1233,"double":0.241},"b":"stand"},{"a":{"stand":0.4066,"hit":0.1529,"double":0.3036},"b":"stand"},{"a":{"stand":0.4222,"hit":0.1774,"double":0.3548},"b":"stand"},{"a":{"stand":0.4429,"hit":0.2069,"double":0.4137},"b":"stand"},{"a":{"stand":0.4939,"hit":0.2401,"double":0.4803},"b":"stand"},{"a":{"stand":0.6157,"hit":0.221,"double":0.3206},"b":"stand"},{"a":{"stand":0.5959,"hit":0.1529,"double":0.194},"b":"stand"},{"a":{"stand":0.2876,"hit":0.0074,"double":-0.0712},"b":"stand"},{"a":{"stand":0.0633,"hit":-0.0876,"double":-0.2336},"b":"stand"},{"a":{"stand":0.2797,"hit":-0.0075,"double":-0.1893},"b":"stand"}]},{"g":"soft","ev":[{"a":{"stand":0.6424,"hit":0.1836,"double":0.3619},"b":"stand"},{"a":{"stand":0.6494,"hit":0.2047,"double":0.4069},"b":"stand"},{"a":{"stand":0.6598,"hit":0.2302,"double":0.4605},"b":"stand"},{"a":{"stand":0.6722,"hit":0.2581,"double":0.5162},"b":"stand"},{"a":{"stand":0.7026,"hit":0.2867,"double":0.5734},"b":"stand"},{"a":{"stand":0.7733,"hit":0.2546,"double":0.3859},"b":"stand"},{"a":{"stand":0.7907,"hit":0.1937,"double":0.2775},"b":"stand"},{"a":{"stand":0.7595,"hit":0.1132,"double":0.1385},"b":"stand"},{"a":{"stand":0.5546,"hit":0.0227,"double":-0.0154},"b":"stand"},{"a":{"stand":0.6596,"hit":0.0792,"double":-0.0185},"b":"stand"}]},{"g":"pair","ev":[{"a":{"stand":-0.2899,"hit":0.0838,"double":-0.063,"split":0.4861},"b":"split"},{"a":{"stand":-0.2488,"hit":0.106,"double":0.003,"split":0.5334},"b":"split"},{"a":{"stand":-0.2058,"hit":0.129,"double":0.0712,"split":0.5829},"b":"split"},{"a":{"stand":-0.1608,"hit":0.1607,"double":0.1408,"split":0.6341},"b":"split"},{"a":{"stand":-0.1457,"hit":0.188,"double":0.1907,"split":0.6826},"b":"split"},{"a":{"stand":-0.4717,"hit":0.1643,"double":-0.1764,"split":0.4758},"b":"split"},{"a":{"stand":-0.5088,"hit":0.0946,"double":-0.3115,"split":0.36},"b":"split"},{"a":{"stand":-0.5381,"hit":-0.0003,"double":-0.4509,"split":0.238},"b":"split"},{"a":{"stand":-0.5388,"hit":-0.0663,"double":-0.5067,"split":0.1822},"b":"split"},{"a":{"stand":-0.6665,"hit":-0.0222,"double":-0.6202,"split":0.1273},"b":"split"}]},{"g":"pair","ev":[{"a":{"stand":-0.2925,"hit":-0.1147,"double":-0.5851,"split":-0.0776},"b":"split"},{"a":{"stand":-0.2513,"hit":-0.0821,"double":-0.5026,"split":-0.0059},"b":"split"},{"a":{"stand":-0.2077,"hit":-0.0468,"double":-0.4154,"split":0.0697},"b":"split"},{"a":{"stand":-0.158,"hit":-0.005,"double":-0.3159,"split":0.1743},"b":"split"},{"a":{"stand":-0.149,"hit":0.0146,"double":-0.298,"split":0.2404},"b":"split"},{"a":{"stand":-0.4746,"hit":-0.0888,"double":-0.9492,"split":0.0086},"b":"split"},{"a":{"stand":-0.5112,"hit":-0.1568,"double":-1.0225,"split":-0.1766},"b":"hit"},{"a":{"stand":-0.5401,"hit":-0.2379,"double":-1.0803,"split":-0.384},"b":"hit"},{"a":{"stand":-0.5416,"hit":-0.2871,"double":-1.0832,"split":-0.5004},"b":"hit"},{"a":{"stand":-0.666,"hit":-0.2543,"double":-1.332,"split":-0.435},"b":"hit"}]},{"g":"pair","ev":[{"a":{"stand":-0.2924,"hit":-0.1422,"double":-0.5633,"split":-0.1332},"b":"split"},{"a":{"stand":-0.2507,"hit":-0.1083,"double":-0.4807,"split":-0.0492},"b":"split"},{"a":{"stand":-0.203,"hit":-0.0688,"double":-0.3863,"split":0.0498},"b":"split"},{"a":{"stand":-0.1571,"hit":-0.0282,"double":-0.2954,"split":0.1543},"b":"split"},{"a":{"stand":-0.1482,"hit":-0.0086,"double":-0.2713,"split":0.2167},"b":"split"},{"a":{"stand":-0.474,"hit":-0.1538,"double":-0.8902,"split":-0.051},"b":"split"},{"a":{"stand":-0.5106,"hit":-0.2192,"double":-1.0011,"split":-0.2304},"b":"hit"},{"a":{"stand":-0.543,"hit":-0.2953,"double":-1.0674,"split":-0.4311},"b":"hit"},{"a":{"stand":-0.5414,"hit":-0.3387,"double":-1.064,"split":-0.5458},"b":"hit"},{"a":{"stand":-0.6655,"hit":-0.3091,"double":-1.3032,"split":-0.4828},"b":"hit"}]},{"g":"pair","ev":[{"a":{"stand":-0.2918,"hit":-0.0198,"double":-0.2002,"split":-0.1867},"b":"hit"},{"a":{"stand":-0.246,"hit":0.0116,"double":-0.1267,"split":-0.0934},"b":"hit"},{"a":{"stand":-0.2021,"hit":0.048,"double":-0.0493,"split":0.0036},"b":"hit"},{"a":{"stand":-0.1563,"hit":0.0836,"double":0.0277,"split":0.1118},"b":"split"},{"a":{"stand":-0.1476,"hit":0.1244,"double":0.1036,"split":0.168},"b":"split"},{"a":{"stand":-0.4733,"hit":0.0866,"double":-0.1751,"split":-0.1686},"b":"hit"},{"a":{"stand":-0.5134,"hit":-0.0591,"double":-0.451,"split":-0.3255},"b":"hit"},{"a":{"stand":-0.5429,"hit":-0.2098,"double":-0.7157,"split":-0.5079},"b":"hit"},{"a":{"stand":-0.5413,"hit":-0.248,"double":-0.7451,"split":-0.6187},"b":"hit"},{"a":{"stand":-0.665,"hit":-0.1987,"double":-0.8078,"split":-0.563},"b":"hit"}]},{"g":"pair","ev":[{"a":{"stand":-0.2871,"hit":0.1892,"double":0.3732,"split":-0.2779},"b":"double"},{"a":{"stand":-0.2451,"hit":0.214,"double":0.4257,"split":-0.1923},"b":"double"},{"a":{"stand":-0.2013,"hit":0.2406,"double":0.4811,"split":-0.096},"b":"double"},{"a":{"stand":-0.1556,"hit":0.2702,"double":0.5405,"split":0.0122},"b":"double"},{"a":{"stand":-0.1469,"hit":0.2994,"double":0.5989,"split":0.0623},"b":"double"},{"a":{"stand":-0.4762,"hit":0.2604,"double":0.4047,"split":-0.2974},"b":"double"},{"a":{"stand":-0.5133,"hit":0.1995,"double":0.293,"split":-0.459},"b":"double"},{"a":{"stand":-0.5427,"hit":0.1167,"double":0.1492,"split":-0.6379},"b":"double"},{"a":{"stand":-0.541,"hit":0.0272,"double":-0.0041,"split":-0.729},"b":"hit"},{"a":{"stand":-0.6644,"hit":0.0829,"double":-0.0024,"split":-0.6765},"b":"hit"}]},{"g":"pair","ev":[{"a":{"stand":-0.2881,"hit":-0.2533,"double":-0.5066,"split":-0.1965},"b":"split"},{"a":{"stand":-0.2461,"hit":-0.232,"double":-0.4639,"split":-0.0984},"b":"split"},{"a":{"stand":-0.2023,"hit":-0.2101,"double":-0.4201,"split":0.0051},"b":"split"},{"a":{"stand":-0.157,"hit":-0.1886,"double":-0.3771,"split":0.1129},"b":"split"},{"a":{"stand":-0.1547,"hit":-0.1738,"double":-0.3477,"split":0.1585},"b":"split"},{"a":{"stand":-0.4777,"hit":-0.2206,"double":-0.5201,"split":-0.2526},"b":"hit"},{"a":{"stand":-0.5146,"hit":-0.2793,"double":-0.6305,"split":-0.416},"b":"hit"},{"a":{"stand":-0.5439,"hit":-0.3472,"double":-0.7499,"split":-0.6014},"b":"hit"},{"a":{"stand":-0.5428,"hit":-0.382,"double":-0.7983,"split":-0.7071},"b":"hit"},{"a":{"stand":-0.6594,"hit":-0.3565,"double":-0.831,"split":-0.6546},"b":"hit"}]},{"g":"pair","ev":[{"a":{"stand":-0.2891,"hit":-0.3693,"double":-0.7385,"split":-0.1193},"b":"split"},{"a":{"stand":-0.2471,"hit":-0.3552,"double":-0.7103,"split":-0.0279},"b":"split"},{"a":{"stand":-0.2037,"hit":-0.3405,"double":-0.681,"split":0.0725},"b":"split"},{"a":{"stand":-0.1649,"hit":-0.3292,"double":-0.6584,"split":0.1603},"b":"split"},{"a":{"stand":-0.1562,"hit":-0.311,"double":-0.622,"split":0.2488},"b":"split"},{"a":{"stand":-0.4791,"hit":-0.3318,"double":-0.6919,"split":-0.0485},"b":"split"},{"a":{"stand":-0.5158,"hit":-0.3777,"double":-0.7809,"split":-0.3905},"b":"hit"},{"a":{"stand":-0.5455,"hit":-0.4379,"double":-0.894,"split":-0.5729},"b":"hit"},{"a":{"stand":-0.5356,"hit":-0.4741,"double":-0.9536,"split":-0.6514},"b":"hit"},{"a":{"stand":-0.6613,"hit":-0.4487,"double":-0.9474,"split":-0.6449},"b":"hit"}]},{"g":"pair","ev":[{"a":{"stand":-0.29,"hit":-0.4685,"double":-0.9369,"split":0.0821},"b":"split"},{"a":{"stand":-0.2484,"hit":-0.4617,"double":-0.9233,"split":0.1547},"b":"split"},{"a":{"stand":-0.2115,"hit":-0.4569,"double":-0.9138,"split":0.2233},"b":"split"},{"a":{"stand":-0.1665,"hit":-0.4499,"double":-0.8999,"split":0.3037},"b":"split"},{"a":{"stand":-0.1575,"hit":-0.4255,"double":-0.851,"split":0.4055},"b":"split"},{"a":{"stand":-0.4802,"hit":-0.4084,"double":-0.8168,"split":0.3186},"b":"split"},{"a":{"stand":-0.5175,"hit":-0.4534,"double":-0.9068,"split":-0.0292},"b":"split"},{"a":{"stand":-0.5389,"hit":-0.5057,"double":-1.0114,"split":-0.3895},"b":"split"},{"a":{"stand":-0.5369,"hit":-0.5354,"double":-1.0707,"split":-0.4749},"b":"split"},{"a":{"stand":-0.6633,"hit":-0.5136,"double":-1.0271,"split":-0.3639},"b":"split"}]},{"g":"pair","ev":[{"a":{"stand":0.1242,"hit":-0.6233,"double":-1.2465,"split":0.198},"b":"split"},{"a":{"stand":0.1448,"hit":-0.6228,"double":-1.2456,"split":0.2523},"b":"split"},{"a":{"stand":0.1741,"hit":-0.6142,"double":-1.2284,"split":0.3203},"b":"split"},{"a":{"stand":0.2,"hit":-0.6114,"double":-1.2227,"split":0.3936},"b":"split"},{"a":{"stand":0.2808,"hit":-0.6041,"double":-1.2082,"split":0.4637},"b":"split"},{"a":{"stand":0.3996,"hit":-0.5872,"double":-1.1744,"split":0.3638},"b":"stand"},{"a":{"stand":0.0993,"hit":-0.5871,"double":-1.1743,"split":0.2297},"b":"split"},{"a":{"stand":-0.1852,"hit":-0.6131,"double":-1.2261,"split":-0.0815},"b":"split"},{"a":{"stand":-0.1711,"hit":-0.644,"double":-1.288,"split":-0.3097},"b":"stand"},{"a":{"stand":-0.0931,"hit":-0.6261,"double":-1.2522,"split":-0.1255},"b":"stand"}]},{"g":"pair","ev":[{"a":{"stand":0.6379,"hit":-0.8539,"double":-1.7077,"split":0.1153},"b":"stand"},{"a":{"stand":0.648,"hit":-0.8536,"double":-1.7072,"split":0.1948},"b":"stand"},{"a":{"stand":0.6585,"hit":-0.8534,"double":-1.7067,"split":0.278},"b":"stand"},{"a":{"stand":0.6709,"hit":-0.8531,"double":-1.7061,"split":0.3677},"b":"stand"},{"a":{"stand":0.7028,"hit":-0.8523,"double":-1.7045,"split":0.4452},"b":"stand"},{"a":{"stand":0.772,"hit":-0.8504,"double":-1.7009,"split":0.2874},"b":"stand"},{"a":{"stand":0.7904,"hit":-0.8501,"double":-1.7002,"split":0.054},"b":"stand"},{"a":{"stand":0.7561,"hit":-0.8494,"double":-1.6989,"split":-0.2164},"b":"stand"},{"a":{"stand":0.5591,"hit":-0.8471,"double":-1.6943,"split":-0.3623},"b":"stand"},{"a":{"stand":0.6546,"hit":-0.8571,"double":-1.7142,"split":-0.2683},"b":"stand"}]}];
+    var AB = {stand: 'S', hit: 'H', double: 'D', split: 'P'};
+    var CL = {stand: 's', hit: 'z', double: 'v', split: 't'};
+    function cell(c, view, bet) {
+      var a = c.a, v, label = '', cls = CL[c.b];
+      if (view === 'best') { v = a[c.b]; label = AB[c.b] + ' '; }
+      else if (view === 'gap') {
+        var xs = Object.keys(a).map(function (k) { return a[k]; }).sort(function (x, y) { return y - x; });
+        v = xs[0] - xs[1]; label = AB[c.b] + ' ';
+      } else {
+        if (!(view in a)) return {text: '–', cls: ''};
+        v = a[view]; cls = view === c.b ? CL[c.b] : '';
+      }
+      var s;
+      if (bet > 0) { var y = Math.round(v * bet); s = (y > 0 && view !== 'gap' ? '+' : '') + y.toLocaleString('ja-JP') + '円'; }
+      else { s = (v > 0 && view !== 'gap' ? '+' : '') + v.toFixed(3); }
+      return {text: label + s, cls: cls};
+    }
+    function render() {
+      var view = document.getElementById('view').value;
+      var bet = parseFloat(String(document.getElementById('bet').value).replace(/[^0-9.]/g, '')) || 0;
+      ['hard', 'soft', 'pair'].forEach(function (g) {
+        var rows = DATA.filter(function (r) { return r.g === g; });
+        var trs = document.querySelectorAll('table.ev[data-g="' + g + '"] tbody tr');
+        rows.forEach(function (r, i) {
+          var tds = trs[i].querySelectorAll('td');
+          r.ev.forEach(function (c, j) { var o = cell(c, view, bet); tds[j + 1].textContent = o.text; tds[j + 1].className = o.cls; });
+        });
+      });
+    }
+    if (typeof module !== 'undefined') { module.exports = {cell: cell}; return; }
+    document.getElementById('view').addEventListener('change', render);
+    document.getElementById('bet').addEventListener('input', render);
+  })();
+  </script>
+</body>
+</html>

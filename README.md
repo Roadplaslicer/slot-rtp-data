@@ -193,6 +193,10 @@ The Spanish hub answers what blackjack is, including the search name 21 blackjac
 
 [Tabla blackjack](docs/es/tabla-blackjack/index.html): estrategia básica según las reglas de la mesa, para 1, 2 o de 4 a 8 barajas, lista para imprimir.
 
+## Simulador de blackjack
+
+[Simulador de blackjack](docs/es/simulador-blackjack/index.html): entrenador gratis y simulación de millones de manos comparada con la ventaja teórica.
+
 The fractions, the rule effects, and the links to the Spanish chart and simulator are on [Blackjack](docs/es/blackjack/index.html). The same script reprints the fractions. It still does not produce the −0.004304 figure.
 
 ## Tragamonedas
@@ -237,6 +241,10 @@ python3 scripts/tableau_blackjack.py
 
 Gambling involves risk. Play responsibly. 18+.
 
+## ブラックジャック 期待値
+
+[ブラックジャック 期待値](docs/ja/blackjack-ev/index.html): 手札とディーラーのアップカードごとの期待値表と、ゲーム全体の期待値。
+
 ## Roulette Tisch
 
 [Roulette Tisch](docs/de/roulette-tisch/index.html): Felder, Einsätze und Auszahlungen am Tisch mit einer Zero, als Schema zum Anklicken.
@@ -249,9 +257,17 @@ Gambling involves risk. Play responsibly. 18+.
 
 [Roulette Simulator](docs/de/roulette-simulator/index.html): kostenlos drehen ohne Anmeldung, bis 100.000 Coups, mit Statistik gegen die Theorie.
 
+## Roulette Strategie (DE)
+
+[Roulette Strategie](docs/de/roulette-strategie/index.html): Martingale, Fibonacci, D'Alembert und Paroli im Simulator, und warum keins den Hausvorteil schlägt.
+
 ## Blackjack Basic Strategy (DE)
 
 Wie stark die Grundstrategie den Hausvorteil senkt und warum das Spiel trotzdem nicht profitabel wird: Simulation von vier Spielweisen, die teuersten Fehler in Euro und ein Rechner für den erwarteten Verlust. Seite: [Blackjack Basic Strategy](docs/de/blackjack-basic-strategy/index.html).
+
+## Blackjack Simulator (DE)
+
+[Blackjack Simulator](docs/de/blackjack-simulator/index.html): Millionen Hände nach deinen Tischregeln, echter Hausvorteil und ganze Spielabende.
 
 ## Machine à sous
 
@@ -272,6 +288,22 @@ Wie stark die Grundstrategie den Hausvorteil senkt und warum das Spiel trotzdem 
 ## Simulateur de roulette (FR)
 
 [Simulateur de roulette](docs/fr/simulateur-roulette/index.html) : roue à un zéro avec la partage, jusqu'à 100 000 tours, sorties comparées à la théorie et test du khi-deux.
+
+## Tapis de roulette (FR)
+
+[Tapis de roulette](docs/fr/tapis-roulette/index.html): table à un zéro à cliquer, nom officiel de chaque mise, paiement et probabilité.
+
+## Sweet Bonanza (IT)
+
+[Sweet Bonanza slot](docs/it/sweet-bonanza/index.html): RTP ufficiale del 96,48%, alta volatilità, confronto con 1000, 2500 e Super Scatter e simulatore di sessioni.
+
+## Simulatore di roulette (IT)
+
+[Simulatore di roulette](docs/it/simulatore-roulette/index.html): ruota europea, francese e americana con statistiche accumulate contro la teoria.
+
+## Roulette francese (IT)
+
+[Roulette francese](docs/it/roulette-francese/index.html): regole, la partage, en prison e probabilità di ogni puntata.
 
 ## Roulette casino
 

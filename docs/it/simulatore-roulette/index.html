@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roulette simulator: gira gratis con statistiche reali</title>
+  <meta name="description" content="Roulette simulator gratis: gira la ruota europea, francese o americana con fiche finte, senza registrazione, e confronta il tuo risultato con il −2,70% teorico.">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/it/simulatore-roulette/">
+  <link rel="alternate" hreflang="en" href="https://roadplaslicer.github.io/slot-rtp-data/free-roulette-simulator/">
+  <link rel="alternate" hreflang="de" href="https://roadplaslicer.github.io/slot-rtp-data/de/roulette-simulator/">
+  <link rel="alternate" hreflang="fr" href="https://roadplaslicer.github.io/slot-rtp-data/fr/simulateur-roulette/">
+  <link rel="alternate" hreflang="it" href="https://roadplaslicer.github.io/slot-rtp-data/it/simulatore-roulette/">
+  <link rel="alternate" hreflang="pl" href="https://roadplaslicer.github.io/slot-rtp-data/pl/ruletka-symulator/">
+  <link rel="alternate" hreflang="x-default" href="https://roadplaslicer.github.io/slot-rtp-data/free-roulette-simulator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Roulette simulator: gira gratis con statistiche reali">
+  <meta property="og:description" content="Roulette simulator gratis: gira la ruota europea, francese o americana con fiche finte, senza registrazione, e confronta il tuo risultato con il −2,70% teorico.">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/it/simulatore-roulette/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/it/simulatore-roulette/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:locale" content="it_IT">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <style>
+    #game .top { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: end; font: 14px/1.4 "DejaVu Sans", "Nimbus Sans", sans-serif; }
+    #game .top select { display: block; margin-top: 4px; padding: 7px; font: 15px/1.3 "DejaVu Sans", "Nimbus Sans", sans-serif; border: 1px solid var(--line); background: #fff; color: var(--ink); }
+    #game .check { display: inline-flex; gap: 6px; align-items: center; padding-bottom: 8px; }
+    #game .bank { margin: 0 0 8px auto; font-size: 15px; }
+    .play { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 12px; }
+    .wheel-box { flex: 0 1 280px; margin: 0 auto; text-align: center; }
+    .wheel-box svg { width: 100%; max-width: 280px; height: auto; }
+    .wheel { transform-origin: 160px 170px; transform-box: view-box; }
+    .wheel text { fill: #f6f2e8; font: 600 11px "DejaVu Sans", "Nimbus Sans", sans-serif; }
+    .res { min-height: 2.6em; font: 15px/1.4 "DejaVu Sans", "Nimbus Sans", sans-serif; }
+    .board-box { flex: 1 1 420px; min-width: 0; }
+    .board { display: flex; gap: 3px; overflow-x: auto; padding-bottom: 4px; }
+    .zeros { display: flex; flex-direction: column; gap: 3px; flex: 0 0 40px; }
+    .zeros .b { flex: 1; }
+    .nums { display: grid; grid-template-columns: repeat(13, minmax(30px, 1fr)); gap: 3px; flex: 1; min-width: 430px; }
+    .b { position: relative; min-height: 40px; padding: 2px; border: 1px solid #17563e; border-radius: 3px; cursor: pointer;
+         background: #1f6f50; color: #f6f2e8; font: 600 14px/1.1 "DejaVu Sans", "Nimbus Sans", sans-serif; }
+    .b.r { background: #b5452b; } .b.k { background: #1b1914; } .b.g { background: #1f6f50; }
+    .b.o { font-size: 12px; } .b.w4 { grid-column: span 4; } .b.w2 { grid-column: span 2; }
+    .b.on { outline: 3px solid #d9a62e; outline-offset: -3px; }
+    .b i { position: absolute; right: 2px; bottom: 2px; min-width: 16px; padding: 1px 3px; border-radius: 8px; background: #d9a62e; color: #1b1914; font: 600 10px/1.2 "DejaVu Sans", sans-serif; }
+    .b i:empty { display: none; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .actions button, #b-reset { font: 15px/1.3 "DejaVu Sans", "Nimbus Sans", sans-serif; padding: 9px 13px; cursor: pointer; background: #f6f2e8; color: #1b1914; border: 1px solid #0f5c4c; }
+    .actions button.main { background: #d9a62e; border-color: #a77c19; font-weight: 600; }
+    #b-reset.plain { background: transparent; border-color: var(--line); font-size: 14px; padding: 6px 10px; }
+    .ball { display: inline-flex; align-items: center; justify-content: center; min-width: 34px; height: 34px; padding: 0 4px; border-radius: 17px; color: #f6f2e8; font: 600 16px/1 "DejaVu Sans", sans-serif; vertical-align: middle; }
+    .ball.sm { min-width: 26px; height: 26px; font-size: 12px; margin: 0 3px 3px 0; }
+    .ball.red { background: #b5452b; } .ball.black { background: #1b1914; } .ball.green { background: #1f6f50; }
+    table.stats th { text-transform: none; letter-spacing: 0; font-size: 14px; }
+    .last { min-height: 30px; }
+    .zeros { align-self: flex-start; height: 126px; }
+    .nums .b { height: 40px; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Simulatore di roulette gratis",
+  "headline": "Roulette simulator: gira gratis con statistiche reali",
+  "description": "Roulette simulator gratis: gira la ruota europea, francese o americana con fiche finte, senza registrazione, e confronta il tuo risultato con il −2,70% teorico.",
+  "url": "https://roadplaslicer.github.io/slot-rtp-data/it/simulatore-roulette/",
+  "image": "https://roadplaslicer.github.io/slot-rtp-data/it/simulatore-roulette/cover.webp",
+  "inLanguage": "it",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Qualsiasi (funziona nel browser)",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR"
+  },
+  "datePublished": "2026-12-16",
+  "dateModified": "2026-12-16",
+  "author": {
+    "@type": "Organization",
+    "name": "Roadplaslicer"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Roadplaslicer"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Il simulatore di roulette è davvero gratis?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sì. Si gioca con fiche finte nel browser, senza registrazione e senza download, e quando le fiche finiscono ne aggiungi altre 1000 con un clic. Non si vince e non si perde denaro vero."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Il roulette simulator ha le stesse probabilità di una roulette vera?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sì: 37 caselle sulla ruota europea e francese, 38 sull’americana, ognuna con la stessa probabilità, e i pagamenti del tavolo, da 35 a 1 sul pieno a 1 a 1 sulle chance semplici. Il vantaggio del banco è quindi il 2,70% con uno zero (1,35% sulle chance semplici della francese, grazie alla partage) e il 5,26% con lo zero e il doppio zero."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quanti giri servono per vedere il vantaggio del banco?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Puntando sul rosso, dopo circa 5300 giri la fascia del 95% dei risultati possibili resta tutta sotto zero. Con un numero pieno la variabilità è quasi sei volte più alta e servono circa 180.000 giri."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "I numeri caldi e i ritardi aiutano a vincere alla roulette?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Ogni giro è indipendente: dopo dieci rossi di fila il rosso ha sempre 18 probabilità su 37. Un numero uscito molte volte in 1000 giri è il risultato normale del caso, non un segnale."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Il gioco d'azzardo comporta un rischio. Gioca in modo responsabile.</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+
+    <p class="updated">Aggiornamento 16.12.2026 · <a href="../">Tutte le pagine in italiano</a></p>
+    <h1>Roulette simulator gratis: gira la ruota e guarda le statistiche reali</h1>
+    <p>Questo roulette simulator ti fa girare una ruota europea, francese o americana con fiche finte, senza registrazione e senza soldi. Sotto la ruota una tabella tiene il conto di ogni giro e mette il tuo risultato accanto a quello che la matematica prevede, cioè una perdita media del 2,70% di quanto punti sulla ruota con uno zero.</p>
+    <p>Dopo dieci giri i numeri sembrano raccontare una storia, dopo diecimila raccontano quasi solo il vantaggio del banco. Il simulatore serve proprio a vedere questo passaggio con i tuoi occhi.</p>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="Simulatore di roulette: piccola ruota in legno tra quaderni di appunti">
+
+    <h2>Gira la ruota</h2>
+    <div class="out" id="game">
+      <div class="top">
+        <label>Ruota
+          <select id="variant">
+            <option value="european" selected>Europea, uno zero</option>
+            <option value="french">Francese, uno zero con la partage</option>
+            <option value="american">Americana, 0 e 00</option>
+          </select>
+        </label>
+        <label>Fiche
+          <select id="chip">
+            <option value="1">1</option>
+            <option value="5" selected>5</option>
+            <option value="25">25</option>
+            <option value="100">100</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" id="mode-remove"> Il clic toglie la puntata</label>
+        <p class="bank">Fiche: <b id="chips">1000</b></p>
+      </div>
+      <div class="play">
+        <div class="wheel-box">
+          <svg viewBox="0 0 320 330" role="img" aria-label="Ruota della roulette">
+            <g id="wheel-g" class="wheel"></g>
+            <path d="M152 0 L168 0 L160 22 Z" fill="#d9a62e" stroke="#1b1914" stroke-width="1"/>
+          </svg>
+          <p class="res"><span id="result"></span> <span id="msg" aria-live="polite">Metti le fiche, poi gira.</span></p>
+        </div>
+        <div class="board-box">
+          <div id="board" class="board"></div>
+          <p class="note" id="lay" aria-live="polite"></p>
+          <div class="actions">
+            <button type="button" id="b-spin" class="main">Gira</button>
+            <button type="button" id="b-10">Gira 10×</button>
+            <button type="button" id="b-100">Gira 100×</button>
+            <button type="button" id="b-1000">Gira 1000×</button>
+            <button type="button" id="b-clear">Togli le puntate</button>
+            <button type="button" id="b-top">Aggiungi 1000 fiche</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <table class="stats">
+      <tbody>
+        <tr><th scope="row">Giri</th><td class="num" id="s-spins">0</td><th scope="row">Fiche puntate</th><td class="num" id="s-staked">0</td></tr>
+        <tr><th scope="row">Il tuo risultato</th><td class="num" id="s-net">0</td><th scope="row">Fascia del 95% per le tue puntate</th><td class="num" id="s-range">–</td></tr>
+        <tr><th scope="row">Rendimento reale</th><td class="num" id="s-act">–</td><th scope="row">Rendimento teorico</th><td class="num" id="s-th">−2,70%</td></tr>
+        <tr><th scope="row">Rosso / nero / zero</th><td class="num" id="s-col">–</td><th scope="row">Atteso</th><td class="num" id="s-col-exp">–</td></tr>
+        <tr><th scope="row">Numero uscito più spesso</th><td class="num" id="s-hot" colspan="3">–</td></tr>
+      </tbody>
+    </table>
+    <p class="note"><span id="s-verdict"></span> <span id="s-topups"></span></p>
+    <p class="last" id="s-last" aria-label="Ultimi 15 numeri"></p>
+    <p><button type="button" id="b-reset" class="plain">Azzera le statistiche</button></p>
+
+
+    <h2>Puntare, girare, ricominciare</h2>
+    <p>Scegli il valore della fiche e fai clic sulle caselle del tavolo: numeri pieni, dozzine, colonne, rosso e nero, pari e dispari, manque e passe (1–18 e 19–36). Ogni clic aggiunge una fiche; con la casella “Il clic toglie la puntata” la togli. Sotto il tavolo compare subito la probabilità che il giro chiuda in attivo e il risultato medio della disposizione, calcolato su tutte le caselle della ruota. Se ti servono le regole di base prima di puntare, c’è la guida su come si gioca alla roulette.</p>
+    <p>I pulsanti da 10, 100 e 1000 giri ripetono la stessa disposizione senza animazione. Parti con 1000 fiche; quando non bastano, “Aggiungi 1000 fiche” ricarica il saldo e il totale delle ricariche resta scritto sotto la tabella, così sai quanto avresti dovuto versare davvero.</p>
+
+    <h2>Cosa raccontano le statistiche accumulate</h2>
+    <p>La tabella sotto la ruota non si azzera finché non cambi variante o premi “Azzera le statistiche”. Ogni riga risponde a una domanda precisa.</p>
+    <ul>
+      <li><b>Rendimento reale</b> è il tuo risultato diviso per tutte le fiche puntate. È il numero che oscilla di più.</li>
+      <li><b>Rendimento teorico</b> è la media attesa delle puntate che hai fatto davvero: −2,70% su qualsiasi puntata della ruota europea, −5,26% su ogni puntata dell’americana, −1,35% sulle chance semplici della francese.</li>
+      <li><b>Fascia del 95%</b> dice tra quali valori finiscono 95 sessioni su 100 identiche alla tua. Si calcola dalla varianza esatta di ogni giro: media attesa più o meno 1,96 deviazioni standard.</li>
+      <li><b>Rosso / nero / zero</b> confronta i colori usciti con quelli attesi. Su 1000 giri della ruota europea ti aspetti circa 486,5 rossi, 486,5 neri e 27 zeri.</li>
+      <li><b>Numero uscito più spesso</b> mostra il numero “caldo” della sessione accanto alla frequenza attesa. Più sotto vedi perché quel numero non vuol dire niente.</li>
+    </ul>
+    <p>Se il tuo risultato cade fuori dalla fascia, il simulatore te lo segnala: capita in circa una sessione su venti ed è parte del caso, non un difetto.</p>
+
+    <h2>Quanti giri servono per arrivare vicino a −2,70%</h2>
+    <p>Su un giro solo il vantaggio del banco è invisibile. Una fiche sul rosso torna doppia o sparisce, e il −2,70% è una media che si forma soltanto sommando molti giri. La tabella confronta una fiche sul rosso e una sul numero pieno per lo stesso numero di giri sulla ruota europea.</p>
+    <table>
+      <thead><tr><th scope="col">Giri</th><th scope="col">Rosso: sessione in attivo</th><th scope="col">Rosso: fascia del 95% del rendimento</th><th scope="col">Pieno: sessione in attivo</th></tr></thead>
+      <tbody>
+        <tr><td class="num">37</td><td class="num">43,4%</td><td class="num">da −34,9% a +29,5%</td><td class="num">26,4%</td></tr>
+        <tr><td class="num">100</td><td class="num">35,5%</td><td class="num">da −22,3% a +16,9%</td><td class="num">50,9%</td></tr>
+        <tr><td class="num">1000</td><td class="num">18,8%</td><td class="num">da −8,9% a +3,5%</td><td class="num">45,1%</td></tr>
+        <tr><td class="num">10.000</td><td class="num">0,3%</td><td class="num">da −4,7% a −0,7%</td><td class="num">32,5%</td></tr>
+        <tr><td class="num">100.000</td><td class="num">meno di 0,01%</td><td class="num">da −3,3% a −2,1%</td><td class="num">7,3%</td></tr>
+      </tbody>
+    </table>
+    <p>Le probabilità di chiudere in attivo sono calcolate esattamente con la distribuzione binomiale: sul rosso servono più vittorie che sconfitte, sul pieno basta che 36 fiche per ogni numero centrato superino le fiche puntate. La fascia usa la deviazione standard di un giro sul rosso, 0,9996 fiche, divisa per la radice del numero di giri.</p>
+    <p>Puntando sul rosso, la fascia del 95% resta tutta sotto zero dopo circa 5300 giri, cioè (1,96 × 0,9996 / 0,027)². Sul pieno la deviazione standard di un giro sale a 5,84 fiche e il conto arriva a circa 180.000 giri. Per questo chi gioca sui numeri pieni può restare in attivo a lungo: a 100 giri le sessioni in attivo sono più della metà, perché tre numeri centrati bastano a superare le 100 fiche puntate. Con 10.000 giri sul pieno una sessione su tre è ancora in attivo, ma il rendimento atteso resta −2,70%, come mostra la riga del rendimento teorico.</p>
+    <p>Con il simulatore la prova costa pochi secondi: metti una fiche sul rosso, premi dieci volte “Gira 1000×” e guarda il rendimento reale stringersi intorno al teorico.</p>
+
+    <h2>Serie, ritardi e numeri caldi: perché non contano</h2>
+    <p>La ruota non ha memoria. La probabilità che esca il rosso è 18 su 37, cioè il 48,65%, al primo giro come dopo dieci rossi di fila. La probabilità di vedere dieci rossi di fila a partire dal prossimo giro è (18/37)¹⁰, circa 1 su 1347; dentro una sessione lunga, però, le serie sono normali.</p>
+    <table>
+      <thead><tr><th scope="col">In 1000 giri, almeno una serie di</th><th scope="col">Probabilità</th></tr></thead>
+      <tbody>
+        <tr><td>8 colpi dello stesso colore</td><td class="num">96,2%</td></tr>
+        <tr><td>10 colpi dello stesso colore</td><td class="num">53,3%</td></tr>
+        <tr><td>12 colpi dello stesso colore</td><td class="num">16,4%</td></tr>
+      </tbody>
+    </table>
+    <p>Sono calcoli esatti: si segue giro dopo giro la lunghezza della serie in corso, e lo zero la interrompe. Significa che in una sessione lunga una serie di dieci rossi o dieci neri arriva circa una volta su due: chi la vede e raddoppia la puntata sul colore opposto non ha scoperto niente, la prossima pallina ha le stesse probabilità di prima.</p>
+    <p>Con i numeri “caldi” succede la stessa cosa. In 1000 giri ogni numero esce in media 27 volte, ma in 2000 sessioni da 1000 giri simulate con lo stesso motore il numero più frequente è uscito di solito 38 volte, in nove sessioni su dieci tra 35 e 44, e il più “freddo” intorno a 17. La differenza tra caldo e freddo è quindi la normale dispersione di 37 conteggi, non un difetto della ruota. Chi vuole guardare più a fondo trova serie lunghe e test statistici nella pagina sulle permanenze della roulette simulate, mentre i sistemi che si basano sui ritardi, dal raddoppio alle progressioni, sono messi alla prova nel test del sistema roulette “matematicamente infallibile”.</p>
+
+    <h2>Roulette wheel simulator: europea, francese o americana</h2>
+    <p>La ruota disegnata segue l’ordine reale delle caselle: 0, 32, 15, 19, 4 e così via per l’europea, e la sequenza con 0 e 00 opposti per l’americana. Cambiando variante cambia anche il tavolo, e le statistiche ripartono da zero.</p>
+    <ul>
+      <li><b>Europea</b>: 37 caselle, pagamenti da 35 a 1 sul pieno, vantaggio del banco di 1/37, cioè 2,70%, su ogni puntata.</li>
+      <li><b>Francese</b>: stessa ruota con la regola la partage, che restituisce metà della puntata sulle chance semplici quando esce lo zero. Su rosso, nero, pari, dispari, manque e passe il vantaggio scende all’1,35%; i dettagli sono nella guida alla <a href="../roulette-francese/">roulette francese e alla regola la partage</a>.</li>
+      <li><b>Americana</b>: 38 caselle con lo 0 e il 00, stessi pagamenti, vantaggio di 2/38, cioè 5,26%.</li>
+    </ul>
+    <p>Prova la stessa disposizione sulle tre varianti con 1000 giri ciascuna: con 10 fiche sul rosso a giro la perdita attesa è di 135 fiche sulla francese, 270 sull’europea e 526 sull’americana. Le probabilità e i pagamenti di ogni casella del tappeto sono raccolti nello schema del tavolo della roulette con puntate e pagamenti.</p>
+
+    <h2>Simulatore roulette gratis e roulette con soldi veri</h2>
+    <p>Un simulatore roulette gratis come questo usa le stesse probabilità e gli stessi pagamenti di un tavolo vero, quindi la perdita media è identica. Cambia solo ciò che c’è in gioco: qui le fiche non valgono nulla, la ricarica è gratuita e puoi chiudere la pagina quando vuoi. Anche il roulette online simulator che trovi sui siti di gioco, cioè la versione demo, ha una grafica diversa ma la stessa matematica, e nessuna demo è più “generosa” della versione con soldi veri.</p>
+    <p>Se passi al gioco con denaro, in Italia è legale solo sui siti dei concessionari autorizzati da ADM, e l’elenco è nella <a href="https://www.adm.gov.it/portale/monopoli/giochi/gioco_distanza" rel="noopener">pagina sul gioco a distanza dell’Agenzia delle Dogane e dei Monopoli</a>. Decidi prima quanto sei disposto a perdere, perché la tabella qui sopra vale anche lì.</p>
+
+    <h2>Come il simulatore sceglie il numero</h2>
+    <p>Ogni giro prende un numero casuale a 32 bit dal generatore crittografico del browser, <a href="https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues" rel="noopener">crypto.getRandomValues</a>. I valori oltre l’ultimo multiplo intero di 37 (o 38) vengono scartati e si estrae di nuovo, così ogni casella ha esattamente la stessa probabilità. Tutto il motore è nel codice della pagina, senza librerie esterne.</p>
+<pre><code>function randomIndex(n, rand32) {
+  var limit = Math.floor(4294967296 / n) * n, x;
+  do { x = rand32(); } while (x &gt;= limit);
+  return x % n;
+}</code></pre>
+    <p>Il calcolo sotto il tavolo prova ogni casella della ruota una volta, somma quello che la disposizione restituirebbe e ne ricava media, varianza e probabilità di chiudere il giro in attivo. Per questo il rendimento teorico è esatto anche per combinazioni miste, per esempio un pieno più una dozzina.</p>
+
+    <h2 class="faq">Domande frequenti sul simulatore di roulette</h2>
+    <h3>Il simulatore di roulette è davvero gratis?</h3>
+    <p>Sì. Si gioca con fiche finte nel browser, senza registrazione e senza download, e quando le fiche finiscono ne aggiungi altre 1000 con un clic. Non si vince e non si perde denaro vero.</p>
+    <h3>Il roulette simulator ha le stesse probabilità di una roulette vera?</h3>
+    <p>Sì: 37 caselle sulla ruota europea e francese, 38 sull’americana, ognuna con la stessa probabilità, e i pagamenti del tavolo, da 35 a 1 sul pieno a 1 a 1 sulle chance semplici. Il vantaggio del banco è quindi il 2,70% con uno zero (1,35% sulle chance semplici della francese, grazie alla partage) e il 5,26% con lo zero e il doppio zero.</p>
+    <h3>Quanti giri servono per vedere il vantaggio del banco?</h3>
+    <p>Puntando sul rosso, dopo circa 5300 giri la fascia del 95% dei risultati possibili resta tutta sotto zero. Con un numero pieno la variabilità è quasi sei volte più alta e servono circa 180.000 giri.</p>
+    <h3>I numeri caldi e i ritardi aiutano a vincere alla roulette?</h3>
+    <p>No. Ogni giro è indipendente: dopo dieci rossi di fila il rosso ha sempre 18 probabilità su 37. Un numero uscito molte volte in 1000 giri è il risultato normale del caso, non un segnale.</p>
+
+    <footer class="foot">
+      <p>Il gioco d'azzardo comporta un rischio e l'attesa del giocatore è sempre negativa. Il gioco con vincite in denaro è vietato ai minori di 18 anni. Se il gioco causa danno, <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> offre informazioni e aiuto gratuiti. 18+.</p>
+      <p><a href="../">Pagine in italiano</a></p>
+    </footer>
+
+  </main>
+  <script>
+  // Motore della roulette (lo stesso della versione inglese): ordine della ruota, copertura delle puntate, pagamenti e calcolo esatto di una disposizione. Nessuna libreria.
+  var RL = (function () {
+    var EU = [0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8, 23, 10, 5, 24, 16, 33, 1, 20, 14, 31, 9, 22, 18, 29, 7, 28, 12, 35, 3, 26];
+    var US = [0, 28, 9, 26, 30, 11, 7, 20, 32, 17, 5, 22, 34, 15, 3, 24, 36, 13, 1, "00", 27, 10, 25, 29, 12, 8, 19, 31, 18, 6, 21, 33, 16, 4, 23, 35, 14, 2];
+    var RED = [1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36];
+    var EVEN_MONEY = { red: 1, black: 1, odd: 1, even: 1, low: 1, high: 1 };
+
+    function wheel(variant) { return variant === "american" ? US : EU; }
+    function color(p) { return (p === 0 || p === "00") ? "green" : (RED.indexOf(p) >= 0 ? "red" : "black"); }
+
+    // Does bet `key` win on pocket p? Keys: n0, n00, n1..n36, red, black, odd, even, low, high, d1..d3, c1..c3.
+    function covers(key, p) {
+      if (key.charAt(0) === "n") return key.slice(1) === String(p);
+      if (p === 0 || p === "00") return false;
+      switch (key) {
+        case "red": return color(p) === "red";
+        case "black": return color(p) === "black";
+        case "odd": return p % 2 === 1;
+        case "even": return p % 2 === 0;
+        case "low": return p <= 18;
+        case "high": return p >= 19;
+        case "d1": return p <= 12;
+        case "d2": return p >= 13 && p <= 24;
+        case "d3": return p >= 25;
+        case "c1": return p % 3 === 1;
+        case "c2": return p % 3 === 2;
+        case "c3": return p % 3 === 0;
+      }
+      return false;
+    }
+    function odds(key) { return key.charAt(0) === "n" ? 35 : (EVEN_MONEY[key] ? 1 : 2); }
+
+    // Chips returned to the player (stake included) when pocket p comes up.
+    function payout(bets, p, variant) {
+      var back = 0, key, a;
+      for (key in bets) {
+        a = bets[key];
+        if (!a) continue;
+        if (covers(key, p)) back += a * (odds(key) + 1);
+        else if (variant === "french" && p === 0 && EVEN_MONEY[key]) back += a / 2; // la partage
+      }
+      return back;
+    }
+    function staked(bets) { var s = 0, k; for (k in bets) s += bets[k] || 0; return s; }
+
+    // Exact figures for one spin of this layout: expected net, variance, chance the spin shows a profit.
+    function layoutStats(bets, variant) {
+      var w = wheel(variant), n = w.length, s = staked(bets), mean = 0, sq = 0, win = 0, i, net;
+      for (i = 0; i < n; i++) {
+        net = payout(bets, w[i], variant) - s;
+        mean += net / n; sq += net * net / n;
+        if (net > 0) win += 1 / n;
+      }
+      return { stake: s, mean: mean, variance: sq - mean * mean, winChance: win, edge: s ? -mean / s : 0 };
+    }
+
+    // Uniform pocket index from the browser's cryptographic generator, with rejection to avoid bias.
+    function randomIndex(n, rand32) {
+      var limit = Math.floor(4294967296 / n) * n, x;
+      do { x = rand32(); } while (x >= limit);
+      return x % n;
+    }
+    return { EU: EU, US: US, wheel: wheel, color: color, covers: covers, odds: odds, payout: payout,
+             staked: staked, layoutStats: layoutStats, randomIndex: randomIndex };
+  })();
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    var fmt = function (x, d) { return x.toLocaleString("it-IT", { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); };
+    var sign = function (x, d) { return (x > 0 ? "+" : x < 0 ? "−" : "") + fmt(Math.abs(x), d); };
+    var pct = function (x, d) { return sign(x * 100, d === undefined ? 2 : d) + "%"; };
+    var rand32 = function () { var a = new Uint32Array(1); window.crypto.getRandomValues(a); return a[0]; };
+    var THEORY = { european: "−2,70%", french: "−2,70% (−1,35% sulle chance semplici)", american: "−5,26%" };
+    var LABEL = { red: "Rosso", black: "Nero", odd: "Dispari", even: "Pari", low: "1–18", high: "19–36",
+                  d1: "1ª dozzina", d2: "2ª dozzina", d3: "3ª dozzina", c1: "2 a 1", c2: "2 a 1", c3: "2 a 1" };
+
+    var st = { variant: "european", chip: 5, bets: {}, chips: 1000, topups: 0, rot: 0, busy: false };
+    function fresh() { return { spins: 0, staked: 0, net: 0, ev: 0, varSum: 0, zeros: 0, reds: 0, blacks: 0, hits: {}, last: [] }; }
+    var S = fresh();
+
+    // Wheel drawing
+    function drawWheel() {
+      var w = RL.wheel(st.variant), n = w.length, seg = 360 / n, r = 150, cx = 160, cy = 170, svg = [], i, a0, a1, p, col, mid, tx, ty;
+      function pt(rad, ang) { var t = (ang - 90) * Math.PI / 180; return [cx + rad * Math.cos(t), cy + rad * Math.sin(t)]; }
+      svg.push('<circle cx="160" cy="170" r="158" fill="#8a5a2b"/>');
+      for (i = 0; i < n; i++) {
+        p = w[i]; a0 = i * seg; a1 = a0 + seg; mid = a0 + seg / 2;
+        col = RL.color(p) === "red" ? "#b5452b" : RL.color(p) === "black" ? "#1b1914" : "#1f6f50";
+        var A = pt(r, a0), B = pt(r, a1), C = pt(92, a1), D = pt(92, a0);
+        svg.push('<path d="M' + A + 'A' + r + ',' + r + ' 0 0 1 ' + B + 'L' + C + 'A92,92 0 0 0 ' + D + 'Z" fill="' + col + '" stroke="#d9a62e" stroke-width="1"/>');
+        tx = pt(132, mid); ty = mid;
+        svg.push('<text x="' + tx[0].toFixed(1) + '" y="' + tx[1].toFixed(1) + '" transform="rotate(' + ty.toFixed(1) + ' ' + tx[0].toFixed(1) + ' ' + tx[1].toFixed(1) + ')" text-anchor="middle" dominant-baseline="middle">' + p + '</text>');
+      }
+      svg.push('<circle cx="160" cy="170" r="92" fill="#f6f2e8" stroke="#d9a62e" stroke-width="3"/><circle cx="160" cy="170" r="22" fill="#d9a62e"/>');
+      $("wheel-g").innerHTML = svg.join("");
+      st.rot = 0; $("wheel-g").style.transition = "none"; $("wheel-g").style.transform = "rotate(0deg)";
+    }
+
+    // Betting board
+    function cell(key, text, cls) {
+      return '<button type="button" class="b ' + (cls || "") + '" data-k="' + key + '"><span>' + text + '</span><i></i></button>';
+    }
+    function drawBoard() {
+      var h = [], row, c, n;
+      h.push('<div class="zeros">' + cell("n0", "0", "g") + (st.variant === "american" ? cell("n00", "00", "g") : "") + "</div>");
+      h.push('<div class="nums">');
+      for (row = 3; row >= 1; row--) {
+        for (c = 0; c < 12; c++) { n = c * 3 + row; h.push(cell("n" + n, n, RL.color(n) === "red" ? "r" : "k")); }
+        h.push(cell("c" + row, "2 a 1", "o"));
+      }
+      h.push(cell("d1", "1ª 12", "o w4") + cell("d2", "2ª 12", "o w4") + cell("d3", "3ª 12", "o w4"));
+      h.push(cell("low", "1–18", "o w2") + cell("even", "Pari", "o w2") + cell("red", "Rosso", "o w2 r") +
+             cell("black", "Nero", "o w2 k") + cell("odd", "Dispari", "o w2") + cell("high", "19–36", "o w2"));
+      h.push("</div>");
+      $("board").innerHTML = h.join("");
+      showBets();
+    }
+    function showBets() {
+      var btns = $("board").querySelectorAll("button.b"), i, k;
+      for (i = 0; i < btns.length; i++) { k = btns[i].getAttribute("data-k"); btns[i].querySelector("i").textContent = st.bets[k] ? st.bets[k] : ""; btns[i].classList.toggle("on", !!st.bets[k]); }
+      var L = RL.layoutStats(st.bets, st.variant);
+      if (!L.stake) { $("lay").textContent = "Nessuna fiche sul tavolo. Fai clic su un numero o su una puntata esterna."; }
+      else {
+        $("lay").innerHTML = "Sul tavolo: <b>" + fmt(L.stake) + "</b> fiche. Probabilità di chiudere il giro in attivo: <b>" + fmt(L.winChance * 100, 1) +
+          "%</b>. Risultato medio per giro: <b>" + sign(L.mean, 2) + "</b> fiche. Vantaggio del banco su questa disposizione: <b>" + fmt(L.edge * 100, 2) + "%</b>.";
+      }
+      $("chips").textContent = fmt(st.chips, st.chips % 1 ? 1 : 0);
+    }
+
+    function settle(p) {
+      var L = RL.layoutStats(st.bets, st.variant), back = RL.payout(st.bets, p, st.variant), net = back - L.stake;
+      st.chips += net;
+      S.spins++; S.staked += L.stake; S.net += net; S.ev += L.mean; S.varSum += L.variance;
+      if (p === 0 || p === "00") S.zeros++; else if (RL.color(p) === "red") S.reds++; else S.blacks++;
+      S.hits[p] = (S.hits[p] || 0) + 1;
+      S.last.unshift(p); if (S.last.length > 15) S.last.pop();
+      return net;
+    }
+    function canSpin() {
+      var s = RL.staked(st.bets);
+      if (!s) { $("msg").textContent = "Metti prima almeno una fiche."; return false; }
+      if (s > st.chips) { $("msg").textContent = "Fiche insufficienti per questa disposizione. Aggiungi 1000 fiche di gioco o togli qualche puntata."; return false; }
+      return true;
+    }
+    function spin() {
+      if (st.busy || !canSpin()) return;
+      var w = RL.wheel(st.variant), i = RL.randomIndex(w.length, rand32), p = w[i], seg = 360 / w.length;
+      var target = -(i * seg + seg / 2), cur = ((st.rot % 360) + 360) % 360, delta = ((target - cur) % 360 + 360) % 360;
+      st.rot += 360 * 4 + delta; st.busy = true;
+      var g = $("wheel-g"), reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      g.style.transition = reduce ? "none" : "transform 2.6s cubic-bezier(.17,.67,.24,1)";
+      g.style.transform = "rotate(" + st.rot + "deg)";
+      setTimeout(function () {
+        var net = settle(p);
+        $("result").innerHTML = '<span class="ball ' + RL.color(p) + '">' + p + "</span>";
+        $("msg").textContent = net > 0 ? "Vinci " + fmt(net, net % 1 ? 1 : 0) + " fiche in questo giro." : net < 0 ? "Perdi " + fmt(-net, -net % 1 ? 1 : 0) + " fiche in questo giro." : "Giro in pareggio.";
+        st.busy = false; render();
+      }, reduce ? 50 : 2700);
+    }
+    function autoSpin(n) {
+      if (st.busy || !canSpin()) return;
+      var w = RL.wheel(st.variant), s = RL.staked(st.bets), done = 0, p;
+      while (done < n && st.chips >= s) { p = w[RL.randomIndex(w.length, rand32)]; settle(p); done++; }
+      $("result").innerHTML = '<span class="ball ' + RL.color(p) + '">' + p + "</span>";
+      $("msg").textContent = fmt(done) + " giri giocati" + (done < n ? ", poi le fiche sono finite." : ".");
+      render();
+    }
+
+    function render() {
+      showBets();
+      $("s-spins").textContent = fmt(S.spins);
+      $("s-staked").textContent = fmt(S.staked, S.staked % 1 ? 1 : 0);
+      $("s-net").textContent = sign(S.net, S.net % 1 ? 1 : 0);
+      $("s-act").textContent = S.staked ? pct(S.net / S.staked) : "–";
+      $("s-th").textContent = S.staked ? pct(S.ev / S.staked) : THEORY[st.variant];
+      if (S.spins) {
+        var sd = Math.sqrt(S.varSum), lo = S.ev - 1.96 * sd, hi = S.ev + 1.96 * sd;
+        $("s-range").textContent = "da " + sign(lo, 0) + " a " + sign(hi, 0);
+        $("s-verdict").textContent = (S.net >= lo && S.net <= hi) ? "Il tuo risultato sta nella fascia in cui finisce il 95% delle sessioni come la tua." :
+          "Il tuo risultato è fuori dalla solita fascia del 95%. Succede circa in 1 sessione su 20.";
+      } else { $("s-range").textContent = "–"; $("s-verdict").textContent = ""; }
+      var N = RL.wheel(st.variant).length, z = st.variant === "american" ? 2 : 1;
+      $("s-col").textContent = S.spins ? fmt(S.reds) + " / " + fmt(S.blacks) + " / " + fmt(S.zeros) : "–";
+      $("s-col-exp").textContent = S.spins ? fmt(S.spins * 18 / N, 1) + " / " + fmt(S.spins * 18 / N, 1) + " / " + fmt(S.spins * z / N, 1) : "–";
+      var best = null, k; for (k in S.hits) if (best === null || S.hits[k] > S.hits[best]) best = k;
+      $("s-hot").textContent = best === null ? "–" : best + " (" + S.hits[best] + " volte, attese " + fmt(S.spins / N, 1) + ")";
+      $("s-last").innerHTML = S.last.map(function (p) { return '<span class="ball sm ' + RL.color(p) + '">' + p + "</span>"; }).join("");
+      $("s-topups").textContent = st.topups ? "Fiche di gioco aggiunte: " + fmt(st.topups * 1000) + "." : "";
+    }
+
+    $("board").addEventListener("click", function (e) {
+      var b = e.target.closest("button.b"); if (!b || st.busy) return;
+      var k = b.getAttribute("data-k");
+      if ($("mode-remove").checked) { delete st.bets[k]; } else { st.bets[k] = (st.bets[k] || 0) + st.chip; }
+      showBets();
+    });
+    $("chip").addEventListener("change", function () { st.chip = +this.value; });
+    $("variant").addEventListener("change", function () {
+      if (st.busy) return;
+      st.variant = this.value; if (st.variant !== "american") delete st.bets.n00;
+      S = fresh(); drawWheel(); drawBoard(); $("result").innerHTML = ""; $("msg").textContent = "Nuova ruota, statistiche da zero."; render();
+    });
+    $("b-spin").addEventListener("click", spin);
+    $("b-10").addEventListener("click", function () { autoSpin(10); });
+    $("b-100").addEventListener("click", function () { autoSpin(100); });
+    $("b-1000").addEventListener("click", function () { autoSpin(1000); });
+    $("b-clear").addEventListener("click", function () { if (!st.busy) { st.bets = {}; showBets(); } });
+    $("b-top").addEventListener("click", function () { st.chips += 1000; st.topups++; render(); });
+    $("b-reset").addEventListener("click", function () { if (!st.busy) { S = fresh(); st.chips = 1000; st.topups = 0; $("result").innerHTML = ""; $("msg").textContent = "Statistiche azzerate."; render(); } });
+    drawWheel(); drawBoard(); render();
+  })();
+  </script>
+</body>
+</html>

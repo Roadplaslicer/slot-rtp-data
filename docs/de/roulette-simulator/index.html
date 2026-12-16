@@ -9,6 +9,7 @@
   <link rel="alternate" hreflang="de" href="https://roadplaslicer.github.io/slot-rtp-data/de/roulette-simulator/">
   <link rel="alternate" hreflang="en" href="https://roadplaslicer.github.io/slot-rtp-data/free-roulette-simulator/">
   <link rel="alternate" hreflang="fr" href="https://roadplaslicer.github.io/slot-rtp-data/fr/simulateur-roulette/">
+  <link rel="alternate" hreflang="it" href="https://roadplaslicer.github.io/slot-rtp-data/it/simulatore-roulette/">
   <link rel="alternate" hreflang="pl" href="https://roadplaslicer.github.io/slot-rtp-data/pl/ruletka-symulator/">
   <link rel="alternate" hreflang="x-default" href="https://roadplaslicer.github.io/slot-rtp-data/free-roulette-simulator/">
   <meta property="og:type" content="website">
@@ -221,7 +222,7 @@
     <h2>Heiße Zahlen sagen nichts voraus</h2>
     <p>Nach 1.000 Coups müsste jede Zahl im Schnitt 27-mal gefallen sein. Tatsächlich hat die heißeste Zahl in 8 von 10 Serien zwischen 36 und 42 Treffer, die kälteste zwischen 14 und 19. So hat es der Simulator selbst in 2.000 Testserien gezählt. Das ist kein Muster, sondern die normale Streuung von 37 Zählern, und in der nächsten Serie sind heiß und kalt andere Zahlen.</p>
     <p>Jeder Coup ist unabhängig vom vorigen. Zehnmal Rot hintereinander kommt bei einer Zero etwa einmal in 1.347 Serien von zehn Coups vor, die Wahrscheinlichkeit ist (18/37)¹⁰ = 0,074 %. Steht die Serie aber schon, hat der elfte Coup wieder 18/37 für Rot, wie jeder andere. Der Simulator zählt die längste Serie von Rot und Schwarz mit, damit du siehst, wie lang solche Strähnen bei reinem Zufall werden.</p>
-    <p>Aus dem gleichen Grund ändert auch kein Progressionssystem den Hausvorteil. Martingale, Fibonacci und d'Alembert verteilen die Verluste nur anders, auf viele kleine Gewinne folgt ab und zu ein großer Verlust. Wie das über viele Serien aussieht, zeigt die Simulation der Roulette Strategien.</p>
+    <p>Aus dem gleichen Grund ändert auch kein Progressionssystem den Hausvorteil. Martingale, Fibonacci und d'Alembert verteilen die Verluste nur anders, auf viele kleine Gewinne folgt ab und zu ein großer Verlust. Wie das über viele Serien aussieht, zeigt die <a href="../roulette-strategie/">Simulation der Roulette Strategien</a>.</p>
 
     <h2>Wie die Zahl im Code entsteht</h2>
     <p>Ohne Startwert nimmt der Simulator 32-Bit-Zufallszahlen aus crypto.getRandomValues, dem kryptografischen Generator deines Browsers. Weil 2³² nicht glatt durch 37 teilbar ist, verwirft der Code die wenigen Werte oberhalb des letzten vollen Blocks. Sonst kämen die Zahlen 0 bis 6 einen Hauch häufiger vor als der Rest.</p>

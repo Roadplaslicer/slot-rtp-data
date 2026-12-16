@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roulette Strategie: Martingale, Fibonacci &amp; Co. im Test</title>
+  <meta name="description" content="Roulette Strategie: Simulator für Martingale, Fibonacci, D&#x27;Alembert und Paroli mit Tischlimit und Bankroll. Kein System schlägt den Hausvorteil von 2,70 %.">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/de/roulette-strategie/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Roulette Strategie: Martingale, Fibonacci &amp; Co. im Test">
+  <meta property="og:description" content="Roulette Strategie: Simulator für Martingale, Fibonacci, D&#x27;Alembert und Paroli mit Tischlimit und Bankroll. Kein System schlägt den Hausvorteil von 2,70 %.">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/de/roulette-strategie/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/de/roulette-strategie/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:locale" content="de_DE">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <style>
+    .strat { font: 14px/1.4 "DejaVu Sans", "Nimbus Sans", sans-serif; border: 1px solid var(--line); background: #fffdf8; padding: 14px; border-radius: 6px; }
+    .strat .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-bottom: 10px; }
+    .strat label { display: block; }
+    .strat select, .strat input { display: block; margin-top: 4px; padding: 7px; font: 15px/1.3 "DejaVu Sans", "Nimbus Sans", sans-serif; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
+    .strat input { width: 7em; }
+    .strat button { font: 14px/1.3 "DejaVu Sans", "Nimbus Sans", sans-serif; background: var(--green-2); color: var(--ink); border: 1px solid #1F6F50; padding: 8px 14px; border-radius: 4px; cursor: pointer; }
+    .strat button.go { background: #1F6F50; color: #F6F2E8; font-weight: 600; }
+    .strat button:disabled { opacity: 0.5; cursor: default; }
+    .res { font: 14px/1.45 "DejaVu Sans", "Nimbus Sans", sans-serif; margin-top: 12px; }
+    .res table { margin: 0.4em 0 0.8em; }
+    .histo { display: flex; align-items: flex-end; gap: 2px; height: 130px; border-bottom: 1px solid var(--muted); margin-top: 8px; }
+    .histo div { flex: 1 1 0; min-width: 0; background: #1F6F50; }
+    .histo div.neg { background: #B5452B; }
+    .hlab { display: flex; justify-content: space-between; font: 12px/1.3 "DejaVu Sans", "Nimbus Sans", sans-serif; color: var(--muted); }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Roulette Strategie Simulator",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Webbrowser",
+  "inLanguage": "de-DE",
+  "url": "https://roadplaslicer.github.io/slot-rtp-data/de/roulette-strategie/",
+  "image": "https://roadplaslicer.github.io/slot-rtp-data/de/roulette-strategie/cover.webp",
+  "description": "Simulator für Martingale, Fibonacci, D'Alembert und Paroli am Roulettetisch mit einer Zero: Bankroll, Grundeinsatz, Tischlimit und Gewinnziel einstellen, Pleite-Quote und Verteilung der Ergebnisse ansehen.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "Roadplaslicer"
+  },
+  "datePublished": "2026-12-16",
+  "dateModified": "2026-12-16"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Welche Roulette Strategie ist die beste?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Keine schlägt den Hausvorteil. Am Tisch mit einer Zero kostet jede Strategie im Schnitt 2,70 % von allem, was du setzt. Am wenigsten verlierst du, wenn du wenig umsetzt und an einem Tisch mit La Partage auf einfache Chancen spielst, dort sind es 1,35 %."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Funktioniert die Martingale beim Roulette?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sie gewinnt oft kleine Beträge und verliert selten sehr viel. Mit 200 Chips Bankroll, 1 Chip Grundeinsatz und 100 Chips Tischlimit sind 7 Verluste in Folge das Ende einer Serie, das passiert in 0,94 % der Serien und kostet dann 127 Chips. Im Mittel bleibt es bei 2,70 % Verlust pro gesetztem Chip."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was ist eine Roulette Setzstrategie?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Eine Regel, wie hoch du nach einem Gewinn oder Verlust setzt, zum Beispiel verdoppeln nach Verlust (Martingale) oder eine Einheit mehr (D'Alembert). Sie ändert, wie oft du gewinnst und wie tief die Verluste gehen, aber nicht den Erwartungswert."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ist Fibonacci sicherer als Martingale?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Die Einsätze steigen langsamer, dafür holt ein Gewinn nicht die ganze Serie zurück. In unserer Rechnung mit 200 Chips und 200 Coups war die Pleite-Quote bei Fibonacci sogar etwas höher als bei Martingale, 18,6 % gegen 14,9 %."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ändert eine Strategie die Gewinnchance beim nächsten Coup?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein. Jeder Coup ist unabhängig. Auch nach fünfmal Rot fällt Schwarz mit 18 zu 37, also 48,65 %. Eine Strategie entscheidet nur, wie viel du setzt, nicht was fällt."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Glücksspiel kann süchtig machen. Spiele verantwortungsbewusst.</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">Stand 16.12.2026</p>
+    <p><a href="../">Übersicht der deutschen Seiten</a></p>
+    <h1>Roulette Strategie: Was Martingale, Fibonacci und D&#x27;Alembert wirklich tun</h1>
+    <p>Keine Roulette Strategie schlägt den Hausvorteil. Am Tisch mit einer Zero verlierst du mit Martingale, Fibonacci, D'Alembert oder Paroli im Schnitt genau 2,70 % von allem, was du setzt, so wie beim gleichbleibenden Einsatz. Ein System verändert nur die Form deiner Ergebnisse, meist hin zu vielen kleinen Gewinnen und seltenen, dafür tiefen Verlusten.</p>
+    <p>Mit dem Simulator unten stellst du Bankroll, Grundeinsatz und Tischlimit ein und lässt tausende Sitzungen durchlaufen. Er zeigt dir, wie oft ein Gewinnziel erreicht wird, wie oft die Bankroll weg ist und wie sich die Ergebnisse verteilen. Gespielt wird mit Spielchips ohne Geldwert.</p>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="Roulette Strategie: Diagramm mit Balken neben einem kleinen Holzrad">
+
+    <h2>Simulator für Roulette-Systeme</h2>
+    <p>Alle Systeme setzen hier auf eine einfache Chance, etwa Rot, mit 18 von 37 Feldern. Ein Gewinn zahlt 1:1, die Zero verliert. Überschreitet der nächste Einsatz das Tischlimit, ist die Serie abgebrochen und du startest wieder mit dem Grundeinsatz. Reicht die Bankroll nicht für den vollen Einsatz, wird der Rest gesetzt. Als pleite gilt eine Sitzung, wenn weniger als ein Grundeinsatz übrig ist.</p>
+    <div class="strat" id="strat">
+      <div class="row">
+        <label>System
+          <select id="s-strat">
+            <option value="flat">Gleicher Einsatz</option>
+            <option value="mart" selected>Martingale</option>
+            <option value="fib">Fibonacci</option>
+            <option value="dal">D'Alembert</option>
+            <option value="par">Paroli</option>
+          </select>
+        </label>
+        <label>Bankroll (Chips)<input type="number" id="s-bank" value="200" min="1" max="1000000" step="1"></label>
+        <label>Grundeinsatz<input type="number" id="s-base" value="1" min="1" max="100000" step="1"></label>
+        <label>Tischlimit<input type="number" id="s-limit" value="100" min="1" max="1000000" step="1"></label>
+      </div>
+      <div class="row">
+        <label>Coups je Sitzung<input type="number" id="s-coups" value="200" min="1" max="5000" step="1"></label>
+        <label>Gewinnziel (0 = keins)<input type="number" id="s-goal" value="50" min="0" max="1000000" step="1"></label>
+        <label>Sitzungen<input type="number" id="s-runs" value="10000" min="100" max="50000" step="100"></label>
+      </div>
+      <div class="row">
+        <button type="button" class="go" id="s-go">Simulieren</button>
+        <button type="button" id="s-all">Alle Systeme vergleichen</button>
+      </div>
+      <div class="res" id="s-out" aria-live="polite"><p>Voreingestellt: 200 Chips, 1 Chip Grundeinsatz, Limit 100, höchstens 200 Coups, Ziel +50 Chips. Drücke auf Simulieren.</p></div>
+    </div>
+    <p class="note">Der Zufall kommt aus crypto.getRandomValues deines Browsers. Bei 10.000 Sitzungen schwanken die Prozentwerte um etwa einen halben Prozentpunkt um den exakten Wert.</p>
+
+    <h2>Die bekannten Strategien beim Roulette im Überblick</h2>
+    <p>Fast alle Strategien beim Roulette sind Progressionen. Sie legen fest, wie dein nächster Einsatz von den letzten Ergebnissen abhängt. So funktionieren die vier verbreitetsten, die du oben im Simulator findest.</p>
+    <table>
+      <thead><tr><th>System</th><th>Nach Verlust</th><th>Nach Gewinn</th><th>Idee</th></tr></thead>
+      <tbody>
+        <tr><td>Martingale</td><td>Einsatz verdoppeln</td><td>zurück auf 1 Einheit</td><td>ein Gewinn holt die ganze Serie plus 1 Einheit zurück</td></tr>
+        <tr><td>Fibonacci</td><td>eine Stelle weiter in 1, 1, 2, 3, 5, 8 …</td><td>zwei Stellen zurück</td><td>langsamerer Anstieg als Verdoppeln</td></tr>
+        <tr><td>D'Alembert</td><td>plus 1 Einheit</td><td>minus 1 Einheit</td><td>Gewinne und Verluste sollen sich ausgleichen</td></tr>
+        <tr><td>Paroli</td><td>zurück auf 1 Einheit</td><td>verdoppeln, nach 3 Gewinnen zurück</td><td>umgekehrte Martingale, nur Gewinne werden gesteigert</td></tr>
+      </tbody>
+    </table>
+    <p>Daneben gibt es Varianten wie die Grand Martingale, die nach jedem Verlust verdoppelt und noch eine Einheit draufpackt, oder Platzierungssysteme wie James Bond. Bei James Bond liegen 14 Einheiten auf 19 bis 36, 5 auf der Transversale 13 bis 18 und 1 auf der Zero. Rechnet man alle 37 Ergebnisse durch, verlierst du im Schnitt 20/37, also 0,54 Einheiten pro 20 gesetzten, wieder genau 2,70 %. Wo diese Felder liegen und was sie auszahlen, zeigt das Schema vom <a href="../roulette-tisch/">Roulette Tisch</a>.</p>
+
+    <h2>Warum der Erwartungswert bei −2,70 % bleibt</h2>
+    <p>Jeder einzelne Satz auf eine einfache Chance bringt im Mittel 18/37 × (+1) + 19/37 × (−1) = −1/37 pro Chip, das sind −2,70 %. Das gilt für den ersten Chip einer Serie genauso wie für den 64. Eine Progression ist nur eine Summe solcher Sätze, und eine Summe negativer Erwartungswerte bleibt negativ. Deshalb lässt sich der Verlust einer Strategie fast exakt vorhersagen, wenn du ihren Umsatz kennst. Das erwartete Ergebnis ist −2,70 % mal die Summe aller Einsätze.</p>
+    <p>An der Martingale sieht man das direkt. Eine Serie mit höchstens k Versuchen gewinnt 1 Einheit mit Wahrscheinlichkeit 1 − (19/37)<sup>k</sup> und verliert sonst 2<sup>k</sup> − 1 Einheiten. Der Erwartungswert der Serie ist 1 − (38/37)<sup>k</sup> und damit für jedes k negativ.</p>
+    <table>
+      <thead><tr><th class="num">Verluste in Folge</th><th class="num">Wahrscheinlichkeit</th><th class="num">Verlust der Serie</th><th class="num">Erwartung je Serie</th></tr></thead>
+      <tbody>
+        <tr><td class="num">5</td><td class="num">3,57 %</td><td class="num">31 Einheiten</td><td class="num">−0,14 Einheiten</td></tr>
+        <tr><td class="num">7</td><td class="num">0,94 %</td><td class="num">127 Einheiten</td><td class="num">−0,21 Einheiten</td></tr>
+        <tr><td class="num">10</td><td class="num">0,13 %</td><td class="num">1.023 Einheiten</td><td class="num">−0,31 Einheiten</td></tr>
+      </tbody>
+    </table>
+    <p>Mehr Kapital verschiebt den Absturz nur nach hinten und macht ihn größer. Am amerikanischen Kessel mit Doppelzero beträgt der Hausvorteil 2/38, also 5,26 %. Wer auf einfache Chancen spielt und einen Tisch mit La Partage findet, bekommt bei Zero den halben Einsatz zurück und verliert 1/74, also 1,35 %. Die Quoten aller Wetten stehen in der <a href="../roulette-gewinntabelle/">Roulette Gewinntabelle</a>.</p>
+
+    <h2>Gleicher Erwartungswert, andere Verteilung</h2>
+    <p>Wir haben jede Sitzung nicht nur simuliert, sondern exakt als Markow-Kette durchgerechnet, mit 200 Chips Bankroll, 1 Chip Grundeinsatz und Tischlimit 100. Schluss ist bei +50 Chips, bei Pleite oder nach 200 Coups. Teilt man das mittlere Ergebnis durch den mittleren Umsatz, kommt bei jedem System −2,70 % heraus.</p>
+    <table>
+      <thead><tr><th>System</th><th class="num">Ziel +50 erreicht</th><th class="num">Pleite</th><th class="num">Ø Ergebnis / Ø Umsatz</th></tr></thead>
+      <tbody>
+        <tr><td>Gleicher Einsatz</td><td class="num">0,01 %</td><td class="num">0 %</td><td class="num">−5,4 / 200</td></tr>
+        <tr><td>Martingale</td><td class="num">62,3 %</td><td class="num">14,9 %</td><td class="num">−12,2 / 452</td></tr>
+        <tr><td>Fibonacci</td><td class="num">6,2 %</td><td class="num">18,6 %</td><td class="num">−14,6 / 539</td></tr>
+        <tr><td>D'Alembert</td><td class="num">63,9 %</td><td class="num">27,6 %</td><td class="num">−26,7 / 988</td></tr>
+        <tr><td>Paroli</td><td class="num">4,4 %</td><td class="num">praktisch 0 %</td><td class="num">−9,0 / 334</td></tr>
+      </tbody>
+    </table>
+    <p>Martingale und D'Alembert erreichen das Ziel in fast zwei von drei Sitzungen. Das fühlt sich wie ein funktionierendes System an, bis eine Sitzung 150 Chips oder mehr kostet, was bei Martingale in 18,6 % der Sitzungen passiert. Fibonacci beendet drei von vier Sitzungen leicht im Plus, schafft das Ziel aber selten, weil jede abgeschlossene Serie nur wenig einbringt. Bei Paroli ist es umgekehrt. Meist verlierst du ein wenig, ab und zu bringt eine Dreierserie 7 Einheiten.</p>
+    <p>Je länger du spielst, desto deutlicher wird es. Ohne Gewinnziel und mit 1.000 Coups pro Sitzung sieht dieselbe Rechnung so aus:</p>
+    <table>
+      <thead><tr><th>System</th><th class="num">Im Plus</th><th class="num">Pleite</th><th class="num">Ø Umsatz</th></tr></thead>
+      <tbody>
+        <tr><td>Gleicher Einsatz</td><td class="num">18,8 %</td><td class="num">0 %</td><td class="num">1.000</td></tr>
+        <tr><td>Martingale</td><td class="num">29,5 %</td><td class="num">58,2 %</td><td class="num">2.391</td></tr>
+        <tr><td>Fibonacci</td><td class="num">32,0 %</td><td class="num">50,9 %</td><td class="num">2.073</td></tr>
+        <tr><td>D'Alembert</td><td class="num">13,4 %</td><td class="num">85,9 %</td><td class="num">4.611</td></tr>
+        <tr><td>Paroli</td><td class="num">22,6 %</td><td class="num">0,9 %</td><td class="num">1.692</td></tr>
+      </tbody>
+    </table>
+    <p>D'Alembert setzt hier mehr als das Viereinhalbfache des gleichbleibenden Einsatzes um und verliert entsprechend mehr. Wie stark ein Ergebnis über wenige Coups allein durch Zufall schwankt, kannst du auch im <a href="../roulette-simulator/">Roulette Simulator</a> Dreh für Dreh verfolgen.</p>
+
+    <h2>Roulette Setzstrategie und Tischlimit</h2>
+    <p>Mit Roulette Setzstrategie ist meist genau so eine Progression gemeint, also eine feste Regel für die Höhe des nächsten Einsatzes. Ihr natürlicher Gegner ist das Tischlimit. Bei 1 Chip Grundeinsatz und Limit 100 reicht die Martingale-Leiter nur bis 64, denn der achte Satz müsste 128 betragen. Nach sieben Verlusten in Folge ist die Serie also verloren, 127 Chips sind weg. Eine Progression stößt an diese Obergrenze viel früher als ein gleichbleibender Einsatz.</p>
+    <p>Spannender ist, was die Bankroll im Verhältnis zum Ziel bewirkt. Willst du 200 Chips auf 400 verdoppeln, gelingt das mit einem einzigen Satz von 200 Chips auf Rot zu 48,65 %. Mit Sätzen zu je 10 Chips sinkt die Chance nach der klassischen Ruin-Formel auf 25,3 %, mit 1 Chip pro Coup auf 0,002 %. Auch das Fraunhofer ITWM empfiehlt für ein festes Ziel <a href="https://www.itwm.fraunhofer.de/de/abteilungen/mathematik-fahrzeuge-systeme-anlagen/aktuelles/blog-streuspanne/blog-statistik-gluecksspiel-gewinnen.html">aggressive Einsätze und wenig Zeit am Tisch</a>, weil nur auf kurze Sicht größere Schwankungen zu deinen Gunsten möglich sind. Einen Vorteil bringt das nicht, du kaufst nur weniger Coups mit negativer Erwartung.</p>
+
+    <h2>Gibt es eine beste Roulette Strategie?</h2>
+    <p>Die ehrliche Antwort auf die Frage nach der best roulette strategy lautet, so wenig wie möglich umzusetzen. Wähle einen Kessel mit einer Zero, auf einfachen Chancen nach Möglichkeit mit La Partage, lege dein Budget vorher fest und betrachte es als Preis für die Unterhaltung. Das Kelly-Kriterium, das Einsätze nach dem eigenen Vorteil bemisst, kommt bei negativer Erwartung auf einen Einsatz von null, wie du im <a href="../../kelly-criterion-calculator/">Kelly-Rechner (englisch)</a> nachrechnen kannst.</p>
+    <p>Auch Muster im Kessel helfen nicht. Nach fünfmal Rot fällt Schwarz weiter mit 18 zu 37. Wer glaubt, dass Schwarz jetzt fällig ist, erliegt dem Spielerfehlschluss. Ein System, das Gewinne garantiert, gibt es deshalb nicht.</p>
+
+    <h2>Fragen</h2>
+    <h3>Welche Roulette Strategie ist die beste?</h3>
+    <p>Keine schlägt den Hausvorteil. Am Tisch mit einer Zero kostet jede Strategie im Schnitt 2,70 % von allem, was du setzt. Am wenigsten verlierst du, wenn du wenig umsetzt und an einem Tisch mit La Partage auf einfache Chancen spielst, dort sind es 1,35 %.</p>
+    <h3>Funktioniert die Martingale beim Roulette?</h3>
+    <p>Sie gewinnt oft kleine Beträge und verliert selten sehr viel. Mit 200 Chips Bankroll, 1 Chip Grundeinsatz und 100 Chips Tischlimit sind 7 Verluste in Folge das Ende einer Serie, das passiert in 0,94 % der Serien und kostet dann 127 Chips. Im Mittel bleibt es bei 2,70 % Verlust pro gesetztem Chip.</p>
+    <h3>Was ist eine Roulette Setzstrategie?</h3>
+    <p>Eine Regel, wie hoch du nach einem Gewinn oder Verlust setzt, zum Beispiel verdoppeln nach Verlust (Martingale) oder eine Einheit mehr (D&#x27;Alembert). Sie ändert, wie oft du gewinnst und wie tief die Verluste gehen, aber nicht den Erwartungswert.</p>
+    <h3>Ist Fibonacci sicherer als Martingale?</h3>
+    <p>Die Einsätze steigen langsamer, dafür holt ein Gewinn nicht die ganze Serie zurück. In unserer Rechnung mit 200 Chips und 200 Coups war die Pleite-Quote bei Fibonacci sogar etwas höher als bei Martingale, 18,6 % gegen 14,9 %.</p>
+    <h3>Ändert eine Strategie die Gewinnchance beim nächsten Coup?</h3>
+    <p>Nein. Jeder Coup ist unabhängig. Auch nach fünfmal Rot fällt Schwarz mit 18 zu 37, also 48,65 %. Eine Strategie entscheidet nur, wie viel du setzt, nicht was fällt.</p>
+
+    <footer class="foot">
+      <p>Glücksspiel kann süchtig machen. Spiele verantwortungsbewusst. Hilfe bietet <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a>. 18+.</p>
+      <p><a href="../">Übersicht der deutschen Seiten</a> · <a href="../../">Slot RTP data</a></p>
+    </footer>
+  </main>
+  <script>
+var FIB=[1,1,2,3,5,8,13,21,34,55,89,144,233,377,610,987,1597,2584,4181,6765];
+function startState(s){return s==='dal'?1:0;}
+function stake(s,st,base){
+  if(s==='mart') return base*Math.pow(2,st);
+  if(s==='fib') return base*FIB[Math.min(st,FIB.length-1)];
+  if(s==='dal') return base*st;
+  if(s==='par') return base*Math.pow(2,st);
+  return base;
+}
+function nextState(s,st,win){
+  if(s==='mart') return win?0:st+1;
+  if(s==='fib') return win?Math.max(0,st-2):st+1;
+  if(s==='dal') return win?Math.max(1,st-1):st+1;
+  if(s==='par') return (!win||st===2)?0:st+1;
+  return 0;
+}
+function session(o,rnd){
+  var b=o.bank,st=startState(o.strat),turn=0,n,cut=0;
+  for(n=0;n<o.coups;n++){
+    var e=stake(o.strat,st,o.base);
+    if(e>o.limit){st=startState(o.strat);e=o.base;cut++;}
+    if(e>b)e=b;
+    turn+=e;
+    var win=rnd()*37<18;
+    b+=win?e:-e;
+    st=nextState(o.strat,st,win);
+    if(b<o.base) return {res:b-o.bank,turn:turn,ruin:1,goal:0,cut:cut};
+    if(o.goal>0&&b>=o.bank+o.goal) return {res:b-o.bank,turn:turn,ruin:0,goal:1,cut:cut};
+  }
+  return {res:b-o.bank,turn:turn,ruin:0,goal:0,cut:cut};
+}
+function simulate(o,runs,rnd){
+  var r={ruin:0,goal:0,plus:0,sum:0,turn:0,cut:0,res:[]},i,x;
+  for(i=0;i<runs;i++){x=session(o,rnd);r.ruin+=x.ruin;r.goal+=x.goal;r.plus+=x.res>0?1:0;r.sum+=x.res;r.turn+=x.turn;r.cut+=x.cut;r.res.push(x.res);}
+  r.res.sort(function(a,b){return a-b;});
+  return {ruin:r.ruin/runs,goal:r.goal/runs,plus:r.plus/runs,mean:r.sum/runs,turn:r.turn/runs,edge:r.sum/r.turn,median:r.res[Math.floor(runs/2)],cut:r.cut/runs,res:r.res};
+}
+
+(function(){
+  var buf=new Uint32Array(4096),pos=4096;
+  function rnd(){if(pos>=buf.length){crypto.getRandomValues(buf);pos=0;}return buf[pos++]/4294967296;}
+  var NAMES={flat:'Gleicher Einsatz',mart:'Martingale',fib:'Fibonacci',dal:"D'Alembert",par:'Paroli'};
+  function $(id){return document.getElementById(id);}
+  function num(id,min,max){var v=Math.floor(Number($(id).value));if(!isFinite(v))v=min;return Math.min(max,Math.max(min,v));}
+  function mn(s){return s.replace('-','−');}
+  function pct(x){return mn((x*100).toLocaleString('de-DE',{minimumFractionDigits:1,maximumFractionDigits:1}))+' %';}
+  function f1(x){return mn(x.toLocaleString('de-DE',{minimumFractionDigits:1,maximumFractionDigits:1}));}
+  function opts(){
+    var o={strat:$('s-strat').value,bank:num('s-bank',1,1000000),base:num('s-base',1,100000),limit:num('s-limit',1,1000000),coups:num('s-coups',1,5000),goal:num('s-goal',0,1000000)};
+    var runs=num('s-runs',100,50000);
+    if(o.base>o.bank)o.base=o.bank;
+    if(o.limit<o.base)o.limit=o.base;
+    while(runs>100&&runs*o.coups>30000000)runs=Math.floor(runs/2);
+    o.runs=runs;return o;
+  }
+  function histo(res,bank){
+    var lo=res[0],hi=res[res.length-1],n=24,i,c=[],w=(hi-lo)/n||1,m=0,h='';
+    for(i=0;i<n;i++)c.push(0);
+    res.forEach(function(x){var k=Math.min(n-1,Math.floor((x-lo)/w));c[k]++;});
+    c.forEach(function(v){if(v>m)m=v;});
+    c.forEach(function(v,k){var mid=lo+(k+0.5)*w;h+='<div class="'+(mid<0?'neg':'')+'" style="height:'+(v?Math.max(1,v/m*100):0)+'%" title="'+Math.round(lo+k*w)+' bis '+Math.round(lo+(k+1)*w)+' Chips: '+v+' Sitzungen"></div>';});
+    return '<div class="histo">'+h+'</div><div class="hlab"><span>'+lo+' Chips</span><span>Ergebnis je Sitzung</span><span>+'+hi+' Chips</span></div>';
+  }
+  function one(){
+    var o=opts(),r=simulate(o,o.runs,rnd),t='';
+    t+='<p><b>'+NAMES[o.strat]+'</b>, '+o.runs.toLocaleString('de-DE')+' Sitzungen</p><table><tbody>';
+    if(o.goal>0)t+='<tr><td>Gewinnziel +'+o.goal+' erreicht</td><td class="num">'+pct(r.goal)+'</td></tr>';
+    t+='<tr><td>Pleite</td><td class="num">'+pct(r.ruin)+'</td></tr>';
+    t+='<tr><td>Am Ende im Plus</td><td class="num">'+pct(r.plus)+'</td></tr>';
+    t+='<tr><td>Median des Ergebnisses</td><td class="num">'+r.median+' Chips</td></tr>';
+    t+='<tr><td>Mittleres Ergebnis</td><td class="num">'+f1(r.mean)+' Chips</td></tr>';
+    t+='<tr><td>Mittlerer Umsatz</td><td class="num">'+f1(r.turn)+' Chips</td></tr>';
+    t+='<tr><td>Ergebnis je gesetztem Chip</td><td class="num">'+mn((r.edge*100).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2}))+' % (Theorie −2,70 %)</td></tr>';
+    if(o.strat!=='flat')t+='<tr><td>Serien am Tischlimit abgebrochen</td><td class="num">'+f1(r.cut)+' je Sitzung</td></tr>';
+    t+='</tbody></table>'+histo(r.res,o.bank);
+    $('s-out').innerHTML=t;
+  }
+  function all(){
+    var o=opts(),t='<p>'+o.runs.toLocaleString('de-DE')+' Sitzungen je System</p><table><thead><tr><th>System</th><th class="num">'+(o.goal>0?'Ziel erreicht':'Im Plus')+'</th><th class="num">Pleite</th><th class="num">Ergebnis je Chip</th></tr></thead><tbody>';
+    ['flat','mart','fib','dal','par'].forEach(function(s){o.strat=s;var r=simulate(o,o.runs,rnd);
+      t+='<tr><td>'+NAMES[s]+'</td><td class="num">'+pct(o.goal>0?r.goal:r.plus)+'</td><td class="num">'+pct(r.ruin)+'</td><td class="num">'+mn((r.edge*100).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2}))+' %</td></tr>';});
+    $('s-out').innerHTML=t+'</tbody></table>';
+  }
+  function run(fn){var b1=$('s-go'),b2=$('s-all');b1.disabled=b2.disabled=true;$('s-out').innerHTML='<p>Rechne …</p>';setTimeout(function(){try{fn();}finally{b1.disabled=b2.disabled=false;}},20);}
+  $('s-go').addEventListener('click',function(){run(one);});
+  $('s-all').addEventListener('click',function(){run(all);});
+})();
+  </script>
+</body>
+</html>

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roulette table : tapis, mises et paiements</title>
+  <meta name="description" content="Roulette table à un zéro : cliquez une case du tapis pour voir le nom officiel de la mise, les numéros couverts, le paiement et la probabilité de gagner.">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/fr/tapis-roulette/">
+  <link rel="alternate" hreflang="de" href="https://roadplaslicer.github.io/slot-rtp-data/de/roulette-tisch/">
+  <link rel="alternate" hreflang="fr" href="https://roadplaslicer.github.io/slot-rtp-data/fr/tapis-roulette/">
+  <link rel="alternate" hreflang="x-default" href="https://roadplaslicer.github.io/slot-rtp-data/de/roulette-tisch/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Roulette table : tapis, mises et paiements">
+  <meta property="og:description" content="Roulette table à un zéro : cliquez une case du tapis pour voir le nom officiel de la mise, les numéros couverts, le paiement et la probabilité de gagner.">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/fr/tapis-roulette/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/fr/tapis-roulette/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <style>
+    .tapis-box { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; margin: 1em 0; }
+    #tapis { flex: 0 1 380px; width: 100%; max-width: 380px; height: auto; font-family: "DejaVu Sans", "Nimbus Sans", sans-serif; user-select: none; cursor: pointer; touch-action: manipulation; }
+    #tapis .felt { fill: #1F6F50; }
+    #tapis .c { stroke: #F6F2E8; stroke-width: 1.5; }
+    #tapis .c.rouge { fill: #B5452B; }
+    #tapis .c.noir { fill: #1b1914; }
+    #tapis .c.vert, #tapis .c.out { fill: #1F6F50; }
+    #tapis .c.on { fill: #D9A62E; }
+    #tapis text { fill: #F6F2E8; font-size: 16px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+    #tapis text.s { font-size: 12px; letter-spacing: 0.04em; }
+    #tapis text.on { fill: #1b1914; font-weight: 700; }
+    #tapis #jeton { fill: #F6F2E8; stroke: #B5452B; stroke-width: 4; stroke-dasharray: 5 3; pointer-events: none; }
+    .fiche { flex: 1 1 260px; }
+    .fiche select { font: 15px/1.4 "DejaVu Sans", "Nimbus Sans", sans-serif; padding: 6px; width: 100%; }
+    .fiche dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 0.8em 0 0; font: 15px/1.45 "DejaVu Sans", "Nimbus Sans", sans-serif; }
+    .fiche dt { color: var(--muted); }
+    .fiche dd { margin: 0; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Roulette table : tapis, mises et paiements",
+    "description": "Roulette table à un zéro : cliquez une case du tapis pour voir le nom officiel de la mise, les numéros couverts, le paiement et la probabilité de gagner.",
+    "url": "https://roadplaslicer.github.io/slot-rtp-data/fr/tapis-roulette/",
+    "mainEntityOfPage": "https://roadplaslicer.github.io/slot-rtp-data/fr/tapis-roulette/",
+    "image": "https://roadplaslicer.github.io/slot-rtp-data/fr/tapis-roulette/cover.webp",
+    "inLanguage": "fr",
+    "datePublished": "2026-12-16",
+    "dateModified": "2026-12-16",
+    "author": {"@type": "Organization", "name": "Roadplaslicer"},
+    "publisher": {"@type": "Organization", "name": "Roadplaslicer"}
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Tapis de roulette interactif",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Navigateur web",
+    "url": "https://roadplaslicer.github.io/slot-rtp-data/fr/tapis-roulette/",
+    "inLanguage": "fr",
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}
+  }
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Combien de numéros y a-t-il sur une roulette table ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "37 sur une table à un zéro, celle des casinos français : le 0 et les numéros de 1 à 36, rangés en douze rangées de trois. Une table américaine en compte 38, avec un double zéro."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Combien rapporte un cheval à la roulette ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "17 fois la mise, en plus de la mise rendue. Le cheval couvre deux numéros voisins sur le tapis et gagne avec une probabilité de 2/37, soit 5,41 %."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quelle est la mise la plus sûre sur le tapis ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Une chance simple, comme rouge ou pair, gagne le plus souvent, 18 fois sur 37 (48,65 %), mais ne paie qu'une fois la mise. Toutes les mises coûtent en moyenne 2,70 %, sauf les chances simples avec la partage, qui coûtent 1,35 %."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quelle différence entre la table et la wheel à la roulette ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La table est le tapis où vous placez vos jetons, la wheel est la roue où tourne la bille. Elles portent les mêmes numéros, mais dans un ordre différent : sur la roue, le 0 est entre le 32 et le 26."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Les jeux d'argent comportent un risque. Jouez de façon responsable.</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">Mise à jour 16.12.2026</p>
+    <p><a href="../">Pages en français</a></p>
+    <h1>Roulette table : le tapis, les mises et les paiements</h1>
+    <p>Une roulette table à un zéro porte 37 numéros sur son tapis, du 0 au 36, et chaque endroit où vous posez un jeton correspond à une mise précise : un numéro plein rapporte 35 fois la mise, un cheval 17 fois, une transversale 11 fois, un carré 8 fois, un sixain 5 fois, une colonne ou une douzaine 2 fois, une chance simple 1 fois. Plus la mise couvre de numéros, plus elle sort souvent et moins elle paie.</p>
+    <p>Le tapis ci-dessous se clique comme une vraie table. Touchez une case, une ligne ou un coin : le schéma éclaire les numéros couverts par votre jeton et affiche le nom de la mise, son paiement, sa probabilité et ce qu'elle vous coûte en moyenne.</p>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="Tapis de roulette : jetons empilés sur un tapis vert au bord de la mer">
+
+    <h2>Le tapis de roulette à cliquer</h2>
+    <div class="tapis-box">
+      <svg id="tapis" viewBox="0 0 360 620" role="img" aria-labelledby="tapis-t"><title id="tapis-t">Tapis de roulette à un zéro : numéros 0 à 36 en trois colonnes, chances simples sur les côtés, colonnes et douzaines en bas</title></svg>
+      <div class="fiche">
+        <label for="liste">Ou choisissez la mise dans la liste :</label>
+        <select id="liste"></select>
+        <dl id="fiche" aria-live="polite"></dl>
+      </div>
+    </div>
+    <p class="note">Au centre d'une case, vous jouez le numéro plein. Sur le trait entre deux numéros, un cheval. Au croisement de quatre numéros, un carré. Sur le bord extérieur d'une rangée, la transversale de trois numéros, et sur le bord extérieur entre deux rangées, le sixain. Le coin entre le 0 et le 1, côté bord, donne le carré 0-1-2-3. Le calcul suppose une roue à un seul zéro, sans règle spéciale, sauf pour les chances simples où la partage est indiquée à part.</p>
+
+    <h2>Comment se lit une table de roulette</h2>
+    <p>Le tapis reprend les 37 cases du cylindre, mais pas dans le même ordre. Le zéro est en tête de table. En dessous, les numéros de 1 à 36 se suivent par rangées de trois : 1-2-3, puis 4-5-6, et ainsi de suite jusqu'à 34-35-36. On obtient douze rangées et trois colonnes de douze numéros. La première colonne commence par 1, la deuxième par 2, la troisième par 3.</p>
+    <p>Autour de ce bloc se trouvent les mises dites extérieures : les trois douzaines (1 à 12, 13 à 24, 25 à 36), les trois colonnes et les six chances simples. Manque couvre 1 à 18, passe 19 à 36, et les quatre autres sont rouge, noir, pair et impair. Sur notre schéma, les six chances simples encadrent le tableau des numéros, trois à gauche et trois à droite.</p>
+    <p>Le zéro n'est ni rouge ni noir, ni pair ni impair, et n'appartient à aucune colonne ni douzaine. Quand il sort, aucune mise extérieure ne gagne, et c'est cette case qui donne son avantage au casino.</p>
+
+    <h2>Le nom officiel de chaque mise et ce qu'elle paie</h2>
+    <p>En France, les mises de la roulette sont fixées par l'article 52 de l'<a href="https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006573048">arrêté du 14 mai 2007 relatif à la réglementation des jeux dans les casinos</a>. Le tableau reprend ses appellations, avec le nom courant entre parenthèses quand les croupiers et les joueurs en utilisent un autre. La probabilité vaut le nombre de numéros couverts divisé par 37.</p>
+    <table>
+      <thead><tr><th>Mise</th><th class="num">Numéros</th><th class="num">Paiement</th><th class="num">Probabilité</th></tr></thead>
+      <tbody>
+        <tr><td>Numéro plein</td><td class="num">1</td><td class="num">35 fois</td><td class="num">2,70 %</td></tr>
+        <tr><td>Cheval</td><td class="num">2</td><td class="num">17 fois</td><td class="num">5,41 %</td></tr>
+        <tr><td>Transversale (transversale pleine)</td><td class="num">3</td><td class="num">11 fois</td><td class="num">8,11 %</td></tr>
+        <tr><td>Carré</td><td class="num">4</td><td class="num">8 fois</td><td class="num">10,81 %</td></tr>
+        <tr><td>Sixain (transversale simple)</td><td class="num">6</td><td class="num">5 fois</td><td class="num">16,22 %</td></tr>
+        <tr><td>Colonne ou douzaine</td><td class="num">12</td><td class="num">2 fois</td><td class="num">32,43 %</td></tr>
+        <tr><td>Chance simple</td><td class="num">18</td><td class="num">1 fois</td><td class="num">48,65 %</td></tr>
+      </tbody>
+    </table>
+    <p>« 35 fois la mise » signifie que votre jeton gagnant reste à vous et que le croupier en ajoute 35. Avec 10 € sur le bon numéro, vous avez donc 360 € devant vous après le paiement. Dans le langage anglais des tables, on écrit 35 to 1 : c'est le même paiement.</p>
+    <p>Le même article précise que le carré peut comprendre le zéro. C'est le carré 0-1-2-3, que l'on appelle aussi les quatre premiers, payé 8 fois comme n'importe quel carré. Le zéro se joue aussi à cheval avec le 1, le 2 ou le 3, et seul en plein.</p>
+
+    <h2>Combien de places pour un jeton</h2>
+    <p>Sur une table à un zéro, on compte 155 mises différentes. La liste déroulante à côté du tapis les contient toutes, et le décompte se refait facilement à la main.</p>
+    <table>
+      <thead><tr><th>Mise</th><th class="num">Positions</th><th>D'où vient le chiffre</th></tr></thead>
+      <tbody>
+        <tr><td>Numéro plein</td><td class="num">37</td><td>0 à 36</td></tr>
+        <tr><td>Cheval</td><td class="num">60</td><td>24 dans les rangées, 33 entre les rangées, 3 avec le zéro</td></tr>
+        <tr><td>Transversale</td><td class="num">12</td><td>une par rangée</td></tr>
+        <tr><td>Carré</td><td class="num">23</td><td>22 dans le tableau, plus 0-1-2-3</td></tr>
+        <tr><td>Sixain</td><td class="num">11</td><td>une par paire de rangées voisines</td></tr>
+        <tr><td>Colonnes, douzaines, chances simples</td><td class="num">12</td><td>3 + 3 + 6</td></tr>
+      </tbody>
+    </table>
+    <p>Le choix est large, mais il ne change rien au prix. Que vous jouiez le 17 en plein ou le rouge, la table vous fait payer la même chose en moyenne, comme le montre le calcul suivant.</p>
+
+    <h2>Pourquoi toutes les cases coûtent 2,70 %</h2>
+    <p>Chaque paiement suit une seule formule. Si une mise couvre n numéros, elle rapporte 36 ÷ n − 1 fois la mise : 36 ÷ 1 − 1 = 35 pour le plein, 36 ÷ 2 − 1 = 17 pour le cheval, 36 ÷ 12 − 1 = 2 pour la colonne. La table paie comme si la roue n'avait que 36 cases, alors qu'elle en a 37.</p>
+    <p>Quand elle gagne, la mise vous revient multipliée par 36 ÷ n, jeton compris. L'espérance d'une mise de 1 € vaut donc n ÷ 37 × 36 ÷ n − 1, soit 36 ÷ 37 − 1 = −1 ÷ 37. Le n disparaît du calcul : toutes les mises du tapis perdent en moyenne 2,70 % de ce que vous jouez, soit 27 centimes pour 10 €. Sur un tour, vous pouvez gagner beaucoup ; sur des centaines de tours, la moyenne vous rattrape. Aucune combinaison de jetons, aucune progression de mises ne transforme ce −2,70 % en gain. Pour le voir tour après tour, lancez quelques centaines de coups sur le <a href="../simulateur-roulette/">simulateur de roulette gratuit</a> et comparez le résultat à la théorie.</p>
+
+    <h2>Quand le zéro sort sur une chance simple</h2>
+    <p>Les chances simples ont un traitement à part dans l'arrêté. Si le zéro sort, le joueur peut retirer la moitié de sa mise et laisser l'autre moitié à la caisse de la table : c'est la partage. Il peut aussi laisser toute sa mise « en prison » pour le coup suivant, où elle reprend sa liberté si la chance jouée gagne, et elle est perdue sinon.</p>
+    <p>Avec la partage, la perte moyenne d'une chance simple tombe à la moitié de 1/37, soit 1/74 = 1,35 %. C'est la mise la moins chère d'une table à la française, et la seule que le tapis interactif affiche avec deux chiffres. Le détail de la prison, des zéros à répétition et des annonces au cylindre se trouve dans notre guide de la <a href="../roulette-francaise/">roulette française et de la règle de la partage</a>.</p>
+
+    <h2>L'ordre de paiement du croupier</h2>
+    <p>Sur une vraie table, le croupier ne paie pas au hasard. L'article 51 du même arrêté fixe l'ordre : d'abord les colonnes et les douzaines, puis les chances simples, les transversales, les carrés, les chevaux et, en dernier, les numéros pleins. Si vous avez gagné sur un numéro plein, votre paiement arrive donc en dernier, après ceux des joueurs de colonnes et de rouge ou noir.</p>
+
+    <h2>Table roulette et wheel : le tapis n'est pas la roue</h2>
+    <p>En anglais, la table (roulette table) désigne le tapis où l'on mise, et la wheel le cylindre qui tourne. Les deux portent les mêmes 37 numéros, mais la roue les mélange : le 0 y est entouré du 32 et du 26, alors qu'il touche le 1, le 2 et le 3 sur le tapis. Une mise sur le tapis ne dit donc rien de la zone de la roue où la bille va tomber.</p>
+    <p>Sur une table américaine, la roue et le tapis ajoutent un double zéro, soit 38 cases. Les paiements restent les mêmes, ce qui porte la perte moyenne à 2 ÷ 38 = 5,26 % pour presque toutes les mises. Notre comparatif des <a href="../roulette-casino/">types de roulette de casino</a> détaille les écarts entre table française, européenne et américaine.</p>
+    <p>En France, la roulette se joue sur place, au casino : l'<a href="https://anj.fr/offre-de-jeu-et-marche/categories-de-jeux-et-canaux-de-distribution">Autorité nationale des jeux</a> indique que les jeux de casino ne sont pas autorisés en ligne sur le marché français.</p>
+
+    <h2>Questions fréquentes</h2>
+    <div id="faq">
+    <h3>Combien de numéros y a-t-il sur une roulette table ?</h3>
+    <p>37 sur une table à un zéro, celle des casinos français : le 0 et les numéros de 1 à 36, rangés en douze rangées de trois. Une table américaine en compte 38, avec un double zéro.</p>
+    <h3>Combien rapporte un cheval à la roulette ?</h3>
+    <p>17 fois la mise, en plus de la mise rendue. Le cheval couvre deux numéros voisins sur le tapis et gagne avec une probabilité de 2/37, soit 5,41 %.</p>
+    <h3>Quelle est la mise la plus sûre sur le tapis ?</h3>
+    <p>Une chance simple, comme rouge ou pair, gagne le plus souvent, 18 fois sur 37 (48,65 %), mais ne paie qu'une fois la mise. Toutes les mises coûtent en moyenne 2,70 %, sauf les chances simples avec la partage, qui coûtent 1,35 %.</p>
+    <h3>Quelle différence entre la table et la wheel à la roulette ?</h3>
+    <p>La table est le tapis où vous placez vos jetons, la wheel est la roue où tourne la bille. Elles portent les mêmes numéros, mais dans un ordre différent : sur la roue, le 0 est entre le 32 et le 26.</p>
+    </div>
+
+    <footer class="foot">
+      <p>Les jeux d'argent comportent un risque. Jouez de façon responsable. Si le jeu cause du tort, <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> propose de l'aide en ligne aux joueurs et à leurs proches. 18+.</p>
+    </footer>
+  </main>
+  <script>
+  (function () {
+    var ROUGES = [1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36];
+    var X0 = 60, Y0 = 50, CW = 80, RH = 40;
+    function num(r, c) { return 3 * r + c + 1; }
+    function mise(type, nums, nom) { return { type: type, nums: nums, nom: nom }; }
+    var PAIE = { plein: 35, cheval: 17, transversale: 11, carre: 8, sixain: 5, colonne: 2, douzaine: 2, simple: 1 };
+    var NOMS = { plein: 'Numéro plein', cheval: 'Cheval', transversale: 'Transversale', carre: 'Carré', sixain: 'Sixain', colonne: 'Colonne', douzaine: 'Douzaine', simple: 'Chance simple' };
+    var SIMPLES = {
+      Manque: function (n) { return n >= 1 && n <= 18; }, Pair: function (n) { return n > 0 && n % 2 === 0; },
+      Rouge: function (n) { return ROUGES.indexOf(n) >= 0; }, Passe: function (n) { return n >= 19; },
+      Impair: function (n) { return n % 2 === 1; }, Noir: function (n) { return n > 0 && ROUGES.indexOf(n) < 0; }
+    };
+    function filtre(f) { var a = []; for (var n = 1; n <= 36; n++) if (f(n)) a.push(n); return a; }
+    function simple(nom) { return mise('simple', filtre(SIMPLES[nom]), nom); }
+    function colonne(c) { return mise('colonne', filtre(function (n) { return (n - 1) % 3 === c; }), (c ? (c + 1) + 'e' : '1re') + ' colonne'); }
+    function douzaine(d) { return mise('douzaine', filtre(function (n) { return n > 12 * d && n <= 12 * d + 12; }), (d ? (d + 1) + 'e' : '1re') + ' douzaine'); }
+    function rangee(r) { return [num(r, 0), num(r, 1), num(r, 2)]; }
+
+    function toutes() {
+      var l = [], r, c;
+      for (var n = 0; n <= 36; n++) l.push(mise('plein', [n]));
+      for (c = 0; c < 3; c++) l.push(mise('cheval', [0, c + 1]));
+      for (r = 0; r < 12; r++) for (c = 0; c < 2; c++) l.push(mise('cheval', [num(r, c), num(r, c + 1)]));
+      for (r = 0; r < 11; r++) for (c = 0; c < 3; c++) l.push(mise('cheval', [num(r, c), num(r + 1, c)]));
+      for (r = 0; r < 12; r++) l.push(mise('transversale', rangee(r)));
+      l.push(mise('carre', [0, 1, 2, 3], 'Carré 0-1-2-3 (quatre premiers)'));
+      for (r = 0; r < 11; r++) for (c = 0; c < 2; c++) l.push(mise('carre', [num(r, c), num(r, c + 1), num(r + 1, c), num(r + 1, c + 1)]));
+      for (r = 0; r < 11; r++) l.push(mise('sixain', rangee(r).concat(rangee(r + 1))));
+      for (c = 0; c < 3; c++) l.push(colonne(c));
+      for (var d = 0; d < 3; d++) l.push(douzaine(d));
+      ['Manque', 'Passe', 'Rouge', 'Noir', 'Pair', 'Impair'].forEach(function (s) { l.push(simple(s)); });
+      return l;
+    }
+
+    // Quelle mise correspond au point (x, y) du schéma
+    function miseAuPoint(x, y) {
+      if (y < Y0 && x >= X0 && x <= X0 + 3 * CW) return mise('plein', [0]);
+      if (y >= Y0 && y < Y0 + 12 * RH) {
+        if (x < X0 - 5) return simple(['Manque', 'Pair', 'Rouge'][Math.min(2, Math.floor((y - Y0) / 160))]);
+        if (x > X0 + 3 * CW + 5) return simple(['Passe', 'Impair', 'Noir'][Math.min(2, Math.floor((y - Y0) / 160))]);
+        var fx = (x - X0) / CW, fy = (y - Y0) / RH;
+        var c = Math.max(0, Math.min(2, Math.floor(fx))), r = Math.max(0, Math.min(11, Math.floor(fy)));
+        var dx = fx - Math.floor(fx), dy = fy - Math.floor(fy);
+        var v = fx < 0.15 ? 0 : fx > 2.85 ? 3 : dx < 0.15 ? c : dx > 0.85 ? c + 1 : -1;
+        var h = dy < 0.25 ? r : dy > 0.75 ? r + 1 : -1;
+        if (v === 0 || v === 3) {
+          if (h === 0) return mise('carre', [0, 1, 2, 3], 'Carré 0-1-2-3 (quatre premiers)');
+          if (h > 0 && h < 12) return mise('sixain', rangee(h - 1).concat(rangee(h)));
+          return mise('transversale', rangee(r));
+        }
+        if (v > 0) {
+          if (h > 0 && h < 12) return mise('carre', [num(h - 1, v - 1), num(h - 1, v), num(h, v - 1), num(h, v)]);
+          return mise('cheval', [num(r, v - 1), num(r, v)]);
+        }
+        if (h === 0) return mise('cheval', [0, c + 1]);
+        if (h > 0 && h < 12) return mise('cheval', [num(h - 1, c), num(h, c)]);
+        return mise('plein', [num(r, c)]);
+      }
+      if (x >= X0 && x <= X0 + 3 * CW) {
+        var k = Math.max(0, Math.min(2, Math.floor((x - X0) / CW)));
+        if (y >= Y0 + 12 * RH && y < Y0 + 12 * RH + 45) return colonne(k);
+        if (y >= Y0 + 12 * RH + 45) return douzaine(k);
+      }
+      return null;
+    }
+
+    function fiche(m) {
+      var n = m.nums.length, p = PAIE[m.type];
+      var ev = (n * (p + 1) - 37) / 37;
+      var nom = m.nom ? (m.type === 'simple' || m.type === 'colonne' || m.type === 'douzaine' ? NOMS[m.type] + ' : ' + m.nom : m.nom) : NOMS[m.type] + ' ' + m.nums.join('-');
+      var fr = function (v, d) { return v.toFixed(d).replace('.', ','); };
+      var lignes = [
+        ['Mise', nom],
+        ['Numéros couverts', n + (n > 6 ? '' : ' (' + m.nums.join(', ') + ')')],
+        ['Paiement', p + ' fois la mise'],
+        ['Probabilité', n + '/37 = ' + fr(100 * n / 37, 2) + ' %, une chance sur ' + fr(37 / n, n === 1 ? 0 : 2)],
+        ['Résultat moyen', fr(100 * ev, 2) + ' % de la mise, soit ' + fr(10 * ev, 2) + ' € pour 10 € joués']
+      ];
+      if (m.type === 'simple') lignes.push(['Avec la partage', fr(-100 / 74, 2) + ' % de la mise']);
+      return lignes.map(function (l) { return '<dt>' + l[0] + '</dt><dd>' + l[1] + '</dd>'; }).join('');
+    }
+
+    if (typeof document === 'undefined') { module.exports = { toutes: toutes, miseAuPoint: miseAuPoint, fiche: fiche, PAIE: PAIE }; return; }
+
+    var NS = 'http://www.w3.org/2000/svg', svg = document.getElementById('tapis');
+    function el(tag, at, txt) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (txt !== undefined) e.textContent = txt; svg.appendChild(e); return e; }
+    var cases = {}, textes = {};
+    function caseNum(n, at, cls) { cases[n] = el('rect', Object.assign({ 'class': 'c ' + cls }, at)); textes[n] = el('text', { x: at.x + at.width / 2, y: at.y + at.height / 2 }, n); }
+    el('rect', { 'class': 'felt', x: 0, y: 0, width: 360, height: 620, rx: 10 });
+    caseNum(0, { x: X0, y: 6, width: 3 * CW, height: Y0 - 6 }, 'vert');
+    for (var r = 0; r < 12; r++) for (var c = 0; c < 3; c++) {
+      var n = num(r, c);
+      caseNum(n, { x: X0 + c * CW, y: Y0 + r * RH, width: CW, height: RH }, ROUGES.indexOf(n) >= 0 ? 'rouge' : 'noir');
+    }
+    var ext = [];
+    function caseExt(m, at, label) {
+      var rc = el('rect', Object.assign({ 'class': 'c out' }, at));
+      var cx = at.x + at.width / 2, cy = at.y + at.height / 2;
+      var t = el('text', { 'class': 's', x: cx, y: cy, transform: at.height > at.width ? 'rotate(-90 ' + cx + ' ' + cy + ')' : '' }, label);
+      ext.push({ cle: m.type + m.nom, rect: rc, txt: t });
+    }
+    ['Manque', 'Pair', 'Rouge'].forEach(function (s, i) { caseExt(simple(s), { x: 6, y: Y0 + i * 160, width: X0 - 10, height: 160 }, s.toUpperCase()); });
+    ['Passe', 'Impair', 'Noir'].forEach(function (s, i) { caseExt(simple(s), { x: X0 + 3 * CW + 4, y: Y0 + i * 160, width: X0 - 10, height: 160 }, s.toUpperCase()); });
+    for (var k = 0; k < 3; k++) {
+      caseExt(colonne(k), { x: X0 + k * CW, y: Y0 + 12 * RH + 4, width: CW, height: 38 }, 'COLONNE');
+      caseExt(douzaine(k), { x: X0 + k * CW, y: Y0 + 12 * RH + 48, width: CW, height: 38 }, (12 * k + 1) + ' à ' + (12 * k + 12));
+    }
+    var jeton = el('circle', { id: 'jeton', r: 11, cx: -50, cy: -50 });
+
+    var liste = document.getElementById('liste'), tout = toutes();
+    tout.forEach(function (m, i) {
+      var o = document.createElement('option');
+      o.value = i;
+      o.textContent = m.nom || NOMS[m.type] + ' ' + m.nums.join('-');
+      liste.appendChild(o);
+    });
+
+    function montrer(m, px, py) {
+      Object.keys(cases).forEach(function (n) {
+        var on = m.nums.indexOf(+n) >= 0;
+        cases[n].classList.toggle('on', on); textes[n].classList.toggle('on', on);
+      });
+      ext.forEach(function (e) { var on = e.cle === m.type + m.nom; e.rect.classList.toggle('on', on); e.txt.classList.toggle('on', on); });
+      if (px !== undefined) { jeton.setAttribute('cx', px); jeton.setAttribute('cy', py); } else { jeton.setAttribute('cx', -50); }
+      document.getElementById('fiche').innerHTML = fiche(m);
+    }
+    svg.addEventListener('click', function (ev) {
+      var pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
+      var p = pt.matrixTransform(svg.getScreenCTM().inverse());
+      var m = miseAuPoint(p.x, p.y);
+      if (m) { montrer(m, p.x, p.y); liste.selectedIndex = -1; }
+    });
+    liste.addEventListener('change', function () { montrer(tout[+liste.value]); });
+    liste.selectedIndex = -1;
+    montrer(mise('plein', [17]), X0 + 1.5 * CW, Y0 + 5.5 * RH);
+  })();
+  </script>
+</body>
+</html>
