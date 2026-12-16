@@ -23,6 +23,7 @@
   <meta name="twitter:description" content="El blackjack, o 21, se juega contra el crupier sin pasar de 21. Fracción exacta del natural, ventaja del casino a ocho barajas y efecto del pago 6 a 5.">
   <meta name="twitter:image" content="https://roadplaslicer.github.io/slot-rtp-data/es/blackjack/cover.webp">
   <link rel="stylesheet" href="../../assets/site.css">
+  <script src="../../assets/promo.js" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -114,6 +115,8 @@
     <p>Cada jugador apuesta y recibe dos cartas. El crupier deja una a la vista y, en las mesas que reparten la carta oculta desde el inicio, otra boca abajo. Si la carta visible es un as o un diez, el crupier revisa la oculta. Cuando tiene natural, la ronda termina ahí: pierde todo el que no tenga natural, y si tú también lo tienes, es empate. Si no lo tiene, juegas tú antes que él: puedes plantarte, pedir carta, doblar o dividir un par. Al doblar pones otra apuesta igual a la inicial y recibes una sola carta más. Al dividir pones una segunda apuesta igual y juegas dos manos. Con las reglas de la tabla de ocho barajas, cada as dividido recibe una sola carta, y un as con un diez después de dividir cuenta como 21, no como natural.</p>
     <p>El crupier no decide nada: pide carta con 16 o menos y se planta con 17 duro. Con 17 blando depende de la mesa, porque en unas se planta y en otras pide. Si tú te pasas, pierdes esa mano en ese momento, aunque luego el crupier también se pase. Las apuestas ganadoras se pagan 1 a 1, y un natural que gana suele pagarse 3 a 2, es decir, 1.5 veces lo apostado. Si terminas con el mismo total que el crupier, hay empate y recuperas tu apuesta. El orden de cada jugada, incluida la rendición (entregar la mano a cambio de la mitad de la apuesta) en las mesas que la ofrecen, está en las reglas del blackjack paso a paso.</p>
 
+    <div class="promo-slot" data-slot="in-article"></div>
+
     <h2>Probabilidad exacta de un natural</h2>
     <p>Que te salga un natural depende solo de las dos primeras cartas. En un zapato de n barajas hay 4n ases y 16n cartas de 10 puntos, así que la probabilidad de recibir un as y una carta de 10 es 32n / (13 × (52n − 1)). Con una sola baraja hay 4 × 16 = 64 parejas favorables de un total de C(52, 2) = 1,326, es decir, 64/1,326 = 32/663.</p>
     <table>
@@ -198,6 +201,8 @@
     <h2>La estrategia básica reduce la ventaja, pero no la elimina</h2>
     <p>La estrategia básica es la lista de jugadas, para cada mano tuya y cada carta visible del crupier, que da la mejor esperanza con un reglamento dado. Jugarla bien te deja en la cifra de ese reglamento, y con las ocho barajas de arriba esa cifra sigue siendo negativa. Subir la apuesta después de perder tampoco ayuda: solo agranda la siguiente apuesta, y cada unidad conserva la misma esperanza negativa. Sumar esperanzas negativas da otra negativa.</p>
     <p>Jugar sin estrategia sale bastante más caro. Según los cálculos del mismo autor, no pedir nunca cuando te puedes pasar le deja al casino una ventaja de 3.91%; copiar lo que hace el crupier, 5.48%; y jugar como si la carta oculta siempre fuera un diez, 10.03%. Qué hacer en cada caso (pedir, plantarte, doblar o dividir) lo tienes celda por celda en nuestra <a href="../tabla-blackjack/">tabla de estrategia básica</a>. Cuánto baja la ventaja con ella lo calculamos en la guía de estrategia básica del blackjack, y si quieres verlo en acción, el <a href="../simulador-blackjack/">simulador de blackjack</a> reparte manos con las reglas que elijas y te da el resultado en porcentaje.</p>
+
+    <div class="promo-slot" data-slot="end"></div>
 
     <h2>Preguntas frecuentes</h2>
     <h3>¿Qué es el blackjack?</h3>

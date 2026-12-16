@@ -21,6 +21,7 @@
   <meta property="og:image:height" content="675">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
   <style>
     #game .top { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: end; font: 14px/1.4 "DejaVu Sans", "Nimbus Sans", sans-serif; }
     #game .top select { display: block; margin-top: 4px; padding: 7px; font: 15px/1.3 "DejaVu Sans", "Nimbus Sans", sans-serif; border: 1px solid var(--line); background: #fff; color: var(--ink); }
@@ -209,6 +210,8 @@
     <p class="last" id="s-last" aria-label="Last 15 numbers"></p>
     <p><button type="button" id="b-reset" class="plain">Clear statistics</button></p>
 
+    <div class="promo-slot" data-slot="in-article"></div>
+
     <h2>How to bet and spin</h2>
     <p>Choose a chip value, then click any number or outside box on the layout. Every click adds one chip, and the total sits on the box. To take chips off, tick "Click removes a bet" and click the box again. Your chips stay on the layout after each spin, win or lose, so you can repeat the same bets as often as you want.</p>
     <p>Before you spin, the line under the layout shows how much is on the table, the chance that this spin ends in profit and the average result per spin. Put 10 chips on red and it shows 48.6% and −0.27. Put 1 chip on 17 and it shows 2.7% and −0.03. Both work out to the same 2.70% of the stake.</p>
@@ -286,6 +289,8 @@ function layoutEdge(bets, wheel) {
 // payout() and staked() are in the full script at the bottom of this page.
 </code></pre>
     <p>The same functions drive the line under the layout and the 95% range. We tested them in Node.js on several layouts. Red alone, a single number, or a dozen with a column all give 2.7027% on the European wheel and 5.2632% on the American. A random check of 370,000 draws put every pocket between 9,812 and 10,238 hits, against 10,000 expected.</p>
+
+    <div class="promo-slot" data-slot="end"></div>
 
     <h2 class="faq">Free roulette questions</h2>
     <h3>Can you play roulette for free?</h3>

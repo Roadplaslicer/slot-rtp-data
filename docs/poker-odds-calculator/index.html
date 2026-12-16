@@ -15,6 +15,7 @@
   <meta property="og:image:height" content="675">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
   <style>
     .calc .fields.hands { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .calc .presets { margin-top: 12px; }
@@ -145,6 +146,8 @@
     <noscript><p>The calculator needs JavaScript. The tables below were made with the same code.</p></noscript>
     <div id="eq-out" class="out" aria-live="polite"></div>
 
+    <div class="promo-slot" data-slot="in-article"></div>
+
     <h2>Win, tie and equity</h2>
     <p>For each hand the calculator gives three numbers. Win is the share of boards on which that hand takes the whole pot. Tie is the share on which it splits the pot with one or more players. Equity is win plus its slice of the ties, where a two-way split counts as half a pot and a three-way split as a third. The equities of all players add up to 100%, while the win figures do not when ties are possible.</p>
     <p>Equity is the figure you work with. Hold 40% equity in a $100 pot, run the cards out to the end many times, and you collect $40 per hand on average, even though each single board gives you either everything, a split or nothing. Ties matter more than they look in hands that share an ace or a king: <code>As Kd</code> against <code>Ah Qc</code> splits on 4.59% of boards, because both players often end up playing the same five cards.</p>
@@ -228,6 +231,8 @@ console.log(r.result.tie.map(t =&gt; t / n));      // [0.0038..., 0.0038...]</co
     <h2>What the numbers leave out</h2>
     <p>An odds calculator answers one question, who wins if the cards are dealt to the end with these hands. Real hands are played against a range of holdings, with betting on every street and folds before the river, so a good decision also depends on what the other player is likely to hold and how they bet. Use the calculator to test those guesses, one likely hand at a time.</p>
     <p>In a cash game or tournament you play against other players, and the room takes its cut from pots or entry fees. Casino poker games played against the dealer have a built-in house edge, which you can compare game by game in the table of house edge in Ultimate Texas Hold'em and other casino poker. No calculator changes the cards or turns a game with a house edge into a winning one. For Omaha, where each player holds four or five cards, the odds are different again; use the Omaha odds calculator for PLO and PLO5.</p>
+
+    <div class="promo-slot" data-slot="end"></div>
 
     <h2 class="faq">Poker odds calculator questions</h2>
     <h3>How do you calculate poker odds in Texas Hold'em?</h3>

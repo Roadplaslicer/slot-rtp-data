@@ -25,6 +25,7 @@
   <meta name="twitter:description" content="Tabela blackjack com a estratégia básica para cada mão contra a carta do dealer, ajustada a baralhos, 17 macio, dobra após dividir e desistência.">
   <meta name="twitter:image" content="https://roadplaslicer.github.io/slot-rtp-data/pt/tabela-blackjack/cover.webp">
   <link rel="stylesheet" href="../../assets/site.css">
+  <script src="../../assets/promo.js" defer></script>
   <style>
     .rules { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0.6em 0; }
     .rules label { flex: 1 1 200px; font: 14px/1.4 "DejaVu Sans", "Nimbus Sans", sans-serif; }
@@ -207,6 +208,8 @@
     <p><button type="button" id="imprimir">Imprimir a tabela</button></p>
     <p>Todas as versões partem das mesmas regras fixas. O dealer confere se tem blackjack antes de você jogar, o blackjack paga 3 para 2, você pode dobrar com quaisquer duas primeiras cartas, dividir até formar quatro mãos, e cada ás dividido recebe só uma carta. A sua mão fica na linha, a carta aberta do dealer na coluna, e A quer dizer ás.</p>
 
+    <div class="promo-slot" data-slot="in-article"></div>
+
     <h2>Como ler a tabela no meio da rodada</h2>
     <p>Procure primeiro nos pares, depois nas mãos macias e só então nas duras. Mão macia é a que tem um ás contando 11 sem estourar, então ás e 6 é um 17 macio e sai da tabela de macias. Todo o resto é mão dura. Dois oitos são um par que você divide, não um 16 duro que você para, e dois cincos jogam como um 10 duro. Se ainda falta segurança no valor de cada carta, veja quanto vale o ás, as figuras e os números antes de seguir.</p>
     <p>Dobrar, dividir e desistir só valem com as duas primeiras cartas. Por isso algumas casas trazem uma segunda instrução. Com A,7 contra um 4, a tabela manda dobrar, mas se você já tem três cartas na mão, DP vira parar. Na mesma lógica, D vira pedir, e R vira pedir quando a mesa não aceita desistência.</p>
@@ -262,6 +265,8 @@
     <h2>De onde vêm as casas da tabela</h2>
     <p>Cada versão sai de um script em Python que distribui todas as mãos de duas cartas contra todas as cartas do dealer num sapato real de 1, 2, 4, 6 ou 8 baralhos, já sem essas três cartas. Para cada mão ele calcula o valor esperado exato de parar, pedir, dobrar e desistir, escolhendo a melhor continuação depois de cada carta comprada. Como o dealer confere o blackjack, a carta escondida nunca é uma que daria blackjack a ele. Com 4, 6 e 8 baralhos a tabela sai idêntica em todas as combinações de regras, por isso o seletor junta esses três casos numa opção só.</p>
     <p>As 24 versões da página foram comparadas casa por casa com as tabelas que Michael Shackleford publica para 1, 2 e 4 a 8 baralhos, num total de 7.200 casas, e todas indicam a mesma jogada. Nas mãos duras e macias, cada casa mostra a jogada de melhor resultado médio entre todas as combinações de duas cartas que formam aquele total, pesadas pela frequência com que saem. O 12 duro contra 4, por exemplo, mistura 10 e 2, 9 e 3, 8 e 4, 7 e 5.</p>
+
+    <div class="promo-slot" data-slot="end"></div>
 
     <h2>Perguntas frequentes sobre a tabela de blackjack</h2>
     <h3>O que é a tabela de blackjack?</h3>

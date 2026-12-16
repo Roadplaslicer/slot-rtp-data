@@ -15,6 +15,7 @@
   <meta property="og:image:height" content="675">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -102,6 +103,8 @@
     <p><b>Probability</b> is the share of spins your bet wins. A bet covering <i>k</i> numbers wins with probability <i>k</i>/37 on a single-zero wheel.</p>
     <p><b>True odds</b> compare losing pockets with winning ones. For a single number there are 36 ways to lose and 1 way to win, so the true odds are 36 to 1 against. If the casino paid at true odds, you would break even in the long run.</p>
     <p><b>Payout odds</b> are what the table actually pays, written as profit per unit staked. A single number pays 35 to 1, so a winning $1 chip earns $35 and you keep the dollar. The gap between 36 to 1 and 35 to 1 is the house edge, and it is built into every line of the paytable.</p>
+
+    <div class="promo-slot" data-slot="in-article"></div>
 
     <h2>Roulette table odds for each bet</h2>
     <p>The paytable below is the standard single-zero one, as published in the <a href="https://www.gaming.nv.gov/uploadedFiles/gamingnvgov/content/divisions/enforcement/Rules-of-Play/Live%20Roulette%20Rules%20of%20Play.pdf" rel="noopener">Nevada Gaming Control Board rules of play for live roulette</a>. Chance and true odds are calculated for a 37-pocket wheel.</p>
@@ -202,6 +205,8 @@ expectedReturn([{ amount: 10, numbers: red, pays: 1 },
                 { amount: 5, numbers: dozen1, pays: 2 }], 37);   // 0.97297
 </code></pre>
     <p>Change the wheel to 38 and the result drops to 0.94737, a 5.26% edge. For the exact mean and variance of a whole layout, with tests, see <code>stats.js</code> in the <a href="https://github.com/Roadplaslicer/free-roulette-simulator" rel="noopener">open-source roulette simulator on GitHub</a>. For quick answers without code, the roulette odds calculator does the sum for any combination of bets on one spin.</p>
+
+    <div class="promo-slot" data-slot="end"></div>
 
     <h2 class="faq">Roulette odds questions</h2>
     <h3>What are the odds of winning at roulette?</h3>

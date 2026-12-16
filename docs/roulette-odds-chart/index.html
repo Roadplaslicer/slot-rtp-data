@@ -18,6 +18,7 @@
   <meta property="og:image:height" content="675">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
   <style>
     .tools { display: flex; flex-wrap: wrap; gap: 10px; margin: 0.4em 0 1em; font: 14px/1.3 "DejaVu Sans", "Nimbus Sans", sans-serif; }
     .tools button, .tools a.dl { background: var(--green-2); color: var(--ink); border: 1px solid var(--green); padding: 8px 12px; cursor: pointer; text-decoration: none; font: inherit; }
@@ -179,6 +180,8 @@
       <p class="foot-print">Roulette odds chart · roadplaslicer.github.io/slot-rtp-data/roulette-odds-chart/ · 18+ · Gambling involves risk. No bet on this chart has a positive expected value.</p>
     </section>
 
+    <div class="promo-slot" data-slot="in-article"></div>
+
     <h2>How to read the roulette odds chart</h2>
     <p>Start with the <b>Numbers</b> column, because everything else follows from it. A bet that covers <i>n</i> numbers wins on <i>n</i> of the 37 pockets of a European wheel, so its chance is <i>n</i>/37. On the American wheel the green 00 adds a 38th pocket and every chance shrinks a little.</p>
     <p>The <b>Pays</b> column is set as if the wheel had only 36 numbers. Divide 36 by the numbers covered and subtract one, and you get the payout of every standard bet. One number gives 36/1 − 1 = 35, two give 17, twelve give 2. The zero pockets are not counted, and that is the casino's whole margin. The <b>True odds</b> columns show what a fair payout would be. Where the true odds are longer than the payout, the difference goes to the house, and the last column shows how big that difference is per unit bet.</p>
@@ -258,6 +261,8 @@
     </ul>
     <p>Every figure is a count of pockets, with no simulation behind it. The same table can be rebuilt from code in the open-source <a href="https://github.com/Roadplaslicer/roulette-odds-calculator" rel="noopener">roulette odds calculator on GitHub</a>, where <code>npm run example</code> prints the chance and edge of each bet for both wheels, and the test suite checks the edge on 1,000 random combinations of bets.</p>
     <p>If you'd rather see the chart in action, the <a href="../free-roulette-simulator/">free roulette simulator</a> repeats your layout up to 1,000 spins at a time with play chips and shows how far real results drift from the expected ones.</p>
+
+    <div class="promo-slot" data-slot="end"></div>
 
     <h2 class="faq">Roulette payout odds questions</h2>
     <h3>What are roulette payouts?</h3>

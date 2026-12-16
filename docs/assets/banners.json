@@ -1,1 +1,15 @@
-{"geo_endpoint": "", "banners": []}
+{"geo_endpoint": "",
+ "banners": [
+  {"slot": "in-article", "img": "promo/cp-tigre.webp", "href": "https://promotioncoinplay.com/L?tag=d_4078250m_57509c_ourseo&site=4078250&ad=57509", "alt": "CoinPlay: bônus de boas-vindas 100%", "w": 1080, "h": 390},
+  {"slot": "in-article", "img": "promo/cp-arara.webp", "href": "https://promotioncoinplay.com/L?tag=d_4078250m_57509c_ourseo&site=4078250&ad=57509", "alt": "CoinPlay: happy hour, rodadas grátis", "w": 1080, "h": 390},
+  {"slot": "in-article", "img": "promo/cp-zeus.webp", "href": "https://promotioncoinplay.com/L?tag=d_4078250m_57509c_ourseo&site=4078250&ad=57509", "alt": "CoinPlay: pacote de boas-vindas", "w": 1080, "h": 390},
+  {"slot": "in-article", "img": "promo/cp-capivara.webp", "href": "https://promotioncoinplay.com/L?tag=d_4078250m_57509c_ourseo&site=4078250&ad=57509", "alt": "CoinPlay: cash out", "w": 1080, "h": 390},
+  {"slot": "in-article", "img": "promo/cp-aviadora.webp", "href": "https://promotioncoinplay.com/L?tag=d_4078250m_57509c_ourseo&site=4078250&ad=57509", "alt": "CoinPlay: cashback no cassino", "w": 1080, "h": 390},
+  {"slot": "in-article", "img": "promo/cp-micos.webp", "href": "https://promotioncoinplay.com/L?tag=d_4078250m_57509c_ourseo&site=4078250&ad=57509", "alt": "CoinPlay: indique um amigo", "w": 1080, "h": 390},
+  {"slot": "end", "img": "promo/cp-tigre.webp", "href": "https://promotioncoinplay.com/L?tag=d_4078250m_57509c_ourseo&site=4078250&ad=57509", "alt": "CoinPlay: bônus de boas-vindas 100%", "w": 1080, "h": 390},
+  {"slot": "end", "img": "promo/cp-arara.webp", "href": "https://promotioncoinplay.com/L?tag=d_4078250m_57509c_ourseo&site=4078250&ad=57509", "alt": "CoinPlay: happy hour, rodadas grátis", "w": 1080, "h": 390},
+  {"slot": "end", "img": "promo/cp-zeus.webp", "href": "https://promotioncoinplay.com/L?tag=d_4078250m_57509c_ourseo&site=4078250&ad=57509", "alt": "CoinPlay: pacote de boas-vindas", "w": 1080, "h": 390},
+  {"slot": "end", "img": "promo/cp-capivara.webp", "href": "https://promotioncoinplay.com/L?tag=d_4078250m_57509c_ourseo&site=4078250&ad=57509", "alt": "CoinPlay: cash out", "w": 1080, "h": 390},
+  {"slot": "end", "img": "promo/cp-aviadora.webp", "href": "https://promotioncoinplay.com/L?tag=d_4078250m_57509c_ourseo&site=4078250&ad=57509", "alt": "CoinPlay: cashback no cassino", "w": 1080, "h": 390},
+  {"slot": "end", "img": "promo/cp-micos.webp", "href": "https://promotioncoinplay.com/L?tag=d_4078250m_57509c_ourseo&site=4078250&ad=57509", "alt": "CoinPlay: indique um amigo", "w": 1080, "h": 390}
+ ]}

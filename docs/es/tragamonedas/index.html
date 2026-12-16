@@ -21,6 +21,7 @@
   <meta name="twitter:description" content="Cómo funcionan las tragamonedas: el generador aleatorio decide cada giro, el RTP sale de la tabla de pagos y la volatilidad marca tu sesión. Demo gratis.">
   <meta name="twitter:image" content="https://roadplaslicer.github.io/slot-rtp-data/es/tragamonedas/cover.webp">
   <link rel="stylesheet" href="../../assets/site.css">
+  <script src="../../assets/promo.js" defer></script>
   <style>
     .grid5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; margin: 0 0 12px; }
     .cell { text-align: center; padding: 12px 2px; background: #f7f4ec; border: 1px solid var(--line);
@@ -134,6 +135,8 @@
     <p>Cada posición del rodillo virtual tiene la misma probabilidad de salir. Lo que vuelve raro a un símbolo es cuántas veces aparece en la lista. En nuestra demo, cada rodillo tiene 20 posiciones con 6 cerezas, 5 uvas, 4 campanas, 3 BAR y 2 sietes, de modo que en cada casilla un 7 aparece con probabilidad 2/20 y una cereza con 6/20. Con cinco rodillos hay 20<sup>5</sup> = 3,200,000 combinaciones de paradas, todas igual de probables.</p>
     <p>La pantalla muestra tres filas por rodillo, y el premio se cuenta sobre las líneas de pago, que son recorridos fijos de izquierda a derecha por la cuadrícula de 5 × 3. La demo tiene 10 líneas y apuesta un crédito por línea, es decir, 10 créditos por giro. Una línea paga si empieza en el primer rodillo con tres, cuatro o cinco símbolos iguales seguidos; la cereza también paga con dos.</p>
 
+    <div class="promo-slot" data-slot="in-article"></div>
+
     <h2>La tabla de pagos de la demo</h2>
     <p>Los pagos están en créditos por cada crédito apostado en la línea. La columna de la izquierda es la tabla de volatilidad baja; la de la derecha, la de volatilidad alta. Los rodillos son los mismos en las dos.</p>
     <table>
@@ -223,6 +226,8 @@ console.log(pagado / (giros * 10)); // 0.9499978125</code></pre>
     <h2>Qué RTP publica el fabricante y cómo compararlo</h2>
     <p>Para un juego comercial, el único dato confiable es el del fabricante, en la pantalla de información del juego o en su página oficial. Pragmatic Play, por ejemplo, publica un RTP de 96.48% para <a href="https://www.pragmaticplay.com/en/games/sweet-bonanza-slot/">Sweet Bonanza</a>. Más tablas de RTP con su fuente están en nuestra <a href="../../slot-rtp-database/">base de datos de RTP oficiales</a>, en inglés.</p>
     <p>Un RTP más alto solo significa una ventaja de la casa más baja. Con 96.48% la casa se queda en promedio con 3.52% de lo apostado, y con 95%, con 5%. Para comparar, una apuesta en la ruleta europea de un solo cero cuesta 1/37, o 2.70%, y en el <a href="../blackjack/">blackjack con estrategia básica</a> la ventaja con buenas reglas baja a 0.43%. En la tragamonedas no hay ninguna decisión que mejore tu esperanza una vez elegida la apuesta. Si quieres probar otro juego con créditos virtuales, el simulador de ruleta sigue la misma idea.</p>
+
+    <div class="promo-slot" data-slot="end"></div>
 
     <h2>Preguntas frecuentes</h2>
     <h3>¿Cómo funcionan las tragamonedas?</h3>

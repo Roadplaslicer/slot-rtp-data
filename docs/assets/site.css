@@ -237,3 +237,8 @@ h1, h2 { overflow-wrap: break-word; hyphens: auto; }
 
 .calc .fields > * { min-width: 0; }
 .calc select { width: 100%; max-width: 100%; }
+
+/* promo banners */
+.promo-slot { margin: 2rem 0; }
+.promo-slot img { display: block; width: 100%; height: auto; max-width: 100%; }
+.promo-slot small { display: block; margin-top: .4rem; color: var(--muted); font-size: .8rem; }

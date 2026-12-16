@@ -15,6 +15,7 @@
   <meta property="og:image:height" content="675">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
   <style>
     .calc select {
       display: block;
@@ -144,6 +145,8 @@
     <noscript><p>The calculator needs JavaScript. The formulas below give the same numbers by hand.</p></noscript>
     <div id="single-out" class="out" aria-live="polite"></div>
 
+    <div class="promo-slot" data-slot="in-article"></div>
+
     <h2>Bookmaker margin and the fair price of a whole line</h2>
     <p>A single price tells you what it pays. To see what the bookmaker charges for it, which is the real job of a bookmaker odds calculator, you need every outcome of the same market: both sides of a moneyline or a spread, or home, draw and away in soccer. Type them all in the same format.</p>
     <form class="calc" id="market-form" onsubmit="return false">
@@ -238,6 +241,8 @@ const book = odds => odds.reduce((s, d) => s + 1 / d, 0);
     <h2>What an odds calculator cannot tell you</h2>
     <p>A betting odds calculator answers what a price pays and what it assumes. It does not say whether the bet is a good one. That depends on the real chance of the result, which nobody types in for you. If your own estimate is above the implied probability, the bet has a positive expected value on paper; if it is below, the expectation is negative. The guide to expected value in gambling shows that sum, and the <a href="../kelly-criterion-calculator/">Kelly criterion calculator</a> shows why the right stake on a bet without an edge is zero.</p>
     <p>Every line carries a margin, so a bettor who picks sides at random loses roughly the hold over many bets. Converting formats or staking differently does not change that, and a cheaper line only makes the cut smaller. Casino games work the same way through the house edge, a built-in cut that no betting pattern removes. Set a budget you can afford to lose before you bet.</p>
+
+    <div class="promo-slot" data-slot="end"></div>
 
     <h2 class="faq">Odds calculator questions</h2>
     <h3>How do you calculate a betting odds payout?</h3>

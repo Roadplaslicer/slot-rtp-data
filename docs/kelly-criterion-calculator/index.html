@@ -15,6 +15,7 @@
   <meta property="og:image:height" content="675">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
   <style>
     .calc select {
       display: block;
@@ -153,6 +154,8 @@
     <div id="kelly-out" class="out" aria-live="polite"></div>
     <p class="note">The example probabilities are typed in for illustration. They are not the real chances of any game or sporting event.</p>
 
+    <div class="promo-slot" data-slot="in-article"></div>
+
     <h2>The Kelly criterion formula, step by step</h2>
     <p>The formula needs three numbers. <strong>p</strong> is the probability that the bet wins, <strong>q = 1 − p</strong> is the probability that it loses, and <strong>b</strong> is the net odds, the profit you make on each dollar staked if the bet wins. The losing side costs exactly the stake.</p>
     <pre><code>f* = (b × p − q) / b = p − q / b</code></pre>
@@ -229,6 +232,8 @@
     <p>The formula in this calculator is built for one bet with two outcomes, where a loss costs exactly the stake. It assumes you will face the same kind of bet many times, that the results are independent of each other, and that you recalculate the stake from your current bankroll each time, so winnings are reinvested and losses shrink the next bet. Kelly listed reinvestment and control over the amount bet as the essential conditions in his paper.</p>
     <p>Several real situations break those assumptions. Bets placed at the same time on related games are not independent, and splitting a bankroll across simultaneous bets needs the multi-outcome version of the maths rather than this formula applied to each one. Minimum and maximum bet limits force you off the exact fraction. And a one-off bet you will never repeat gains little from a rule designed for the long run. In every one of these cases, the zero stake on a bet without an edge still holds.</p>
     <p>Kelly sizing is a way to manage money you have already decided to risk, not a reason to bet. Set a budget you can afford to lose and stop when it is gone.</p>
+
+    <div class="promo-slot" data-slot="end"></div>
 
     <h2 class="faq">Kelly criterion questions</h2>
     <h3>What is the Kelly criterion formula?</h3>

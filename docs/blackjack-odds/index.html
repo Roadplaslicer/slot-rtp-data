@@ -15,6 +15,7 @@
   <meta property="og:image:height" content="675">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
   <style>
     #odds-out .bar { display: flex; height: 18px; margin: 10px 0 6px; border-radius: 4px; overflow: hidden; }
     #odds-out .bar span { display: block; height: 100%; }
@@ -121,6 +122,8 @@
     <p class="note">Six decks, dealer stands on soft 17 and peeks for blackjack, blackjack pays 3 to 2, double on any two cards and after a split, split to four hands, split aces get one card, reshuffle after three quarters of the shoe. One billion rounds for basic strategy, 100 million with late surrender, where a surrendered hand counts as a loss.</p>
     <p>In odds terms, a single round is about 1.3 to 1 against you. Where surrender is offered, your win share drops by about a point, because you give up hands like 16 against a 10 that would still win now and then. It is still the right play, since half a bet back beats what those hands are worth. The surrender row matches the 42.43%, 8.48% and 49.09% in Michael Shackleford's <a href="https://wizardofodds.com/games/blackjack/appendix/4/">blackjack net win tables on Wizard of Odds</a> to within 0.03 points.</p>
     <p>The house edge in our run is 0.43% (±0.01), a little above the exact 0.40% for these rules because dealing to a cut card costs the player a few hundredths of a point. The <a href="../blackjack-basic-strategy/">blackjack basic strategy guide</a> explains which plays produce these numbers and how much worse gut-feel play does.</p>
+
+    <div class="promo-slot" data-slot="in-article"></div>
 
     <h2>Why you lose more rounds than you win</h2>
     <p>Losing 47.88% of rounds against 43.35% wins sounds like a disaster, and with even-money payouts it would cost you 4.5% of every bet. What saves most of that is the size of the wins. Look at how the money moves per round, in units of your original bet.</p>
@@ -278,6 +281,8 @@ print(2 * SHOE[0] / sum(SHOE) * SHOE[9] / (sum(SHOE) - 1))   # 0.04749</code></p
 
     <h2>What the odds cannot change</h2>
     <p>Every figure on this page describes a game you lose in the long run. Basic strategy keeps the loss near 0.4% of each bet, about 4 cents a round at $10, but no betting pattern or streak reading turns the odds around, because each round is dealt from the same shoe whatever happened before. The rules on the felt matter more than any system. Six decks with the dealer hitting soft 17 and a 6 to 5 payout leave the house about five times as much as the game measured here, and the blackjack house edge by rule set shows what each rule is worth. If you play, set a budget for the session and treat it as the price of the entertainment.</p>
+
+    <div class="promo-slot" data-slot="end"></div>
 
     <h2 class="faq">Questions about blackjack odds</h2>
     <h3>What are the odds of winning in blackjack?</h3>
