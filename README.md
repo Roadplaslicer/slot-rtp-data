@@ -59,6 +59,10 @@ Slot volatility is the spread of results around the long-run RTP, most commonly 
 
 Penny slots take one cent per line, but the cheapest spin on NetEnt's Starburst is €0.10 and on Blood Suckers €0.25. Nevada's 1-cent machines kept 8.77% of the money played over the 12 months to September 2026, against 6.23% on $1 machines. Minimum spins, the denomination table and the cost calculator are on [Penny slots: real cost per spin and RTP](docs/penny-slots/index.html).
 
+## Slot machines demo
+
+[Slot machines demo](docs/slot-demo/index.html): demo credits, demo vs real-money RTP and a free demo slot with 1,000 credits.
+
 With 10,000 sessions of 100 spins, more sessions finished down than up on every toy. The medians were 96.00%, 96.00%, and 95.20%, each of them a loss. NetEnt game pages rate volatility as an image: Starburst and Blood Suckers are Medium, Dead or Alive and Starburst XXXtreme are High.
 
 The tables, the seeds and the session simulator are on [Slot volatility explained](docs/slot-volatility/index.html).
@@ -96,6 +100,10 @@ python3 scripts/blackjack_chart.py 6 S17
 ## Blackjack odds
 
 [Blackjack odds: win, lose and push probabilities](docs/blackjack-odds/index.html): 43.35% wins, 8.77% pushes and 47.88% losses per round on a 6-deck S17 game, with odds by dealer upcard and starting hand.
+
+## Blackjack calculator
+
+[Blackjack calculator](docs/blackjack-calculator/index.html): best move and EV of every play for your hand, the dealer upcard and your rules.
 
 ## Free Bet Blackjack
 
@@ -203,6 +211,10 @@ The fractions, the rule effects, and the links to the Spanish chart and simulato
 
 [Tragamonedas](docs/es/tragamonedas/index.html): RNG, tabla de pagos y demo de cinco rodillos con el mismo RTP de 95% en volatilidad baja y alta.
 
+## Escalera real póker
+
+[Escalera real póker](docs/es/escalera-real-poker/index.html): probabilidad exacta de la escalera real con 5 cartas (1 en 649,740), en Texas Hold'em (1 en 30,940) y en video póker 9/6 (1 en 40,391).
+
 ## Ruleta casino
 
 [Ruleta casino](docs/es/ruleta-casino/index.html): reglas, pagos de cada apuesta, ventaja de la casa de 2.70% y 5.26% y calculadora de sesión.
@@ -219,9 +231,17 @@ The fractions, the rule effects, and the links to the Spanish chart and simulato
 
 [Tabela blackjack](docs/pt/tabela-blackjack/index.html): estratégia básica para cada mão, com seletor de regras, custo dos erros mais comuns e vantagem da casa.
 
+## O que é caça-níquel
+
+[O que é caça-níquel](docs/pt/o-que-e-caca-niquel/index.html): RNG, tabela de prêmios, RTP, volatilidade, demo grátis e a situação legal no Brasil.
+
 ## Blackjack po polsku
 
 The Polish hub is the section map for blackjack. A natural is 32/663 from one deck and 192/4043 from six decks. Hard 16 busts with 8/13 in an infinite shoe, because the ace counts as 1. With eight decks, the dealer standing on soft 17, resplits to four hands except aces, and double after split, Wizard of Odds prints −0.004304 per unit, so the house edge is 0.4304% of stake. Insurance in an infinite shoe is −1/13 of the side stake. A 6 to 5 payout removes 1.39 points of player return. Basic strategy does not flip the sign.
+
+## Symulator blackjacka
+
+[Symulator blackjacka](docs/pl/symulator-blackjack/index.html): darmowy trener z podpowiedzią strategii i symulacja milionów rund.
 
 The fractions, the rule effects, and the links to the Polish rules, chart, calculator, and simulator are on [Blackjack](docs/pl/blackjack/index.html). The same script reprints the fractions.
 
@@ -244,6 +264,10 @@ Gambling involves risk. Play responsibly. 18+.
 ## ブラックジャック 期待値
 
 [ブラックジャック 期待値](docs/ja/blackjack-ev/index.html): 手札とディーラーのアップカードごとの期待値表と、ゲーム全体の期待値。
+
+## ブラックジャック ベーシックストラテジー表
+
+[ブラックジャック ベーシックストラテジー表](docs/ja/blackjack-basic-strategy/index.html): デッキ数やS17・H17などのルールに合わせて切り替わる基本戦略表。
 
 ## Roulette Tisch
 
@@ -304,6 +328,14 @@ Wie stark die Grundstrategie den Hausvorteil senkt und warum das Spiel trotzdem 
 ## Roulette francese (IT)
 
 [Roulette francese](docs/it/roulette-francese/index.html): regole, la partage, en prison e probabilità di ogni puntata.
+
+## Roulette tavolo (IT)
+
+[Roulette tavolo](docs/it/tavolo-roulette/index.html): il tappeto da cliccare con nome, pagamento e probabilità di ogni puntata.
+
+## Video poker gratis (IT)
+
+[Video poker gratis](docs/it/video-poker/index.html): Jacks or Better con consiglio sulle carte da tenere e ritorno 9/6 al 99,54%.
 
 ## Roulette casino
 

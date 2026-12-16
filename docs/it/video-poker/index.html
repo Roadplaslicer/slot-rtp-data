@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Video poker gratis: Jacks or Better e ritorno teorico</title>
+  <meta name="description" content="Video poker gratis Jacks or Better senza registrazione, con consiglio sulle carte da tenere e ritorno calcolato: 99,54% con la 9/6, 97,30% con la 8/5.">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/it/video-poker/">
+  <link rel="alternate" hreflang="it" href="https://roadplaslicer.github.io/slot-rtp-data/it/video-poker/">
+  <link rel="alternate" hreflang="fr" href="https://roadplaslicer.github.io/slot-rtp-data/fr/video-poker/">
+  <link rel="alternate" hreflang="x-default" href="https://roadplaslicer.github.io/slot-rtp-data/fr/video-poker/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Video poker gratis: Jacks or Better e ritorno teorico">
+  <meta property="og:description" content="Video poker gratis Jacks or Better senza registrazione, con consiglio sulle carte da tenere e ritorno calcolato: 99,54% con la 9/6, 97,30% con la 8/5.">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/it/video-poker/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/it/video-poker/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <style>
+    .hand { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 0 0 14px; }
+    .hand button.card { background: #fffdf8; border: 1px solid #d9d1c0; border-bottom-width: 6px; color: #1b1914; padding: 14px 4px 10px; text-align: center; cursor: pointer; font: 700 26px/1.1 "DejaVu Sans", "Nimbus Sans", sans-serif; min-height: 92px; }
+    .hand button.card.red { color: #b5452b; }
+    .hand button.card span { display: block; margin-top: 8px; font: 600 11px/1 "DejaVu Sans", "Nimbus Sans", sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: #5c574c; visibility: hidden; }
+    .hand button.card.held { border-bottom-color: #d9a62e; background: #fff6d8; }
+    .hand button.card.held span { visibility: visible; }
+    .hand button.card.best { outline: 2px dashed #0f5c4c; outline-offset: 2px; }
+    .hand button.card:disabled { cursor: default; }
+    .vp-row { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; font: 15px/1.4 "DejaVu Sans", "Nimbus Sans", sans-serif; margin-bottom: 10px; }
+    .vp-row select { font: 15px/1.3 "DejaVu Sans", "Nimbus Sans", sans-serif; padding: 6px; margin-left: 6px; }
+    #vp-msg { min-height: 1.5em; font: 600 16px/1.4 "DejaVu Sans", "Nimbus Sans", sans-serif; margin: 4px 0 10px; }
+    @media (max-width: 520px) { .hand { gap: 5px; } .hand button.card { font-size: 20px; min-height: 76px; padding: 10px 2px 8px; } }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Video poker gratis Jacks or Better",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Browser web",
+    "inLanguage": "it",
+    "url": "https://roadplaslicer.github.io/slot-rtp-data/it/video-poker/",
+    "image": "https://roadplaslicer.github.io/slot-rtp-data/it/video-poker/cover.webp",
+    "description": "Video poker gratis Jacks or Better senza registrazione, con consiglio sulle carte da tenere e ritorno calcolato: 99,54% con la 9/6, 97,30% con la 8/5.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "EUR"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "Roadplaslicer"
+    },
+    "datePublished": "2026-12-16",
+    "dateModified": "2026-12-16"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Dove giocare a video poker gratis senza registrazione?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Proprio qui, nel browser. Il Jacks or Better qui sopra non chiede account né download e parte con 1.000 crediti finti che puoi azzerare quando vuoi. Funziona anche da cellulare. Non si punta denaro e non si vince denaro, serve ad allenarsi e a misurare le proprie scelte."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Qual è il ritorno teorico del Jacks or Better?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Dipende dalla tabella dei pagamenti e da come giochi. Con il gioco ottimale e 5 crediti il nostro calcolo esatto dà 99,54% per la 9/6, 97,30% per la 8/5, 96,15% per la 7/5 e 95,00% per la 6/5. Puntando meno di 5 crediti la 9/6 scende al 98,37%, perché la scala reale massima paga 250 per credito invece di 800."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Quali carte tenere al video poker?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Quelle con il ritorno medio più alto su tutte le pescate possibili, ed è quello che calcola il pulsante Consiglio. Sulla tabella 9/6 con una coppia di J o superiore non si tiene mai una terza carta spaiata, quattro carte alla scala reale massima valgono più di una coppia alta servita e con una coppia bassa e quattro carte dello stesso seme non si tiene solo la coppia. Se non hai niente di utile, a volte conviene scartare tutto."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Si può vincere al video poker?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Una sessione può chiudersi in attivo, soprattutto se arriva una scala reale massima, ma non nel lungo periodo con queste tabelle. Anche la 9/6 giocata alla perfezione restituisce in media il 99,54% delle puntate, quindi la macchina trattiene lo 0,46%, e nessuna strategia rende l'attesa positiva."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Il video poker online è legale in Italia?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Con vincite in denaro solo sui siti con concessione ADM e solo per i maggiorenni. Un gioco gratuito come questo, senza puntate né vincite, è un semplice allenamento."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Il gioco d'azzardo comporta un rischio. Gioca in modo responsabile.</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">Aggiornamento 16.12.2026</p>
+    <p><a href="../">Pagine in italiano</a></p>
+    <h1>Video poker gratis: Jacks or Better e ritorno teorico</h1>
+    <p>Su questa pagina giochi a video poker gratis, senza registrazione e senza scaricare nulla. È un Jacks or Better con 1.000 crediti finti che paga da una coppia di J in su, e il pulsante Consiglio ti mostra quali carte tenere per ogni mano servita.</p>
+    <p>La macchina usa la tabella 9/6, cioè paga 9 per il full e 6 per il colore. Il nostro calcolo esatto su tutte le 2.598.960 mani iniziali possibili dà un ritorno teorico del 99,54% se scegli sempre le carte migliori. Lo 0,46% che manca resta alla macchina, quindi anche il gioco perfetto ha un'attesa negativa.</p>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="Video poker gratis: cinque carte coperte in fila su un tavolo verde">
+
+    <h2>Gioca a Jacks or Better gratis</h2>
+    <p>Scegli la puntata da 1 a 5 crediti e la tabella dei pagamenti, poi premi Distribuisci. Tocca le carte che vuoi tenere, tocca di nuovo per lasciarle andare e premi Cambia per sostituire le altre. A fine mano il gioco confronta la tua scelta con la migliore possibile e ti dice quanto rendeva ciascuna, in crediti medi per credito puntato. Sotto le carte trovi il ritorno osservato, che dipende dalla fortuna, e il rendimento delle tue scelte, che dipende solo da te.</p>
+    <div class="calc" id="vp">
+      <div class="vp-row">
+        <label>Puntata
+          <select id="vp-bet"><option value="1">1 credito</option><option value="2">2 crediti</option><option value="3">3 crediti</option><option value="4">4 crediti</option><option value="5" selected>5 crediti</option></select>
+        </label>
+        <label>Tabella dei pagamenti
+          <select id="vp-table"><option value="96" selected>9/6 (99,54%)</option><option value="85">8/5 (97,30%)</option><option value="75">7/5 (96,15%)</option></select>
+        </label>
+        <span>Crediti: <b id="vp-credits">1.000</b></span>
+      </div>
+      <div class="hand" id="vp-hand" aria-live="polite"></div>
+      <div id="vp-msg" aria-live="polite">Premi Distribuisci per ricevere cinque carte.</div>
+      <div class="presets">
+        <button type="button" id="vp-deal">Distribuisci</button>
+        <button type="button" id="vp-hint" disabled>Consiglio</button>
+        <button type="button" id="vp-reset">Torna a 1.000 crediti</button>
+      </div>
+    </div>
+    <div class="out" id="vp-out" aria-live="polite"></div>
+    <p class="note">Gioco di prova con crediti finti, senza denaro e senza vincite. Il consiglio conta tutte le pescate possibili per la mano servita, fino a 1.533.939 se scarti tutte e cinque le carte, quindi può servire un istante.</p>
+
+    <h2>Come si gioca al Jacks or Better</h2>
+    <p>Il Jacks or Better è il video poker di base. Si gioca da soli contro la macchina con un mazzo da 52 carte senza jolly, mischiato a ogni mano. Ricevi cinque carte, decidi quali tenere (anche nessuna o tutte) e la macchina sostituisce le altre una sola volta. La mano finale viene pagata secondo la tabella dei pagamenti. Non ci sono avversari né bluff, e la vincita minima è una coppia di J, Q, K o A, da cui viene il nome. Una coppia di 10 o più bassa non paga.</p>
+    <p>Le combinazioni, dalla più alta, sono scala reale massima (A, K, Q, J e 10 dello stesso seme), scala colore, poker, full, colore, scala, tris, doppia coppia e coppia di J o superiore. L'asso vale anche come carta bassa nella scala A-2-3-4-5. Varianti come Bonus Poker o Deuces Wild seguono lo stesso schema e cambiano i pagamenti o aggiungono carte jolly. Se ti interessano invece le probabilità del Texas hold'em contro altri giocatori, c'è il simulatore di poker.</p>
+
+    <h2>La tabella 9/6 e da dove viene il 99,54%</h2>
+    <p>I pagamenti sono per credito puntato e comprendono la puntata. Con una coppia di J riprendi quindi il credito giocato, con una doppia coppia lo raddoppi. L'ultima colonna dice quanto spesso esce ogni combinazione finale se giochi sempre la scelta migliore.</p>
+    <table>
+      <thead>
+        <tr><th>Combinazione</th><th class="num">1 credito</th><th class="num">5 crediti</th><th class="num">Probabilità</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Scala reale massima</td><td class="num">250</td><td class="num">4.000</td><td class="num">0,0025%</td></tr>
+        <tr><td>Scala colore</td><td class="num">50</td><td class="num">250</td><td class="num">0,0109%</td></tr>
+        <tr><td>Poker</td><td class="num">25</td><td class="num">125</td><td class="num">0,2363%</td></tr>
+        <tr><td>Full</td><td class="num">9</td><td class="num">45</td><td class="num">1,1512%</td></tr>
+        <tr><td>Colore</td><td class="num">6</td><td class="num">30</td><td class="num">1,1015%</td></tr>
+        <tr><td>Scala</td><td class="num">4</td><td class="num">20</td><td class="num">1,1229%</td></tr>
+        <tr><td>Tris</td><td class="num">3</td><td class="num">15</td><td class="num">7,4449%</td></tr>
+        <tr><td>Doppia coppia</td><td class="num">2</td><td class="num">10</td><td class="num">12,9279%</td></tr>
+        <tr><td>Coppia di J o superiore</td><td class="num">1</td><td class="num">5</td><td class="num">21,4585%</td></tr>
+        <tr><td>Nessuna vincita</td><td class="num">0</td><td class="num">0</td><td class="num">54,5435%</td></tr>
+      </tbody>
+    </table>
+    <p>Il ritorno si ottiene moltiplicando ogni probabilità per il suo pagamento e sommando. Più di metà delle mani finisce senza vincita, eppure la maggior parte del ritorno arriva dalle combinazioni piccole. Coppia di J o superiore, doppia coppia e tris insieme valgono circa 69,6 punti su 99,54. La scala reale massima ne vale poco meno di 2, il full circa 10,4.</p>
+    <p>Fai attenzione alla prima riga. Con 5 crediti la scala reale massima paga 800 per credito, con 1-4 crediti solo 250. Se punti meno del massimo il ritorno della stessa tabella 9/6 scende al 98,37%, e nel gioco qui sopra la differenza la vedi selezionando una puntata più bassa.</p>
+
+    <h2>8/5 e 7/5: quanto costa un numero più basso</h2>
+    <p>Le tabelle del Jacks or Better si indicano con due numeri, il pagamento del full e quello del colore. Nelle quattro varianti qui sotto cambiano solo queste due righe, e il ritorno è calcolato allo stesso modo, con gioco ottimale e 5 crediti.</p>
+    <table>
+      <thead>
+        <tr><th>Tabella</th><th class="num">Full</th><th class="num">Colore</th><th class="num">Ritorno teorico</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>9/6</td><td class="num">9</td><td class="num">6</td><td class="num">99,54%</td></tr>
+        <tr><td>8/5</td><td class="num">8</td><td class="num">5</td><td class="num">97,30%</td></tr>
+        <tr><td>7/5</td><td class="num">7</td><td class="num">5</td><td class="num">96,15%</td></tr>
+        <tr><td>6/5</td><td class="num">6</td><td class="num">5</td><td class="num">95,00%</td></tr>
+      </tbody>
+    </table>
+    <p>Il full esce circa una volta ogni 87 mani e il colore una ogni 91, quindi un credito in meno su ciascuno toglie poco più di un punto di ritorno. Passando dalla 9/6 alla 8/5 se ne perdono 2,25, e con la 7/5 se ne perde un altro. Detto dal lato della macchina, il suo margine sale dallo 0,46% al 2,70% con la 8/5 e al 3,85% con la 7/5, cioè circa sei e otto volte tanto. Se una macchina paga meno anche la doppia coppia o il tris, il ritorno scende ancora.</p>
+    <p>Per questo, prima di giocare, conviene guardare le righe del full e del colore nella tabella dei pagamenti. Il nome del gioco da solo non basta, perché lo stesso Jacks or Better può avere ritorni diversi a seconda della tabella.</p>
+
+    <h2>Perché il consiglio sulle carte da tenere conta</h2>
+    <p>Il 99,54% vale solo se a ogni mano scegli la combinazione di carte con il ritorno medio più alto tra le 32 possibili. L'istinto da poker al tavolo spesso porta altrove. Gli esempi che seguono sono calcolati sulla tabella 9/6 con lo stesso codice del gioco, e il numero tra parentesi è il ritorno medio per credito puntato.</p>
+    <table>
+      <thead>
+        <tr><th>Mano servita</th><th>Scelta migliore</th><th>Scelta istintiva</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>A♥ K♥ Q♥ J♥ J♠</td><td>A♥ K♥ Q♥ J♥ (18,53)</td><td>coppia di J (1,54)</td></tr>
+        <tr><td>J♠ J♦ A♣ 7♥ 3♠</td><td>solo la coppia di J (1,54)</td><td>coppia più l'asso (1,42)</td></tr>
+        <tr><td>5♥ 5♣ 9♥ J♥ 2♥</td><td>le quattro carte di cuori (1,21)</td><td>coppia di 5 (0,82)</td></tr>
+        <tr><td>10♦ J♦ Q♦ 3♠ 3♣</td><td>10♦ J♦ Q♦ (1,53)</td><td>coppia di 3 (0,82)</td></tr>
+        <tr><td>9♣ 7♦ 5♠ 3♥ 2♣</td><td>scartare tutto (0,36)</td><td>tenere il 7 (0,33)</td></tr>
+      </tbody>
+    </table>
+    <p>La prima riga è la più controintuitiva. Rompi una coppia che paga già per inseguire la scala reale massima, e fai bene, perché con una carta su 47 prendi 4.000 crediti e con molte altre resti comunque a una scala, un colore o una coppia alta. Il secondo esempio vale in generale. Su tutte le mani servite con una sola coppia di J o superiore, tenere la coppia con un'altra carta non è mai la scelta migliore. Allo stesso modo, con una coppia bassa e quattro carte dello stesso seme, tenere solo la coppia non conviene mai.</p>
+    <p>La strategia migliore dipende anche dalla tabella. Con K♦ 10♦ 2♠ 4♣ 5♦ sulla 9/6 conviene tenere K♦ e 10♦ (0,4622 contro 0,4608 del solo re), mentre sulla 8/5 il solo re rende di più (0,4580 contro 0,4538). Sono differenze piccole, ma su migliaia di mani si sommano, e per questo il consiglio ricalcola tutto per la tabella che hai scelto. Un ragionamento simile, con una griglia di scelte invece delle carte da tenere, lo trovi nella tabella del blackjack.</p>
+
+    <h2>Il peso della scala reale massima</h2>
+    <p>La scala reale massima esce in media una volta ogni 40.391 mani giocate al meglio. Senza di lei, le altre combinazioni restituiscono il 97,56%. Finché non arriva, il ritorno che accumuli tende a restare sotto il ritorno teorico anche se non sbagli una mano.</p>
+    <p>Su 10.000 mani la probabilità di non averne vista nessuna è del 78%, e anche dopo 40.391 mani resta del 37%. Il 99,54% è una media sul lunghissimo periodo, e nessun modo di puntare la porta sopra il 100%. Lo stesso vale per i metodi che promettono di battere la roulette, come spieghiamo a proposito del sistema roulette matematicamente infallibile. Nel gioco qui sopra guarda soprattutto il rendimento delle tue scelte, che non dipende dalle carte arrivate.</p>
+
+    <h2>Video poker gratis e con soldi veri in Italia</h2>
+    <p>In Italia il video poker online con vincite in denaro è legale solo sui siti con concessione ADM ed è vietato ai minori di 18 anni. Le <a href="https://www.adm.gov.it/portale/documents/20182/3777549/LINEE+GUIDA+PER+LA+CERTIFICAZIONE+DELLA+PIATTAFORMA+DI+GIOCO.pdf/c66403c8-ff86-4874-96bd-4775efdc783e" rel="noopener">linee guida ADM per la certificazione delle piattaforme di gioco</a> prevedono sessioni di gioco gratuite per imparare, che non devono differire in nulla da quelle con denaro. Chiedono anche che la tabella dei pagamenti mostrata al giocatore corrisponda a quella applicata dal software, ed è lì che leggi se una macchina è 9/6, 8/5 o 7/5.</p>
+    <p>Giocare gratis serve a imparare le scelte senza rischiare nulla. Se vuoi provare altri giochi senza puntare, trovi una selezione nella pagina sulle slot demo, dove però le scelte del giocatore non cambiano il ritorno.</p>
+
+    <h2>Domande frequenti</h2>
+    <h3>Dove giocare a video poker gratis senza registrazione?</h3>
+    <p>Proprio qui, nel browser. Il Jacks or Better qui sopra non chiede account né download e parte con 1.000 crediti finti che puoi azzerare quando vuoi. Funziona anche da cellulare. Non si punta denaro e non si vince denaro, serve ad allenarsi e a misurare le proprie scelte.</p>
+    <h3>Qual è il ritorno teorico del Jacks or Better?</h3>
+    <p>Dipende dalla tabella dei pagamenti e da come giochi. Con il gioco ottimale e 5 crediti il nostro calcolo esatto dà 99,54% per la 9/6, 97,30% per la 8/5, 96,15% per la 7/5 e 95,00% per la 6/5. Puntando meno di 5 crediti la 9/6 scende al 98,37%, perché la scala reale massima paga 250 per credito invece di 800.</p>
+    <h3>Quali carte tenere al video poker?</h3>
+    <p>Quelle con il ritorno medio più alto su tutte le pescate possibili, ed è quello che calcola il pulsante Consiglio. Sulla tabella 9/6 con una coppia di J o superiore non si tiene mai una terza carta spaiata, quattro carte alla scala reale massima valgono più di una coppia alta servita e con una coppia bassa e quattro carte dello stesso seme non si tiene solo la coppia. Se non hai niente di utile, a volte conviene scartare tutto.</p>
+    <h3>Si può vincere al video poker?</h3>
+    <p>Una sessione può chiudersi in attivo, soprattutto se arriva una scala reale massima, ma non nel lungo periodo con queste tabelle. Anche la 9/6 giocata alla perfezione restituisce in media il 99,54% delle puntate, quindi la macchina trattiene lo 0,46%, e nessuna strategia rende l'attesa positiva.</p>
+    <h3>Il video poker online è legale in Italia?</h3>
+    <p>Con vincite in denaro solo sui siti con concessione ADM e solo per i maggiorenni. Un gioco gratuito come questo, senza puntate né vincite, è un semplice allenamento.</p>
+    <footer class="foot">
+      <p>Il gioco d'azzardo comporta un rischio e l'attesa del giocatore è sempre negativa. Il gioco con vincite in denaro è vietato ai minori di 18 anni. Se il gioco ti causa problemi, <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> offre informazioni e aiuto gratuiti.</p>
+      <p><a href="../">Pagine in italiano</a></p>
+    </footer>
+  </main>
+  <script>
+  (function () {
+    // Motore del video poker Jacks or Better: valutazione della mano e ritorno medio di ogni scelta.
+    // Carta = rango * 4 + seme, rango 0 = 2 ... 12 = asso.
+    var CAT_NAMES = ['Niente', 'Coppia di J o superiore', 'Doppia coppia', 'Tris', 'Scala', 'Colore', 'Full', 'Poker', 'Scala colore', 'Scala reale massima'];
+    function handCat(a, b, c, d, e) {
+      var r0 = a >> 2, r1 = b >> 2, r2 = c >> 2, r3 = d >> 2, r4 = e >> 2;
+      var flush = ((a & 3) === (b & 3)) && ((a & 3) === (c & 3)) && ((a & 3) === (d & 3)) && ((a & 3) === (e & 3));
+      var cnt = [0,0,0,0,0,0,0,0,0,0,0,0,0];
+      cnt[r0]++; cnt[r1]++; cnt[r2]++; cnt[r3]++; cnt[r4]++;
+      var pairs = 0, three = 0, four = 0, highPair = 0, mask = 0;
+      for (var r = 0; r < 13; r++) {
+        var n = cnt[r];
+        if (!n) continue;
+        mask |= 1 << r;
+        if (n === 2) { pairs++; if (r >= 9) highPair = 1; }
+        else if (n === 3) three = 1;
+        else if (n === 4) four = 1;
+      }
+      if (four) return 7;
+      if (three && pairs) return 6;
+      if (three) return 3;
+      if (pairs === 2) return 2;
+      if (pairs === 1) return highPair ? 1 : 0;
+      // cinque ranghi diversi
+      var straight = false, royal = false;
+      if (mask === 0x100F) straight = true; // A-2-3-4-5
+      else {
+        var low = 0; while (!((mask >> low) & 1)) low++;
+        if ((mask >> low) === 31) { straight = true; if (low === 8) royal = true; }
+      }
+      if (straight && flush) return royal ? 9 : 8;
+      if (flush) return 5;
+      if (straight) return 4;
+      return 0;
+    }
+    // Ritorno medio (crediti per credito puntato) delle 32 scelte, contando tutte le pescate possibili.
+    // pays: pagamento per credito di ogni combinazione (indice CAT_NAMES), puntata compresa.
+    function holdEVs(hand, pays) {
+      var deck = [], inHand = {};
+      for (var i = 0; i < 5; i++) inHand[hand[i]] = 1;
+      for (var c = 0; c < 52; c++) if (!inHand[c]) deck.push(c);
+      var out = [];
+      for (var m = 0; m < 32; m++) {
+        var kept = [];
+        for (var j = 0; j < 5; j++) if (m & (1 << j)) kept.push(hand[j]);
+        var need = 5 - kept.length, total = 0, n = 0, cards = kept.slice();
+        var counts = [0,0,0,0,0,0,0,0,0,0];
+        (function rec(start, k) {
+          if (k === 0) {
+            var t = handCat(cards[0], cards[1], cards[2], cards[3], cards[4]);
+            counts[t]++; n++;
+            return;
+          }
+          for (var x = start; x <= 47 - k; x++) {
+            cards.push(deck[x]);
+            rec(x + 1, k - 1);
+            cards.pop();
+          }
+        })(0, need);
+        for (var t = 0; t < 10; t++) total += counts[t] * pays[t];
+        out.push({mask: m, ev: total / n, n: n, counts: counts});
+      }
+      return out;
+    }
+    var TABLES = {
+      '96': [0, 1, 2, 3, 4, 6, 9, 25, 50, 800],
+      '85': [0, 1, 2, 3, 4, 5, 8, 25, 50, 800],
+      '75': [0, 1, 2, 3, 4, 5, 7, 25, 50, 800]
+    };
+    var RANKS = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
+    var SUITS = ['♣', '♦', '♥', '♠'];
+    function label(c) { return RANKS[c >> 2] + SUITS[c & 3]; }
+    function paysFor(table, bet) { var p = TABLES[table].slice(); if (bet < 5) p[9] = 250; return p; }
+    var buf = new Uint32Array(1);
+    function rnd(n) { var lim = Math.floor(4294967296 / n) * n; do { crypto.getRandomValues(buf); } while (buf[0] >= lim); return buf[0] % n; }
+    function shuffle() { var d = []; for (var i = 0; i < 52; i++) d.push(i); for (var j = 51; j > 0; j--) { var k = rnd(j + 1), t = d[j]; d[j] = d[k]; d[k] = t; } return d; }
+    function fmt(x, n) { return x.toLocaleString('it-IT', {minimumFractionDigits: n, maximumFractionDigits: n}); }
+    function pct(a, b) { return b ? fmt(100 * a / b, 2) + '%' : '–'; }
+    function holdText(hand, mask) { var t = []; for (var j = 0; j < 5; j++) if (mask & (1 << j)) t.push(label(hand[j])); return t.length ? 'tenere ' + t.join(' ') : 'scartare tutto'; }
+    var el = function (id) { return document.getElementById(id); };
+    var credits, deck, hand, held, phase, evs, st;
+    function resetAll() {
+      credits = 1000; phase = 'idle'; hand = null; held = [0, 0, 0, 0, 0];
+      st = {hands: 0, staked: 0, back: 0, chosen: 0, best: 0, misses: 0, big: 0};
+      el('vp-msg').textContent = 'Premi Distribuisci per ricevere cinque carte.';
+      render();
+    }
+    function render(bestMask) {
+      var h = el('vp-hand'), html = '';
+      for (var i = 0; i < 5; i++) {
+        var c = hand ? hand[i] : -1;
+        var cls = 'card' + (c >= 0 && ((c & 3) === 1 || (c & 3) === 2) ? ' red' : '') + (held[i] ? ' held' : '') +
+          (bestMask !== undefined && (bestMask & (1 << i)) ? ' best' : '');
+        html += '<button type="button" class="' + cls + '" data-i="' + i + '"' + (phase === 'hold' ? '' : ' disabled') +
+          ' aria-pressed="' + (held[i] ? 'true' : 'false') + '">' + (c >= 0 ? label(c) : '&nbsp;') + '<span>Tenuta</span></button>';
+      }
+      h.innerHTML = html;
+      el('vp-credits').textContent = fmt(credits, 0);
+      el('vp-deal').textContent = phase === 'hold' ? 'Cambia' : 'Distribuisci';
+      el('vp-hint').disabled = phase !== 'hold';
+      el('vp-bet').disabled = el('vp-table').disabled = phase === 'hold';
+      el('vp-out').innerHTML =
+        '<p><b>Mani giocate:</b> ' + fmt(st.hands, 0) + ' · <b>puntati:</b> ' + fmt(st.staked, 0) + ' · <b>restituiti:</b> ' + fmt(st.back, 0) + ' crediti</p>' +
+        '<p><b>Ritorno osservato:</b> ' + pct(st.back, st.staked) + ' (dipende dalle carte)</p>' +
+        '<p><b>Rendimento delle tue scelte:</b> ' + pct(st.chosen, st.staked) + ' · <b>rendimento delle scelte migliori sulle stesse mani:</b> ' + pct(st.best, st.staked) + '</p>' +
+        '<p><b>Mani con una scelta migliore della tua:</b> ' + fmt(st.misses, 0) + ' · <b>vincita più alta:</b> ' + fmt(st.big, 0) + ' crediti</p>';
+    }
+    function analyse() {
+      if (!evs) evs = holdEVs(hand, paysFor(el('vp-table').value, +el('vp-bet').value));
+      var best = evs[0];
+      for (var m = 1; m < 32; m++) if (evs[m].ev > best.ev + 1e-12) best = evs[m];
+      return best;
+    }
+    function deal() {
+      var bet = +el('vp-bet').value;
+      if (credits < bet) { el('vp-msg').textContent = 'Crediti finti esauriti: torna a 1.000 per continuare.'; return; }
+      credits -= bet; deck = shuffle(); hand = deck.slice(0, 5); held = [0, 0, 0, 0, 0]; evs = null; phase = 'hold';
+      var cat = handCat(hand[0], hand[1], hand[2], hand[3], hand[4]);
+      el('vp-msg').textContent = (cat ? 'Mano servita: ' + CAT_NAMES[cat] + '.' : 'Per ora nessuna combinazione pagata.') + ' Tocca le carte da tenere, poi Cambia.';
+      render();
+    }
+    function draw() {
+      var bet = +el('vp-bet').value, table = el('vp-table').value, pays = paysFor(table, bet);
+      var best = analyse(), mask = 0, next = 5;
+      for (var i = 0; i < 5; i++) if (held[i]) mask |= 1 << i;
+      var mine = evs[mask];
+      for (var j = 0; j < 5; j++) if (!held[j]) hand[j] = deck[next++];
+      var cat = handCat(hand[0], hand[1], hand[2], hand[3], hand[4]);
+      var win = (cat === 9 && bet === 5) ? 4000 : pays[cat] * bet;
+      credits += win;
+      st.hands++; st.staked += bet; st.back += win; st.chosen += mine.ev * bet; st.best += best.ev * bet;
+      if (win > st.big) st.big = win;
+      var ok = mine.ev >= best.ev - 1e-9;
+      if (!ok) st.misses++;
+      el('vp-msg').textContent = (cat ? CAT_NAMES[cat] + ': ' + fmt(win, 0) + (win === 1 ? ' credito. ' : ' crediti. ') : 'Mano perdente. ') +
+        (ok ? 'La tua scelta era la migliore (ritorno medio ' + fmt(mine.ev, 3) + ' per credito).'
+            : 'La tua scelta: ' + fmt(mine.ev, 3) + ' per credito; rendeva di più ' + holdText(deckHand, best.mask) + ' (' + fmt(best.ev, 3) + ').');
+      phase = 'idle'; held = [0, 0, 0, 0, 0];
+      render();
+    }
+    var deckHand;
+    el('vp-hand').addEventListener('click', function (e) {
+      var b = e.target.closest('button.card');
+      if (!b || phase !== 'hold') return;
+      var i = +b.getAttribute('data-i'); held[i] = held[i] ? 0 : 1; render();
+    });
+    el('vp-deal').addEventListener('click', function () {
+      if (phase === 'hold') { deckHand = hand.slice(); draw(); } else deal();
+    });
+    el('vp-hint').addEventListener('click', function () {
+      var best = analyse(), list = evs.slice().sort(function (a, b) { return b.ev - a.ev; }).slice(0, 3);
+      el('vp-msg').textContent = 'Consiglio: ' + list.map(function (x) { return holdText(hand, x.mask) + ' (' + fmt(x.ev, 3) + ')'; }).join('; ') + '.';
+      render(best.mask);
+    });
+    el('vp-reset').addEventListener('click', resetAll);
+    resetAll();
+  })();
+  </script>
+</body>
+</html>

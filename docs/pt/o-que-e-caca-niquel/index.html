@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Caça-níquel: o que é e como funcionam RTP e RNG</title>
+  <meta name="description" content="O que é caça-níquel e como funciona por dentro: o RNG sorteia cada giro, a tabela de prêmios define o RTP e a volatilidade muda a sessão. Com demo grátis.">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/pt/o-que-e-caca-niquel/">
+  <link rel="alternate" hreflang="es" href="https://roadplaslicer.github.io/slot-rtp-data/es/tragamonedas/">
+  <link rel="alternate" hreflang="fr" href="https://roadplaslicer.github.io/slot-rtp-data/fr/machine-a-sous/">
+  <link rel="alternate" hreflang="pt" href="https://roadplaslicer.github.io/slot-rtp-data/pt/o-que-e-caca-niquel/">
+  <link rel="alternate" hreflang="x-default" href="https://roadplaslicer.github.io/slot-rtp-data/fr/machine-a-sous/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Caça-níquel: o que é e como funcionam RTP e RNG">
+  <meta property="og:description" content="O que é caça-níquel e como funciona por dentro: o RNG sorteia cada giro, a tabela de prêmios define o RTP e a volatilidade muda a sessão. Com demo grátis.">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/pt/o-que-e-caca-niquel/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/pt/o-que-e-caca-niquel/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Caça-níquel: o que é e como funcionam RTP e RNG">
+  <meta name="twitter:description" content="O que é caça-níquel e como funciona por dentro: o RNG sorteia cada giro, a tabela de prêmios define o RTP e a volatilidade muda a sessão. Com demo grátis.">
+  <meta name="twitter:image" content="https://roadplaslicer.github.io/slot-rtp-data/pt/o-que-e-caca-niquel/cover.webp">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <style>
+    .grid5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; margin: 0 0 12px; }
+    .cell { text-align: center; padding: 12px 2px; background: #f7f4ec; border: 1px solid var(--line);
+      font: 600 15px/1.2 "DejaVu Sans", "Nimbus Sans", sans-serif; overflow: hidden; }
+    .cell.win { background: var(--mark); border-color: #c9a227; }
+    .calc select { font: 15px/1.3 "DejaVu Sans", "Nimbus Sans", sans-serif; padding: 6px; margin-top: 4px; max-width: 100%; }
+    .calc .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .msg { font: 15px/1.4 "DejaVu Sans", "Nimbus Sans", sans-serif; min-height: 1.4em; }
+    @media (max-width: 500px) { .cell { font-size: 11px; padding: 10px 1px; } }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "O que é caça-níquel e como funcionam o RTP, o RNG e a volatilidade",
+    "description": "O que é caça-níquel e como funciona por dentro: o RNG sorteia cada giro, a tabela de prêmios define o RTP e a volatilidade muda a sessão. Com demo grátis.",
+    "url": "https://roadplaslicer.github.io/slot-rtp-data/pt/o-que-e-caca-niquel/",
+    "mainEntityOfPage": "https://roadplaslicer.github.io/slot-rtp-data/pt/o-que-e-caca-niquel/",
+    "image": "https://roadplaslicer.github.io/slot-rtp-data/pt/o-que-e-caca-niquel/cover.webp",
+    "inLanguage": "pt-BR",
+    "datePublished": "2026-12-16",
+    "dateModified": "2026-12-16",
+    "author": {"@type": "Organization", "name": "Roadplaslicer"},
+    "publisher": {"@type": "Organization", "name": "Roadplaslicer"}
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Caça-níquel demo de cinco rolos com RTP calculado",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Qualquer navegador",
+    "url": "https://roadplaslicer.github.io/slot-rtp-data/pt/o-que-e-caca-niquel/",
+    "inLanguage": "pt-BR",
+    "description": "Caça-níquel demo de cinco rolos e dez linhas com créditos virtuais. Duas tabelas de prêmios com o mesmo RTP de 95% e volatilidade diferente, calculadas sobre as 3.200.000 combinações de parada.",
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "O que é caça-níquel?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "É a máquina de jogo de azar com rolos de símbolos, chamada slot em inglês. O nome vem da época em que ela só funcionava com uma moeda. Hoje quase todo caça-níquel é um programa, em que um gerador de números aleatórios escolhe onde cada rolo para, e a tabela de prêmios diz quanto cada combinação paga."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Como funciona um caça-níquel por dentro?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Quando você aperta girar, o RNG entrega um número para cada rolo, esse número vira uma posição de parada na lista de símbolos do rolo, e o jogo confere as linhas de pagamento contra a tabela de prêmios. A animação só mostra um resultado que já foi decidido, e cada giro é independente dos anteriores."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "O que é RTP no caça-níquel?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "É a porcentagem do total apostado que a tabela de prêmios devolve em média num número muito grande de giros. Um RTP de 95% significa que, a cada R$ 100 apostados, o jogo devolve R$ 95 em média e fica com R$ 5. Em poucos giros o resultado pode ficar muito longe disso."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Existe truque para ganhar no caça-níquel?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Não. O horário, o tempo sem pagar e o valor da aposta não mudam a chance do próximo giro nem o RTP. A expectativa do jogador é negativa em qualquer caça-níquel, então o máximo que dá para fazer é escolher quanto gastar e parar quando esse valor acabar."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Caça-níquel é legal no Brasil?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A Lei das Contravenções Penais trata como contravenção explorar jogo de azar em lugar acessível ao público. A Lei nº 14.790, de 2023, tinha criado uma via legal para jogos on-line com autorização federal, mas a Medida Provisória nº 1.394, de 25 de setembro de 2026, proibiu as apostas de quota fixa, inclusive sobre jogos on-line, e extinguiu as autorizações 30 dias depois da publicação. O Congresso tem até 4 de março de 2027 para votar a MP."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Jogos de apostas envolvem risco. Jogue com responsabilidade.</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">Atualizado em 16.12.2026</p>
+    <p><a href="../">Páginas em português</a></p>
+    <h1>O que é caça-níquel e como funcionam o RTP, o RNG e a volatilidade</h1>
+    <p>Caça-níquel é a máquina de jogo com rolos de símbolos, o mesmo jogo que em inglês se chama slot. Você aposta, os rolos giram e, se a combinação na linha estiver na tabela de prêmios, a máquina paga. Por dentro, quem decide cada giro é um gerador de números aleatórios (RNG), e quanto o jogo devolve em média, o RTP, sai da própria tabela de prêmios.</p>
+    <p>Para mostrar isso com números exatos, montamos um caça-níquel demo de cinco rolos com duas tabelas que devolvem 95% cada uma. Você pode girar de graça com créditos virtuais e ver por que dois jogos com o mesmo RTP rendem sessões tão diferentes, efeito que tem nome, volatilidade.</p>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="O que é caça-níquel: ilustração de uma máquina de rolos com símbolos e moedas">
+
+    <h2>Da máquina de moedas ao slot no celular</h2>
+    <p>O dicionário Priberam define caça-níquel como o aparelho de jogo de azar que originalmente exigia uma moeda para funcionar, e o plural é caça-níqueis. Nas máquinas antigas, cilindros de metal giravam e paravam onde a mecânica deixasse. O nome ficou mesmo depois que a moeda deixou de ser necessária, e hoje caça-níquel, slot e máquina de rolos querem dizer a mesma coisa.</p>
+    <p>Num caça-níquel eletrônico, ou num slot on-line aberto no celular, os rolos não existem fisicamente. Cada rolo é uma lista de símbolos guardada no programa, e o que você vê girando na tela é uma animação. Isso permite rolos com qualquer quantidade de posições, mais de três fileiras, dezenas de linhas e bônus que uma máquina mecânica não comportaria.</p>
+
+
+    <h2>Quem decide o giro: o gerador de números aleatórios</h2>
+    <p>O RNG (do inglês random number generator) é o algoritmo que produz os números do sorteio. No momento do giro ele entrega um número por rolo, e cada número vira uma posição de parada. As regras técnicas que o Ministério da Fazenda publicou para os jogos on-line em 2024 descrevem justamente esse tipo de jogo, com resultado determinado por um gerador randômico de números, símbolos, figuras ou objetos.</p>
+    <p>No nosso demo, cada rolo tem 20 posições, e o sorteio usa o gerador criptográfico do seu navegador. Ele devolve um número inteiro entre 0 e 4.294.967.295, e transformar isso em uma posição de 0 a 19 exige um cuidado que muita gente esquece. Como 4.294.967.296 não é múltiplo de 20, as primeiras 16 posições sairiam um pouquinho mais do que as outras se o código só pegasse o resto da divisão. A saída é descartar os 16 valores mais altos e sortear de novo:</p>
+    <pre><code>var buf = new Uint32Array(1);
+var LIMIT = Math.floor(4294967296 / 20) * 20; // 4.294.967.280
+function stop() {
+  do { crypto.getRandomValues(buf); } while (buf[0] &gt;= LIMIT);
+  return buf[0] % 20; // posição de 0 a 19, todas com chance 1/20
+}</code></pre>
+    <p>O descarte acontece com probabilidade 16 em 4.294.967.296, quase nunca, e garante que as 20 posições têm exatamente a mesma chance. Qualquer programa que transforma números aleatórios em posições de rolo precisa resolver o mesmo problema, e com rolos bem maiores que os nossos.</p>
+
+    <h2>Rolos virtuais, linhas e a tabela de prêmios do demo</h2>
+    <p>Se toda posição tem a mesma chance, o que torna um símbolo raro é quantas vezes ele aparece na lista. Cada rolo do demo tem 6 cerejas, 5 uvas, 4 sinos, 3 BAR e 2 setes, então numa casa qualquer o 7 aparece com probabilidade 2/20 e a cereja com 6/20. Com cinco rolos de 20 posições existem 20<sup>5</sup> = 3.200.000 combinações de parada, todas igualmente prováveis.</p>
+    <p>A tela mostra uma grade de 5 × 3, e o prêmio é contado em 10 linhas de pagamento fixas, que atravessam a grade da esquerda para a direita. A aposta é de um crédito por linha, ou 10 créditos por giro. Uma linha paga quando começa no primeiro rolo com três, quatro ou cinco símbolos iguais em sequência. Os valores abaixo estão em créditos por crédito apostado na linha, e os rolos são os mesmos nas duas tabelas.</p>
+    <table>
+      <thead>
+        <tr><th>Símbolo</th><th class="num">Cópias por rolo</th><th class="num">Baixa: 3 / 4 / 5 iguais</th><th class="num">Alta: 3 / 4 / 5 iguais</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Cereja (2 iguais pagam 1 na baixa)</td><td class="num">6</td><td class="num">6 / 12 / 30</td><td class="num">0 / 10 / 100</td></tr>
+        <tr><td>Uva</td><td class="num">5</td><td class="num">12 / 24 / 60</td><td class="num">0 / 20 / 200</td></tr>
+        <tr><td>Sino</td><td class="num">4</td><td class="num">15 / 30 / 75</td><td class="num">0 / 60 / 400</td></tr>
+        <tr><td>BAR</td><td class="num">3</td><td class="num">25 / 50 / 125</td><td class="num">0 / 100 / 1.000</td></tr>
+        <tr><td>7</td><td class="num">2</td><td class="num">75 / 300 / 750</td><td class="num">0 / 250 / 5.000</td></tr>
+      </tbody>
+    </table>
+    <p>A tabela alta não paga nada por três iguais e joga quase todo o dinheiro nos prêmios de quatro e cinco. Somando todas as linhas que podem pagar ao mesmo tempo, o maior prêmio possível num giro é de 840 créditos na tabela baixa e de 5.300 na alta, ou 84 e 530 vezes a aposta do giro.</p>
+
+    <h2>Caça-níquel demo para testar</h2>
+    <p>É um modelo para entender o mecanismo, não a cópia de um jogo comercial. Os créditos são virtuais e não podem ser comprados nem sacados. Gire 1.000 vezes de uma vez, compare o RTP observado com o teórico e depois troque para a tabela de volatilidade alta.</p>
+    <div class="calc" id="demo">
+      <div class="grid5" aria-live="polite">
+        <div class="cell" id="c0"></div><div class="cell" id="c1"></div><div class="cell" id="c2"></div><div class="cell" id="c3"></div><div class="cell" id="c4"></div>
+        <div class="cell" id="c5"></div><div class="cell" id="c6"></div><div class="cell" id="c7"></div><div class="cell" id="c8"></div><div class="cell" id="c9"></div>
+        <div class="cell" id="c10"></div><div class="cell" id="c11"></div><div class="cell" id="c12"></div><div class="cell" id="c13"></div><div class="cell" id="c14"></div>
+      </div>
+      <p class="msg" id="msg">Aperte um botão para girar.</p>
+      <div class="fields">
+        <label>Tabela de prêmios
+          <select id="mode"><option value="baixa">Volatilidade baixa, RTP 95,00%</option><option value="alta">Volatilidade alta, RTP 94,99%</option></select>
+        </label>
+        <label>Aposta por linha, em créditos virtuais
+          <select id="bet"><option value="1">1 (10 por giro)</option><option value="2">2 (20 por giro)</option><option value="5">5 (50 por giro)</option></select>
+        </label>
+      </div>
+      <div class="row">
+        <button type="button" data-n="1">1 giro</button>
+        <button type="button" data-n="100">100 giros</button>
+        <button type="button" data-n="1000">1.000 giros</button>
+        <button type="button" id="reset">Recomeçar</button>
+      </div>
+    </div>
+    <div class="out" id="out" aria-live="polite"></div>
+    <p class="note">Modelo didático: 5 rolos de 20 posições, 10 linhas, créditos virtuais. Trocar a tabela ou a aposta zera a contagem.</p>
+    <p>Com 100 giros o RTP observado costuma ficar longe de 95%, principalmente na tabela alta, em que um único prêmio de cinco iguais decide a sessão inteira. Aumentar a aposta por linha multiplica pelo mesmo fator o que você aposta e o que recebe, então o RTP não muda. Muda só o tamanho do ganho ou da perda.</p>
+
+    <h2>A conta do RTP, combinação por combinação</h2>
+    <p>RTP quer dizer return to player, o retorno ao jogador. Como as 3.200.000 combinações de parada têm a mesma chance, o RTP exato do demo sai de percorrer todas elas, somar o que as 10 linhas pagam em cada uma e dividir o total pago pelo total apostado. Na tabela baixa o jogo paga 30.399.930 créditos contra 32.000.000 apostados, um RTP de 94,9998%. Na alta paga 30.396.000, ou 94,9875%. Arredondando, 95,00% e 94,99%, os números que aparecem no seletor do demo.</p>
+    <pre><code>let pago = 0, giros = 0;
+for (const a of r20) for (const b of r20) for (const c of r20)
+  for (const d of r20) for (const e of r20) {
+    pago += spinWin([a, b, c, d, e], PAY.baixa); // prêmios das 10 linhas
+    giros++;
+  }
+console.log(pago / (giros * 10)); // 0.9499978125</code></pre>
+    <p>Aqui <code>r20</code> são as posições de 0 a 19 e <code>spinWin</code> é a mesma função que move o demo. Quem fabrica um caça-níquel comercial faz a mesma conta, com rolos maiores, wilds, rodadas grátis e multiplicadores, e o resultado é a porcentagem que aparece nas regras do jogo.</p>
+    <p>Na prática, o RTP é o preço médio de jogar. Com 95%, a casa fica com 5% de tudo o que passa pela máquina. Uma sessão de 200 giros de R$ 1 movimenta R$ 200 e custa, em média, R$ 10. Na <a href="../roleta-cassino/">roleta europeia, com um zero só</a>, a vantagem da casa é 1/37, ou 2,70%. Se quiser a mesma ideia com simulações de 1.000 e 1.000.000 de giros, temos uma página em inglês sobre <a href="../../what-is-rtp/">o que é RTP nos slots</a>.</p>
+
+    <h2>Volatilidade: mesmo RTP, sessões muito diferentes</h2>
+    <p>O RTP diz quanto o jogo devolve em média. A volatilidade diz como ele distribui essa devolução. Na tabela baixa, 73,13% dos giros pagam alguma coisa, e na alta só 13,70%. O desvio padrão de um giro, a medida técnica da volatilidade, é de 1,86 vez a aposta na baixa e de 6,73 vezes na alta.</p>
+    <p>Calculamos a distribuição exata de uma sessão inteira, somando giro a giro todos os prêmios possíveis, com 10 créditos por giro:</p>
+    <table>
+      <thead>
+        <tr><th>Tabela e sessão</th><th class="num">Termina no lucro</th><th class="num">Recupera menos da metade</th><th class="num">Retorno mediano</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Baixa, 100 giros (1.000 apostados)</td><td class="num">33,4%</td><td class="num">0,03%</td><td class="num">927</td></tr>
+        <tr><td>Alta, 100 giros (1.000 apostados)</td><td class="num">33,8%</td><td class="num">16,7%</td><td class="num">820</td></tr>
+        <tr><td>Baixa, 1.000 giros (10.000 apostados)</td><td class="num">19,0%</td><td class="num">0,00%</td><td class="num">9.466</td></tr>
+        <tr><td>Alta, 1.000 giros (10.000 apostados)</td><td class="num">30,4%</td><td class="num">0,03%</td><td class="num">9.100</td></tr>
+      </tbody>
+    </table>
+    <p>Em 100 giros, as duas tabelas deixam você no lucro em cerca de uma sessão a cada três, mas de jeitos opostos. Na baixa, quase todas as sessões terminam perto do que foi apostado. Na alta, uma em cada seis devolve menos da metade, porque o saldo cai giro a giro até chegar um prêmio grande. O retorno mediano confirma isso. A sessão típica perde mais na tabela alta, embora a média seja igual, porque poucos prêmios enormes puxam a média para cima.</p>
+    <p>Repare também que a tabela baixa paga algo em 73,13% dos giros, mas só em 32,21% paga mais do que a aposta. Em 40,9% dos giros a máquina comemora um prêmio que não devolve o que você pôs. A página em inglês sobre <a href="../../slot-volatility/">volatilidade de slots</a> compara três tabelas com o mesmo RTP de 96% e simula sessões longas.</p>
+
+    <h2>Wild, scatter, rodadas grátis e jackpot</h2>
+    <p>Os caça-níqueis clássicos têm três rolos, uma ou poucas linhas e símbolos de frutas, BAR e 7. Os video slots, como o nosso demo, costumam ter cinco rolos e várias linhas. Há jogos que pagam por formas em vez de linhas, contando símbolos iguais em rolos seguidos em qualquer fileira, e há os que mudam a quantidade de símbolos por rolo a cada giro. Com seis rolos de até sete símbolos, as formas de ganhar chegam a 7<sup>6</sup> = 117.649.</p>
+    <p>O wild substitui outros símbolos, o scatter paga em qualquer posição e costuma abrir as rodadas grátis, e o jackpot progressivo cresce com uma parte de cada aposta até alguém acertar. Tudo isso já está dentro do RTP informado nas regras do jogo. Um caça-níquel com rodadas grátis não devolve mais por ter rodadas grátis. Ele só reparte o mesmo RTP de outro jeito, quase sempre com volatilidade maior. O modo demo de um jogo comercial segue as mesmas regras com créditos de mentira e serve para conhecer a tabela, não para descobrir se a máquina "está pagando".</p>
+
+    <h2>Máquina quente, horário bom e o "quase ganhei"</h2>
+    <p>Uma máquina que passou a noite sem pagar não está mais perto do prêmio, e uma que acabou de pagar não está "se recuperando". No demo, a chance de cinco setes numa linha qualquer é de exatamente 1 em 10.000 por giro, tenha saído ou não no giro anterior. Em 10.000 giros, a chance de ver isso pelo menos uma vez é 1 − (9.999/10.000)<sup>10.000</sup>, perto de 63,2%. Em 1.000 giros, 9,5%.</p>
+    <p>Dois setes na linha e o terceiro logo acima também não anunciam nada. As posições vizinhas fazem parte da tela, não do próximo resultado. O horário e o jeito de apertar o botão não entram em conta alguma, e aumentar a aposta depois de uma sequência ruim só aumenta a próxima perda esperada. Diferente do <a href="../como-jogar-blackjack/">blackjack</a>, em que pedir ou parar muda a vantagem da casa, no caça-níquel não existe decisão depois da aposta que melhore a sua expectativa.</p>
+
+    <h2>Caça-níquel e a lei no Brasil</h2>
+    <p>A Lei das Contravenções Penais, o Decreto-Lei nº 3.688, de 1941, pune no art. 50 quem estabelece ou explora jogo de azar em lugar público ou acessível ao público, e define como jogo de azar aquele em que o ganho e a perda dependem exclusiva ou principalmente da sorte. O § 2º prevê multa de R$ 2.000 a R$ 200.000 para quem é encontrado participando do jogo como apostador, ainda que pela internet.</p>
+    <p>A Lei nº 14.790, de 29 de dezembro de 2023, abriu uma exceção. Ela incluiu nas apostas de quota fixa o jogo on-line, definido como aposta virtual em jogo cujo resultado vem de um gerador randômico de números, símbolos, figuras ou objetos, o que na prática abrange os slots. A exploração dependia de autorização do Ministério da Fazenda, e a <a href="https://www.gov.br/fazenda/pt-br/assuntos/noticias/2024/julho/ministerio-da-fazenda-publica-portaria-com-regras-para-jogos-on-line">Portaria SPA/MF nº 1.207, de 29 de julho de 2024</a>, fixou os requisitos técnicos desses jogos, com certificação por entidades reconhecidas pela Secretaria de Prêmios e Apostas antes da oferta.</p>
+    <p>Esse quadro mudou em 25 de setembro de 2026. A <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/mpv/mpv1394.htm">Medida Provisória nº 1.394</a> proibiu no território nacional a exploração, a oferta, a intermediação e a publicidade de apostas de quota fixa, em meio físico ou virtual, e o § 1º do art. 1º estende a proibição às apostas sobre eventos virtuais de jogos on-line. A MP extinguiu as autorizações dadas com base na Lei nº 14.790 ao fim de 30 dias da publicação e revogou, entre outros, os artigos 1º a 40 dessa lei. Ela vale desde a publicação, mas ainda depende do Congresso. O prazo para votação vai até 4 de março de 2027, e uma medida provisória que não vira lei nesse prazo perde a eficácia.</p>
+
+
+    <h2>Perguntas frequentes</h2>
+    <h3>O que é caça-níquel?</h3>
+    <p>É a máquina de jogo de azar com rolos de símbolos, chamada slot em inglês. O nome vem da época em que ela só funcionava com uma moeda. Hoje quase todo caça-níquel é um programa, em que um gerador de números aleatórios escolhe onde cada rolo para, e a tabela de prêmios diz quanto cada combinação paga.</p>
+    <h3>Como funciona um caça-níquel por dentro?</h3>
+    <p>Quando você aperta girar, o RNG entrega um número para cada rolo, esse número vira uma posição de parada na lista de símbolos do rolo, e o jogo confere as linhas de pagamento contra a tabela de prêmios. A animação só mostra um resultado que já foi decidido, e cada giro é independente dos anteriores.</p>
+    <h3>O que é RTP no caça-níquel?</h3>
+    <p>É a porcentagem do total apostado que a tabela de prêmios devolve em média num número muito grande de giros. Um RTP de 95% significa que, a cada R$ 100 apostados, o jogo devolve R$ 95 em média e fica com R$ 5. Em poucos giros o resultado pode ficar muito longe disso.</p>
+    <h3>Existe truque para ganhar no caça-níquel?</h3>
+    <p>Não. O horário, o tempo sem pagar e o valor da aposta não mudam a chance do próximo giro nem o RTP. A expectativa do jogador é negativa em qualquer caça-níquel, então o máximo que dá para fazer é escolher quanto gastar e parar quando esse valor acabar.</p>
+    <h3>Caça-níquel é legal no Brasil?</h3>
+    <p>A Lei das Contravenções Penais trata como contravenção explorar jogo de azar em lugar acessível ao público. A Lei nº 14.790, de 2023, tinha criado uma via legal para jogos on-line com autorização federal, mas a Medida Provisória nº 1.394, de 25 de setembro de 2026, proibiu as apostas de quota fixa, inclusive sobre jogos on-line, e extinguiu as autorizações 30 dias depois da publicação. O Congresso tem até 4 de março de 2027 para votar a MP.</p>
+
+    <footer class="foot">
+      <p>Jogos de apostas envolvem risco. Jogue com responsabilidade. Se o jogo estiver causando problemas, a <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> oferece informação e apoio. 18+.</p>
+    </footer>
+  </main>
+  <script>
+  (function () {
+    var SYM = ['Cereja', 'Uva', 'Sino', 'BAR', '7'];
+    var REELS = [
+      [0,1,2,0,3,1,0,4,2,1,0,3,2,0,1,4,0,2,1,3],
+      [1,0,2,3,0,1,4,0,2,1,3,0,2,1,0,4,3,0,2,1],
+      [0,2,1,0,4,3,1,0,2,1,0,3,4,2,0,1,2,0,1,3],
+      [2,0,1,3,0,2,1,0,4,1,0,2,3,1,0,4,2,0,1,3],
+      [0,1,3,0,2,1,0,4,2,0,1,3,2,0,1,4,0,2,1,3]
+    ];
+    var LINES = [[1,1,1,1,1],[0,0,0,0,0],[2,2,2,2,2],[0,1,2,1,0],[2,1,0,1,2],[0,0,1,2,2],[2,2,1,0,0],[1,0,0,0,1],[1,2,2,2,1],[1,0,1,2,1]];
+    var PAY = {
+      baixa: [[1,6,12,30],[0,12,24,60],[0,15,30,75],[0,25,50,125],[0,75,300,750]],
+      alta: [[0,0,10,100],[0,0,20,200],[0,0,60,400],[0,0,100,1000],[0,0,250,5000]]
+    };
+    // valores exatos da contagem das 3.200.000 combinações
+    var TH = {
+      baixa: {rtp: 94.9998, hit: 73.13, prof: 32.21},
+      alta: {rtp: 94.9875, hit: 13.70, prof: 8.35}
+    };
+    function cell(r, stop, row) { var s = REELS[r], n = s.length; return s[(stop + row - 1 + n) % n]; }
+    function lineRun(stops, line, pt) {
+      var first = cell(0, stops[0], line[0]), k = 1;
+      while (k < 5 && cell(k, stops[k], line[k]) === first) k++;
+      return {k: k, pay: k >= 2 ? pt[first][k - 2] : 0};
+    }
+    function spinWin(stops, pt) {
+      var w = 0;
+      for (var i = 0; i < LINES.length; i++) w += lineRun(stops, LINES[i], pt).pay;
+      return w;
+    }
+    var buf = new Uint32Array(1), LIMIT = Math.floor(4294967296 / 20) * 20;
+    function stop() {
+      do { crypto.getRandomValues(buf); } while (buf[0] >= LIMIT);
+      return buf[0] % 20;
+    }
+    var $ = function (id) { return document.getElementById(id); };
+    function fmt(x, d) { return x.toLocaleString('pt-BR', {minimumFractionDigits: d, maximumFractionDigits: d}); }
+    function pct(a, b) { return b ? fmt(100 * a / b, 2) + '%' : '–'; }
+    var st;
+    function reset() {
+      st = {n: 0, bet: 0, back: 0, hits: 0, prof: 0, best: 0, last: null, lastWin: 0, lastCells: []};
+      for (var i = 0; i < 15; i++) { $('c' + i).textContent = ' '; $('c' + i).className = 'cell'; }
+      $('msg').textContent = 'Aperte um botão para girar.';
+      render();
+    }
+    function play(n) {
+      var pt = PAY[$('mode').value], lb = +$('bet').value, s, w;
+      for (var j = 0; j < n; j++) {
+        s = [stop(), stop(), stop(), stop(), stop()];
+        w = spinWin(s, pt) * lb;
+        st.n++; st.bet += 10 * lb; st.back += w;
+        if (w > 0) st.hits++;
+        if (w > 10 * lb) st.prof++;
+        if (w > st.best) st.best = w;
+      }
+      st.last = s; st.lastWin = w;
+      var cells = [];
+      LINES.forEach(function (l) {
+        var r = lineRun(s, l, pt);
+        if (r.pay > 0) for (var k = 0; k < r.k; k++) cells.push(l[k] * 5 + k);
+      });
+      for (var row = 0; row < 3; row++) for (var r = 0; r < 5; r++) {
+        var id = row * 5 + r;
+        $('c' + id).textContent = SYM[cell(r, s[r], row)];
+        $('c' + id).className = cells.indexOf(id) >= 0 ? 'cell win' : 'cell';
+      }
+      $('msg').textContent = w > 0 ? 'Último giro: pagou ' + fmt(w, 0) + ' créditos por ' + fmt(10 * lb, 0) + ' apostados.' : 'Último giro: sem prêmio.';
+      render();
+    }
+    function render() {
+      var th = TH[$('mode').value], net = st.back - st.bet;
+      $('out').innerHTML =
+        '<p><b>Giros:</b> ' + fmt(st.n, 0) + ' · <b>apostado:</b> ' + fmt(st.bet, 0) + ' · <b>pago:</b> ' + fmt(st.back, 0) +
+        ' · <b>resultado:</b> ' + (net > 0 ? '+' : '') + fmt(net, 0) + ' créditos virtuais</p>' +
+        '<p><b>RTP observado:</b> ' + pct(st.back, st.bet) + ' (teórico ' + fmt(th.rtp, 4) + '%)</p>' +
+        '<p><b>Giros com prêmio:</b> ' + pct(st.hits, st.n) + ' (teórico ' + fmt(th.hit, 2) + '%) · <b>prêmio maior que a aposta:</b> ' +
+        pct(st.prof, st.n) + ' (teórico ' + fmt(th.prof, 2) + '%)</p>' +
+        '<p><b>Maior prêmio num giro:</b> ' + fmt(st.best, 0) + ' créditos</p>';
+    }
+    document.querySelectorAll('#demo button[data-n]').forEach(function (b) {
+      b.addEventListener('click', function () { play(+b.getAttribute('data-n')); });
+    });
+    $('reset').addEventListener('click', reset);
+    $('mode').addEventListener('change', reset);
+    $('bet').addEventListener('change', reset);
+    reset();
+  })();
+  </script>
+</body>
+</html>

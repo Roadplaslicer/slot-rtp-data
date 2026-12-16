@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roulette tavolo: puntate, pagamenti e probabilità</title>
+  <meta name="description" content="Roulette tavolo a un solo zero: clicca una casella del tappeto e vedi nome della puntata, numeri coperti, quanto paga e la probabilità di vincere.">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/it/tavolo-roulette/">
+  <link rel="alternate" hreflang="de" href="https://roadplaslicer.github.io/slot-rtp-data/de/roulette-tisch/">
+  <link rel="alternate" hreflang="fr" href="https://roadplaslicer.github.io/slot-rtp-data/fr/tapis-roulette/">
+  <link rel="alternate" hreflang="it" href="https://roadplaslicer.github.io/slot-rtp-data/it/tavolo-roulette/">
+  <link rel="alternate" hreflang="x-default" href="https://roadplaslicer.github.io/slot-rtp-data/de/roulette-tisch/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:title" content="Roulette tavolo: puntate, pagamenti e probabilità">
+  <meta property="og:description" content="Roulette tavolo a un solo zero: clicca una casella del tappeto e vedi nome della puntata, numeri coperti, quanto paga e la probabilità di vincere.">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/it/tavolo-roulette/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/it/tavolo-roulette/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <style>
+    .tappeto-box { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; margin: 1em 0; }
+    #tappeto { flex: 0 1 380px; width: 100%; max-width: 380px; height: auto; font-family: "DejaVu Sans", "Nimbus Sans", sans-serif; user-select: none; cursor: pointer; touch-action: manipulation; }
+    #tappeto .felt { fill: #1F6F50; }
+    #tappeto .c { stroke: #F6F2E8; stroke-width: 1.5; }
+    #tappeto .c.rosso { fill: #B5452B; }
+    #tappeto .c.nero { fill: #1b1914; }
+    #tappeto .c.vert, #tappeto .c.out { fill: #1F6F50; }
+    #tappeto .c.on { fill: #D9A62E; }
+    #tappeto text { fill: #F6F2E8; font-size: 16px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+    #tappeto text.s { font-size: 12px; letter-spacing: 0.04em; }
+    #tappeto text.on { fill: #1b1914; font-weight: 700; }
+    #tappeto #fiche { fill: #F6F2E8; stroke: #B5452B; stroke-width: 4; stroke-dasharray: 5 3; pointer-events: none; }
+    .pannello { flex: 1 1 260px; }
+    .pannello select { font: 15px/1.4 "DejaVu Sans", "Nimbus Sans", sans-serif; padding: 6px; width: 100%; }
+    .pannello dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 0.8em 0 0; font: 15px/1.45 "DejaVu Sans", "Nimbus Sans", sans-serif; }
+    .pannello dt { color: var(--muted); }
+    .pannello dd { margin: 0; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Roulette tavolo: puntate, pagamenti e probabilità",
+  "description": "Roulette tavolo a un solo zero: clicca una casella del tappeto e vedi nome della puntata, numeri coperti, quanto paga e la probabilità di vincere.",
+  "url": "https://roadplaslicer.github.io/slot-rtp-data/it/tavolo-roulette/",
+  "mainEntityOfPage": "https://roadplaslicer.github.io/slot-rtp-data/it/tavolo-roulette/",
+  "image": "https://roadplaslicer.github.io/slot-rtp-data/it/tavolo-roulette/cover.webp",
+  "inLanguage": "it",
+  "datePublished": "2026-12-16",
+  "dateModified": "2026-12-16",
+  "author": {
+    "@type": "Organization",
+    "name": "Roadplaslicer"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Roadplaslicer"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Quanti numeri ci sono sul tavolo della roulette?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sul tavolo della roulette europea e francese ci sono 37 numeri, dallo 0 al 36: 18 rossi, 18 neri e lo zero verde. Il tavolo americano ne ha 38, perché accanto allo 0 c'è anche il doppio zero."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quanto paga un cavallo alla roulette?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Il cavallo copre due numeri vicini sul tappeto e paga 17 a 1: con 10 € puntati ne ricevi 170 di vincita più i 10 della posta. Esce in media 2 volte su 37, cioè il 5,41% dei giri."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Come si chiama il tappeto della roulette?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Si chiama tappeto, o semplicemente tavolo: è il panno verde con i numeri da 0 a 36 su cui si posano le fiche. In inglese lo chiamano layout, nei casinò francesi tapis. La ruota che gira, invece, è il cilindro."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Qual è la puntata più sicura al tavolo della roulette?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Le chance semplici (rosso e nero, pari e dispari, manque e passe) vincono più spesso, 18 volte su 37. Più sicura non vuol dire più conveniente: ogni puntata del tavolo a un solo zero costa in media il 2,70% della posta, e solo sul tavolo francese con la partage le chance semplici scendono all'1,35%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Che differenza c'è tra tavolo e cilindro nella roulette?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Il tavolo è il tappeto dove punti e i numeri sono in ordine, tre per riga. Il cilindro è la ruota dove gira la pallina e i numeri sono mescolati: lo 0 sta tra il 32 e il 26. Le puntate sul tavolo seguono le righe e le colonne, gli annunci al cilindro seguono i settori della ruota."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Il gioco d'azzardo comporta un rischio. Gioca in modo responsabile.</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">Aggiornamento 16.12.2026</p>
+    <p><a href="../">Pagine in italiano</a></p>
+    <h1>Roulette tavolo: puntate, pagamenti e probabilità sul tappeto</h1>
+    <p>Sul tavolo della roulette a un solo zero ci sono 37 numeri, dallo 0 al 36, e ogni punto in cui appoggi una fiche è una puntata con un nome e un pagamento fisso: il pieno paga 35 a 1, il cavallo 17, la terzina 11, il carré 8, la sestina 5, dozzina e colonna 2, le chance semplici alla pari. Più numeri copri, più spesso vinci e meno incassi.</p>
+    <p>Lo schema qui sotto funziona come un vero tavolo da roulette. Tocca il centro di un numero, una linea o un incrocio e vedrai accendersi i numeri coperti dalla tua fiche, con il nome della puntata, quanto paga, ogni quanti giri esce in media e quanto ti costa a lungo andare.</p>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="Roulette tavolo: fiche sparse su un tavolo verde con i tetti di Firenze sullo sfondo">
+
+    <h2>Il tappeto della roulette da cliccare</h2>
+    <div class="tappeto-box">
+      <svg id="tappeto" viewBox="0 0 360 620" role="img" aria-labelledby="tappeto-t"><title id="tappeto-t">Tappeto della roulette a un solo zero: numeri da 0 a 36 in tre colonne, chance semplici ai lati, colonne e dozzine in basso</title></svg>
+      <div class="pannello">
+        <label for="lista">Oppure scegli la puntata dall'elenco:</label>
+        <select id="lista"></select>
+        <dl id="scheda" aria-live="polite"></dl>
+      </div>
+    </div>
+    <p class="note">Al centro di una casella giochi il numero pieno, sulla linea tra due numeri un cavallo, all'incrocio di quattro numeri un carré. Sul bordo esterno di una riga metti la terzina, sul bordo esterno tra due righe la sestina. L'angolo tra lo 0 e l'1, sul bordo, è la puntata sui quattro primi, 0-1-2-3. I conti valgono per la ruota europea senza regole aggiuntive; per le chance semplici è indicato a parte anche il costo con la partage della roulette francese.</p>
+    <p>L'elenco contiene tutte le 155 posizioni possibili sul tappeto: 37 pieni, 60 cavalli (tre dei quali con lo zero), 12 terzine, 22 carré più i quattro primi, 11 sestine, 3 colonne, 3 dozzine e 6 chance semplici. Alcuni regolamenti accettano anche le terzine con lo zero, 0-1-2 e 0-2-3, che pagano 11 a 1 come le altre.</p>
+
+    <h2>Come è disegnato il tavolo</h2>
+    <p>Il tappeto mette lo zero in testa e sotto i numeri da 1 a 36 in dodici righe da tre, in ordine crescente. Ogni riga è una terzina, ogni colonna verticale contiene dodici numeri. Lo zero è verde, gli altri sono metà rossi e metà neri, ma non alternati in modo regolare.</p>
+    <p>I numeri rossi sono 1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34 e 36. C'è un modo semplice per ricordarli: da 1 a 10 e da 19 a 28 i dispari sono rossi, da 11 a 18 e da 29 a 36 sono rossi i pari. Per questo il 10 e il 28 sono neri anche se vengono subito dopo un rosso, e l'11 e il 29 sono neri pur essendo dispari.</p>
+    <p>In questo schema, come sul tavolo francese, le chance semplici stanno ai lati: sei caselle grandi che dividono i 36 numeri a metà: rosso e nero, pari e dispari, manque (da 1 a 18) e passe (da 19 a 36). In fondo ci sono le tre caselle delle colonne e le tre dozzine, 1-12, 13-24 e 25-36. Lo zero non fa parte di nessuna di queste: quando esce, tutte le puntate esterne perdono, salvo le regole del tavolo francese.</p>
+
+    <h2>Puntate interne ed esterne: nomi, pagamenti, probabilità</h2>
+    <p>Le puntate interne si posano sui numeri o sulle linee tra i numeri e coprono da 1 a 6 caselle. Le esterne stanno fuori dalla griglia e coprono 12 o 18 numeri. I nomi italiani sono quelli del regolamento del <a href="https://www.casinovenezia.it/gioco/roulette-francese/" rel="nofollow noopener">Casinò di Venezia</a>, che riporta accanto anche quelli francesi; il pagamento si intende oltre alla posta, che ti viene restituita.</p>
+    <table>
+      <thead><tr><th>Puntata</th><th>Numeri</th><th>Paga</th><th>Probabilità</th></tr></thead>
+      <tbody>
+        <tr><td>Pieno (en plein)</td><td>1</td><td>35 a 1</td><td>2,70%</td></tr>
+        <tr><td>Cavallo (cheval)</td><td>2</td><td>17 a 1</td><td>5,41%</td></tr>
+        <tr><td>Terzina o trasversale piena</td><td>3</td><td>11 a 1</td><td>8,11%</td></tr>
+        <tr><td>Carré e quattro primi</td><td>4</td><td>8 a 1</td><td>10,81%</td></tr>
+        <tr><td>Sestina (sixaine)</td><td>6</td><td>5 a 1</td><td>16,22%</td></tr>
+        <tr><td>Colonna e dozzina</td><td>12</td><td>2 a 1</td><td>32,43%</td></tr>
+        <tr><td>Rosso/nero, pari/dispari, manque/passe</td><td>18</td><td>alla pari</td><td>48,65%</td></tr>
+      </tbody>
+    </table>
+    <p>La probabilità è il numero di caselle coperte diviso 37. Un cavallo 17-20 da 10 € vince in media due volte ogni 37 giri, e quando esce ti porta 170 € di vincita più i 10 € puntati.</p>
+
+    <h2>Perché ogni casella costa il 2,70%</h2>
+    <p>Su tutto il tappeto vale la stessa regola: il pagamento è calcolato come se lo zero non ci fosse. Se una puntata copre n numeri e paga p a 1, su 37 giri vince in media n volte e ogni vittoria restituisce p + 1 volte la posta. La resa media per ogni euro puntato è quindi (n × (p + 1) − 37) / 37.</p>
+    <p>Per il pieno viene (1 × 36 − 37) / 37, per la sestina (6 × 6 − 37) / 37, per il rosso (18 × 2 − 37) / 37: il risultato è sempre −1/37, cioè −2,70%. Lo schema lo calcola per tutte le 155 posizioni e il valore non cambia mai, per questo nessuna combinazione di fiche sul tavolo può dare un vantaggio al giocatore. Nemmeno le progressioni cambiano questo conto, e chi cerca un sistema roulette matematicamente infallibile può vedere nelle simulazioni perché non esiste. Quello che cambia da una puntata all'altra è solo la frequenza delle vincite e l'ampiezza delle oscillazioni.</p>
+
+    <h2>Lo zero sul tavolo francese</h2>
+    <p>Al tavolo francese il tappeto è scritto in francese (rouge e noir, pair e impair, manque e passe) e lo zero non fa perdere subito le chance semplici. Nel regolamento di Venezia, quando esce lo 0, metà della posta su queste caselle può essere ritirata (la partage) oppure la puntata resta in prigione fino al colpo successivo. Con la partage il costo delle chance semplici scende a 1/74, cioè 1,35%. Le regole complete, con i casi della prigione ripetuta, sono nella guida alla <a href="../roulette-francese/">roulette francese e alla regola della partage</a>.</p>
+
+    <h2>Tavolo europeo e tavolo americano</h2>
+    <p>Riconosci subito il tavolo americano: in testa al tappeto ci sono due caselle verdi, lo 0 e il 00, e i numeri diventano 38. I pagamenti restano identici, ma la resa media scende a (n × (p + 1) − 38) / 38 = −2/38, cioè −5,26% su ogni puntata. Con lo stesso tappeto e le stesse fiche paghi quasi il doppio del tavolo europeo.</p>
+
+    <h2>Il tavolo non è il cilindro</h2>
+    <p>Sul tavolo i numeri sono in fila, sul cilindro sono mescolati in un ordine fisso che alterna rossi e neri: lo 0 sta tra il 32 e il 26, e numeri vicini sul tappeto come 1 e 2 sono lontani sulla ruota. Per questo esistono due modi di puntare. Le puntate del tappeto seguono righe e colonne, mentre gli annunci al cilindro, come vicini dello zero, tiers e orfanelli alla roulette, coprono settori della ruota con più fiche distribuite sul tavolo.</p>
+    <p>La disposizione della ruota non cambia la probabilità: ogni numero esce sempre una volta su 37. Neppure le uscite passate contano, e chi vuole vederlo con i propri occhi può far girare migliaia di colpi nel <a href="../simulatore-roulette/">simulatore di roulette gratis</a> e confrontare le statistiche con la teoria.</p>
+
+    <h2>Al tavolo dal vivo e online</h2>
+    <p>Ogni tavolo fissa la sua puntata minima, quindi prima di sederti guarda il valore della fiche più piccola accettata. Online il tappeto è lo stesso, sia nelle versioni con croupier in diretta sia in quelle con generatore casuale. In Italia la roulette con soldi veri è legale solo sui siti dei concessionari elencati da <a href="https://www.adm.gov.it/portale/monopoli/giochi/gioco_distanza">ADM nella sezione sul gioco a distanza</a>, ed è vietata ai minori di 18 anni. Se ti serve un ripasso di tutto il gioco, dalla puntata al pagamento, c'è la guida su come si gioca alla roulette.</p>
+
+    <h2>Domande frequenti sul tavolo della roulette</h2>
+    <div id="faq">
+    <h3>Quanti numeri ci sono sul tavolo della roulette?</h3>
+    <p>Sul tavolo della roulette europea e francese ci sono 37 numeri, dallo 0 al 36: 18 rossi, 18 neri e lo zero verde. Il tavolo americano ne ha 38, perché accanto allo 0 c'è anche il doppio zero.</p>
+    <h3>Quanto paga un cavallo alla roulette?</h3>
+    <p>Il cavallo copre due numeri vicini sul tappeto e paga 17 a 1: con 10 € puntati ne ricevi 170 di vincita più i 10 della posta. Esce in media 2 volte su 37, cioè il 5,41% dei giri.</p>
+    <h3>Come si chiama il tappeto della roulette?</h3>
+    <p>Si chiama tappeto, o semplicemente tavolo: è il panno verde con i numeri da 0 a 36 su cui si posano le fiche. In inglese lo chiamano layout, nei casinò francesi tapis. La ruota che gira, invece, è il cilindro.</p>
+    <h3>Qual è la puntata più sicura al tavolo della roulette?</h3>
+    <p>Le chance semplici (rosso e nero, pari e dispari, manque e passe) vincono più spesso, 18 volte su 37. Più sicura non vuol dire più conveniente: ogni puntata del tavolo a un solo zero costa in media il 2,70% della posta, e solo sul tavolo francese con la partage le chance semplici scendono all'1,35%.</p>
+    <h3>Che differenza c'è tra tavolo e cilindro nella roulette?</h3>
+    <p>Il tavolo è il tappeto dove punti e i numeri sono in ordine, tre per riga. Il cilindro è la ruota dove gira la pallina e i numeri sono mescolati: lo 0 sta tra il 32 e il 26. Le puntate sul tavolo seguono le righe e le colonne, gli annunci al cilindro seguono i settori della ruota.</p>
+    </div>
+
+    <footer class="foot">
+      <p>Il gioco d'azzardo comporta un rischio e su ogni casella del tavolo l'attesa del giocatore è negativa. Il gioco con vincite in denaro è vietato ai minori di 18 anni. Se il gioco ti crea problemi, <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> offre aiuto gratuito online. 18+.</p>
+      <p><a href="../">Pagine in italiano</a></p>
+    </footer>
+  </main>
+  <script>
+  (function () {
+    var ROSSI = [1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36];
+    var X0 = 60, Y0 = 50, CW = 80, RH = 40;
+    function num(r, c) { return 3 * r + c + 1; }
+    function punt(type, nums, nom) { return { type: type, nums: nums, nom: nom }; }
+    var PAGA = { pieno: 35, cavallo: 17, terzina: 11, carre: 8, sestina: 5, colonna: 2, dozzina: 2, semplice: 1 };
+    var NOMI = { pieno: 'Pieno', cavallo: 'Cavallo', terzina: 'Terzina', carre: 'Carré', sestina: 'Sestina', colonna: 'Colonna', dozzina: 'Dozzina', semplice: 'Chance semplice' };
+    var SEMPLICI = {
+      'Manque (1-18)': function (n) { return n >= 1 && n <= 18; }, Pari: function (n) { return n > 0 && n % 2 === 0; },
+      Rosso: function (n) { return ROSSI.indexOf(n) >= 0; }, 'Passe (19-36)': function (n) { return n >= 19; },
+      Dispari: function (n) { return n % 2 === 1; }, Nero: function (n) { return n > 0 && ROSSI.indexOf(n) < 0; }
+    };
+    function filtra(f) { var a = []; for (var n = 1; n <= 36; n++) if (f(n)) a.push(n); return a; }
+    function semplice(nome) { return punt('semplice', filtra(SEMPLICI[nome]), nome); }
+    function colonna(c) { return punt('colonna', filtra(function (n) { return (n - 1) % 3 === c; }), (c + 1) + 'ª colonna'); }
+    function dozzina(d) { return punt('dozzina', filtra(function (n) { return n > 12 * d && n <= 12 * d + 12; }), (d + 1) + 'ª dozzina (' + (12 * d + 1) + '-' + (12 * d + 12) + ')'); }
+    function riga(r) { return [num(r, 0), num(r, 1), num(r, 2)]; }
+
+    function tutte() {
+      var l = [], r, c;
+      for (var n = 0; n <= 36; n++) l.push(punt('pieno', [n]));
+      for (c = 0; c < 3; c++) l.push(punt('cavallo', [0, c + 1]));
+      for (r = 0; r < 12; r++) for (c = 0; c < 2; c++) l.push(punt('cavallo', [num(r, c), num(r, c + 1)]));
+      for (r = 0; r < 11; r++) for (c = 0; c < 3; c++) l.push(punt('cavallo', [num(r, c), num(r + 1, c)]));
+      for (r = 0; r < 12; r++) l.push(punt('terzina', riga(r)));
+      l.push(punt('carre', [0, 1, 2, 3], 'Quattro primi 0-1-2-3'));
+      for (r = 0; r < 11; r++) for (c = 0; c < 2; c++) l.push(punt('carre', [num(r, c), num(r, c + 1), num(r + 1, c), num(r + 1, c + 1)]));
+      for (r = 0; r < 11; r++) l.push(punt('sestina', riga(r).concat(riga(r + 1))));
+      for (c = 0; c < 3; c++) l.push(colonna(c));
+      for (var d = 0; d < 3; d++) l.push(dozzina(d));
+      ['Rosso', 'Nero', 'Pari', 'Dispari', 'Manque (1-18)', 'Passe (19-36)'].forEach(function (s) { l.push(semplice(s)); });
+      return l;
+    }
+
+    // Quale puntata corrisponde al punto (x, y) dello schema
+    function puntataNelPunto(x, y) {
+      if (y < Y0 && x >= X0 && x <= X0 + 3 * CW) return punt('pieno', [0]);
+      if (y >= Y0 && y < Y0 + 12 * RH) {
+        if (x < X0 - 5) return semplice(['Manque (1-18)', 'Pari', 'Rosso'][Math.min(2, Math.floor((y - Y0) / 160))]);
+        if (x > X0 + 3 * CW + 5) return semplice(['Passe (19-36)', 'Dispari', 'Nero'][Math.min(2, Math.floor((y - Y0) / 160))]);
+        var fx = (x - X0) / CW, fy = (y - Y0) / RH;
+        var c = Math.max(0, Math.min(2, Math.floor(fx))), r = Math.max(0, Math.min(11, Math.floor(fy)));
+        var dx = fx - Math.floor(fx), dy = fy - Math.floor(fy);
+        var v = fx < 0.15 ? 0 : fx > 2.85 ? 3 : dx < 0.15 ? c : dx > 0.85 ? c + 1 : -1;
+        var h = dy < 0.25 ? r : dy > 0.75 ? r + 1 : -1;
+        if (v === 0 || v === 3) {
+          if (h === 0) return punt('carre', [0, 1, 2, 3], 'Quattro primi 0-1-2-3');
+          if (h > 0 && h < 12) return punt('sestina', riga(h - 1).concat(riga(h)));
+          return punt('terzina', riga(r));
+        }
+        if (v > 0) {
+          if (h > 0 && h < 12) return punt('carre', [num(h - 1, v - 1), num(h - 1, v), num(h, v - 1), num(h, v)]);
+          return punt('cavallo', [num(r, v - 1), num(r, v)]);
+        }
+        if (h === 0) return punt('cavallo', [0, c + 1]);
+        if (h > 0 && h < 12) return punt('cavallo', [num(h - 1, c), num(h, c)]);
+        return punt('pieno', [num(r, c)]);
+      }
+      if (x >= X0 && x <= X0 + 3 * CW) {
+        var k = Math.max(0, Math.min(2, Math.floor((x - X0) / CW)));
+        if (y >= Y0 + 12 * RH && y < Y0 + 12 * RH + 45) return colonna(k);
+        if (y >= Y0 + 12 * RH + 45) return dozzina(k);
+      }
+      return null;
+    }
+
+    function scheda(m) {
+      var n = m.nums.length, p = PAGA[m.type];
+      var ev = (n * (p + 1) - 37) / 37;
+      var nome = m.nom ? (m.type === 'semplice' ? NOMI.semplice + ': ' + m.nom : m.nom) : NOMI[m.type] + ' ' + m.nums.join('-');
+      var it = function (v, d) { return v.toFixed(d).replace('.', ',').replace('-', '−'); };
+      var righe = [
+        ['Puntata', nome],
+        ['Numeri coperti', n + (n > 6 ? '' : ' (' + m.nums.join(', ') + ')')],
+        ['Paga', p === 1 ? 'alla pari (1 a 1)' : p + ' a 1'],
+        ['Probabilità', n + '/37 = ' + it(100 * n / 37, 2) + '%, in media una volta ogni ' + it(37 / n, n === 1 ? 0 : 2) + ' giri'],
+        ['Resa media', it(100 * ev, 2) + '% della puntata, cioè ' + it(10 * ev, 2) + ' € ogni 10 € giocati']
+      ];
+      if (m.type === 'semplice') righe.push(['Con la partage', it(-100 / 74, 2) + '% della puntata']);
+      return righe.map(function (l) { return '<dt>' + l[0] + '</dt><dd>' + l[1] + '</dd>'; }).join('');
+    }
+
+    if (typeof document === 'undefined') { module.exports = { tutte: tutte, puntataNelPunto: puntataNelPunto, scheda: scheda, PAGA: PAGA }; return; }
+
+    var NS = 'http://www.w3.org/2000/svg', svg = document.getElementById('tappeto');
+    function el(tag, at, txt) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (txt !== undefined) e.textContent = txt; svg.appendChild(e); return e; }
+    var caselle = {}, testi = {};
+    function caseNum(n, at, cls) { caselle[n] = el('rect', Object.assign({ 'class': 'c ' + cls }, at)); testi[n] = el('text', { x: at.x + at.width / 2, y: at.y + at.height / 2 }, n); }
+    el('rect', { 'class': 'felt', x: 0, y: 0, width: 360, height: 620, rx: 10 });
+    caseNum(0, { x: X0, y: 6, width: 3 * CW, height: Y0 - 6 }, 'vert');
+    for (var r = 0; r < 12; r++) for (var c = 0; c < 3; c++) {
+      var n = num(r, c);
+      caseNum(n, { x: X0 + c * CW, y: Y0 + r * RH, width: CW, height: RH }, ROSSI.indexOf(n) >= 0 ? 'rosso' : 'nero');
+    }
+    var ext = [];
+    function caseExt(m, at, label) {
+      var rc = el('rect', Object.assign({ 'class': 'c out' }, at));
+      var cx = at.x + at.width / 2, cy = at.y + at.height / 2;
+      var t = el('text', { 'class': 's', x: cx, y: cy, transform: at.height > at.width ? 'rotate(-90 ' + cx + ' ' + cy + ')' : '' }, label);
+      ext.push({ cle: m.type + m.nom, rect: rc, txt: t });
+    }
+    [['Manque (1-18)', 'MANQUE 1-18'], ['Pari', 'PARI'], ['Rosso', 'ROSSO']].forEach(function (s, i) { caseExt(semplice(s[0]), { x: 6, y: Y0 + i * 160, width: X0 - 10, height: 160 }, s[1]); });
+    [['Passe (19-36)', 'PASSE 19-36'], ['Dispari', 'DISPARI'], ['Nero', 'NERO']].forEach(function (s, i) { caseExt(semplice(s[0]), { x: X0 + 3 * CW + 4, y: Y0 + i * 160, width: X0 - 10, height: 160 }, s[1]); });
+    for (var k = 0; k < 3; k++) {
+      caseExt(colonna(k), { x: X0 + k * CW, y: Y0 + 12 * RH + 4, width: CW, height: 38 }, 'COLONNA');
+      caseExt(dozzina(k), { x: X0 + k * CW, y: Y0 + 12 * RH + 48, width: CW, height: 38 }, (12 * k + 1) + '-' + (12 * k + 12));
+    }
+    var fiche = el('circle', { id: 'fiche', r: 11, cx: -50, cy: -50 });
+
+    var lista = document.getElementById('lista'), tutto = tutte();
+    tutto.forEach(function (m, i) {
+      var o = document.createElement('option');
+      o.value = i;
+      o.textContent = m.nom || NOMI[m.type] + ' ' + m.nums.join('-');
+      lista.appendChild(o);
+    });
+
+    function mostra(m, px, py) {
+      Object.keys(caselle).forEach(function (n) {
+        var acceso = m.nums.indexOf(+n) >= 0;
+        caselle[n].classList.toggle('on', acceso); testi[n].classList.toggle('on', acceso);
+      });
+      ext.forEach(function (e) { var acceso = e.cle === m.type + m.nom; e.rect.classList.toggle('on', acceso); e.txt.classList.toggle('on', acceso); });
+      if (px !== undefined) { fiche.setAttribute('cx', px); fiche.setAttribute('cy', py); } else { fiche.setAttribute('cx', -50); }
+      document.getElementById('scheda').innerHTML = scheda(m);
+    }
+    svg.addEventListener('click', function (ev) {
+      var pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
+      var p = pt.matrixTransform(svg.getScreenCTM().inverse());
+      var m = puntataNelPunto(p.x, p.y);
+      if (m) { mostra(m, p.x, p.y); lista.selectedIndex = -1; }
+    });
+    lista.addEventListener('change', function () { mostra(tutto[+lista.value]); });
+    lista.selectedIndex = -1;
+    mostra(punt('pieno', [17]), X0 + 1.5 * CW, Y0 + 5.5 * RH);
+  })();
+  </script>
+
+</body>
+</html>

@@ -313,7 +313,7 @@
 
     <h2>Stawka znana przed obrotem</h2>
     <p>Wielu graczy szuka systemu, który pokona ruletkę. Stawka S na kolejny obrót może zależeć od wcześniejszych wyników, ale zawsze jest znana, zanim kulka wpadnie w pole, i jest skończona. Na kole europejskim każdy obrót ma więc oczekiwaną stratę S/37, a cała sesja traci średnio sumę postawionych żetonów podzieloną przez 37. Martyngał, czyli podwajanie po przegranej, zmienia tylko S. Tak samo d'Alembert, w którym po przegranej dokładasz jednostkę, a po wygranej ją odejmujesz, i Labouchère, w którym stawka rośnie albo maleje według wcześniej wybranego ciągu liczb. Żaden z nich nie zmienia szansy pola.</p>
-    <p>W ruletce nie ma decyzji, która ruszy 1/37. W blackjacku wartość oczekiwana zależy od ruchu, co pokazują nasza strategia podstawowa blackjacka i kalkulator wartości oczekiwanej ruchu. Rozdania bez wpłaty przećwiczysz w symulatorze blackjacka.</p>
+    <p>W ruletce nie ma decyzji, która ruszy 1/37. W blackjacku wartość oczekiwana zależy od ruchu, co pokazują nasza strategia podstawowa blackjacka i kalkulator wartości oczekiwanej ruchu. Rozdania bez wpłaty przećwiczysz w <a href="../symulator-blackjack/">symulatorze blackjacka</a>.</p>
     <p>Żeby sprawdzić systemy w praktyce, skrypt puszcza 2000 serii po 100 obrotów koła europejskiego z jednego ciągu od ziarna 20261207. Każda seria startuje od 100 żetonów i obstawia czerwone. Płaska stawka to zawsze 1 żeton, dopóki starczy. Przy podwajaniu zaczynasz od 1, po wygranej wracasz do 1, a po przegranej podwajasz stawkę, najwyżej do 32. Gdy żetonów nie wystarcza na następną stawkę, seria się kończy, nawet jeśli coś jeszcze zostało na liczniku. Obie reguły widzą dokładnie te same pola.</p>
     <table>
       <thead>
