@@ -189,6 +189,10 @@ The fractions and the links are on [Blackjack](docs/it/blackjack/index.html). Th
 
 The Spanish hub answers what blackjack is, including the search name 21 blackjack. Under eight decks, dealer stands on soft 17, resplit to four hands except aces, no drawing to split aces, and double after split, the published return is −0.004304 per unit, so the casino edge is 0.4304% of stake. A natural is 32/663 from one deck and 256/5395 from eight decks. Insurance in an infinite shoe is −1/13 of the side stake. Paying a natural 6 to 5 instead of 3 to 2 removes 1.39 points of player return. Basic strategy does not flip the sign.
 
+## Tabla blackjack
+
+[Tabla blackjack](docs/es/tabla-blackjack/index.html): estrategia básica según las reglas de la mesa, para 1, 2 o de 4 a 8 barajas, lista para imprimir.
+
 The fractions, the rule effects, and the links to the Spanish chart and simulator are on [Blackjack](docs/es/blackjack/index.html). The same script reprints the fractions. It still does not produce the −0.004304 figure.
 
 ## Tragamonedas
@@ -206,6 +210,10 @@ The fractions, the rule effects, and the links to the Spanish chart and simulato
 ## Como jogar blackjack
 
 [Como jogar blackjack](docs/pt/como-jogar-blackjack/index.html): a rodada passo a passo e quanto cada regra da mesa custa em vantagem da casa, com calculadora.
+
+## Tabela blackjack
+
+[Tabela blackjack](docs/pt/tabela-blackjack/index.html): estratégia básica para cada mão, com seletor de regras, custo dos erros mais comuns e vantagem da casa.
 
 ## Blackjack po polsku
 
@@ -232,6 +240,10 @@ Gambling involves risk. Play responsibly. 18+.
 ## Roulette Tisch
 
 [Roulette Tisch](docs/de/roulette-tisch/index.html): Felder, Einsätze und Auszahlungen am Tisch mit einer Zero, als Schema zum Anklicken.
+
+## Roulette Gewinntabelle
+
+[Roulette Gewinntabelle](docs/de/roulette-gewinntabelle/index.html): Auszahlung, Wahrscheinlichkeit und Hausvorteil jeder Wette, mit La Partage und En Prison.
 
 ## Roulette Simulator (DE)
 

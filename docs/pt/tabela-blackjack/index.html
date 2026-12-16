@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tabela blackjack: estratégia básica por regra da mesa</title>
+  <meta name="description" content="Tabela blackjack com a estratégia básica para cada mão contra a carta do dealer, ajustada a baralhos, 17 macio, dobra após dividir e desistência.">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/pt/tabela-blackjack/">
+  <link rel="alternate" hreflang="en" href="https://roadplaslicer.github.io/slot-rtp-data/blackjack-chart/">
+  <link rel="alternate" hreflang="de" href="https://roadplaslicer.github.io/slot-rtp-data/de/blackjack-tabelle/">
+  <link rel="alternate" hreflang="fr" href="https://roadplaslicer.github.io/slot-rtp-data/fr/tableau-blackjack/">
+  <link rel="alternate" hreflang="es" href="https://roadplaslicer.github.io/slot-rtp-data/es/tabla-blackjack/">
+  <link rel="alternate" hreflang="pt" href="https://roadplaslicer.github.io/slot-rtp-data/pt/tabela-blackjack/">
+  <link rel="alternate" hreflang="x-default" href="https://roadplaslicer.github.io/slot-rtp-data/blackjack-chart/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Tabela blackjack: estratégia básica por regra da mesa">
+  <meta property="og:description" content="Tabela blackjack com a estratégia básica para cada mão contra a carta do dealer, ajustada a baralhos, 17 macio, dobra após dividir e desistência.">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/pt/tabela-blackjack/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/pt/tabela-blackjack/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tabela blackjack: estratégia básica por regra da mesa">
+  <meta name="twitter:description" content="Tabela blackjack com a estratégia básica para cada mão contra a carta do dealer, ajustada a baralhos, 17 macio, dobra após dividir e desistência.">
+  <meta name="twitter:image" content="https://roadplaslicer.github.io/slot-rtp-data/pt/tabela-blackjack/cover.webp">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <style>
+    .rules { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0.6em 0; }
+    .rules label { flex: 1 1 200px; font: 14px/1.4 "DejaVu Sans", "Nimbus Sans", sans-serif; }
+    .rules select { display: block; width: 100%; font: 15px/1.3 "DejaVu Sans", "Nimbus Sans", sans-serif; padding: 6px; margin-top: 4px; }
+    .chart-title { font: 600 15px/1.4 "DejaVu Sans", "Nimbus Sans", sans-serif; margin: 1.2em 0 0.3em; }
+    #imprimir { font: 14px/1.3 "DejaVu Sans", "Nimbus Sans", sans-serif; background: var(--green-2); color: var(--ink); border: 1px solid var(--green); padding: 8px 10px; cursor: pointer; }
+    @media print {
+      body { background: #fff; }
+      body * { visibility: hidden; }
+      #tabela, #tabela * { visibility: visible; }
+      #tabela { position: absolute; top: 0; left: 0; right: 0; }
+      table.sheet { min-width: 0; font-size: 11px; }
+    }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Tabela blackjack: estratégia básica por regra da mesa",
+  "description": "Tabela blackjack com a estratégia básica para cada mão contra a carta do dealer, ajustada a baralhos, 17 macio, dobra após dividir e desistência.",
+  "url": "https://roadplaslicer.github.io/slot-rtp-data/pt/tabela-blackjack/",
+  "mainEntityOfPage": "https://roadplaslicer.github.io/slot-rtp-data/pt/tabela-blackjack/",
+  "image": "https://roadplaslicer.github.io/slot-rtp-data/pt/tabela-blackjack/cover.webp",
+  "inLanguage": "pt-BR",
+  "datePublished": "2026-12-16",
+  "dateModified": "2026-12-16",
+  "author": {
+    "@type": "Organization",
+    "name": "Roadplaslicer"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Roadplaslicer"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "O que é a tabela de blackjack?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "É a tabela de estratégia básica, que traz a jogada de menor perda média para cada mão inicial contra cada carta aberta do dealer. Você procura a sua mão na linha, a carta do dealer na coluna e faz o que o cruzamento das duas indica, seja pedir, parar, dobrar, dividir ou desistir."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "A tabela de blackjack garante que eu ganhe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não. Ela reduz a perda média ao mínimo possível sem contar cartas, mas a casa continua na frente. Numa mesa de seis baralhos que paga 3 para 2, com o dealer parando no 17 macio e dobra depois de dividir, a perda média de quem segue a tabela é de 0,40% de cada aposta, e qualquer sessão curta pode terminar no vermelho."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Qual tabela usar se o dealer compra no 17 macio?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use a tabela H17. Com seis baralhos ela muda em três casas. Você passa a dobrar o 11 contra ás, o A,7 contra 2 e o A,8 contra 6. Se a mesa também aceita desistência, entram na lista o 15 e o 17 contra ás e o par de oitos contra ás."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "A tabela vale para blackjack online e ao vivo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Vale sempre que as regras forem as mesmas, porque a estratégia básica depende das regras e do número de baralhos, e não de quem distribui as cartas. Antes de jogar, confira na tela de regras da mesa se o dealer para ou compra no 17 macio, se dá para dobrar depois de dividir, se existe desistência e quanto paga o blackjack."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Jogos de apostas envolvem risco. Jogue com responsabilidade.</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">Atualizado em 16.12.2026</p>
+    <p><a href="../">Páginas em português</a></p>
+    <h1>Tabela blackjack: estratégia básica para a regra da sua mesa</h1>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="Tabela blackjack: quadro de estratégia preso na parede sobre uma mesa verde">
+    <p>A tabela blackjack diz se você deve pedir, parar, dobrar, dividir ou desistir com cada mão inicial, olhando apenas para a carta aberta do dealer. Escolha abaixo as regras da sua mesa e a tabela se refaz para aquele jogo, com cada casa calculada a partir das cartas que de fato restam no sapato.</p>
+    <p>Seguir a tabela é o jeito mais barato de jogar, mas a casa continua na frente. Numa mesa de seis baralhos em que o dealer para no 17 macio, o blackjack paga 3 para 2 e você pode dobrar depois de dividir, quem não erra nenhuma jogada ainda perde em média 0,40% de cada aposta.</p>
+
+    <h2>Tabela de estratégia básica para a sua mesa</h2>
+    <div id="tabela">
+    <div class="rules">
+      <label>Baralhos no sapato
+        <select id="r-decks"><option value="1">1</option><option value="2">2</option><option value="4-8" selected>4 a 8</option></select>
+      </label>
+      <label>Dealer no 17 macio
+        <select id="r-soft"><option value="S17" selected>Para (S17)</option><option value="H17">Compra (H17)</option></select>
+      </label>
+      <label>Dobrar depois de dividir
+        <select id="r-das"><option value="1" selected>Permitido</option><option value="0">Não permitido</option></select>
+      </label>
+      <label>Desistência
+        <select id="r-ls"><option value="0" selected>Não tem</option><option value="1">Desistência tardia</option></select>
+      </label>
+    </div>
+    <p id="resumo">Tabela para: 4 a 8 baralhos, dealer para no 17 macio, dobra depois de dividir permitida, sem desistência.</p>
+    <div class="legend">
+      <span><b class="z">PE</b> Pedir</span>
+      <span><b class="s">PA</b> Parar</span>
+      <span><b class="v">D</b> Dobrar, senão pedir</span>
+      <span><b class="v">DP</b> Dobrar, senão parar</span>
+      <span><b class="t">DV</b> Dividir</span>
+      <span><b class="r">R</b> Desistir, senão pedir</span>
+      <span><b class="r">RP</b> Desistir, senão parar</span>
+      <span><b class="r">RD</b> Desistir, senão dividir</span>
+    </div>
+    <h3 class="chart-title">Mãos duras</h3>
+    <div class="sheet-wrap">
+      <table class="sheet" id="t-hard">
+        <thead><tr><th class="hand">Dura</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>A</th></tr></thead>
+        <tbody>
+          <tr><td class="hand">5–7</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td></tr>
+          <tr><td class="hand">8</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td></tr>
+          <tr><td class="hand">9</td><td class="z">PE</td><td class="v">D</td><td class="v">D</td><td class="v">D</td><td class="v">D</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td></tr>
+          <tr><td class="hand">10</td><td class="v">D</td><td class="v">D</td><td class="v">D</td><td class="v">D</td><td class="v">D</td><td class="v">D</td><td class="v">D</td><td class="v">D</td><td class="z">PE</td><td class="z">PE</td></tr>
+          <tr><td class="hand">11</td><td class="v">D</td><td class="v">D</td><td class="v">D</td><td class="v">D</td><td class="v">D</td><td class="v">D</td><td class="v">D</td><td class="v">D</td><td class="v">D</td><td class="z">PE</td></tr>
+          <tr><td class="hand">12</td><td class="z">PE</td><td class="z">PE</td><td class="s">PA</td><td class="s">PA</td><td class="s">PA</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td></tr>
+          <tr><td class="hand">13</td><td class="s">PA</td><td class="s">PA</td><td class="s">PA</td><td class="s">PA</td><td class="s">PA</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td></tr>
+          <tr><td class="hand">14</td><td class="s">PA</td><td class="s">PA</td><td class="s">PA</td><td class="s">PA</td><td class="s">PA</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td></tr>
+          <tr><td class="hand">15</td><td class="s">PA</td><td class="s">PA</td><td class="s">PA</td><td class="s">PA</td><td class="s">PA</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td></tr>
+          <tr><td class="hand">16</td><td class="s">PA</td><td class="s">PA</td><td class="s">PA</td><td class="s">PA</td><td class="s">PA</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td></tr>
+          <tr><td class="hand">17</td><td class="s">PA</td><td class="s">PA</td><td class="s">PA</td><td class="s">PA</td><td class="s">PA</td><td class="s">PA</td><td class="s">PA</td><td class="s">PA</td><td class="s">PA</td><td class="s">PA</td></tr>
+          <tr><td class="hand">18+</td><td class="s">PA</td><td class="s">PA</td><td class="s">PA</td><td class="s">PA</td><td class="s">PA</td><td class="s">PA</td><td class="s">PA</td><td class="s">PA</td><td class="s">PA</td><td class="s">PA</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 class="chart-title">Mãos macias</h3>
+    <div class="sheet-wrap">
+      <table class="sheet" id="t-soft">
+        <thead><tr><th class="hand">Macia</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>A</th></tr></thead>
+        <tbody>
+          <tr><td class="hand">A,2 (13)</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td><td class="v">D</td><td class="v">D</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td></tr>
+          <tr><td class="hand">A,3 (14)</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td><td class="v">D</td><td class="v">D</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td></tr>
+          <tr><td class="hand">A,4 (15)</td><td class="z">PE</td><td class="z">PE</td><td class="v">D</td><td class="v">D</td><td class="v">D</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td></tr>
+          <tr><td class="hand">A,5 (16)</td><td class="z">PE</td><td class="z">PE</td><td class="v">D</td><td class="v">D</td><td class="v">D</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td></tr>
+          <tr><td class="hand">A,6 (17)</td><td class="z">PE</td><td class="v">D</td><td class="v">D</td><td class="v">D</td><td class="v">D</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td></tr>
+          <tr><td class="hand">A,7 (18)</td><td class="s">PA</td><td class="v">DP</td><td class="v">DP</td><td class="v">DP</td><td class="v">DP</td><td class="s">PA</td><td class="s">PA</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td></tr>
+          <tr><td class="hand">A,8 (19)</td><td class="s">PA</td><td class="s">PA</td><td class="s">PA</td><td class="s">PA</td><td class="s">PA</td><td class="s">PA</td><td class="s">PA</td><td class="s">PA</td><td class="s">PA</td><td class="s">PA</td></tr>
+          <tr><td class="hand">A,9 (20)</td><td class="s">PA</td><td class="s">PA</td><td class="s">PA</td><td class="s">PA</td><td class="s">PA</td><td class="s">PA</td><td class="s">PA</td><td class="s">PA</td><td class="s">PA</td><td class="s">PA</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 class="chart-title">Pares</h3>
+    <div class="sheet-wrap">
+      <table class="sheet" id="t-pairs">
+        <thead><tr><th class="hand">Par</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>A</th></tr></thead>
+        <tbody>
+          <tr><td class="hand">A,A</td><td class="t">DV</td><td class="t">DV</td><td class="t">DV</td><td class="t">DV</td><td class="t">DV</td><td class="t">DV</td><td class="t">DV</td><td class="t">DV</td><td class="t">DV</td><td class="t">DV</td></tr>
+          <tr><td class="hand">10,10</td><td class="s">PA</td><td class="s">PA</td><td class="s">PA</td><td class="s">PA</td><td class="s">PA</td><td class="s">PA</td><td class="s">PA</td><td class="s">PA</td><td class="s">PA</td><td class="s">PA</td></tr>
+          <tr><td class="hand">9,9</td><td class="t">DV</td><td class="t">DV</td><td class="t">DV</td><td class="t">DV</td><td class="t">DV</td><td class="s">PA</td><td class="t">DV</td><td class="t">DV</td><td class="s">PA</td><td class="s">PA</td></tr>
+          <tr><td class="hand">8,8</td><td class="t">DV</td><td class="t">DV</td><td class="t">DV</td><td class="t">DV</td><td class="t">DV</td><td class="t">DV</td><td class="t">DV</td><td class="t">DV</td><td class="t">DV</td><td class="t">DV</td></tr>
+          <tr><td class="hand">7,7</td><td class="t">DV</td><td class="t">DV</td><td class="t">DV</td><td class="t">DV</td><td class="t">DV</td><td class="t">DV</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td></tr>
+          <tr><td class="hand">6,6</td><td class="t">DV</td><td class="t">DV</td><td class="t">DV</td><td class="t">DV</td><td class="t">DV</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td></tr>
+          <tr><td class="hand">5,5</td><td class="v">D</td><td class="v">D</td><td class="v">D</td><td class="v">D</td><td class="v">D</td><td class="v">D</td><td class="v">D</td><td class="v">D</td><td class="z">PE</td><td class="z">PE</td></tr>
+          <tr><td class="hand">4,4</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td><td class="t">DV</td><td class="t">DV</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td></tr>
+          <tr><td class="hand">3,3</td><td class="t">DV</td><td class="t">DV</td><td class="t">DV</td><td class="t">DV</td><td class="t">DV</td><td class="t">DV</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td></tr>
+          <tr><td class="hand">2,2</td><td class="t">DV</td><td class="t">DV</td><td class="t">DV</td><td class="t">DV</td><td class="t">DV</td><td class="t">DV</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td><td class="z">PE</td></tr>
+        </tbody>
+      </table>
+    </div>
+    </div>
+    <p><button type="button" id="imprimir">Imprimir a tabela</button></p>
+    <p>Todas as versões partem das mesmas regras fixas. O dealer confere se tem blackjack antes de você jogar, o blackjack paga 3 para 2, você pode dobrar com quaisquer duas primeiras cartas, dividir até formar quatro mãos, e cada ás dividido recebe só uma carta. A sua mão fica na linha, a carta aberta do dealer na coluna, e A quer dizer ás.</p>
+
+    <h2>Como ler a tabela no meio da rodada</h2>
+    <p>Procure primeiro nos pares, depois nas mãos macias e só então nas duras. Mão macia é a que tem um ás contando 11 sem estourar, então ás e 6 é um 17 macio e sai da tabela de macias. Todo o resto é mão dura. Dois oitos são um par que você divide, não um 16 duro que você para, e dois cincos jogam como um 10 duro. Se ainda falta segurança no valor de cada carta, veja quanto vale o ás, as figuras e os números antes de seguir.</p>
+    <p>Dobrar, dividir e desistir só valem com as duas primeiras cartas. Por isso algumas casas trazem uma segunda instrução. Com A,7 contra um 4, a tabela manda dobrar, mas se você já tem três cartas na mão, DP vira parar. Na mesma lógica, D vira pedir, e R vira pedir quando a mesa não aceita desistência.</p>
+    <p>Em sites em inglês a mesma tabela aparece como blackjack chart ou blackjack table strategy, com outras letras. H é pedir (hit), S é parar (stand), D é dobrar (double), P é dividir (split) e R é desistir (surrender). A lógica não muda de um idioma para outro, e quem está começando pode rever <a href="../como-jogar-blackjack/">a rodada e as regras do blackjack</a> passo a passo.</p>
+
+    <h2>O que muda quando a regra da mesa muda</h2>
+    <p>A maior parte da tabela fica parada. Ases sempre se dividem, dez e dez nunca, cinco e cinco jogam como 10, e 18 duro ou mais sempre para. O que se mexe são algumas casas de fronteira, e vale a pena decorar só as da mesa em que você joga. A lista parte da tabela padrão acima, de 4 a 8 baralhos com o dealer parando no 17 macio, dobra depois de dividir e sem desistência.</p>
+    <ul>
+      <li><strong>Dealer compra no 17 macio (H17).</strong> Entram três dobras novas, no 11 contra ás, no A,7 contra 2 e no A,8 contra 6. Se houver desistência, você também desiste do 15 e do 17 contra ás e do par de oitos contra ás.</li>
+      <li><strong>Sem dobra depois de dividir.</strong> Parte da graça de dividir pares baixos está em dobrar uma boa segunda carta. Sem essa chance, sete casas passam de dividir para pedir. São elas 2,2 e 3,3 contra 2 e 3, 4,4 contra 5 e 6, e 6,6 contra 2.</li>
+      <li><strong>Desistência tardia.</strong> Com o dealer parando no 17 macio, você desiste só em quatro situações, com 16 contra 9, 10 ou ás e com 15 contra 10. O par de oitos continua sendo dividido.</li>
+      <li><strong>Dois baralhos.</strong> Você passa a dobrar o 9 contra 2 e o 11 contra ás, e divide 6,6 contra 7 e 7,7 contra 8.</li>
+      <li><strong>Um baralho.</strong> São 14 casas diferentes da tabela padrão. Entre elas, o 8 duro dobra contra 5 e 6, o A,7 para contra ás e o 7,7 para contra 10.</li>
+    </ul>
+    <p>Quando a mesa junta duas dessas regras, não some as listas de cabeça. O número de baralhos e a regra do 17 macio interagem entre si, e o seletor no alto da página já monta a combinação certa.</p>
+
+    <h2>Quanto custa errar uma jogada</h2>
+    <p>Nem todo erro pesa igual. Dois dos mais caros vêm do receio de colocar mais fichas na mesa, que é não dobrar um 11 contra carta baixa e não dividir ases. A tabela abaixo mostra quanto cada erro tira, em média, de uma aposta numa mesa de seis baralhos com o dealer parando no 17 macio e dobra depois de dividir, já contando que o dealer conferiu e não tem blackjack.</p>
+    <table>
+      <thead><tr><th>Sua mão contra a carta do dealer</th><th>Erro comum</th><th>Jogada da tabela</th><th>Custo médio do erro</th></tr></thead>
+      <tbody>
+        <tr><td>11 (6 e 5) contra 6</td><td>Pedir</td><td>Dobrar</td><td class="num">34,1% da aposta</td></tr>
+        <tr><td>A,A contra 7</td><td>Pedir</td><td>Dividir</td><td class="num">31,1% da aposta</td></tr>
+        <tr><td>10,10 contra 6</td><td>Dividir</td><td>Parar</td><td class="num">25,7% da aposta</td></tr>
+        <tr><td>A,7 contra 9</td><td>Parar</td><td>Pedir</td><td class="num">8,4% da aposta</td></tr>
+        <tr><td>8,8 contra 10</td><td>Parar</td><td>Dividir</td><td class="num">6,2% da aposta</td></tr>
+        <tr><td>16 (10 e 6) contra 10</td><td>Parar</td><td>Pedir</td><td class="num">0,6% da aposta</td></tr>
+      </tbody>
+    </table>
+    <p>Com R$ 50 na mesa, deixar de dobrar aquele 11 contra 6 custa em média R$ 17,07. Já o 16 contra 10, que tanta gente discute, é quase um empate entre dois resultados ruins. Parado, ele vale −0,541 da aposta, e pedindo vale −0,535. A tabela manda pedir porque perde um pouco menos, e não porque a jogada seja boa.</p>
+    <p>O seguro fica de fora da tabela porque é uma aposta à parte, e a resposta é sempre recusar. Ele paga 2 para 1 quando o dealer tem blackjack. Num sapato de seis baralhos sem o ás do dealer restam 311 cartas, 96 delas de valor 10, então cada real no seguro perde em média 23/311, cerca de 7,4%.</p>
+
+    <h2>A vantagem da casa que sobra com a tabela</h2>
+    <p>Mesmo sem nenhum erro, a regra da mesa decide quanto você perde no longo prazo. Os números abaixo são das tabelas exatas de Michael Shackleford para <a href="https://wizardofodds.com/games/blackjack/appendix/9/6ds17r4/">seis baralhos com o dealer parando no 17 macio</a> e da versão em que ele compra no 17 macio, sempre com o blackjack pagando 3 para 2.</p>
+    <table>
+      <thead><tr><th>Mesa de seis baralhos</th><th>Vantagem da casa com a tabela</th></tr></thead>
+      <tbody>
+        <tr><td>Dealer para no 17 macio, dobra depois de dividir</td><td class="num">0,40%</td></tr>
+        <tr><td>Dealer para no 17 macio, sem dobra depois de dividir</td><td class="num">0,54%</td></tr>
+        <tr><td>Dealer compra no 17 macio, dobra depois de dividir</td><td class="num">0,62%</td></tr>
+        <tr><td>Dealer compra no 17 macio, sem dobra depois de dividir</td><td class="num">0,76%</td></tr>
+      </tbody>
+    </table>
+    <p>O que mais pesa, porém, nem aparece na tabela de jogadas. Na <a href="https://wizardofodds.com/games/blackjack/rule-variations/">lista de variações de regras</a> do mesmo autor, pagar o blackjack 6 para 5 em vez de 3 para 2 custa 1,39 ponto percentual, enquanto jogar com um baralho só em vez de oito devolve 0,48. Antes de escolher uma mesa porque a tabela de um baralho parece mais generosa, leia o pagamento escrito no feltro. Para ver por que a estratégia básica fica nesse patamar e não abaixo dele, leia quanto a estratégia básica reduz a vantagem da casa.</p>
+
+    <h2>Tabela não é contagem de cartas</h2>
+    <p>A tabela usa só as suas duas cartas e a carta aberta do dealer, como se o sapato estivesse cheio. Ela não lembra o que já saiu. A contagem de cartas acompanha as cartas jogadas para mudar o tamanho da aposta e algumas jogadas quando sobram muitos dez e ases. São coisas diferentes, e a estratégia básica sozinha não vira o jogo a seu favor. Se o assunto interessa, veja como funciona a contagem Hi-Lo e quanto ela rende de verdade.</p>
+
+    <h2>Como decorar a tabela aos poucos</h2>
+    <p>Comece pelos pares, que têm poucas exceções. Na tabela padrão você divide sempre ases e oitos e nunca dez e cinco, e o resto se aprende em duas ou três sessões. Depois passe às mãos macias, em que quase tudo gira em torno de dobrar contra 3, 4, 5 e 6. As mãos duras ficam por último, e uma regra curta resolve boa parte delas. Com 13 a 16 você para contra 2 a 6 e pede contra 7 até ás, e o 12 só para contra 4, 5 e 6.</p>
+    <p>Treine sem dinheiro antes de levar a tabela para uma mesa de verdade. No simulador de blackjack com estatísticas você joga mão a mão e vê quantas decisões bateram com a tabela. No celular, deixar a tabela aberta ao lado do jogo online também funciona, desde que ela seja a da regra certa.</p>
+
+    <h2>De onde vêm as casas da tabela</h2>
+    <p>Cada versão sai de um script em Python que distribui todas as mãos de duas cartas contra todas as cartas do dealer num sapato real de 1, 2, 4, 6 ou 8 baralhos, já sem essas três cartas. Para cada mão ele calcula o valor esperado exato de parar, pedir, dobrar e desistir, escolhendo a melhor continuação depois de cada carta comprada. Como o dealer confere o blackjack, a carta escondida nunca é uma que daria blackjack a ele. Com 4, 6 e 8 baralhos a tabela sai idêntica em todas as combinações de regras, por isso o seletor junta esses três casos numa opção só.</p>
+    <p>As 24 versões da página foram comparadas casa por casa com as tabelas que Michael Shackleford publica para 1, 2 e 4 a 8 baralhos, num total de 7.200 casas, e todas indicam a mesma jogada. Nas mãos duras e macias, cada casa mostra a jogada de melhor resultado médio entre todas as combinações de duas cartas que formam aquele total, pesadas pela frequência com que saem. O 12 duro contra 4, por exemplo, mistura 10 e 2, 9 e 3, 8 e 4, 7 e 5.</p>
+
+    <h2>Perguntas frequentes sobre a tabela de blackjack</h2>
+    <h3>O que é a tabela de blackjack?</h3>
+    <p>É a tabela de estratégia básica, que traz a jogada de menor perda média para cada mão inicial contra cada carta aberta do dealer. Você procura a sua mão na linha, a carta do dealer na coluna e faz o que o cruzamento das duas indica, seja pedir, parar, dobrar, dividir ou desistir.</p>
+    <h3>A tabela de blackjack garante que eu ganhe?</h3>
+    <p>Não. Ela reduz a perda média ao mínimo possível sem contar cartas, mas a casa continua na frente. Numa mesa de seis baralhos que paga 3 para 2, com o dealer parando no 17 macio e dobra depois de dividir, a perda média de quem segue a tabela é de 0,40% de cada aposta, e qualquer sessão curta pode terminar no vermelho.</p>
+    <h3>Qual tabela usar se o dealer compra no 17 macio?</h3>
+    <p>Use a tabela H17. Com seis baralhos ela muda em três casas. Você passa a dobrar o 11 contra ás, o A,7 contra 2 e o A,8 contra 6. Se a mesa também aceita desistência, entram na lista o 15 e o 17 contra ás e o par de oitos contra ás.</p>
+    <h3>A tabela vale para blackjack online e ao vivo?</h3>
+    <p>Vale sempre que as regras forem as mesmas, porque a estratégia básica depende das regras e do número de baralhos, e não de quem distribui as cartas. Antes de jogar, confira na tela de regras da mesa se o dealer para ou compra no 17 macio, se dá para dobrar depois de dividir, se existe desistência e quanto paga o blackjack.</p>
+
+    <footer class="foot">
+      <p>Jogos de apostas envolvem risco. Jogue com responsabilidade. Se o jogo estiver causando problemas, a <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> oferece informação e apoio. 18+.</p>
+    </footer>
+  </main>
+  <script>
+  (function () {
+    var T = {"1|S17|DAS-noLS":"HHHHHHHHHHHHHDDHHHHHDDDDDHHHHHDDDDDDDDHHDDDDDDDDDDHHSSSHHHHHSSSSSHHHHHSSSSSHHHHHSSSSSHHHHHSSSSSHHHHHSSSSSSSSSSSSSSSSSSSSHHDDDHHHHHHHDDDHHHHHHHDDDHHHHHHHDDDHHHHHDDDDDHHHHHSddddSSHHSSSSSdSSSSSSSSSSSSSSSPPPPPPPPPPSSSSSSSSSSPPPPPSPPSSPPPPPPPPPPPPPPPPPHSHPPPPPPHHHHDDDDDDDDHHHHPPPHHHHHPPPPPPPHHHPPPPPPHHHH","1|S17|DAS-LS":"HHHHHHHHHHHHHDDHHHHHDDDDDHHHHHDDDDDDDDHHDDDDDDDDDDHHSSSHHHHHSSSSSHHHHHSSSSSHHHHHSSSSSHHHHHSSSSSHHHrrSSSSSSSSSSSSSSSSSSSSHHDDDHHHHHHHDDDHHHHHHHDDDHHHHHHHDDDHHHHHDDDDDHHHHHSddddSSHHSSSSSdSSSSSSSSSSSSSSSPPPPPPPPPPSSSSSSSSSSPPPPPSPPSSPPPPPPPPPPPPPPPPPHqHPPPPPPHHHHDDDDDDDDHHHHPPPHHHHHPPPPPPPHHHPPPPPPHHHH","1|S17|noDAS-noLS":"HHHHHHHHHHHHHDDHHHHHDDDDDHHHHHDDDDDDDDHHDDDDDDDDDDHHSSSHHHHHSSSSSHHHHHSSSSSHHHHHSSSSSHHHHHSSSSSHHHHHSSSSSSSSSSSSSSSSSSSSHHDDDHHHHHHHDDDHHHHHHHDDDHHHHHHHDDDHHHHHDDDDDHHHHHSddddSSHHSSSSSdSSSSSSSSSSSSSSSPPPPPPPPPPSSSSSSSSSSPPPPPSPPSSPPPPPPPPPPPPPPPPHHSHPPPPPHHHHHDDDDDDDDHHHHHDDHHHHHHHPPPPHHHHHPPPPPHHHH","1|S17|noDAS-LS":"HHHHHHHHHHHHHDDHHHHHDDDDDHHHHHDDDDDDDDHHDDDDDDDDDDHHSSSHHHHHSSSSSHHHHHSSSSSHHHHHSSSSSHHHHHSSSSSHHHrrSSSSSSSSSSSSSSSSSSSSHHDDDHHHHHHHDDDHHHHHHHDDDHHHHHHHDDDHHHHHDDDDDHHHHHSddddSSHHSSSSSdSSSSSSSSSSSSSSSPPPPPPPPPPSSSSSSSSSSPPPPPSPPSSPPPPPPPPPPPPPPPPHHqHPPPPPHHHHHDDDDDDDDHHHHHDDHHHHHHHPPPPHHHHHPPPPPHHHH","1|H17|DAS-noLS":"HHHHHHHHHHHHHDDHHHHHDDDDDHHHHHDDDDDDDDHHDDDDDDDDDDHHSSSHHHHHSSSSSHHHHHSSSSSHHHHHSSSSSHHHHHSSSSSHHHHHSSSSSSSSSSSSSSSSSSSSHHDDDHHHHHHHDDDHHHHHHHDDDHHHHHHHDDDHHHHHDDDDDHHHHHSddddSSHHHSSSSdSSSSSSSSSSSSSSSPPPPPPPPPPSSSSSSSSSSPPPPPSPPSPPPPPPPPPPPPPPPPPPHSHPPPPPPHHHHDDDDDDDDHHHHPPPHHHHHPPPPPPPHHHPPPPPPHHHH","1|H17|DAS-LS":"HHHHHHHHHHHHHDDHHHHHDDDDDHHHHHDDDDDDDDHHDDDDDDDDDDHHSSSHHHHHSSSSSHHHHHSSSSSHHHHHSSSSSHHHHrSSSSSHHHrrSSSSSSSSSqSSSSSSSSSSHHDDDHHHHHHHDDDHHHHHHHDDDHHHHHHHDDDHHHHHDDDDDHHHHHSddddSSHHHSSSSdSSSSSSSSSSSSSSSPPPPPPPPPPSSSSSSSSSSPPPPPSPPSPPPPPPPPPPPPPPPPPPHqrPPPPPPHHHHDDDDDDDDHHHHPPPHHHHHPPPPPPPHHHPPPPPPHHHH","1|H17|noDAS-noLS":"HHHHHHHHHHHHHDDHHHHHDDDDDHHHHHDDDDDDDDHHDDDDDDDDDDHHSSSHHHHHSSSSSHHHHHSSSSSHHHHHSSSSSHHHHHSSSSSHHHHHSSSSSSSSSSSSSSSSSSSSHHDDDHHHHHHHDDDHHHHHHHDDDHHHHHHHDDDHHHHHDDDDDHHHHHSddddSSHHHSSSSdSSSSSSSSSSSSSSSPPPPPPPPPPSSSSSSSSSSPPPPPSPPSSPPPPPPPPPPPPPPPPHHSHPPPPPHHHHHDDDDDDDDHHHHHDDHHHHHHHPPPPHHHHHPPPPPHHHH","1|H17|noDAS-LS":"HHHHHHHHHHHHHDDHHHHHDDDDDHHHHHDDDDDDDDHHDDDDDDDDDDHHSSSHHHHHSSSSSHHHHHSSSSSHHHHHSSSSSHHHHrSSSSSHHHrrSSSSSSSSSqSSSSSSSSSSHHDDDHHHHHHHDDDHHHHHHHDDDHHHHHHHDDDHHHHHDDDDDHHHHHSddddSSHHHSSSSdSSSSSSSSSSSSSSSPPPPPPPPPPSSSSSSSSSSPPPPPSPPSSPPPPPPPPPPPPPPPPHHqrPPPPPHHHHHDDDDDDDDHHHHHDDHHHHHHHPPPPHHHHHPPPPPHHHH","2|S17|DAS-noLS":"HHHHHHHHHHHHHHHHHHHHDDDDDHHHHHDDDDDDDDHHDDDDDDDDDDHHSSSHHHHHSSSSSHHHHHSSSSSHHHHHSSSSSHHHHHSSSSSHHHHHSSSSSSSSSSSSSSSSSSSSHHHDDHHHHHHHHDDHHHHHHHDDDHHHHHHHDDDHHHHHHDDDDHHHHHSddddSSHHHSSSSSSSSSSSSSSSSSSSSPPPPPPPPPPSSSSSSSSSSPPPPPSPPSSPPPPPPPPPPPPPPPPPHHHPPPPPPHHHHDDDDDDDDHHHHHPPHHHHHPPPPPPHHHHPPPPPPHHHH","2|S17|DAS-LS":"HHHHHHHHHHHHHHHHHHHHDDDDDHHHHHDDDDDDDDHHDDDDDDDDDDHHSSSHHHHHSSSSSHHHHHSSSSSHHHHHSSSSSHHHrHSSSSSHHHrrSSSSSSSSSSSSSSSSSSSSHHHDDHHHHHHHHDDHHHHHHHDDDHHHHHHHDDDHHHHHHDDDDHHHHHSddddSSHHHSSSSSSSSSSSSSSSSSSSSPPPPPPPPPPSSSSSSSSSSPPPPPSPPSSPPPPPPPPPPPPPPPPPHHHPPPPPPHHHHDDDDDDDDHHHHHPPHHHHHPPPPPPHHHHPPPPPPHHHH","2|S17|noDAS-noLS":"HHHHHHHHHHHHHHHHHHHHDDDDDHHHHHDDDDDDDDHHDDDDDDDDDDHHSSSHHHHHSSSSSHHHHHSSSSSHHHHHSSSSSHHHHHSSSSSHHHHHSSSSSSSSSSSSSSSSSSSSHHHDDHHHHHHHHDDHHHHHHHDDDHHHHHHHDDDHHHHHHDDDDHHHHHSddddSSHHHSSSSSSSSSSSSSSSSSSSSPPPPPPPPPPSSSSSSSSSSPPPPPSPPSSPPPPPPPPPPPPPPPPHHHHPPPPPHHHHHDDDDDDDDHHHHHHHHHHHHHHPPPPHHHHHHPPPPHHHH","2|S17|noDAS-LS":"HHHHHHHHHHHHHHHHHHHHDDDDDHHHHHDDDDDDDDHHDDDDDDDDDDHHSSSHHHHHSSSSSHHHHHSSSSSHHHHHSSSSSHHHrHSSSSSHHHrrSSSSSSSSSSSSSSSSSSSSHHHDDHHHHHHHHDDHHHHHHHDDDHHHHHHHDDDHHHHHHDDDDHHHHHSddddSSHHHSSSSSSSSSSSSSSSSSSSSPPPPPPPPPPSSSSSSSSSSPPPPPSPPSSPPPPPPPPPPPPPPPPHHHHPPPPPHHHHHDDDDDDDDHHHHHHHHHHHHHHPPPPHHHHHHPPPPHHHH","2|H17|DAS-noLS":"HHHHHHHHHHHHHHHHHHHHDDDDDHHHHHDDDDDDDDHHDDDDDDDDDDHHSSSHHHHHSSSSSHHHHHSSSSSHHHHHSSSSSHHHHHSSSSSHHHHHSSSSSSSSSSSSSSSSSSSSHHHDDHHHHHHHDDDHHHHHHHDDDHHHHHHHDDDHHHHHHDDDDHHHHHdddddSSHHHSSSSdSSSSSSSSSSSSSSSPPPPPPPPPPSSSSSSSSSSPPPPPSPPSSPPPPPPPPPPPPPPPPPHHHPPPPPPHHHHDDDDDDDDHHHHHPPHHHHHPPPPPPHHHHPPPPPPHHHH","2|H17|DAS-LS":"HHHHHHHHHHHHHHHHHHHHDDDDDHHHHHDDDDDDDDHHDDDDDDDDDDHHSSSHHHHHSSSSSHHHHHSSSSSHHHHHSSSSSHHHrrSSSSSHHHrrSSSSSSSSSqSSSSSSSSSSHHHDDHHHHHHHDDDHHHHHHHDDDHHHHHHHDDDHHHHHHDDDDHHHHHdddddSSHHHSSSSdSSSSSSSSSSSSSSSPPPPPPPPPPSSSSSSSSSSPPPPPSPPSSPPPPPPPPPPPPPPPPPHHHPPPPPPHHHHDDDDDDDDHHHHHPPHHHHHPPPPPPHHHHPPPPPPHHHH","2|H17|noDAS-noLS":"HHHHHHHHHHHHHHHHHHHHDDDDDHHHHHDDDDDDDDHHDDDDDDDDDDHHSSSHHHHHSSSSSHHHHHSSSSSHHHHHSSSSSHHHHHSSSSSHHHHHSSSSSSSSSSSSSSSSSSSSHHHDDHHHHHHHDDDHHHHHHHDDDHHHHHHHDDDHHHHHHDDDDHHHHHdddddSSHHHSSSSdSSSSSSSSSSSSSSSPPPPPPPPPPSSSSSSSSSSPPPPPSPPSSPPPPPPPPPPPPPPPPHHHHPPPPPHHHHHDDDDDDDDHHHHHHHHHHHHHHPPPPHHHHHHPPPPHHHH","2|H17|noDAS-LS":"HHHHHHHHHHHHHHHHHHHHDDDDDHHHHHDDDDDDDDHHDDDDDDDDDDHHSSSHHHHHSSSSSHHHHHSSSSSHHHHHSSSSSHHHrrSSSSSHHHrrSSSSSSSSSqSSSSSSSSSSHHHDDHHHHHHHDDDHHHHHHHDDDHHHHHHHDDDHHHHHHDDDDHHHHHdddddSSHHHSSSSdSSSSSSSSSSSSSSSPPPPPPPPPPSSSSSSSSSSPPPPPSPPSSPPPPPPPPPpPPPPPPHHHHPPPPPHHHHHDDDDDDDDHHHHHHHHHHHHHHPPPPHHHHHHPPPPHHHH","4-8|S17|DAS-noLS":"HHHHHHHHHHHHHHHHHHHHHDDDDHHHHHDDDDDDDDHHDDDDDDDDDHHHSSSHHHHHSSSSSHHHHHSSSSSHHHHHSSSSSHHHHHSSSSSHHHHHSSSSSSSSSSSSSSSSSSSSHHHDDHHHHHHHHDDHHHHHHHDDDHHHHHHHDDDHHHHHHDDDDHHHHHSddddSSHHHSSSSSSSSSSSSSSSSSSSSPPPPPPPPPPSSSSSSSSSSPPPPPSPPSSPPPPPPPPPPPPPPPPHHHHPPPPPHHHHHDDDDDDDDHHHHHPPHHHHHPPPPPPHHHHPPPPPPHHHH","4-8|S17|DAS-LS":"HHHHHHHHHHHHHHHHHHHHHDDDDHHHHHDDDDDDDDHHDDDDDDDDDHHHSSSHHHHHSSSSSHHHHHSSSSSHHHHHSSSSSHHHrHSSSSSHHrrrSSSSSSSSSSSSSSSSSSSSHHHDDHHHHHHHHDDHHHHHHHDDDHHHHHHHDDDHHHHHHDDDDHHHHHSddddSSHHHSSSSSSSSSSSSSSSSSSSSPPPPPPPPPPSSSSSSSSSSPPPPPSPPSSPPPPPPPPPPPPPPPPHHHHPPPPPHHHHHDDDDDDDDHHHHHPPHHHHHPPPPPPHHHHPPPPPPHHHH","4-8|S17|noDAS-noLS":"HHHHHHHHHHHHHHHHHHHHHDDDDHHHHHDDDDDDDDHHDDDDDDDDDHHHSSSHHHHHSSSSSHHHHHSSSSSHHHHHSSSSSHHHHHSSSSSHHHHHSSSSSSSSSSSSSSSSSSSSHHHDDHHHHHHHHDDHHHHHHHDDDHHHHHHHDDDHHHHHHDDDDHHHHHSddddSSHHHSSSSSSSSSSSSSSSSSSSSPPPPPPPPPPSSSSSSSSSSPPPPPSPPSSPPPPPPPPPPPPPPPPHHHHHPPPPHHHHHDDDDDDDDHHHHHHHHHHHHHHPPPPHHHHHHPPPPHHHH","4-8|S17|noDAS-LS":"HHHHHHHHHHHHHHHHHHHHHDDDDHHHHHDDDDDDDDHHDDDDDDDDDHHHSSSHHHHHSSSSSHHHHHSSSSSHHHHHSSSSSHHHrHSSSSSHHrrrSSSSSSSSSSSSSSSSSSSSHHHDDHHHHHHHHDDHHHHHHHDDDHHHHHHHDDDHHHHHHDDDDHHHHHSddddSSHHHSSSSSSSSSSSSSSSSSSSSPPPPPPPPPPSSSSSSSSSSPPPPPSPPSSPPPPPPPPPPPPPPPPHHHHHPPPPHHHHHDDDDDDDDHHHHHHHHHHHHHHPPPPHHHHHHPPPPHHHH","4-8|H17|DAS-noLS":"HHHHHHHHHHHHHHHHHHHHHDDDDHHHHHDDDDDDDDHHDDDDDDDDDDHHSSSHHHHHSSSSSHHHHHSSSSSHHHHHSSSSSHHHHHSSSSSHHHHHSSSSSSSSSSSSSSSSSSSSHHHDDHHHHHHHHDDHHHHHHHDDDHHHHHHHDDDHHHHHHDDDDHHHHHdddddSSHHHSSSSdSSSSSSSSSSSSSSSPPPPPPPPPPSSSSSSSSSSPPPPPSPPSSPPPPPPPPPPPPPPPPHHHHPPPPPHHHHHDDDDDDDDHHHHHPPHHHHHPPPPPPHHHHPPPPPPHHHH","4-8|H17|DAS-LS":"HHHHHHHHHHHHHHHHHHHHHDDDDHHHHHDDDDDDDDHHDDDDDDDDDDHHSSSHHHHHSSSSSHHHHHSSSSSHHHHHSSSSSHHHrrSSSSSHHrrrSSSSSSSSSqSSSSSSSSSSHHHDDHHHHHHHHDDHHHHHHHDDDHHHHHHHDDDHHHHHHDDDDHHHHHdddddSSHHHSSSSdSSSSSSSSSSSSSSSPPPPPPPPPPSSSSSSSSSSPPPPPSPPSSPPPPPPPPPpPPPPPPHHHHPPPPPHHHHHDDDDDDDDHHHHHPPHHHHHPPPPPPHHHHPPPPPPHHHH","4-8|H17|noDAS-noLS":"HHHHHHHHHHHHHHHHHHHHHDDDDHHHHHDDDDDDDDHHDDDDDDDDDDHHSSSHHHHHSSSSSHHHHHSSSSSHHHHHSSSSSHHHHHSSSSSHHHHHSSSSSSSSSSSSSSSSSSSSHHHDDHHHHHHHHDDHHHHHHHDDDHHHHHHHDDDHHHHHHDDDDHHHHHdddddSSHHHSSSSdSSSSSSSSSSSSSSSPPPPPPPPPPSSSSSSSSSSPPPPPSPPSSPPPPPPPPPPPPPPPPHHHHHPPPPHHHHHDDDDDDDDHHHHHHHHHHHHHHPPPPHHHHHHPPPPHHHH","4-8|H17|noDAS-LS":"HHHHHHHHHHHHHHHHHHHHHDDDDHHHHHDDDDDDDDHHDDDDDDDDDDHHSSSHHHHHSSSSSHHHHHSSSSSHHHHHSSSSSHHHrrSSSSSHHrrrSSSSSSSSSqSSSSSSSSSSHHHDDHHHHHHHHDDHHHHHHHDDDHHHHHHHDDDHHHHHHDDDDHHHHHdddddSSHHHSSSSdSSSSSSSSSSSSSSSPPPPPPPPPPSSSSSSSSSSPPPPPSPPSSPPPPPPPPPpPPPPPPHHHHHPPPPHHHHHDDDDDDDDHHHHHHHHHHHHHHPPPPHHHHHHPPPPHHHH"};
+    var L = {H: ['PE', 'z'], S: ['PA', 's'], D: ['D', 'v'], d: ['DP', 'v'], P: ['DV', 't'], r: ['R', 'r'], q: ['RP', 'r'], p: ['RD', 'r']};
+    var OFF = {hard: 0, soft: 120, pairs: 200};
+    var $ = function (id) { return document.getElementById(id); };
+    function chave() {
+      var das = $('r-das').value === '1' ? 'DAS' : 'noDAS';
+      var ls = $('r-ls').value === '1' ? 'LS' : 'noLS';
+      return $('r-decks').value + '|' + $('r-soft').value + '|' + das + '-' + ls;
+    }
+    function resumo() {
+      var d = {'1': '1 baralho', '2': '2 baralhos', '4-8': '4 a 8 baralhos'}[$('r-decks').value];
+      var s = $('r-soft').value === 'S17' ? 'dealer para no 17 macio' : 'dealer compra no 17 macio';
+      var a = $('r-das').value === '1' ? 'dobra depois de dividir permitida' : 'sem dobra depois de dividir';
+      var r = $('r-ls').value === '1' ? 'com desistência tardia' : 'sem desistência';
+      return d + ', ' + s + ', ' + a + ', ' + r;
+    }
+    function desenhar() {
+      var s = T[chave()];
+      if (!s) return;
+      ['hard', 'soft', 'pairs'].forEach(function (k) {
+        var rows = $('t-' + k).tBodies[0].rows;
+        for (var j = 0; j < rows.length; j++) {
+          for (var i = 0; i < 10; i++) {
+            var c = s.charAt(OFF[k] + j * 10 + i), td = rows[j].cells[i + 1];
+            td.textContent = L[c][0];
+            td.className = L[c][1];
+          }
+        }
+      });
+      $('resumo').textContent = 'Tabela para: ' + resumo() + '.';
+    }
+    ['r-decks', 'r-soft', 'r-das', 'r-ls'].forEach(function (id) { $(id).addEventListener('change', desenhar); });
+    $('imprimir').addEventListener('click', function () { window.print(); });
+    desenhar();
+    if (typeof module !== 'undefined') module.exports = {T: T, L: L, OFF: OFF};
+  })();
+  </script>
+</body>
+</html>
