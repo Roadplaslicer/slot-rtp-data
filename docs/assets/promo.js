@@ -17,6 +17,7 @@
       var cc = g && (g.country_code || g.country), rc = g && (g.region_code || '');
       var pl = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
       var notes = {en: '18+ · Gambling involves risk. Play responsibly.', es: '18+ · El juego implica riesgos. Juega con responsabilidad.', pt: '18+ · Jogos envolvem risco. Jogue com responsabilidade.'};
+      var used = {};
       slots.forEach(function (slot) {
         var b = list.filter(function (x) {
           if (x.slot !== slot.getAttribute('data-slot')) return false;
@@ -30,7 +31,10 @@
         var noLang = b.filter(function (x) { return !x.lang; });
         b = byLang.length ? byLang : (noLang.length ? noLang : b);
         if (!b.length) return;
+        var fresh = b.filter(function (x) { return !used[x.img]; });
+        if (fresh.length) b = fresh;
         b = b[Math.floor(Math.random() * b.length)];
+        used[b.img] = 1;
         var a = document.createElement('a');
         a.href = b.href; a.rel = 'sponsored noopener'; a.className = 'promo';
         var img = document.createElement('img');

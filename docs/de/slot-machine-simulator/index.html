@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slot Machine Simulator: RTP und Volatilität testen</title>
+  <meta name="description" content="Slot Machine Simulator kostenlos im Browser: Walzen und Gewinnplan ändern, RTP und Volatilität exakt sehen und bis zu 1 Mio. Spins mit Verteilung simulieren.">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/de/slot-machine-simulator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Slot Machine Simulator: RTP und Volatilität testen">
+  <meta property="og:description" content="Slot Machine Simulator kostenlos im Browser: Walzen und Gewinnplan ändern, RTP und Volatilität exakt sehen und bis zu 1 Mio. Spins mit Verteilung simulieren.">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/de/slot-machine-simulator/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/de/slot-machine-simulator/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:locale" content="de_DE">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <style>
+    .sim { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 18px; align-items: start; }
+    @media (max-width: 760px) { .sim { grid-template-columns: 1fr; } }
+    .reels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; background: #1F6F50; padding: 8px; }
+    .reel div { background: #fffdf8; text-align: center; padding: 8px 2px; margin: 3px 0; font: 600 14px/1.3 "DejaVu Sans", "Nimbus Sans", sans-serif; color: #5c574c; }
+    .reel div.line { background: #fff6d8; color: #1b1914; font-size: 16px; outline: 2px solid #D9A62E; }
+    .treffer { text-align: center; font: 600 15px/1.4 "DejaVu Sans", "Nimbus Sans", sans-serif; margin: 8px 0 0; min-height: 1.4em; }
+    .ctl { font: 14px/1.4 "DejaVu Sans", "Nimbus Sans", sans-serif; }
+    .ctl .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin-bottom: 10px; }
+    .ctl select { padding: 6px; font: 14px/1.3 "DejaVu Sans", "Nimbus Sans", sans-serif; border: 1px solid var(--line); background: #fff; color: var(--ink); }
+    .ctl button { font: 14px/1.3 "DejaVu Sans", "Nimbus Sans", sans-serif; background: var(--green-2); color: var(--ink); border: 1px solid var(--green); padding: 8px 10px; cursor: pointer; }
+    .ctl button.go { background: #1F6F50; color: #F6F2E8; font-weight: 600; }
+    .ctl button:disabled { opacity: 0.5; cursor: default; }
+    table.cfg input { width: 4.2em; padding: 4px; font: 14px/1.2 "DejaVu Sans", "Nimbus Sans", sans-serif; border: 1px solid var(--line); background: #fff; color: var(--ink); text-align: right; }
+    table.cfg td, table.cfg th { padding: 4px 6px; }
+    .kz { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 10px 0; }
+    .kz div { background: #fffdf8; border: 1px solid var(--line); padding: 8px; font: 13px/1.35 "DejaVu Sans", "Nimbus Sans", sans-serif; color: var(--muted); }
+    .kz b { display: block; font-size: 18px; color: var(--ink); }
+    .stats { font: 14px/1.4 "DejaVu Sans", "Nimbus Sans", sans-serif; }
+    .histo { display: flex; align-items: flex-end; gap: 3px; height: 130px; border-bottom: 1px solid var(--muted); margin-top: 6px; }
+    .histo div { flex: 1 1 0; min-width: 0; background: #1F6F50; }
+    .histo div.plus { background: #D9A62E; }
+    .hlab { display: flex; gap: 3px; font: 10px/1.2 "DejaVu Sans", "Nimbus Sans", sans-serif; color: var(--muted); }
+    .hlab span { flex: 1 1 0; min-width: 0; text-align: center; overflow: hidden; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Slot Machine Simulator mit RTP und Volatilität",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Webbrowser",
+    "inLanguage": "de-DE",
+    "url": "https://roadplaslicer.github.io/slot-rtp-data/de/slot-machine-simulator/",
+    "image": "https://roadplaslicer.github.io/slot-rtp-data/de/slot-machine-simulator/cover.webp",
+    "description": "Drei Walzen mit einstellbaren Walzenstreifen und Gewinnplan: exakter RTP, Trefferquote und Standardabweichung, dazu Serien bis 1.000.000 Spins und die Verteilung von 1.000 Sitzungen.",
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
+    "author": {"@type": "Organization", "name": "Roadplaslicer"},
+    "datePublished": "2026-12-17",
+    "dateModified": "2026-12-17"
+  }
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Was ist ein Slot Machine Simulator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ein Slot Machine Simulator bildet einen Spielautomaten ohne echtes Geld nach. Dieser hier zeigt zusätzlich die Mathematik dahinter. Du stellst Walzenstreifen und Gewinnplan ein und siehst den exakten RTP, die Trefferquote und die Volatilität, bevor du einen einzigen Spin drehst."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ist der Slot Machine Simulator kostenlos und ohne Anmeldung?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Du spielst mit Spielchips ohne Geldwert, brauchst weder Konto noch Einzahlung und kannst nichts gewinnen oder auszahlen lassen. Alles läuft in deinem Browser, gespeichert wird nichts."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie viele Spins braucht es, bis der RTP stimmt?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Das hängt von der Volatilität ab. Im niedrig volatilen Beispiel A liegen nach 10.000 Spins 90 % der Sitzungen zwischen 86 und 107 % RTP. Im hoch volatilen Beispiel B lag selbst ein Lauf mit 100 Millionen Spins noch 0,66 Prozentpunkte über dem exakten Wert von 95,05 %."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kann ein Slot Simulator vorhersagen, wann ein Automat auszahlt?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein. Jeder Spin wählt die Stopps unabhängig von den vorherigen, eine lange Serie ohne Gewinn macht den nächsten Treffer nicht wahrscheinlicher. Der Simulator zeigt nur, wie oft eine Kombination im Durchschnitt fällt, nicht wann."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Glücksspiel kann süchtig machen. Spiele verantwortungsbewusst.</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">Stand 17.12.2026</p>
+    <p><a href="../">Übersicht der deutschen Seiten</a></p>
+    <h1>Slot Machine Simulator: RTP und Volatilität selbst einstellen</h1>
+    <p>Dieser Slot Machine Simulator zeigt dir, woher der RTP eines Spielautomaten kommt. Du legst fest, wie viele Sieben, BARs, Glocken, Zitronen, Kirschen und Leerfelder auf jeder der drei Walzen stehen und was jede Kombination zahlt, und siehst sofort den exakten RTP, die Trefferquote und die Volatilität. Danach drehst du einzeln, in Serien bis 1.000.000 Spins oder lässt 1.000 Sitzungen nebeneinander laufen, um zu sehen, wie weit einzelne Ergebnisse von der Theorie abweichen.</p>
+    <p>Gespielt wird mit Spielchips ohne Geldwert, kostenlos und ohne Anmeldung. Die Walzen sind ein ausgedachtes Beispiel, keine Kopie eines echten Spiels.</p>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="Slot Machine Simulator: eine Walze und ein Messschieber auf einer Werkbank am Fluss">
+
+    <h2>Der Simulator: Walzen, Gewinnplan, Serien</h2>
+    <div class="ctl">
+      <div class="row">
+        <label for="preset">Beispielkonfiguration
+          <select id="preset">
+            <option value="A">A: niedrige Volatilität, 20 Stopps je Walze</option>
+            <option value="B">B: hohe Volatilität, 24 Stopps je Walze</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <div class="sheet-wrap">
+      <table class="cfg">
+        <thead><tr><th>Symbol</th><th class="num">Walze 1</th><th class="num">Walze 2</th><th class="num">Walze 3</th><th class="num">Gewinn für 3 gleiche</th></tr></thead>
+        <tbody id="cfg-body"></tbody>
+      </table>
+      <table class="cfg">
+        <thead><tr><th>Weitere Gewinne (von links)</th><th class="num">Gewinn</th></tr></thead>
+        <tbody>
+          <tr><td>Kirsche · Kirsche · beliebig</td><td class="num"><input id="p5" type="text" inputmode="numeric" aria-label="Gewinn für Kirsche, Kirsche, beliebig"></td></tr>
+          <tr><td>Kirsche · beliebig · beliebig</td><td class="num"><input id="p6" type="text" inputmode="numeric" aria-label="Gewinn für Kirsche, beliebig, beliebig"></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Anzahl der Stopps je Symbol und Walze von 0 bis 99, Gewinne als Vielfaches des Einsatzes von 1 Spielchip. Pro Linie zählt nur der höchste Gewinn.</p>
+    <div class="kz" id="kz" aria-live="polite"></div>
+    <div class="sim">
+      <div>
+        <div class="reels" id="reels" aria-hidden="true"></div>
+        <p class="treffer" id="treffer" aria-live="polite">Noch nicht gedreht</p>
+      </div>
+      <div class="ctl">
+        <div class="row">
+          <button type="button" class="go" id="spin1">Drehen</button>
+          <button type="button" data-n="100">100 Spins</button>
+          <button type="button" data-n="1000">1.000</button>
+          <button type="button" data-n="10000">10.000</button>
+          <button type="button" data-n="1000000">1.000.000</button>
+          <button type="button" id="reset">Zurücksetzen</button>
+        </div>
+        <div class="stats" id="stats" aria-live="polite"><p>Noch keine Spins.</p></div>
+      </div>
+    </div>
+    <div class="ctl">
+      <div class="row">
+        <label for="sess">1.000 Sitzungen mit je
+          <select id="sess">
+            <option value="100">100 Spins</option>
+            <option value="1000" selected>1.000 Spins</option>
+            <option value="10000">10.000 Spins</option>
+          </select>
+        </label>
+        <button type="button" class="go" id="runsess">Verteilung berechnen</button>
+      </div>
+    </div>
+    <div class="stats" id="dist" aria-live="polite"><p>Die Verteilung zeigt, welchen Anteil des Einsatzes jede der 1.000 Sitzungen zurückbekommen hat.</p></div>
+    <noscript><p>Der Simulator braucht JavaScript. Die Tabellen weiter unten sind vorab berechnet und funktionieren auch ohne.</p></noscript>
+
+    <h2>Was die vier Kennzahlen bedeuten</h2>
+    <p><strong>RTP</strong> (Return to Player, Auszahlungsquote) ist der Anteil aller Einsätze, den der Automat auf lange Sicht zurückzahlt. Der Simulator rechnet ihn nicht durch Ausprobieren aus, sondern zählt jede mögliche Walzenstellung durch. Bei 20 Stopps auf drei Walzen sind das 20 × 20 × 20 = 8.000 gleich wahrscheinliche Ergebnisse. Die Summe aller Gewinne geteilt durch die Zahl der Ergebnisse ist der RTP.</p>
+    <p>Die <strong>Trefferquote</strong> gibt an, wie oft ein Spin überhaupt etwas zahlt. Ein Treffer bedeutet noch kein Plus. Zahlt die kleinste Kombination nur den Einsatz zurück, zählt sie als Treffer, obwohl du nichts dazugewinnst.</p>
+    <p>Für die <strong>Volatilität</strong> gibt es keine einheitliche Skala. Meist liest du nur „niedrig“, „mittel“ oder „hoch“. Der Simulator nimmt die Standardabweichung des Ergebnisses eines Spins, gemessen in Einsätzen. Sie wächst, wenn ein großer Teil des RTP in seltenen hohen Gewinnen steckt, und sie bestimmt, wie stark eine Sitzung vom RTP abweicht. Als Faustregel liegt das Ergebnis von n Spins nur dann in einem schmalen Band um den RTP, wenn die Standardabweichung geteilt durch √n klein ist.</p>
+    <p>Die <strong>Chance auf den Höchstgewinn</strong> steht als „1 zu x“ daneben. Genau diese Angabe und die durchschnittliche Auszahlungsquote verlangt der Glücksspielstaatsvertrag von erlaubten Online-Slots in Deutschland, mehr dazu weiter unten.</p>
+
+    <h2>Gleicher RTP, ganz andere Sitzungen</h2>
+    <p>Die beiden voreingestellten Konfigurationen zahlen auf lange Sicht fast gleich viel zurück. Der Unterschied liegt allein darin, wie sich dieser RTP auf häufige kleine und seltene große Gewinne verteilt.</p>
+    <table>
+      <thead><tr><th>Kennzahl</th><th class="num">Beispiel A</th><th class="num">Beispiel B</th></tr></thead>
+      <tbody>
+        <tr><td>Stopps je Walze</td><td class="num">20, ohne Leerfelder</td><td class="num">24, davon 10 leer</td></tr>
+        <tr><td>RTP (exakt)</td><td class="num">95,00 %</td><td class="num">95,05 %</td></tr>
+        <tr><td>Trefferquote</td><td class="num">18,48 %</td><td class="num">3,50 %</td></tr>
+        <tr><td>Standardabweichung je Spin</td><td class="num">6,47 Einsätze</td><td class="num">43,84 Einsätze</td></tr>
+        <tr><td>Höchstgewinn und Chance</td><td class="num">500-fach, 1 zu 8.000</td><td class="num">5.000-fach, 1 zu 13.824</td></tr>
+      </tbody>
+    </table>
+    <p>Wie sich das anfühlt, zeigt eine Simulation mit je 10.000 Sitzungen pro Zeile. Angegeben ist, wie viele Sitzungen mit Plus enden und in welchem Bereich die mittleren 90 % der Ergebnisse liegen, als Anteil des Einsatzes, der zurückkam.</p>
+    <table>
+      <thead><tr><th>Spins je Sitzung</th><th class="num">Beispiel A: im Plus, mittlere 90 %</th><th class="num">Beispiel B: im Plus, mittlere 90 %</th></tr></thead>
+      <tbody>
+        <tr><td>100</td><td class="num">31 %, 43 bis 154 %</td><td class="num">22 %, 1 bis 402 %</td></tr>
+        <tr><td>1.000</td><td class="num">24 %, 73 bis 142 %</td><td class="num">19 %, 18 bis 530 %</td></tr>
+        <tr><td>10.000</td><td class="num">21 %, 86 bis 107 %</td><td class="num">45 %, 46 bis 172 %</td></tr>
+      </tbody>
+    </table>
+    <p>Bei A schrumpft die Bandbreite gleichmäßig, und der Anteil der Sitzungen im Plus sinkt mit jeder Verlängerung. Bei B steckt mehr als ein Drittel des RTP in der dreifachen Sieben, nämlich 5.000 von 13.824 Teilen oder 36,2 Prozentpunkte. Wer sie in einer Sitzung trifft, liegt meist vorn, wer sie verpasst, bekommt im Schnitt nur rund 59 % zurück. Nach 10.000 Spins hat gut die Hälfte der Sitzungen die Sieben mindestens einmal gesehen, deshalb liegen dort 45 % im Plus. Besser ist B auf Dauer trotzdem nicht. Der RTP bleibt bei 95,05 %, und mit noch mehr Spins sinkt auch hier der Anteil der Gewinner. Probier es oben mit der Verteilung bei 10.000 Spins je Sitzung selbst aus, die Balken von B zerfallen dann in zwei Gruppen.</p>
+
+    <h2>So entsteht der RTP aus Walzenstreifen und Gewinnplan</h2>
+    <p>In Beispiel A trägt jede Walze 1 Sieben, 2 BAR, 4 Glocken, 5 Zitronen und 8 Kirschen. Die Zahl der Wege zu einer Kombination ist das Produkt der Anzahlen auf den drei Walzen, der Beitrag zum RTP ist Wege mal Gewinn geteilt durch 8.000.</p>
+    <table>
+      <thead><tr><th>Kombination</th><th class="num">Wege</th><th class="num">Gewinn</th><th class="num">Wege × Gewinn</th></tr></thead>
+      <tbody>
+        <tr><td>7 · 7 · 7</td><td class="num">1 × 1 × 1 = 1</td><td class="num">500</td><td class="num">500</td></tr>
+        <tr><td>BAR · BAR · BAR</td><td class="num">2 × 2 × 2 = 8</td><td class="num">60</td><td class="num">480</td></tr>
+        <tr><td>Glocke · Glocke · Glocke</td><td class="num">4 × 4 × 4 = 64</td><td class="num">20</td><td class="num">1.280</td></tr>
+        <tr><td>Zitrone · Zitrone · Zitrone</td><td class="num">5 × 5 × 5 = 125</td><td class="num">12</td><td class="num">1.500</td></tr>
+        <tr><td>Kirsche · Kirsche · Kirsche</td><td class="num">8 × 8 × 8 = 512</td><td class="num">6</td><td class="num">3.072</td></tr>
+        <tr><td>Kirsche · Kirsche · keine Kirsche</td><td class="num">8 × 8 × 12 = 768</td><td class="num">1</td><td class="num">768</td></tr>
+        <tr><td><strong>Summe</strong></td><td class="num">1.478 Treffer</td><td class="num"></td><td class="num">7.600</td></tr>
+      </tbody>
+    </table>
+    <p>7.600 geteilt durch 8.000 ergibt 0,95, also 95 % RTP. 1.478 von 8.000 Ergebnissen zahlen etwas, das sind die 18,48 % Trefferquote. Nimmst du eine Kirsche von Walze 3 weg und legst dort eine Zitrone hin, ändern sich drei Zeilen gleichzeitig, und der RTP sinkt von 95,00 auf 94,75 %. Ersetzt du dagegen die Sieben auf Walze 3 durch ein Leerfeld, fehlen 500 von 7.600 Teilen, und der RTP fällt auf 88,75 %. Ein einziger Stopp kann also mehr als sechs Prozentpunkte ausmachen.</p>
+    <p>Der Rechenkern folgt dem offenen Python-Projekt <a href="https://github.com/Roadplaslicer/slot-machine-odds-calculator">slot-machine-odds-calculator auf GitHub</a>, das aus Walzenstreifen und Gewinnplan ein vollständiges PAR-Sheet mit Wahrscheinlichkeit und RTP-Anteil jeder Kombination erstellt. Für diese Seite haben wir dieselbe Zählung in JavaScript übertragen und an acht zufälligen Konfigurationen mit dem Python-Code verglichen, die Ergebnisse stimmen auf alle Stellen überein.</p>
+
+    <h2>Hält die Simulation, was die Rechnung verspricht?</h2>
+    <p>Wir haben beide Konfigurationen mit demselben Code wie auf dieser Seite je 100 Millionen Mal drehen lassen, mit dem Zufallsgenerator crypto.getRandomValues. Beispiel A kam auf 95,10 % statt 95,00 %, Beispiel B auf 95,71 % statt 95,05 %. Beide Abweichungen liegen bei etwa 1,5 Standardfehlern und passen damit zum Zufall. Die Trefferquoten lagen mit 18,474 % gegen 18,475 % und 3,502 % gegen 3,501 % fast punktgenau auf der Rechnung.</p>
+    <p>Bemerkenswert ist, dass B selbst nach 100 Millionen Spins noch zwei Drittel Prozentpunkte danebenliegt, während die Trefferquote längst stimmt. So sieht hohe Volatilität in Zahlen aus, schon wenige Sieben mehr oder weniger verschieben das Ergebnis. Bei fünf Sekunden je Spin wären das fast 16 Jahre ohne Pause. Kein Spieler kommt in die Nähe solcher Stückzahlen, für eine einzelne Sitzung beschreibt der RTP deshalb nur den Mittelwert, nicht das, was du erlebst.</p>
+
+    <h2>Virtuelle Walzen bei echten Spielautomaten</h2>
+    <p>Ein echter Slot funktioniert im Kern genauso. Ein Zufallsgenerator wählt für jede Walze einen Stopp, der Gewinnplan entscheidet, was gezahlt wird. Video-Slots haben mehr Walzen, viele Gewinnlinien, Wild-Symbole, Scatter und Freispiele. Die Zählung wird dadurch länger, bleibt aber dieselbe. Viele Automaten ordnen die Zufallszahl außerdem über eine Tabelle virtueller Stopps den sichtbaren Stopps zu, sodass ein Symbol seltener fällt, als der Streifen vermuten lässt. Im klassischen Beispiel des Python-Projekts steht die Sieben auf jedem Streifen einmal unter 22 Stopps, durch die Tabelle mit 73, 73 und 84 virtuellen Stopps kommt die dreifache Sieben aber nur einmal in 447.636 Spins. Im Simulator erreichst du einen ähnlichen Effekt, indem du mehr Leerfelder einträgst.</p>
+    <p>Im echten Spiel siehst du den Gewinnplan und den angegebenen RTP, die Walzenstreifen selbst zeigt es nicht an. Ein Spielautomaten-Simulator kann dir deshalb nicht verraten, wie ein bestimmter Slot belegt ist. Er zeigt dir, wie Belegung, Gewinnplan, RTP und Volatilität zusammenhängen, und dass kein Muster in den letzten Spins den nächsten vorhersagt. Wie weit Serie und Theorie bei Tischspielen auseinanderliegen, zeigen dir der <a href="../roulette-simulator/">Roulette Simulator mit Statistik</a> und der <a href="../blackjack-simulator/">Blackjack Simulator</a>. Warum auch Einsatzsysteme an der Quote nichts ändern, kannst du bei den <a href="../roulette-strategie/">getesteten Roulette Strategien</a> nachlesen.</p>
+
+    <h2>Was in Deutschland für Online-Slots gilt</h2>
+    <p>Virtuelle Automatenspiele regelt § 22a des Glücksspielstaatsvertrags 2021, den die Gemeinsame Glücksspielbehörde der Länder (GGL) in einer <a href="https://gluecksspiel-behoerde.de/images/pdf/20250131_Konsolidierte%20Fassung%20des%20GluStV%202021%20mit%20Anderungen%20von%202022.pdf">konsolidierten Fassung</a> bereitstellt. Für den Vergleich mit dem Simulator sind fünf Punkte wichtig.</p>
+    <ul>
+      <li>Ein Spiel muss im Durchschnitt mindestens fünf Sekunden dauern (Abs. 6). 1.000 Spins brauchen dort also mindestens 83 Minuten, 10.000 Spins fast 14 Stunden. Der Simulator schafft das in Sekundenbruchteilen.</li>
+      <li>Jedes Spiel startet nur auf Erklärung des Spielers nach dem Ende des vorherigen, eine Automatik für Serien ist unzulässig (Abs. 4).</li>
+      <li>Der Einsatz darf grundsätzlich einen Euro je Spin nicht übersteigen (Abs. 7). Laut <a href="https://www.gluecksspiel-behoerde.de/de/fuer-spielende/informationen-fuer-spielende-faqs/faq-einzahlungslimit-und-hoechsteinsatz">FAQ der GGL</a> dürfen Anbieter mit entsprechender Erlaubnis seit dem 01.07.2026 Spielern ab 21 Jahren bis zu 3 Euro gewähren, nach 90 Tagen unauffälligen Spiels und mit Monitoring bis zu 5 Euro. Diese Regel gilt zunächst bis zum 31.12.2027.</li>
+      <li>Der Anbieter muss dort, wo der Einsatz getätigt wird, die Wahrscheinlichkeit auf den Höchstgewinn und die durchschnittliche Auszahlungsquote je Euro Einsatz anzeigen (Abs. 3). In Beispiel A wären das 1 zu 8.000 und 95 Cent je Euro.</li>
+      <li>Jackpots, die aus Einsätzen angesammelt werden, sind verboten, jeder Gewinn muss ein vorher festgelegtes Vielfaches des Einsatzes sein (Abs. 8). Genau so ist auch der Gewinnplan im Simulator aufgebaut.</li>
+    </ul>
+    <p>Kostenlose Versionen ihrer eigenen Spiele dürfen erlaubte Anbieter nach § 6j nur Spielern mit Spielkonto zeigen. Ein freier Simulator wie dieser ahmt kein Spiel eines Anbieters nach und zahlt nichts aus. Ob es für die Auszahlungsquote von Spielautomaten in Spielhallen eine gesetzliche Untergrenze gibt, erklärt die Seite zur Auszahlungsquote von Spielautomaten nach Gesetz.</p>
+    <p>Solange der RTP unter 100 % liegt, verliert die Gesamtheit der Spieler, wie auch immer du die Walzen belegst, und keine Einsatzfolge ändert daran etwas. Spiel nur mit Geld, dessen Verlust du verkraftest, und hör auf, wenn es keinen Spaß mehr macht.</p>
+
+    <h2>Häufige Fragen</h2>
+    <h3>Was ist ein Slot Machine Simulator?</h3>
+    <p>Ein Slot Machine Simulator bildet einen Spielautomaten ohne echtes Geld nach. Dieser hier zeigt zusätzlich die Mathematik dahinter. Du stellst Walzenstreifen und Gewinnplan ein und siehst den exakten RTP, die Trefferquote und die Volatilität, bevor du einen einzigen Spin drehst.</p>
+    <h3>Ist der Slot Machine Simulator kostenlos und ohne Anmeldung?</h3>
+    <p>Ja. Du spielst mit Spielchips ohne Geldwert, brauchst weder Konto noch Einzahlung und kannst nichts gewinnen oder auszahlen lassen. Alles läuft in deinem Browser, gespeichert wird nichts.</p>
+    <h3>Wie viele Spins braucht es, bis der RTP stimmt?</h3>
+    <p>Das hängt von der Volatilität ab. Im niedrig volatilen Beispiel A liegen nach 10.000 Spins 90 % der Sitzungen zwischen 86 und 107 % RTP. Im hoch volatilen Beispiel B lag selbst ein Lauf mit 100 Millionen Spins noch 0,66 Prozentpunkte über dem exakten Wert von 95,05 %.</p>
+    <h3>Kann ein Slot Simulator vorhersagen, wann ein Automat auszahlt?</h3>
+    <p>Nein. Jeder Spin wählt die Stopps unabhängig von den vorherigen, eine lange Serie ohne Gewinn macht den nächsten Treffer nicht wahrscheinlicher. Der Simulator zeigt nur, wie oft eine Kombination im Durchschnitt fällt, nicht wann.</p>
+
+    <footer class="foot">
+      <p>Glücksspiel kann süchtig machen. Spiele verantwortungsbewusst. Hilfe bietet <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a>. 18+.</p>
+      <p><a href="../">Übersicht der deutschen Seiten</a> · <a href="../../">Slot RTP data</a></p>
+    </footer>
+  </main>
+  <script>
+var SlotCore = (function () {
+  // Rechenkern: exakte Analyse wie engine.py / line_outcomes in slot-machine-odds-calculator
+  var SYM = ['7', 'BAR', 'Glocke', 'Zitrone', 'Kirsche', 'Leer'];
+  var K = 4, ANY = -1;
+  // Gewinnplan als Muster je Walze, Index in SYM oder ANY (beliebig)
+  function paytable(p) {
+    var t = [];
+    for (var i = 0; i < 5; i++) if (p[i] > 0) t.push({pat: [i, i, i], pay: p[i], label: SYM[i] + ' · ' + SYM[i] + ' · ' + SYM[i]});
+    if (p[5] > 0) t.push({pat: [K, K, ANY], pay: p[5], label: 'Kirsche · Kirsche · beliebig'});
+    if (p[6] > 0) t.push({pat: [K, ANY, ANY], pay: p[6], label: 'Kirsche · beliebig · beliebig'});
+    return t;
+  }
+  // höchster passender Eintrag zählt, ein Gewinn je Linie (line_pay)
+  function linePay(t, a, b, c) {
+    var best = 0, idx = -1, s = [a, b, c];
+    for (var i = 0; i < t.length; i++) {
+      var ok = true;
+      for (var r = 0; r < 3; r++) if (t[i].pat[r] !== ANY && t[i].pat[r] !== s[r]) { ok = false; break; }
+      if (ok && t[i].pay > best) { best = t[i].pay; idx = i; }
+    }
+    return {pay: best, idx: idx};
+  }
+  // counts[r][s] = Anzahl Stopps mit Symbol s auf Walze r
+  function analyze(counts, p) {
+    var t = paytable(p), n = [0, 0, 0], r, a, b, c;
+    for (r = 0; r < 3; r++) for (a = 0; a < 6; a++) n[r] += counts[r][a];
+    var total = n[0] * n[1] * n[2];
+    var rows = t.map(function (e) { return {label: e.label, pay: e.pay, ways: 0}; });
+    var ev = 0, ev2 = 0, hits = 0, top = 0, topWays = 0, lut = [];
+    for (a = 0; a < 6; a++) for (b = 0; b < 6; b++) for (c = 0; c < 6; c++) {
+      var w = counts[0][a] * counts[1][b] * counts[2][c];
+      var lp = linePay(t, a, b, c);
+      lut[a * 36 + b * 6 + c] = lp.pay;
+      if (!w || !lp.pay) continue;
+      rows[lp.idx].ways += w;
+      ev += w * lp.pay; ev2 += w * lp.pay * lp.pay; hits += w;
+    }
+    rows.forEach(function (e) { if (e.ways && e.pay > top) top = e.pay; });
+    rows.forEach(function (e) { if (e.pay === top) topWays += e.ways; });
+    var rtp = total ? ev / total : 0;
+    return {
+      total: total, stops: n, rows: rows, lut: lut,
+      rtp: rtp,
+      hit: total ? hits / total : 0,
+      sd: total ? Math.sqrt(ev2 / total - rtp * rtp) : 0,
+      top: top, topProb: total ? topWays / total : 0
+    };
+  }
+  // Walzenstreifen aus den Anzahlen, gleiche Symbole möglichst verteilt
+  function strip(cnt) {
+    var items = [];
+    for (var s = 0; s < 6; s++) for (var i = 0; i < cnt[s]; i++) items.push({s: s, k: (i + 0.5) / cnt[s] + s * 1e-3});
+    items.sort(function (x, y) { return x.k - y.k; });
+    return items.map(function (x) { return x.s; });
+  }
+  // Serie: rnd(n) liefert eine gleichverteilte ganze Zahl 0 .. n-1
+  function run(strips, lut, spins, rnd) {
+    var L0 = strips[0].length, L1 = strips[1].length, L2 = strips[2].length;
+    var back = 0, hits = 0, best = 0;
+    for (var i = 0; i < spins; i++) {
+      var w = lut[strips[0][rnd(L0)] * 36 + strips[1][rnd(L1)] * 6 + strips[2][rnd(L2)]];
+      if (w) { back += w; hits++; if (w > best) best = w; }
+    }
+    return {spins: spins, back: back, hits: hits, best: best};
+  }
+  return {SYM: SYM, analyze: analyze, strip: strip, run: run, linePay: linePay, paytable: paytable};
+})();
+
+(function () {
+  var PRESET = {
+    A: {c: [[1, 2, 4, 5, 8, 0], [1, 2, 4, 5, 8, 0], [1, 2, 4, 5, 8, 0]], p: [500, 60, 20, 12, 6, 1, 0]},
+    B: {c: [[1, 2, 3, 4, 4, 10], [1, 2, 3, 4, 4, 10], [1, 2, 3, 4, 4, 10]], p: [5000, 400, 100, 20, 10, 1, 0]}
+  };
+  var SYM = SlotCore.SYM;
+  var $ = function (id) { return document.getElementById(id); };
+  function fmt(x, d) { return x.toLocaleString('de-DE', {minimumFractionDigits: d, maximumFractionDigits: d}); }
+  function pct(x, d) { return fmt(100 * x, d === undefined ? 2 : d) + ' %'; }
+  // Zufall: crypto.getRandomValues mit Rejection Sampling, Puffer 16.384 Werte
+  var buf = new Uint32Array(16384), pos = 16384;
+  function u32() { if (pos >= 16384) { crypto.getRandomValues(buf); pos = 0; } return buf[pos++]; }
+  function rnd(n) { var lim = Math.floor(4294967296 / n) * n, x; do { x = u32(); } while (x >= lim); return x % n; }
+
+  var body = '';
+  for (var s = 0; s < 6; s++) {
+    body += '<tr><td>' + SYM[s] + '</td>';
+    for (var r = 0; r < 3; r++) body += '<td class="num"><input id="c' + r + s + '" type="text" inputmode="numeric" aria-label="' + SYM[s] + ' auf Walze ' + (r + 1) + '"></td>';
+    body += '<td class="num">' + (s < 5 ? '<input id="p' + s + '" type="text" inputmode="numeric" aria-label="Gewinn für drei ' + SYM[s] + '">' : '–') + '</td></tr>';
+  }
+  $('cfg-body').innerHTML = body;
+
+  var cfg, an, strips, st;
+  function num(id, max) { var v = parseInt($(id).value, 10); if (!(v >= 0)) v = 0; if (v > max) v = max; $(id).value = v; return v; }
+  function read() {
+    var c = [[], [], []], p = [];
+    for (var r = 0; r < 3; r++) for (var s = 0; s < 6; s++) c[r][s] = num('c' + r + s, 99);
+    for (var i = 0; i < 7; i++) p[i] = num('p' + i, 100000);
+    for (r = 0; r < 3; r++) if (c[r].reduce(function (a, b) { return a + b; }, 0) === 0) { c[r][5] = 1; $('c' + r + '5').value = 1; }
+    return {c: c, p: p};
+  }
+  function load(k) {
+    var x = PRESET[k];
+    for (var r = 0; r < 3; r++) for (var s = 0; s < 6; s++) $('c' + r + s).value = x.c[r][s];
+    for (var i = 0; i < 7; i++) $('p' + i).value = x.p[i];
+    update();
+  }
+  function update() {
+    cfg = read();
+    an = SlotCore.analyze(cfg.c, cfg.p);
+    strips = cfg.c.map(SlotCore.strip);
+    $('kz').innerHTML =
+      '<div><b>' + pct(an.rtp) + '</b>RTP, ' + fmt(an.rtp, 2) + ' Chips je Chip Einsatz</div>' +
+      '<div><b>' + pct(an.hit) + '</b>Trefferquote</div>' +
+      '<div><b>' + fmt(an.sd, 2) + '</b>Standardabweichung je Spin in Einsätzen</div>' +
+      '<div><b>' + (an.top ? '1 zu ' + fmt(1 / an.topProb, 0) : '–') + '</b>Chance auf den Höchstgewinn' + (an.top ? ' (' + fmt(an.top, 0) + '-fach)' : '') + '</div>' +
+      '<div><b>' + fmt(an.total, 0) + '</b>Walzenstellungen (' + an.stops.join(' × ') + ')</div>' +
+      '<div><b>' + (an.hit ? fmt(1 / an.hit, 1) : '–') + '</b>Spins je Treffer im Mittel</div>';
+    reset();
+  }
+  function reset() {
+    st = {spins: 0, back: 0, hits: 0, best: 0};
+    showReels([rnd(strips[0].length), rnd(strips[1].length), rnd(strips[2].length)]);
+    $('treffer').textContent = 'Noch nicht gedreht';
+    $('stats').innerHTML = '<p>Noch keine Spins.</p>';
+  }
+  function showReels(stops) {
+    var h = '';
+    for (var r = 0; r < 3; r++) {
+      var sp = strips[r], L = sp.length;
+      h += '<div class="reel">';
+      for (var k = -1; k <= 1; k++) h += '<div' + (k === 0 ? ' class="line"' : '') + '>' + SYM[sp[(stops[r] + k + L) % L]] + '</div>';
+      h += '</div>';
+    }
+    $('reels').innerHTML = h;
+  }
+  function stats() {
+    var n = st.spins;
+    $('stats').innerHTML = '<table><thead><tr><th></th><th class="num">Simuliert</th><th class="num">Theorie</th></tr></thead><tbody>' +
+      '<tr><td>Spins</td><td class="num">' + fmt(n, 0) + '</td><td class="num"></td></tr>' +
+      '<tr><td>RTP</td><td class="num">' + (n ? pct(st.back / n) : '–') + '</td><td class="num">' + pct(an.rtp) + '</td></tr>' +
+      '<tr><td>Trefferquote</td><td class="num">' + (n ? pct(st.hits / n) : '–') + '</td><td class="num">' + pct(an.hit) + '</td></tr>' +
+      '<tr><td>Saldo in Chips</td><td class="num">' + fmt(st.back - n, 0) + '</td><td class="num">' + fmt(n * (an.rtp - 1), 0) + '</td></tr>' +
+      '<tr><td>Höchster Einzelgewinn</td><td class="num">' + fmt(st.best, 0) + '</td><td class="num">' + fmt(an.top, 0) + '</td></tr>' +
+      '</tbody></table>';
+  }
+  $('spin1').addEventListener('click', function () {
+    var s = [rnd(strips[0].length), rnd(strips[1].length), rnd(strips[2].length)];
+    var w = an.lut[strips[0][s[0]] * 36 + strips[1][s[1]] * 6 + strips[2][s[2]]];
+    st.spins++; st.back += w; if (w) { st.hits++; if (w > st.best) st.best = w; }
+    showReels(s);
+    $('treffer').textContent = w ? 'Gewinn: ' + fmt(w, 0) + ' Chips' : 'Kein Gewinn';
+    stats();
+  });
+  document.querySelectorAll('button[data-n]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var o = SlotCore.run(strips, an.lut, +b.getAttribute('data-n'), rnd);
+      st.spins += o.spins; st.back += o.back; st.hits += o.hits; if (o.best > st.best) st.best = o.best;
+      $('treffer').textContent = fmt(o.spins, 0) + ' Spins: ' + fmt(100 * o.back / o.spins, 2) + ' % zurück';
+      stats();
+    });
+  });
+  $('reset').addEventListener('click', reset);
+  $('preset').addEventListener('change', function () { load(this.value); });
+  document.querySelectorAll('table.cfg input').forEach(function (i) { i.addEventListener('change', update); });
+
+  var EDGES = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 2, 3];
+  var LAB = ['0–25', '25–50', '50–75', '75–100', '100–125', '125–150', '150–200', '200–300', '300+'];
+  $('runsess').addEventListener('click', function () {
+    var n = +$('sess').value, M = 1000, v = [], bins = [0, 0, 0, 0, 0, 0, 0, 0, 0], plus = 0;
+    for (var i = 0; i < M; i++) {
+      var q = SlotCore.run(strips, an.lut, n, rnd).back / n, k = 0;
+      while (k < EDGES.length && q >= EDGES[k]) k++;
+      bins[k]++; v.push(q); if (q > 1) plus++;
+    }
+    v.sort(function (a, b) { return a - b; });
+    var mx = Math.max.apply(null, bins), h = '<div class="histo">';
+    bins.forEach(function (c, k) { h += '<div' + (k >= 4 ? ' class="plus"' : '') + ' style="height:' + (100 * c / mx) + '%" title="' + LAB[k] + ' %: ' + c + ' Sitzungen"></div>'; });
+    h += '</div><div class="hlab">' + LAB.map(function (l) { return '<span>' + l + '</span>'; }).join('') + '</div>';
+    h += '<p>Anteil des Einsatzes, der zurückkam, in Prozent. Gelb: Sitzungen im Plus. ' + fmt(n, 0) + ' Spins je Sitzung: ' + fmt(plus / 10, 1) + ' % im Plus, Median ' + pct(v[499], 1) + ', mittlere 90 % zwischen ' + pct(v[50], 1) + ' und ' + pct(v[949], 1) + '.</p>';
+    $('dist').innerHTML = h;
+  });
+  load('A');
+})();
+  </script>
+</body>
+</html>

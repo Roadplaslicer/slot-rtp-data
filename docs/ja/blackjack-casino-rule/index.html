@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ブラックジャック カジノルール：S17・H17・6:5の違いとハウスエッジ</title>
+  <meta name="description" content="ブラックジャックのカジノルールは卓ごとに違い、その差がハウスエッジを決めます。S17とH17、3:2と6:5、デッキ数、DAS、サレンダー、ヨーロピアンルール、インシュランスのコストを自作エンジンで計算し、ルールを選ぶと控除率が出る計算機付きで解説します。">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/ja/blackjack-casino-rule/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="ブラックジャック カジノルール：S17・H17・6:5の違いとハウスエッジ">
+  <meta property="og:description" content="ブラックジャックのカジノルールは卓ごとに違い、その差がハウスエッジを決めます。S17とH17、3:2と6:5、デッキ数、DAS、サレンダー、ヨーロピアンルール、インシュランスのコストを自作エンジンで計算し、ルールを選ぶと控除率が出る計算機付きで解説します。">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/ja/blackjack-casino-rule/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/ja/blackjack-casino-rule/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ブラックジャック カジノルール：S17・H17・6:5の違いとハウスエッジ">
+  <meta name="twitter:description" content="ブラックジャックのカジノルールは卓ごとに違い、その差がハウスエッジを決めます。S17とH17、3:2と6:5、デッキ数、DAS、サレンダー、ヨーロピアンルール、インシュランスのコストを自作エンジンで計算し、ルールを選ぶと控除率が出る計算機付きで解説します。">
+  <meta name="twitter:image" content="https://roadplaslicer.github.io/slot-rtp-data/ja/blackjack-casino-rule/cover.webp">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <style>
+    .out .total { font-size: 28px; font-weight: 700; margin: 0 0 6px; }
+    .out ul { margin: 6px 0 0; padding-left: 20px; }
+    .out li { margin: 2px 0; }
+    td.plus { color: #B5452B; } td.minus { color: #1F6F50; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "ブラックジャック カジノルール：S17・H17・6:5の違いとハウスエッジ",
+      "description": "ブラックジャックのカジノルールは卓ごとに違い、その差がハウスエッジを決めます。S17とH17、3:2と6:5、デッキ数、DAS、サレンダー、ヨーロピアンルール、インシュランスのコストを自作エンジンで計算し、ルールを選ぶと控除率が出る計算機付きで解説します。",
+      "url": "https://roadplaslicer.github.io/slot-rtp-data/ja/blackjack-casino-rule/",
+      "mainEntityOfPage": "https://roadplaslicer.github.io/slot-rtp-data/ja/blackjack-casino-rule/",
+      "image": "https://roadplaslicer.github.io/slot-rtp-data/ja/blackjack-casino-rule/cover.webp",
+      "inLanguage": "ja",
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-17",
+      "author": {
+        "@type": "Organization",
+        "name": "Slot RTP data"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "ブラックジャック カジノルール別ハウスエッジ計算機",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "url": "https://roadplaslicer.github.io/slot-rtp-data/ja/blackjack-casino-rule/",
+      "inLanguage": "ja",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "JPY"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ブラックジャックのカジノルールでいちばん大事なのはどれですか",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ブラックジャックの配当です。3:2が6:5になるだけで、6デッキのハウスエッジは0.40%から1.76%に上がります。次に効くのがディーラーのソフト17で、H17はS17より約0.21ポイント不利です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "S17とH17はどちらが有利ですか",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ディーラーがソフト17で止まるS17のほうがプレイヤーに有利です。H17では6デッキで約0.21ポイント、1デッキで約0.19ポイント、ハウスエッジが上がります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "6:5のブラックジャックはどれくらい不利ですか",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "3:2と比べて、6デッキで1.36ポイント、1デッキで1.39ポイント不利です。プレイヤーだけがブラックジャックになる確率（6デッキで4.532%）に、配当の差0.3を掛けた値です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "インシュランスは取ったほうがいいですか",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "取らないほうが損は少なくなります。6デッキではディーラーの裏が10点札の確率が30.9%で、元が取れる1/3に届かず、インシュランスの期待値は賭けた額の−7.4%です。自分がブラックジャックのときのイーブンマネーも同じ理由で断るほうが得です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "デッキ数が少ないほど有利ですか",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ほかのルールが同じなら有利です。基準ルールで1デッキは−0.18%、6デッキは0.40%、8デッキは0.43%です。ただし1デッキでも6:5払いなら3:2の6デッキより不利になるので、デッキ数より先に配当を確かめてください。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>ギャンブルにはリスクがある。責任を持って遊ぶ。</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">更新 17.12.2026</p>
+    <p><a href="../">日本語のページ</a></p>
+    <h1>ブラックジャック カジノルール：S17・H17・6:5でハウスエッジはどう変わるか</h1>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="ブラックジャック カジノルール：図形が描かれたノートとトランプ">
+    <p>ブラックジャックのカジノルールはテーブルごとに少しずつ違い、その違いがそのままハウスエッジ（控除率）の差になります。6デッキでディーラーがソフト17で止まり（S17）、ブラックジャックが3:2で払われる卓なら、最善の打ち方でカジノの取り分は賭け金の0.40%ですが、ソフト17で引く（H17）うえに6:5払いの卓では1.97%と約5倍に増えます。</p>
+    <p>ルールごとのコストは、カードの組み合わせをすべてたどる自作の計算エンジンで出しました。下の計算機でテーブルに書かれたルールを選ぶと、そのテーブルのハウスエッジと、どのルールがいくら効いているかがわかります。ゲームそのもののやり方はブラックジャックの基本ルールと遊び方にまとめています。</p>
+
+    <h2>テーブルのルールを選んでハウスエッジを計算する</h2>
+    <p>初期値は6デッキ、S17、どの2枚でもダブルダウン可、スプリット後のダブルダウン（DAS）可、4ハンドまでスプリット、3:2払い、ディーラーのピークありです。プラスの数字はプレイヤーに不利、マイナスは有利な方向に働きます。</p>
+    <div class="calc" id="hetool">
+      <div class="fields">
+        <label>デッキ数
+          <select id="decks">
+            <option value="1">1デッキ</option>
+            <option value="2">2デッキ</option>
+            <option value="4">4デッキ</option>
+            <option value="5">5デッキ</option>
+            <option value="6" selected>6デッキ</option>
+            <option value="8">8デッキ</option>
+          </select>
+        </label>
+        <label>ディーラーのソフト17
+          <select id="h17">
+            <option value="0" selected>止まる（S17）</option>
+            <option value="1">引く（H17）</option>
+          </select>
+        </label>
+        <label>ブラックジャックの配当
+          <select id="payout">
+            <option value="1.5" selected>3:2</option>
+            <option value="1.4">7:5</option>
+            <option value="1.2">6:5</option>
+            <option value="1">1:1</option>
+            <option value="2">2:1</option>
+          </select>
+        </label>
+        <label>ダブルダウンできる手
+          <select id="doubleOn">
+            <option value="any" selected>どの2枚でも</option>
+            <option value="9-11">合計9〜11だけ</option>
+            <option value="10-11">合計10と11だけ</option>
+          </select>
+        </label>
+        <label>スプリット後のダブルダウン
+          <select id="das">
+            <option value="1" selected>できる（DAS）</option>
+            <option value="0">できない</option>
+          </select>
+        </label>
+        <label>スプリットの上限
+          <select id="splitHands">
+            <option value="4" selected>4ハンドまで</option>
+            <option value="3">3ハンドまで</option>
+            <option value="2">1回だけ（2ハンド）</option>
+          </select>
+        </label>
+        <label>Aのリスプリット
+          <select id="resplitAces">
+            <option value="0" selected>できない</option>
+            <option value="1">できる</option>
+          </select>
+        </label>
+        <label>スプリットしたAへのヒット
+          <select id="hitSplitAces">
+            <option value="0" selected>できない（1枚だけ）</option>
+            <option value="1">できる</option>
+          </select>
+        </label>
+        <label>サレンダー
+          <select id="surrender">
+            <option value="none" selected>なし</option>
+            <option value="late">レイトサレンダー</option>
+          </select>
+        </label>
+        <label>ディーラーの2枚目
+          <select id="enhc">
+            <option value="0" selected>ピークあり（ホールカードあり）</option>
+            <option value="1">ヨーロピアン（ホールカードなし）</option>
+          </select>
+        </label>
+        <label>1回の賭け金（円）
+          <input type="text" id="bet" inputmode="numeric" value="1000">
+        </label>
+        <label>プレイするハンド数
+          <input type="text" id="hands" inputmode="numeric" value="100">
+        </label>
+      </div>
+    </div>
+    <div class="out" id="heout" aria-live="polite">
+      <p class="total" id="total">0.40%</p>
+      <p id="loss"></p>
+      <ul id="parts"></ul>
+    </div>
+    <p class="note">計算機は、デッキ数ごとの基準ルールのハウスエッジに、違うルールの効果を1つずつ足しています。ルールどうしの相互作用は入らないので、正確な計算とは少しずれます。Wizard of Oddsの<a href="https://wizardofodds.com/games/blackjack/calculator/">ハウスエッジ計算機</a>に入っている6,912通りのルールと比べると、差の中央値は0.013ポイント、最大で0.095ポイントでした。ヨーロピアンルールの効果だけは自作エンジンで扱えないため、この計算機の値を使っています。計算のコードとデータは<a href="https://github.com/Roadplaslicer/blackjack-house-edge-calculator">GitHubのリポジトリ</a>で公開しています。</p>
+
+    <h2>ルール1つごとのコスト一覧</h2>
+    <p>基準のテーブル（S17、DAS可、どの2枚でもダブル、4ハンドまでスプリット、Aのスプリットは1回で1枚ずつ、サレンダーなし、3:2、ピークあり）から1つだけルールを変えたとき、ハウスエッジが何ポイント動くかです。同じルールでもデッキ数によって効き方が変わるので、1デッキ、6デッキ、8デッキを並べました。</p>
+    <table>
+      <thead><tr><th>ルールの変化</th><th class="num">1デッキ</th><th class="num">6デッキ</th><th class="num">8デッキ</th></tr></thead>
+      <tbody>
+        <tr><td>配当が6:5</td><td class="num plus">+1.395</td><td class="num plus">+1.360</td><td class="num plus">+1.358</td></tr>
+        <tr><td>配当が7:5</td><td class="num plus">+0.465</td><td class="num plus">+0.453</td><td class="num plus">+0.453</td></tr>
+        <tr><td>ディーラーがソフト17で引く（H17）</td><td class="num plus">+0.191</td><td class="num plus">+0.212</td><td class="num plus">+0.214</td></tr>
+        <tr><td>ダブルダウンは10と11だけ</td><td class="num plus">+0.294</td><td class="num plus">+0.192</td><td class="num plus">+0.188</td></tr>
+        <tr><td>スプリット後のダブルダウン不可</td><td class="num plus">+0.141</td><td class="num plus">+0.142</td><td class="num plus">+0.142</td></tr>
+        <tr><td>ヨーロピアンルール（ホールカードなし）</td><td class="num plus">+0.108</td><td class="num plus">+0.111</td><td class="num plus">+0.112</td></tr>
+        <tr><td>ダブルダウンは9〜11だけ</td><td class="num plus">+0.146</td><td class="num plus">+0.096</td><td class="num plus">+0.094</td></tr>
+        <tr><td>スプリットは1回だけ（リスプリット不可）</td><td class="num plus">+0.029</td><td class="num plus">+0.054</td><td class="num plus">+0.055</td></tr>
+        <tr><td>スプリットは3ハンドまで</td><td class="num plus">+0.002</td><td class="num plus">+0.008</td><td class="num plus">+0.008</td></tr>
+        <tr><td>Aのリスプリット可</td><td class="num minus">−0.031</td><td class="num minus">−0.069</td><td class="num minus">−0.071</td></tr>
+        <tr><td>レイトサレンダーあり</td><td class="num minus">−0.022</td><td class="num minus">−0.073</td><td class="num minus">−0.076</td></tr>
+        <tr><td>スプリットしたAにヒット可</td><td class="num minus">−0.141</td><td class="num minus">−0.187</td><td class="num minus">−0.190</td></tr>
+      </tbody>
+    </table>
+    <p>6:5払いの1行だけで、ほかのルールの不利をすべて足した以上の差がつきます。次に効くのがH17とダブルダウンの制限で、サレンダーやAのリスプリットのような有利なルールは、あっても0.1ポイントに届きません。</p>
+
+    <h2>3:2と6:5：配当の違いがいちばん高くつく</h2>
+    <p>3:2なら1,000円の賭けでブラックジャックが出たとき1,500円の勝ち、6:5なら1,200円の勝ちです。差は300円、賭け金の0.3倍です。この差が効くのは、プレイヤーがブラックジャックになり、ディーラーはならなかったときだけなので、コストは「その確率×0.3」で計算できます。</p>
+    <p>6デッキの新しいシューでは、その確率は4.532%です。4.532%×0.3＝1.360%で、表の+1.360ポイントと一致します。1デッキではプレイヤーだけがブラックジャックになる確率が4.649%と少し高く、コストは1.395ポイントに上がります。7:5払いは差が0.1倍なので約0.45ポイント、ブラックジャックを1:1でしか払わない卓は約2.27ポイントの不利です。</p>
+    <p>6:5の卓では、ほかのルールがどれだけ良くても取り返せません。シングルデッキやS17を売りにしている卓ほど、テーブルに書かれた配当を最初に見てください。同じルールで手札ごとの損得を見たいときは、<a href="../blackjack-ev/">手札ごとのブラックジャックの期待値の表</a>が使えます。</p>
+
+    <h2>S17とH17：ディーラーがソフト17で止まるか引くか</h2>
+    <p>ソフト17は、Aを11と数えて合計17になる手（Aと6など）です。S17のテーブルではディーラーはここで止まり、H17のテーブルではもう1枚引きます。H17ではディーラーがバストする回数も増えますが、18〜21に伸びる分のほうが大きく、6デッキでハウスエッジが0.21ポイント上がります。基準の0.40%が0.62%になる計算です。</p>
+    <p>テーブルのフェルトには「DEALER MUST STAND ON ALL 17s」（すべての17で止まる＝S17）や「DEALER MUST HIT SOFT 17」（ソフト17で引く＝H17）などと書かれているので、ここを見れば区別できます。H17の卓では、11でディーラーのAに対してダブルするなど、打ち方も少し変わります。ルールに合わせた打ち方は<a href="../blackjack-basic-strategy/">ベーシックストラテジー表</a>で確認できます。</p>
+
+    <h2>デッキ数：1デッキから8デッキまで</h2>
+    <p>デッキが少ないほどプレイヤーに有利です。ブラックジャックがわずかに出やすく、ダブルダウンで有利になる場面も増えるためです。基準ルールのまま、デッキ数だけを変えたハウスエッジは次のとおりです。</p>
+    <table>
+      <thead><tr><th>デッキ数</th><th class="num">ハウスエッジ</th><th class="num">6デッキとの差</th></tr></thead>
+      <tbody>
+        <tr><td>1デッキ</td><td class="num">−0.18%</td><td class="num">−0.59</td></tr>
+        <tr><td>2デッキ</td><td class="num">0.18%</td><td class="num">−0.22</td></tr>
+        <tr><td>4デッキ</td><td class="num">0.35%</td><td class="num">−0.06</td></tr>
+        <tr><td>5デッキ</td><td class="num">0.38%</td><td class="num">−0.02</td></tr>
+        <tr><td>6デッキ</td><td class="num">0.40%</td><td class="num">0</td></tr>
+        <tr><td>8デッキ</td><td class="num">0.43%</td><td class="num">+0.03</td></tr>
+      </tbody>
+    </table>
+    <p>1デッキの基準ルールでは、数字の上ではプレイヤー側がわずかに有利になります。ただし1デッキでも6:5払いでH17なら計算機では1.40%になり、3:2の6デッキより3倍以上高くつきます。1デッキの卓を見つけたら、配当とダブルダウンの条件も必ず確かめてください。4デッキから8デッキの差は0.1ポイント未満で、デッキ数より配当とソフト17のほうがずっと大事です。</p>
+
+    <h2>ダブルダウンとスプリットの条件</h2>
+    <p>ダブルダウンを合計10と11に限るルールは、6デッキで0.19ポイントの不利です。9〜11に限る場合は0.10ポイント。1デッキでは制限のコストが大きくなり、10と11だけなら0.29ポイントになります。デッキが少ないほど、合計8や9の手、Aを含むソフトハンドでダブルする価値のある場面が増えるからです。</p>
+    <p>スプリットのあとにダブルダウンできない（DASなし）卓は、デッキ数にかかわらず約0.14ポイントの不利です。2と2や6と6をスプリットするのは、そのあとのダブルで取り返せる場面があるからで、DASがないとスプリットそのものの価値が下がります。</p>
+    <p>同じペアをもう一度スプリットするリスプリットの上限は、思ったほど効きません。4ハンドまでが3ハンドまでになっても0.01ポイント未満、1回きりでも0.05ポイントほどです。逆に、スプリットしたAに好きなだけヒットできるルールは0.19ポイント有利で、配当を別にすれば、プレイヤーに有利なルールの中でいちばん大きな効果があります。</p>
+
+    <h2>サレンダーとヨーロピアンルール</h2>
+    <p>レイトサレンダーは、ディーラーがブラックジャックでないと確かめたあとで、賭け金の半分を払って降りられるルールです。16でディーラーの10に対して降りるような場面で損を減らせますが、6デッキでも0.07ポイント、1デッキでは0.02ポイントしか下がりません。降りる手を間違えると、この小さな得はすぐに消えます。</p>
+    <p>ヨーロピアンルールでは、ディーラーは最初に表向きの1枚だけを受け取り、2枚目（ホールカード）はプレイヤー全員が打ち終わってから配られます。ディーラーがAや10を見せていてもピークがなく、最後にブラックジャックだとわかった場合は、ダブルダウンやスプリットで追加した賭け金も没収されます。この違いで6デッキでは0.11ポイントの不利になります。追加分は返すルールの卓なら、損はピークありの卓と同じです。ディーラーのAや10に対して11でダブルするかどうかなど、打ち方も変わる点に注意してください。</p>
+
+    <h2>インシュランスとイーブンマネーの控除率</h2>
+    <p>インシュランスは、ディーラーのアップカードがAのときに、賭け金の半分までを追加で置き、ディーラーがブラックジャックなら2:1で払われるサイドベットです。勝つのは裏のカードが10点札のときだけで、元が取れるには10点札の確率が1/3以上必要です。</p>
+    <p>6デッキの新しいシューでディーラーのAを除くと、残り311枚のうち10点札は96枚、確率は30.9%です。インシュランスの期待値は賭けた額の−7.4%になり、本体のブラックジャックの何倍も高い控除率です。1デッキでは−5.9%、8デッキでは−7.5%。手元に10と10を持っていると10点札がさらに減り、6デッキで−8.7%まで下がります。</p>
+    <p>自分がブラックジャックのときにすすめられるイーブンマネーは、インシュランスを半額かけたのと同じ結果になります。受ければ必ず賭け金と同額の勝ちですが、断ったときの平均は6デッキで賭け金の1.039倍です。毎回受けると、賭け金1,000円あたり平均約39円を手放す計算になります。カードを数えていない限り、インシュランスもイーブンマネーも断るのが損の少ない選択です。</p>
+
+    <h2>テーブルのルールの組み合わせ別ハウスエッジ</h2>
+    <p>実際の卓では複数のルールが同時に違います。代表的な組み合わせを、足し算ではなくすべてのカードの組み合わせをたどる正確な計算でも出し、計算機の足し算と並べました。</p>
+    <table>
+      <thead><tr><th>ルール（書いていないものは基準と同じ）</th><th class="num">正確な計算</th><th class="num">足し算の推定</th></tr></thead>
+      <tbody>
+        <tr><td>6デッキ、S17、DAS、3:2</td><td class="num">0.403%</td><td class="num">0.403%</td></tr>
+        <tr><td>6デッキ、H17、DAS、3:2</td><td class="num">0.615%</td><td class="num">0.615%</td></tr>
+        <tr><td>8デッキ、S17、DAS、3:2、レイトサレンダー</td><td class="num">0.355%</td><td class="num">0.355%</td></tr>
+        <tr><td>6デッキ、H17、レイトサレンダー、スプリット1回</td><td class="num">0.580%</td><td class="num">0.597%</td></tr>
+        <tr><td>2デッキ、H17、DASなし、6:5</td><td class="num">1.898%</td><td class="num">1.896%</td></tr>
+        <tr><td>6デッキ、H17、DAS、6:5</td><td class="num">1.975%</td><td class="num">1.975%</td></tr>
+      </tbody>
+    </table>
+    <p>足し算と正確な値の差は、H17とサレンダーが重なるときに少し開きます。H17ではディーラーの最終的な手が強くなり、降りたほうが得な手が増えるので、サレンダーの価値が上がるためです。それでも差は0.02ポイントほどで、卓を選ぶ目的なら足し算で十分です。</p>
+
+    <h2>ルールが良くても期待値はマイナス</h2>
+    <p>ここまでの数字は、ルールに合わせた最善の打ち方をした場合のものです。ディーラーと同じく17以上になるまで引き、ダブルダウンもスプリットもしない打ち方では期待値が約−5.7%になり、ルールの差よりも打ち方の差のほうがはるかに大きくなります。実際に置かれているルールの組み合わせではハウスエッジはプラスで、賭け方をどう工夫しても、長く遊ぶほど平均では負けます。</p>
+    <p>1,000円を100ハンド賭けた場合の平均の損は、0.40%の卓で約403円、6:5とH17の卓で約1,975円です。ルール選びは負けを小さくする方法であって、勝つ方法ではありません。</p>
+    <p>なお日本国内では刑法の賭博罪があり、警察庁は<a href="https://www.npa.go.jp/bureau/safetylife/hoan/onlinecasino/onlinecasino.html">海外で合法に運営されているオンラインカジノでも、日本から接続して賭ければ犯罪</a>だと案内しています。</p>
+
+    <h2>よくある質問</h2>
+    <h3>ブラックジャックのカジノルールでいちばん大事なのはどれですか</h3>
+    <p>ブラックジャックの配当です。3:2が6:5になるだけで、6デッキのハウスエッジは0.40%から1.76%に上がります。次に効くのがディーラーのソフト17で、H17はS17より約0.21ポイント不利です。</p>
+    <h3>S17とH17はどちらが有利ですか</h3>
+    <p>ディーラーがソフト17で止まるS17のほうがプレイヤーに有利です。H17では6デッキで約0.21ポイント、1デッキで約0.19ポイント、ハウスエッジが上がります。</p>
+    <h3>6:5のブラックジャックはどれくらい不利ですか</h3>
+    <p>3:2と比べて、6デッキで1.36ポイント、1デッキで1.39ポイント不利です。プレイヤーだけがブラックジャックになる確率（6デッキで4.532%）に、配当の差0.3を掛けた値です。</p>
+    <h3>インシュランスは取ったほうがいいですか</h3>
+    <p>取らないほうが損は少なくなります。6デッキではディーラーの裏が10点札の確率が30.9%で、元が取れる1/3に届かず、インシュランスの期待値は賭けた額の−7.4%です。自分がブラックジャックのときのイーブンマネーも同じ理由で断るほうが得です。</p>
+    <h3>デッキ数が少ないほど有利ですか</h3>
+    <p>ほかのルールが同じなら有利です。基準ルールで1デッキは−0.18%、6デッキは0.40%、8デッキは0.43%です。ただし1デッキでも6:5払いなら3:2の6デッキより不利になるので、デッキ数より先に配当を確かめてください。</p>
+
+    <footer class="foot">
+      <p>ギャンブルにはリスクがある。責任を持って遊ぶ。害が出ているときは <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> が相談先を案内している。18+。</p>
+    </footer>
+  </main>
+  <script>
+  (function () {
+    var BASE = {"1":-0.1839,"2":0.1778,"4":0.347,"5":0.3803,"6":0.4026,"8":0.4303};
+    var DEF = {h17: false, das: true, doubleOn: 'any', splitHands: 4, resplitAces: false, hitSplitAces: false, surrender: 'none', payout: 1.5, enhc: false};
+    var OPT = [
+      {f: 'h17', v: true, l: 'H17（ソフト17で引く）', e: [0.1911, 0.2018, 0.2097, 0.2114, 0.2125, 0.214]},
+      {f: 'das', v: false, l: 'スプリット後のダブル不可', e: [0.1415, 0.1428, 0.1421, 0.1419, 0.1418, 0.1416]},
+      {f: 'doubleOn', v: '9-11', l: 'ダブルは9〜11だけ', e: [0.1456, 0.1126, 0.1001, 0.0977, 0.0961, 0.0941]},
+      {f: 'doubleOn', v: '10-11', l: 'ダブルは10と11だけ', e: [0.2937, 0.2283, 0.2006, 0.1955, 0.1921, 0.1878]},
+      {f: 'splitHands', v: 3, l: 'スプリットは3ハンドまで', e: [0.0015, 0.0049, 0.0069, 0.0073, 0.0076, 0.008]},
+      {f: 'splitHands', v: 2, l: 'スプリットは1回だけ', e: [0.0288, 0.0443, 0.0516, 0.0531, 0.054, 0.0552]},
+      {f: 'resplitAces', v: true, l: 'Aのリスプリット可', e: [-0.0312, -0.0529, -0.0647, -0.0671, -0.0688, -0.0708]},
+      {f: 'hitSplitAces', v: true, l: 'スプリットしたAにヒット可', e: [-0.1411, -0.1682, -0.1825, -0.1854, -0.1874, -0.1898]},
+      {f: 'surrender', v: 'late', l: 'レイトサレンダー', e: [-0.022, -0.0512, -0.0668, -0.0703, -0.0726, -0.0758]},
+      {f: 'payout', v: 1.2, l: '配当6:5', e: [1.3948, 1.3735, 1.3631, 1.3611, 1.3597, 1.358]},
+      {f: 'payout', v: 1.4, l: '配当7:5', e: [0.4649, 0.4578, 0.4544, 0.4537, 0.4532, 0.4527]},
+      {f: 'payout', v: 1, l: '配当1:1', e: [2.3246, 2.2892, 2.2719, 2.2684, 2.2661, 2.2633]},
+      {f: 'payout', v: 2, l: '配当2:1', e: [-2.3246, -2.2892, -2.2719, -2.2684, -2.2661, -2.2633]},
+      {f: 'enhc', v: true, l: 'ヨーロピアン（ホールカードなし）', e: [0.1077, 0.1071, 0.1098, 0.1105, 0.1111, 0.1117]}
+    ];
+    var DECKS = [1, 2, 4, 5, 6, 8];
+    function estimate(r) {
+      var i = DECKS.indexOf(r.decks), parts = [], sum = BASE[String(r.decks)];
+      Object.keys(DEF).forEach(function (f) {
+        if (r[f] === DEF[f]) return;
+        var o = OPT.filter(function (x) { return x.f === f && x.v === r[f]; })[0];
+        parts.push({label: o.l, effect: o.e[i]});
+        sum += o.e[i];
+      });
+      return {base: BASE[String(r.decks)], parts: parts, houseEdge: sum};
+    }
+    function fmt(x, d) { return (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toFixed(d); }
+    function num(id) { return parseFloat(String(document.getElementById(id).value).replace(/[^0-9.]/g, '')) || 0; }
+    function val(id) { return document.getElementById(id).value; }
+    function render() {
+      var r = {
+        decks: parseInt(val('decks'), 10), h17: val('h17') === '1', das: val('das') === '1',
+        doubleOn: val('doubleOn'), splitHands: parseInt(val('splitHands'), 10),
+        resplitAces: val('resplitAces') === '1', hitSplitAces: val('hitSplitAces') === '1',
+        surrender: val('surrender'), payout: parseFloat(val('payout')), enhc: val('enhc') === '1'
+      };
+      var e = estimate(r), he = e.houseEdge;
+      document.getElementById('total').textContent = 'ハウスエッジ ' + (he < 0 ? '−' : '') + Math.abs(he).toFixed(2) + '%';
+      var bet = num('bet'), hands = num('hands'), loss = he / 100 * bet * hands;
+      document.getElementById('loss').textContent = bet > 0 && hands > 0
+        ? (loss >= 0 ? '平均の損：約' : '平均の得：約') + Math.round(Math.abs(loss)).toLocaleString('ja-JP') + '円（' + bet.toLocaleString('ja-JP') + '円×' + hands.toLocaleString('ja-JP') + 'ハンド、最善の打ち方の場合）'
+        : '';
+      var ul = document.getElementById('parts'); ul.innerHTML = '';
+      var items = [{label: r.decks + 'デッキの基準ルール', text: (e.base < 0 ? '−' : '') + Math.abs(e.base).toFixed(3) + '%'}];
+      e.parts.forEach(function (p) { items.push({label: p.label, text: fmt(p.effect, 3) + 'ポイント'}); });
+      items.forEach(function (it) { var li = document.createElement('li'); li.textContent = it.label + '：' + it.text; ul.appendChild(li); });
+    }
+    if (typeof module !== 'undefined') { module.exports = {estimate: estimate}; return; }
+    ['decks', 'h17', 'payout', 'doubleOn', 'das', 'splitHands', 'resplitAces', 'hitSplitAces', 'surrender', 'enhc'].forEach(function (id) {
+      document.getElementById(id).addEventListener('change', render);
+    });
+    ['bet', 'hands'].forEach(function (id) { document.getElementById(id).addEventListener('input', render); });
+    render();
+  })();
+  </script>
+</body>
+</html>

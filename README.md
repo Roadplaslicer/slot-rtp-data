@@ -219,6 +219,10 @@ The fractions, the rule effects, and the links to the Spanish chart and simulato
 
 [Ruleta casino](docs/es/ruleta-casino/index.html): reglas, pagos de cada apuesta, ventaja de la casa de 2.70% y 5.26% y calculadora de sesión.
 
+## Ruleta americana
+
+[Ruleta americana](docs/es/ruleta-americana/index.html): doble cero y ventaja de 2/38 = 5.26%, con la apuesta de cinco números al 7.89%.
+
 ## Roleta cassino
 
 [Roleta cassino](docs/pt/roleta-cassino/index.html): regras, pagamentos, vantagem da casa de 2,70%, 5,26% e 1,35% e calculadora de sessão.
@@ -261,6 +265,10 @@ python3 scripts/tableau_blackjack.py
 
 Gambling involves risk. Play responsibly. 18+.
 
+## ブラックジャック カジノルール
+
+[ブラックジャック カジノルール](docs/ja/blackjack-casino-rule/index.html): ルールごとのハウスエッジと、テーブルの条件を選んで計算できる計算機。
+
 ## ブラックジャック 期待値
 
 [ブラックジャック 期待値](docs/ja/blackjack-ev/index.html): 手札とディーラーのアップカードごとの期待値表と、ゲーム全体の期待値。
@@ -284,6 +292,10 @@ Gambling involves risk. Play responsibly. 18+.
 ## Roulette Strategie (DE)
 
 [Roulette Strategie](docs/de/roulette-strategie/index.html): Martingale, Fibonacci, D'Alembert und Paroli im Simulator, und warum keins den Hausvorteil schlägt.
+
+## Slot Machine Simulator (DE)
+
+[Slot Machine Simulator](docs/de/slot-machine-simulator/index.html): Walzen und Auszahlungstabelle einstellen, RTP und Volatilität berechnen und simulieren.
 
 ## Blackjack Basic Strategy (DE)
 
@@ -320,6 +332,14 @@ Wie stark die Grundstrategie den Hausvorteil senkt und warum das Spiel trotzdem 
 ## Sweet Bonanza (IT)
 
 [Sweet Bonanza slot](docs/it/sweet-bonanza/index.html): RTP ufficiale del 96,48%, alta volatilità, confronto con 1000, 2500 e Super Scatter e simulatore di sessioni.
+
+## Sugar Rush (IT)
+
+[Sugar Rush slot](docs/it/sugar-rush/index.html): RTP ufficiale del 96,50%, vincita massima di 5.000x e calcolo della perdita attesa.
+
+## Simulatore blackjack (IT)
+
+[Simulatore blackjack](docs/it/simulatore-blackjack/index.html): allenatore con consiglio di strategia e simulazione di milioni di mani.
 
 ## Simulatore di roulette (IT)
 
