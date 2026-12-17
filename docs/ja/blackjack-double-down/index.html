@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ブラックジャック ダブルダウンとは？使う場面と期待値</title>
+  <meta name="description" content="ブラックジャックのダブルダウンとは、賭け金を同額だけ追加してカードを1枚だけ受け取る打ち方です。ハード9〜11とソフト13〜18で使う場面、ヒットとの期待値の差、H17や10・11限定ルールでの違いを、手札を選べる計算機と期待値の表で解説します。">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/ja/blackjack-double-down/">
+  <link rel="alternate" hreflang="ja" href="https://roadplaslicer.github.io/slot-rtp-data/ja/blackjack-double-down/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="ブラックジャック ダブルダウンとは？使う場面と期待値">
+  <meta property="og:description" content="ブラックジャックのダブルダウンとは、賭け金を同額だけ追加してカードを1枚だけ受け取る打ち方です。ハード9〜11とソフト13〜18で使う場面、ヒットとの期待値の差、H17や10・11限定ルールでの違いを、手札を選べる計算機と期待値の表で解説します。">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/ja/blackjack-double-down/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/ja/blackjack-double-down/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ブラックジャック ダブルダウンとは？使う場面と期待値">
+  <meta name="twitter:description" content="ブラックジャックのダブルダウンとは、賭け金を同額だけ追加してカードを1枚だけ受け取る打ち方です。ハード9〜11とソフト13〜18で使う場面、ヒットとの期待値の差、H17や10・11限定ルールでの違いを、手札を選べる計算機と期待値の表で解説します。">
+  <meta name="twitter:image" content="https://roadplaslicer.github.io/slot-rtp-data/ja/blackjack-double-down/cover.webp">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <style>
+    .out .verdict { font-size: 22px; font-weight: 700; margin: 0 0 6px; }
+    .out ul { margin: 6px 0 0; padding-left: 20px; }
+    .out li { margin: 2px 0; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "ブラックジャック ダブルダウンとは？使う場面と期待値",
+      "description": "ブラックジャックのダブルダウンとは、賭け金を同額だけ追加してカードを1枚だけ受け取る打ち方です。ハード9〜11とソフト13〜18で使う場面、ヒットとの期待値の差、H17や10・11限定ルールでの違いを、手札を選べる計算機と期待値の表で解説します。",
+      "url": "https://roadplaslicer.github.io/slot-rtp-data/ja/blackjack-double-down/",
+      "mainEntityOfPage": "https://roadplaslicer.github.io/slot-rtp-data/ja/blackjack-double-down/",
+      "image": "https://roadplaslicer.github.io/slot-rtp-data/ja/blackjack-double-down/cover.webp",
+      "inLanguage": "ja",
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-17",
+      "author": {
+        "@type": "Organization",
+        "name": "Slot RTP data"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ブラックジャックのダブルダウンとは何ですか",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "最初の2枚が配られたあとで賭け金を同じ額だけ追加し、カードを1枚だけ受け取って勝負を決める打ち方です。1,000円賭けていれば2,000円の勝負になり、勝てば2,000円の儲け、負ければ2,000円を失います。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ダブルダウンは1ハンドで何回できますか",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "1回だけで、宣言できるのは最初の2枚の時点です。ヒットしたあとはできません。スプリット後のダブルを認めるテーブル（DAS）なら、分けたそれぞれのハンドで1回ずつダブルできます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "11ならいつでもダブルダウンしますか",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "6デッキでディーラーがソフト17で止まるテーブルでは、ディーラーがAのときだけはヒットです。期待値はヒット+0.148、ダブル+0.130です。ディーラーがソフト17で引くテーブルや1デッキでは、Aに対してもダブルが上になります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ソフト18（A,7）はダブルダウンしますか",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ディーラーが3〜6ならダブル、2・7・8ならスタンド、9・10・Aならヒットです。ディーラーがソフト17で引くテーブルでは、2に対してもダブルになります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ダブルダウンで勝つ確率は上がりますか",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "上がりません。ダブルは勝ちやすい場面で賭け金を増やす手です。11対6でダブルしても勝ちは63.8%、負けは29.6%で、ゲーム全体の期待値は表どおりに打っても約-0.40%のままです。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>ギャンブルにはリスクがある。責任を持って遊ぶ。</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">更新 17.12.2026</p>
+    <p><a href="../">日本語のページ</a></p>
+    <h1>ブラックジャックのダブルダウンとは？使う場面と期待値の差</h1>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="ブラックジャック ダブルダウン：緑のテーブルに積まれた2つのチップの山とカード">
+    <p>ブラックジャックのダブルダウン（ダブル）とは、最初の2枚を見たあとで賭け金を同じ額だけ追加し、カードをちょうど1枚だけ受け取って勝負を決める打ち方です。ハードの9・10・11や、Aを含むソフト13〜18を持ち、ディーラーのアップカードが2〜6のような弱いカードのときに使うと、ヒットより期待値が大きくなります。</p>
+    <p>たとえば11でディーラーが6なら、1,000円の賭けに対する平均の儲けはヒットで約341円、ダブルで約683円です。どの手でダブルするかと、その判断がテーブルのルールでどう変わるかを、下の表と計算機で確かめられます。</p>
+
+    <h2>ダブルダウンのルールと宣言のしかた</h2>
+    <p>ダブルダウンを宣言できるのは、最初の2枚が配られた直後だけです。一度でもヒットしたあとはダブルできません。追加する賭け金は元の賭け金と同じ額までで、1,000円賭けていれば1,000円を足して合計2,000円の勝負になります。勝てば2,000円に対して1:1で払われ、負ければ2,000円を失います。引き分けなら両方とも戻ってきます。</p>
+    <p>受け取れるカードは1枚だけです。11に2が来て13になっても、それ以上は引けずにスタンドになります。ランドカジノでは、元のチップの横に同じ額のチップを置き、人差し指を1本立てて合図するのが一般的で、ディーラーは追加の1枚を横向きに置いて配ることが多いです。オンラインのテーブルでは「ダブル」のボタンを押すだけです。</p>
+    <p>追加を元の賭け金より少なくする「ダブル・フォー・レス」を認めるカジノもありますが、ダブルが正解の場面では満額を足すほうが得です。ダブルの期待値は追加した額に比例するので、11対6で半額だけ足すと期待値は+0.512になり、満額の+0.683より小さくなります。スプリットしたあとの各ハンドでダブルできるか（DAS）や、ディーラーがブラックジャックを先に確認するかどうかはテーブルごとに違います。ブラックジャックそのものの進め方はブラックジャックの基本ルールにまとめています。</p>
+
+    <h2>ダブルダウンを使う場面（6デッキ・S17）</h2>
+    <p>6デッキで、ディーラーがソフト17で止まる（S17）、どの2枚でもダブルできる一般的なテーブルでは、ベーシックストラテジーでダブルするのは次の手です。ここにない手、たとえばハード8以下や12以上、A,9ではダブルしません。</p>
+    <table>
+      <thead><tr><th>手札</th><th>ダブルするアップカード</th><th>それ以外のアップカード</th></tr></thead>
+      <tbody>
+        <tr><td>ハード9</td><td>3〜6</td><td>ヒット</td></tr>
+        <tr><td>ハード10</td><td>2〜9</td><td>ヒット</td></tr>
+        <tr><td>ハード11</td><td>2〜10（H17ならAも）</td><td>ヒット</td></tr>
+        <tr><td>A,2とA,3</td><td>5・6</td><td>ヒット</td></tr>
+        <tr><td>A,4とA,5</td><td>4〜6</td><td>ヒット</td></tr>
+        <tr><td>A,6</td><td>3〜6</td><td>ヒット</td></tr>
+        <tr><td>A,7（ソフト18）</td><td>3〜6（H17なら2も）</td><td>2・7・8はスタンド、9・10・Aはヒット</td></tr>
+        <tr><td>A,8（ソフト19）</td><td>H17のときの6だけ</td><td>スタンド</td></tr>
+      </tbody>
+    </table>
+    <p>ハードの9〜11は、次の1枚が10点札なら19〜21になる手です。10点札は13種類のうち4種類あるので、1枚で強い手になりやすく、さらに引く権利を手放しても損が小さくて済みます。ソフトハンドは、Aを11と数えても21を超えない手のことで、1枚引いてもバーストしません。ディーラーが4〜6を見せているときは、ディーラーのバーストが約40〜43%と多いので、こちらの手が多少弱くても賭け金を増やす価値があります。</p>
+    <p>ペアやサレンダーまで含めた全部の手は<a href="../blackjack-basic-strategy/">ルール別のベーシックストラテジー表</a>で確認できます。ペアの5,5はスプリットせず、ハード10としてダブルの表どおりに打ちます。</p>
+
+    <h2>ヒットとダブルの期待値はどれくらい違うか</h2>
+    <p>ダブルの期待値は「1枚だけ引いて止まったときの期待値」の2倍です。ヒットは悪いカードが来たらもう一度引けるぶん有利で、ダブルは賭け金が2倍になるぶん有利です。どちらが上回るかは、1枚で勝負が決まりやすい手かどうかで決まります。下の表は、元の賭け金を1としたときの期待値です。</p>
+    <table>
+      <thead><tr><th>手札</th><th>ディーラー</th><th>ダブル</th><th>ダブル以外で最善の手</th></tr></thead>
+      <tbody>
+        <tr><td>11（6,5）</td><td>6</td><td>+0.683</td><td>+0.341（ヒット）</td></tr>
+        <tr><td>11（6,5）</td><td>10</td><td>+0.178</td><td>+0.119（ヒット）</td></tr>
+        <tr><td>11（6,5）</td><td>A</td><td>+0.130</td><td>+0.148（ヒット）</td></tr>
+        <tr><td>10（6,4）</td><td>9</td><td>+0.148</td><td>+0.117（ヒット）</td></tr>
+        <tr><td>10（6,4）</td><td>10</td><td>-0.006</td><td>+0.027（ヒット）</td></tr>
+        <tr><td>9（5,4）</td><td>3</td><td>+0.133</td><td>+0.108（ヒット）</td></tr>
+        <tr><td>9（5,4）</td><td>7</td><td>+0.118</td><td>+0.176（ヒット）</td></tr>
+        <tr><td>A,7</td><td>3</td><td>+0.179</td><td>+0.151（スタンド）</td></tr>
+        <tr><td>A,2</td><td>5</td><td>+0.140</td><td>+0.137（ヒット）</td></tr>
+        <tr><td>A,8</td><td>6</td><td>+0.480</td><td>+0.494（スタンド）</td></tr>
+      </tbody>
+    </table>
+    <p>6デッキ、S17、ブラックジャック3:2、ディーラーがブラックジャックを確認したあとの値で、配られた3枚を除いた山から正確に計算しています。11対6のダブルとヒットの差は0.341で、1,000円の賭けなら1回あたり平均341円の違いです。一方でA,2対5の差は0.003、1,000円で3円しかありません。表どおりにダブルするのが正解であることは変わりませんが、迷いやすい境目の手では差はこのくらい小さくなります。</p>
+    <p>11対Aではヒットのほうが0.018上です。ディーラーがAのときは、ブラックジャックでないと確認されたあとでもバーストが約17%しかなく、10を見せたときの約23%より少ないため、1枚で止まる手では勝ちきれない場面が増えます。10対10では、ダブルの期待値がわずかにマイナスで、ヒットならプラスに残ります。各アップカードでのスタンドやスプリットまで含めた期待値の一覧は<a href="../blackjack-ev/">手札別の期待値表</a>に載せています。</p>
+
+    <h2>手札とディーラーのカードでダブルすべきか計算する</h2>
+    <p>手札の2枚、ディーラーのアップカード、テーブルのルールを選ぶと、ダブルとそれ以外の手の期待値、その差を1,000円あたりの金額で表示します。計算は配られた3枚を除いた山について正確に行うので、同じ合計11でも6,5と9,2で少し値が変わります。ペアを選んだ場合はスプリットも比べます。</p>
+    <div class="calc" id="ddtool">
+      <div class="fields">
+        <label>手札の1枚目
+          <select id="c1"></select>
+        </label>
+        <label>手札の2枚目
+          <select id="c2"></select>
+        </label>
+        <label>ディーラーのアップカード
+          <select id="up"></select>
+        </label>
+        <label>デッキ数
+          <select id="decks">
+            <option value="1">1デッキ</option>
+            <option value="2">2デッキ</option>
+            <option value="4">4デッキ</option>
+            <option value="6" selected>6デッキ</option>
+            <option value="8">8デッキ</option>
+          </select>
+        </label>
+        <label>ディーラーのソフト17
+          <select id="h17">
+            <option value="0" selected>止まる（S17）</option>
+            <option value="1">引く（H17）</option>
+          </select>
+        </label>
+        <label>ダブルダウンできる手
+          <select id="doubleOn">
+            <option value="any" selected>どの2枚でも</option>
+            <option value="9-11">合計9〜11だけ</option>
+            <option value="10-11">合計10と11だけ</option>
+          </select>
+        </label>
+      </div>
+      <div class="out" id="ddout" aria-live="polite"><p>計算しています…</p></div>
+    </div>
+    <p class="note">計算には、全手の期待値を出すオープンソースの<a href="https://github.com/Roadplaslicer/blackjack-calculator">ブラックジャック計算エンジン</a>をそのまま使っています。11対6や10対9の値は、Wizard of Oddsが公開している<a href="https://wizardofodds.com/games/blackjack/appendix/9/6ds17r4/">6デッキS17の期待値表</a>と小数第4位まで一致します。</p>
+
+    <h2>ダブルしても勝つ確率は上がらない</h2>
+    <p>ダブルは勝ちやすさを変える手ではなく、勝ちやすい場面で賭け金を増やす手です。1枚引いて止まったあとの勝ち・引き分け・負けの確率を、ディーラーがブラックジャックでないと確認されたあとの値で計算すると次のようになります。</p>
+    <table>
+      <thead><tr><th>ダブルした手</th><th>勝ち</th><th>引き分け</th><th>負け</th></tr></thead>
+      <tbody>
+        <tr><td>11（6,5）対6</td><td>63.8%</td><td>6.6%</td><td>29.6%</td></tr>
+        <tr><td>11（6,5）対10</td><td>51.0%</td><td>6.8%</td><td>42.1%</td></tr>
+        <tr><td>10（6,4）対9</td><td>49.3%</td><td>8.7%</td><td>41.9%</td></tr>
+        <tr><td>A,7対3</td><td>50.6%</td><td>7.8%</td><td>41.6%</td></tr>
+      </tbody>
+    </table>
+    <p>いちばん有利な11対6でも、3回に1回近くは2,000円を失います。10対9では勝ちが半分に届かず、それでも負けより勝ちが7ポイントほど多いので、賭け金を2倍にした分だけ期待値が増えます。ダブルを正しく使うと、平均の結果は良くなる一方で、手元の資金の上下は大きくなります。手持ちが少ないときに、表でダブルの場面だからと最後のチップを全部足す必要はありません。</p>
+
+    <h2>H17・デッキ数・残りの山で変わる手</h2>
+    <p>ディーラーがソフト17でも引くH17のテーブルでは、S17ではダブルしない3つの手がダブルに変わります。11対Aはダブル+0.124とヒット+0.109、A,7対2はダブル+0.116とスタンド+0.113、A,8対6はダブル+0.462とスタンド+0.452です。どれも差は0.003〜0.015と小さいので、ルールがわからないテーブルでどちらを選んでも大きな損にはなりません。</p>
+    <p>デッキ数が少ないと、ダブルする手が増えます。1デッキS17では、9対2がダブル+0.114でヒット+0.093を上回り、8（5,3）対5と対6もダブルが上になります（+0.155と+0.190）。11対Aも、1デッキならダブル+0.240でヒット+0.173を大きく上回ります。配られたカードが山の残りに与える影響が、デッキ数が少ないほど大きいからです。</p>
+    <p>同じ理由で、山に10点札が多く残っているときはダブルの価値が上がります。6デッキの山から2〜6を4枚ずつ、計20枚抜いた状態で計算すると、11対Aはダブル+0.235とヒット+0.177、9対2はダブル+0.130とヒット+0.102になり、どちらもダブルが上に変わります。残りの山の偏りを数えて打ち方や賭け金を変える方法は<a href="../blackjack-counting/">カードカウンティングの解説</a>で扱っています。</p>
+
+    <h2>ダブルを制限するルールの不利</h2>
+    <p>ダブルダウンを合計10と11だけに限るテーブル（D10）は、どの2枚でもダブルできるテーブルと比べてハウスエッジが6デッキで約0.19ポイント、1デッキで約0.29ポイント上がります。9〜11に限る場合は6デッキで約0.10ポイントです。失うのは主にソフトハンドと9のダブルで、デッキ数が少ないほどそうした場面の価値が大きいので、制限の不利も大きくなります。スプリットしたあとのダブルができないテーブルは、デッキ数にかかわらず約0.14ポイント不利です。</p>
+    <p>0.19ポイントは、1,000円のハンドを100回打つと平均で約190円の差です。ほかのルールと合わせた全体の不利は<a href="../blackjack-casino-rule/">カジノルールごとのハウスエッジ</a>で計算できます。</p>
+
+    <h2>ダブルダウンを正しく使っても期待値はマイナス</h2>
+    <p>ダブルダウンは、プレイヤーに有利な場面で賭け金を増やせる数少ない手段で、ベーシックストラテジーの損を小さくする柱の1つです。それでも、6デッキ、S17、3:2、スプリット後のダブルありのテーブルで表どおりに打ったときの期待値は約-0.40%で、ゲーム全体ではカジノが有利なままです。負けを取り返すために賭け金を倍にしていく賭け方とは別物です。</p>
+    <p>なお日本国内では刑法の賭博罪があり、<a href="https://www.npa.go.jp/bureau/safetylife/hoan/onlinecasino/onlinecasino.html">警察庁</a>は海外で合法に運営されているオンラインカジノでも、日本から接続して賭ければ犯罪になると案内しています。</p>
+
+    <h2>よくある質問</h2>
+    <h3>ブラックジャックのダブルダウンとは何ですか</h3>
+    <p>最初の2枚が配られたあとで賭け金を同じ額だけ追加し、カードを1枚だけ受け取って勝負を決める打ち方です。1,000円賭けていれば2,000円の勝負になり、勝てば2,000円の儲け、負ければ2,000円を失います。</p>
+    <h3>ダブルダウンは1ハンドで何回できますか</h3>
+    <p>1回だけで、宣言できるのは最初の2枚の時点です。ヒットしたあとはできません。スプリット後のダブルを認めるテーブル（DAS）なら、分けたそれぞれのハンドで1回ずつダブルできます。</p>
+    <h3>11ならいつでもダブルダウンしますか</h3>
+    <p>6デッキでディーラーがソフト17で止まるテーブルでは、ディーラーがAのときだけはヒットです。期待値はヒット+0.148、ダブル+0.130です。ディーラーがソフト17で引くテーブルや1デッキでは、Aに対してもダブルが上になります。</p>
+    <h3>ソフト18（A,7）はダブルダウンしますか</h3>
+    <p>ディーラーが3〜6ならダブル、2・7・8ならスタンド、9・10・Aならヒットです。ディーラーがソフト17で引くテーブルでは、2に対してもダブルになります。</p>
+    <h3>ダブルダウンで勝つ確率は上がりますか</h3>
+    <p>上がりません。ダブルは勝ちやすい場面で賭け金を増やす手です。11対6でダブルしても勝ちは63.8%、負けは29.6%で、ゲーム全体の期待値は表どおりに打っても約-0.40%のままです。</p>
+    <footer class="foot">
+      <p>ギャンブルにはリスクがある。責任を持って遊ぶ。害が出ているときは <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> が相談先を案内している。18+。</p>
+    </footer>
+  </main>
+  <script>
+(function () {
+
+const DEFAULT_RULES = Object.freeze({
+  decks: 6,
+  hitSoft17: false,      // H17 when true, S17 when false
+  doubleAfterSplit: true,
+  doubleOn: 'any',       // 'any' | '9-11' | '10-11' (hard totals of two cards)
+  maxSplitHands: 4,      // 2, 3 or 4
+  resplitAces: false,
+  hitSplitAces: false,
+  alwaysResplit: false,  // true resplits every pair card; Wizard of Odds Appendix 9 split values match this
+  lateSurrender: false,
+  blackjackPays: 1.5,    // 1.5 for 3:2, 1.2 for 6:5
+});
+
+const BUST = 5; // index in dealer outcome arrays: 17, 18, 19, 20, 21, bust
+const RANK_CODE = Array.from({ length: 11 }, (_, c) => (c ? 16 ** (c - 1) : 0));
+
+function parseCard(c) {
+  if (typeof c === 'number') {
+    if (Number.isInteger(c) && c >= 1 && c <= 11) return c === 11 ? 1 : c;
+    throw new Error(`bad card: ${c}`);
+  }
+  const s = String(c).trim().toUpperCase();
+  if (s === 'A') return 1;
+  if (['T', 'J', 'Q', 'K', '10'].includes(s)) return 10;
+  const n = Number(s);
+  if (Number.isInteger(n) && n >= 2 && n <= 9) return n;
+  throw new Error(`bad card: ${c}`);
+}
+
+function fullShoe(decks) {
+  if (!Number.isInteger(decks) || decks < 1 || decks > 8) throw new Error('decks must be 1..8');
+  const s = new Array(11).fill(4 * decks);
+  s[0] = 0;
+  s[10] = 16 * decks;
+  return s;
+}
+
+function shoeTotal(s) {
+  let t = 0;
+  for (let i = 1; i <= 10; i++) t += s[i];
+  return t;
+}
+
+function handValue(cards) {
+  let t = 0, aces = 0;
+  for (const c of cards) { t += c; if (c === 1) aces++; }
+  const soft = aces > 0 && t + 10 <= 21;
+  return { total: soft ? t + 10 : t, soft };
+}
+
+function addCard(hard, hasAce, c) {
+  const h = hard + c;
+  const a = hasAce || c === 1;
+  return a && h + 10 <= 21 ? [h + 10, true, h, a] : [h, false, h, a];
+}
+
+function normRules(rules) {
+  const r = { ...DEFAULT_RULES, ...(rules || {}) };
+  if (![2, 3, 4].includes(r.maxSplitHands)) throw new Error('maxSplitHands must be 2, 3 or 4');
+  if (!['any', '9-11', '10-11'].includes(r.doubleOn)) throw new Error("doubleOn must be 'any', '9-11' or '10-11'");
+  return r;
+}
+
+class Calculator {
+  constructor(rules) {
+    this.rules = normRules(rules);
+    this.dealerCache = new Map();
+  }
+
+  // Card the dealer cannot have in the hole once the peek showed no blackjack.
+  bjCard(up) {
+    if (up === 1) return 10;
+    if (up === 10) return 1;
+    return 0;
+  }
+
+  // P(no dealer blackjack | shoe) for upcard `up`.
+  noBJ(shoe, up) {
+    const b = this.bjCard(up);
+    return b ? 1 - shoe[b] / shoeTotal(shoe) : 1;
+  }
+
+  // Dealer final totals [17,18,19,20,21,bust], weighted by P(no blackjack).
+  // The weights sum to noBJ(shoe, up).
+  dealer(shoe, up) {
+    const key = up + '|' + shoe.join(',');
+    let d = this.dealerCache.get(key);
+    if (d) return d;
+    if (this.dealerCache.size > 400000) this.dealerCache.clear();
+    const h17 = this.rules.hitSoft17;
+    const s = shoe.slice();
+    let n = shoeTotal(s);
+    const memo = new Map();
+    let code = 0; // multiset of drawn cards, 4 bits per rank
+
+    const rec = (hard, hasAce) => {
+      const soft = hasAce && hard + 10 <= 21;
+      const tot = soft ? hard + 10 : hard;
+      const out = [0, 0, 0, 0, 0, 0];
+      if (tot > 21) { out[BUST] = 1; return out; }
+      if (tot > 17 || (tot === 17 && !(soft && h17))) { out[tot - 17] = 1; return out; }
+      const m = memo.get(code);
+      if (m) return m;
+      for (let c = 1; c <= 10; c++) {
+        if (!s[c]) continue;
+        const p = s[c] / n;
+        s[c]--; n--; code += RANK_CODE[c];
+        const r = rec(hard + c, hasAce || c === 1);
+        s[c]++; n++; code -= RANK_CODE[c];
+        for (let i = 0; i < 6; i++) out[i] += p * r[i];
+      }
+      memo.set(code, out);
+      return out;
+    };
+
+    d = [0, 0, 0, 0, 0, 0];
+    const b = this.bjCard(up);
+    for (let c = 1; c <= 10; c++) {
+      if (!s[c] || c === b) continue;
+      const p = s[c] / n;
+      s[c]--; n--; code = RANK_CODE[c];
+      const r = rec(up + c, up === 1 || c === 1);
+      s[c]++; n++;
+      for (let i = 0; i < 6; i++) d[i] += p * r[i];
+    }
+    this.dealerCache.set(key, d);
+    return d;
+  }
+
+  // Weighted EV of standing on `total` (bust totals lose).
+  standW(total, shoe, up) {
+    if (total > 21) return -this.noBJ(shoe, up);
+    const d = this.dealer(shoe, up);
+    let ev = d[BUST];
+    for (let t = 17; t <= 21; t++) {
+      if (total > t) ev += d[t - 17];
+      else if (total < t) ev -= d[t - 17];
+    }
+    return ev;
+  }
+
+  canDouble(total, soft) {
+    const r = this.rules.doubleOn;
+    if (r === 'any') return true;
+    if (soft) return false;
+    return r === '9-11' ? total >= 9 && total <= 11 : total >= 10 && total <= 11;
+  }
+
+  // Weighted EV of hitting once and then playing on by hit or stand,
+  // each later decision made on the exact remaining shoe.
+  hitW(hard, hasAce, shoe, up, memo) {
+    const key = hard + (hasAce ? 'a' : 'h') + shoe.join(',');
+    const m = memo.get(key);
+    if (m !== undefined) return m;
+    const n = shoeTotal(shoe);
+    let ev = 0;
+    for (let c = 1; c <= 10; c++) {
+      if (!shoe[c]) continue;
+      const p = shoe[c] / n;
+      shoe[c]--;
+      const [tot, , h, a] = addCard(hard, hasAce, c);
+      let v;
+      if (tot > 21) v = -this.noBJ(shoe, up);
+      else {
+        v = this.standW(tot, shoe, up);
+        if (tot < 21) v = Math.max(v, this.hitW(h, a, shoe, up, memo));
+      }
+      shoe[c]++;
+      ev += p * v;
+    }
+    memo.set(key, ev);
+    return ev;
+  }
+
+  doubleW(hard, hasAce, shoe, up) {
+    const n = shoeTotal(shoe);
+    let ev = 0;
+    for (let c = 1; c <= 10; c++) {
+      if (!shoe[c]) continue;
+      const p = shoe[c] / n;
+      shoe[c]--;
+      const [tot] = addCard(hard, hasAce, c);
+      ev += p * 2 * this.standW(tot, shoe, up);
+      shoe[c]++;
+    }
+    return ev;
+  }
+
+  // Best weighted EV of a two-card hand after a split (no further split here).
+  splitHandW(p, c, shoe, up, memo) {
+    const hard = p + c;
+    const hasAce = p === 1 || c === 1;
+    const [tot] = addCard(p, p === 1, c);
+    if (p === 1 && !this.rules.hitSplitAces) return this.standW(tot, shoe, up);
+    let v = this.standW(tot, shoe, up);
+    if (tot < 21) v = Math.max(v, this.hitW(hard, hasAce, shoe, up, memo));
+    if (this.rules.doubleAfterSplit && this.canDouble(tot, tot !== hard)) {
+      v = Math.max(v, this.doubleW(hard, hasAce, shoe, up));
+    }
+    return v;
+  }
+
+  // Split EV. Like Wizard of Odds Appendix 9, each split hand sees the shoe
+  // minus the pair cards dealt so far, not the other cards of other hands.
+  splitW(p, shoe, up) {
+    const r = this.rules;
+    const H = p === 1 && !r.resplitAces ? 2 : r.maxSplitHands;
+    const terms = []; // per extra pair cards removed: [pP, A(r), B(r)]
+    const term = (k) => {
+      if (terms[k]) return terms[k];
+      const s = shoe.slice();
+      s[p] -= k;
+      const n = shoeTotal(s);
+      const memo = new Map();
+      let A = 0;
+      for (let c = 1; c <= 10; c++) {
+        if (c === p || !s[c]) continue;
+        s[c]--;
+        A += (s[c] + 1) / n * this.splitHandW(p, c, s, up, memo);
+        s[c]++;
+      }
+      const pP = s[p] / n;
+      let B = 0;
+      if (pP > 0) {
+        s[p]--;
+        B = this.splitHandW(p, p, s, up, memo);
+      }
+      return (terms[k] = { pP, A, B });
+    };
+    const f = (q, h, k) => {
+      if (q === 0) return 0;
+      const { pP, A, B } = term(k);
+      let v = A + (1 - pP) * f(q - 1, h, k);
+      if (pP > 0) {
+        // A pair card on a split hand: keep it as a hand or resplit,
+        // whichever is worth more (resplitting is never forced).
+        let keep = B + f(q - 1, h, k + 1);
+        if (h < H) keep = r.alwaysResplit ? f(q + 1, h + 1, k + 1) : Math.max(keep, f(q + 1, h + 1, k + 1));
+        v += pP * keep;
+      }
+      return v;
+    };
+    return f(2, 2, 0);
+  }
+
+  // Main entry: EV of every legal action for a hand against an upcard.
+  evaluate(playerCards, dealerUp, opts = {}) {
+    const player = playerCards.map(parseCard);
+    const up = parseCard(dealerUp);
+    if (player.length < 2) throw new Error('need at least two player cards');
+    const shoe = opts.shoe ? opts.shoe.slice() : fullShoe(this.rules.decks);
+    for (const c of [...player, up, ...(opts.removed || []).map(parseCard)]) {
+      if (shoe[c] <= 0) throw new Error(`no ${c === 1 ? 'ace' : c} left in the shoe`);
+      shoe[c]--;
+    }
+    const { total, soft } = handValue(player);
+    const hard = player.reduce((a, b) => a + b, 0);
+    const hasAce = player.includes(1);
+    const N0 = this.noBJ(shoe, up);
+    const two = player.length === 2;
+    const res = {
+      player: player.slice(), dealer: up, total, soft,
+      pDealerBlackjack: 1 - N0,
+      actions: {},
+    };
+    if (total > 21) { res.actions.bust = -1; res.best = 'bust'; return res; }
+    if (two && total === 21) {
+      res.blackjack = true;
+      res.actions.stand = this.rules.blackjackPays;
+      res.best = 'stand';
+      return res;
+    }
+    const memo = new Map();
+    const a = res.actions;
+    a.stand = this.standW(total, shoe, up) / N0;
+    if (total < 21) a.hit = this.hitW(hard, hasAce, shoe, up, memo) / N0;
+    if (two && this.canDouble(total, soft)) a.double = this.doubleW(hard, hasAce, shoe, up) / N0;
+    if (two && player[0] === player[1]) a.split = this.splitW(player[0], shoe, up) / N0;
+    if (two && this.rules.lateSurrender) a.surrender = -0.5;
+    res.best = Object.keys(a).reduce((x, y) => (a[y] > a[x] ? y : x));
+    res.dealerOutcomes = this.dealerOutcomes(up, shoe);
+    return res;
+  }
+
+  // Dealer final-total probabilities given no blackjack, for display.
+  dealerOutcomes(up, shoe) {
+    const d = this.dealer(shoe, up);
+    const n = d.reduce((x, y) => x + y, 0);
+    return { 17: d[0] / n, 18: d[1] / n, 19: d[2] / n, 20: d[3] / n, 21: d[4] / n, bust: d[5] / n };
+  }
+}
+
+function evaluate(playerCards, dealerUp, rules = {}, opts = {}) {
+  return new Calculator(rules).evaluate(playerCards, dealerUp, opts);
+}
+
+var CARDS = [['A', 1], ['2', 2], ['3', 3], ['4', 4], ['5', 5], ['6', 6], ['7', 7], ['8', 8], ['9', 9], ['10', 10]];
+var NAMES = { stand: 'スタンド', hit: 'ヒット', double: 'ダブル', split: 'スプリット' };
+var $ = function (id) { return document.getElementById(id); };
+function fill(id, def) {
+  var el = $(id);
+  CARDS.forEach(function (c) {
+    var o = document.createElement('option');
+    o.value = c[1]; o.textContent = c[1] === 10 ? '10・J・Q・K' : c[0];
+    if (c[1] === def) o.selected = true;
+    el.appendChild(o);
+  });
+}
+fill('c1', 6); fill('c2', 5); fill('up', 6);
+function sg(x) { return (x >= 0 ? '+' : '') + x.toFixed(3); }
+function yen(x) { return Math.round(Math.abs(x) * 1000).toLocaleString('ja-JP') + '円'; }
+function ddAdvice(p1, p2, up, rules) {
+  var r = new Calculator(rules).evaluate([p1, p2], up);
+  if (r.blackjack) return { blackjack: true };
+  var a = r.actions, other = null, otherKey = null;
+  ['stand', 'hit', 'split'].forEach(function (k) {
+    if (a[k] !== undefined && (other === null || a[k] > other)) { other = a[k]; otherKey = k; }
+  });
+  var dbl = a.double, allowed = dbl !== undefined;
+  if (!allowed) dbl = new Calculator(Object.assign({}, rules, { doubleOn: 'any' })).evaluate([p1, p2], up).actions.double;
+  return { total: r.total, soft: r.soft, allowed: allowed, dbl: dbl, other: other, otherKey: otherKey, diff: dbl - other, doubleBest: dbl > other };
+}
+function run() {
+  var p1 = +$('c1').value, p2 = +$('c2').value, up = +$('up').value;
+  var rules = { decks: +$('decks').value, hitSoft17: $('h17').value === '1', doubleOn: $('doubleOn').value };
+  var out = $('ddout');
+  try {
+    var x = ddAdvice(p1, p2, up, rules);
+    if (x.blackjack) { out.innerHTML = '<p class="verdict">ブラックジャックです</p><p>ダブルの判断は必要ありません。</p>'; return; }
+    var hand = (x.soft ? 'ソフト' : 'ハード') + x.total;
+    var verdict = x.doubleBest ? (x.allowed ? 'ダブルする' : 'ダブルしたい手ですが、このルールではできません') : 'ダブルしない（' + NAMES[x.otherKey] + '）';
+    var lines = '<li>ダブルの期待値：' + sg(x.dbl) + '</li>' +
+      '<li>' + NAMES[x.otherKey] + 'の期待値：' + sg(x.other) + '</li>' +
+      '<li>差：' + sg(x.diff) + '（1,000円の賭けで1回あたり' + (x.diff >= 0 ? 'ダブルが' : 'ダブルのほうが') + yen(x.diff) + (x.diff >= 0 ? '上' : '下') + '）</li>';
+    out.innerHTML = '<p class="verdict">' + verdict + '</p><p>' + hand + '、ディーラーの' + (up === 1 ? 'A' : up) + 'に対して</p><ul>' + lines + '</ul>' +
+      (x.allowed ? '' : '<p>ダブルの値は、どの2枚でもダブルできる場合の参考値です。</p>');
+  } catch (e) {
+    out.innerHTML = '<p>' + (e && e.message ? e.message : e) + '</p>';
+  }
+}
+['c1', 'c2', 'up', 'decks', 'h17', 'doubleOn'].forEach(function (id) { $(id).addEventListener('change', run); });
+run();
+
+})();
+  </script>
+</body>
+</html>

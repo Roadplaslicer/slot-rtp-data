@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Permanenze roulette: 10 milioni di giri e test statistici</title>
+  <meta name="description" content="Permanenze roulette simulate: 10 milioni di giri della ruota europea, CSV da scaricare, test del chi-quadrato, ritardi e serie di colore contro la teoria.">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/it/permanenze-roulette/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Permanenze roulette: 10 milioni di giri e test statistici">
+  <meta property="og:description" content="Permanenze roulette simulate: 10 milioni di giri della ruota europea, CSV da scaricare, test del chi-quadrato, ritardi e serie di colore contro la teoria.">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/it/permanenze-roulette/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/it/permanenze-roulette/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:locale" content="it_IT">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <style>
+    .calc textarea { width: 100%; min-height: 110px; padding: 8px; font: 15px/1.4 "DejaVu Sans Mono", monospace; border: 1px solid var(--line); background: #fff; color: var(--ink); box-sizing: border-box; }
+    .cells { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 4px; margin: 10px 0 14px; }
+    .cell { display: flex; flex-direction: column; align-items: center; padding: 4px 2px; border-radius: 4px; color: #f6f2e8; font: 14px/1.25 "DejaVu Sans", "Nimbus Sans", sans-serif; }
+    .cell b { font-size: 12px; opacity: .85; }
+    .cell small { font-size: 10px; opacity: .85; }
+    .cell.R { background: #b5452b; } .cell.N { background: #1b1914; } .cell.V { background: #1f6f50; }
+    .out .warn { color: #b5452b; font-weight: 600; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Permanenze roulette simulate: 10 milioni di giri della ruota europea",
+  "headline": "Permanenze roulette: 10 milioni di giri e test statistici",
+  "description": "Permanenze roulette simulate: 10 milioni di giri della ruota europea, CSV da scaricare, test del chi-quadrato, ritardi e serie di colore contro la teoria.",
+  "url": "https://roadplaslicer.github.io/slot-rtp-data/it/permanenze-roulette/",
+  "image": "https://roadplaslicer.github.io/slot-rtp-data/it/permanenze-roulette/cover.webp",
+  "inLanguage": "it",
+  "keywords": ["permanenze roulette", "roulette europea", "chi-quadrato", "ritardi", "numeri caldi e freddi"],
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "isAccessibleForFree": true,
+  "measurementTechnique": "Simulazione Monte Carlo con il generatore Mersenne Twister di Python, seed 20261217",
+  "variableMeasured": ["giro", "numero", "colore"],
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "text/csv",
+      "name": "Primi 100.000 giri",
+      "contentUrl": "https://roadplaslicer.github.io/slot-rtp-data/it/permanenze-roulette/permanenze-100000.csv"
+    },
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "text/csv",
+      "name": "Frequenze dei 37 numeri su 10 milioni di giri",
+      "contentUrl": "https://roadplaslicer.github.io/slot-rtp-data/it/permanenze-roulette/frequenze-10M.csv"
+    }
+  ],
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "creator": {
+    "@type": "Organization",
+    "name": "Roadplaslicer"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Roadplaslicer"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Cosa sono le permanenze della roulette?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sono l’elenco in ordine cronologico dei numeri usciti a un tavolo di roulette, di solito annotati con colore, pari o dispari, manque o passe. Servono a ricostruire cosa è successo, non a prevedere il giro successivo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Le permanenze della roulette servono a prevedere il prossimo numero?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Su 10 milioni di giri simulati il numero più uscito nei 1000 giri precedenti è uscito nei 1000 successivi il 2,70% delle volte, esattamente come uno qualsiasi degli altri 36."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Un numero in ritardo alla roulette ha più probabilità di uscire?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Nella simulazione i numeri assenti da almeno 74 giri sono usciti al giro seguente il 2,71% delle volte e quelli assenti da almeno 185 giri il 2,70%. La probabilità resta 1 su 37 qualunque sia il ritardo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Dove scaricare permanenze della roulette in CSV?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In questa pagina trovi un CSV con i primi 100.000 giri simulati della ruota europea e un secondo file con le frequenze dei 37 numeri su 10 milioni di giri. Lo script Python con il seed fisso rigenera tutti i dati identici."
+      }
+    }
+  ]
+}
+  </script>
+  <script src="tool.js" defer></script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Il gioco d'azzardo comporta un rischio. Gioca in modo responsabile.</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+
+    <p class="updated">Aggiornamento 17.12.2026 · <a href="../">Tutte le pagine in italiano</a></p>
+    <h1>Permanenze roulette: 10 milioni di giri simulati e test del chi-quadrato</h1>
+    <p>Le permanenze della roulette sono la sequenza dei numeri usciti a un tavolo, giro dopo giro, e per quanto lunghe siano non dicono quale numero uscirà al prossimo lancio. Qui trovi 10 milioni di giri della ruota europea generati con un seed fisso, un CSV da scaricare con i primi 100.000 e i test che confrontano frequenze, ritardi e serie di colore con quello che prevede la teoria.</p>
+    <p>In breve, i numeri caldi restano caldi solo nel passato. Nei 1000 giri successivi il numero più uscito torna con la stessa frequenza di tutti gli altri, il 2,70%.</p>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="Permanenze roulette: una ruota della roulette e pile di fiches sopra i tetti di una città">
+
+    <h2>Cosa sono le permanenze della roulette</h2>
+    <p>Nei casinò tradizionali la permanenza è il registro di un tavolo: una colonna di numeri in ordine di uscita, con i rossi da una parte, i neri dall’altra e lo zero al centro, spesso accompagnata dalle chance semplici (pari e dispari, manque e passe). Il tabellone luminoso accanto alla ruota ne mostra la coda, cioè le ultime uscite, e molti tavoli live online fanno lo stesso con le statistiche dei numeri caldi e freddi.</p>
+    <p>Chi gioca a sistema usa le permanenze per cercare numeri in ritardo, colori che “devono” rientrare, dozzine trascurate. Per verificare se queste idee reggono servono molti più giri di quanti un tavolo ne produca in una serata, e servono dati che chiunque possa ricontrollare. Non abbiamo trovato permanenze reali di un casinò pubblicate con una licenza che ne permetta il riuso, per cui i dati qui sotto sono simulati. Questo ha anche un vantaggio, perché sappiamo con certezza che la ruota è perfettamente equilibrata e possiamo misurare quanto “disordine” produce il puro caso.</p>
+
+    <h2>Il dataset: come sono stati generati i 10 milioni di giri</h2>
+    <p>Ogni giro è un numero intero da 0 a 36 estratto con uguale probabilità dal generatore standard di Python, il Mersenne Twister descritto nella <a href="https://docs.python.org/3/library/random.html">documentazione del modulo random</a>. Il seed è fisso, quindi chi esegue lo script ottiene esattamente la stessa sequenza. Il colore segue la ruota europea: 18 rossi, 18 neri e lo zero verde.</p>
+<pre><code>import random
+ROSSI = {1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36}
+rng = random.Random(20261217)
+giri = [rng.randrange(37) for _ in range(10_000_000)]
+colore = lambda n: 'V' if n == 0 else ('R' if n in ROSSI else 'N')</code></pre>
+    <p>I file da scaricare:</p>
+    <table>
+      <thead><tr><th scope="col">File</th><th scope="col">Contenuto</th><th scope="col" class="num">Dimensione</th></tr></thead>
+      <tbody>
+        <tr><td><a href="permanenze-100000.csv">permanenze-100000.csv</a></td><td>i primi 100.000 giri: giro, numero, colore (R, N, V)</td><td class="num">1,1 MB</td></tr>
+        <tr><td><a href="frequenze-10M.csv">frequenze-10M.csv</a></td><td>uscite di ciascun numero su 10 milioni di giri, atteso e scarto</td><td class="num">1 kB</td></tr>
+        <tr><td><a href="permanenze_roulette.py">permanenze_roulette.py</a></td><td>lo script completo che genera i file e calcola tutte le tabelle di questa pagina</td><td class="num">6 kB</td></tr>
+      </tbody>
+    </table>
+    <p>I dati sono rilasciati con licenza <a href="https://creativecommons.org/licenses/by/4.0/deed.it">CC BY 4.0</a>: puoi usarli anche per i tuoi test, citando la fonte.</p>
+
+    <h2>Le frequenze dei 37 numeri e il test del chi-quadrato</h2>
+    <p>Su 10 milioni di giri ogni numero dovrebbe uscire in media 270.270 volte. Il meno frequente, il 26, si è fermato a 268.903 (−0,51%), il più frequente, il 17, è arrivato a 271.374 (+0,41%). Per capire se scarti del genere sono normali si usa il test del chi-quadrato di adattamento. Si somma, per ogni numero, il quadrato della differenza tra uscite osservate e attese diviso per le attese. Con 37 caselle i gradi di libertà sono 36, e se la ruota è equa il risultato supera 51,0 solo 5 volte su 100. La procedura è spiegata passo per passo nel <a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda35f.htm">manuale di statistica del NIST</a>.</p>
+    <table>
+      <thead><tr><th scope="col">Campione</th><th scope="col" class="num">Uscite min – max</th><th scope="col" class="num">Chi-quadrato</th><th scope="col" class="num">p-value</th></tr></thead>
+      <tbody>
+        <tr><td>CSV, 100.000 giri</td><td class="num">2579 – 2823 (atteso 2702,7)</td><td class="num">35,77</td><td class="num">0,48</td></tr>
+        <tr><td>Intero dataset, 10 milioni di giri</td><td class="num">268.903 – 271.374 (atteso 270.270,3)</td><td class="num">45,96</td><td class="num">0,12</td></tr>
+      </tbody>
+    </table>
+    <p>Entrambi i valori restano sotto la soglia, quindi le differenze tra numeri sono quelle che il caso produce su una ruota senza difetti. C’è anche una verifica più istruttiva. Dividendo i 10 milioni di giri in 1000 blocchi da 10.000 e ripetendo il test su ciascuno, 46 blocchi su 1000 (il 4,6%) risultano “sospetti” al livello del 5%. È proprio la quota che ci si aspetta: anche una ruota perfetta, osservata abbastanza a lungo, produce periodi che sembrano truccati. Chi studia una sola serata di permanenze e ci trova un’anomalia ha buone probabilità di aver trovato uno di questi blocchi.</p>
+
+    <h2>Rosso, nero e zero</h2>
+    <p>Lo stesso test applicato ai colori ha 2 gradi di libertà e soglia 5,99. Sul campione completo il chi-quadrato vale 2,59 (p = 0,27), sul CSV da 100.000 giri appena 0,07 (p = 0,96).</p>
+    <table>
+      <thead><tr><th scope="col">Colore</th><th scope="col" class="num">Uscite su 10 milioni</th><th scope="col" class="num">Osservato</th><th scope="col" class="num">Teoria</th></tr></thead>
+      <tbody>
+        <tr><td>Rosso</td><td class="num">4.866.184</td><td class="num">48,66%</td><td class="num">48,65%</td></tr>
+        <tr><td>Nero</td><td class="num">4.864.312</td><td class="num">48,64%</td><td class="num">48,65%</td></tr>
+        <tr><td>Zero</td><td class="num">269.504</td><td class="num">2,70%</td><td class="num">2,70%</td></tr>
+      </tbody>
+    </table>
+    <p>Lo zero, che compare 1 volta su 37, è anche ciò che dà al banco il suo vantaggio del 2,70% sulla ruota europea; come la regola della partage lo dimezzi sulle chance semplici è spiegato nella pagina sulla <a href="../roulette-francese/">roulette francese</a>.</p>
+
+    <h2>I ritardi seguono la legge geometrica</h2>
+    <p>Il ritardo di un numero è il conto dei giri in cui non è uscito. Se ogni giro è indipendente, la probabilità che tra un’uscita e la successiva dello stesso numero passino almeno k giri è (36/37)<sup>k−1</sup>, la distribuzione geometrica, con una media di 37 giri. Nella simulazione abbiamo misurato tutti i 9.999.963 intervalli tra due uscite consecutive dello stesso numero.</p>
+    <table>
+      <thead><tr><th scope="col">Intervallo tra due uscite</th><th scope="col" class="num">Osservato</th><th scope="col" class="num">Legge geometrica</th></tr></thead>
+      <tbody>
+        <tr><td>da 1 a 10 giri</td><td class="num">23,98%</td><td class="num">23,97%</td></tr>
+        <tr><td>da 11 a 37 giri</td><td class="num">39,73%</td><td class="num">39,75%</td></tr>
+        <tr><td>da 38 a 74 giri</td><td class="num">23,11%</td><td class="num">23,12%</td></tr>
+        <tr><td>da 75 a 111 giri</td><td class="num">8,41%</td><td class="num">8,39%</td></tr>
+        <tr><td>da 112 a 185 giri</td><td class="num">4,14%</td><td class="num">4,15%</td></tr>
+        <tr><td>186 giri o più</td><td class="num">0,63%</td><td class="num">0,63%</td></tr>
+      </tbody>
+    </table>
+    <p>L’intervallo medio è risultato 37,0 giri, come previsto. I ritardi lunghi non sono un’eccezione: ognuno dei 37 numeri, prima o poi, è rimasto assente per almeno 414 giri di fila, e il record è di 569 giri senza uscire. Anche nel solo CSV da 100.000 giri c’è un numero che manca per 409 giri consecutivi.</p>
+    <p>La domanda che interessa a chi segue i ritardatari è un’altra: un numero che manca da tanto esce più spesso al giro dopo? I dati rispondono di no.</p>
+    <table>
+      <thead><tr><th scope="col">Numero assente da almeno</th><th scope="col" class="num">Esce al giro seguente</th></tr></thead>
+      <tbody>
+        <tr><td>37 giri</td><td class="num">2,70%</td></tr>
+        <tr><td>74 giri</td><td class="num">2,71%</td></tr>
+        <tr><td>111 giri</td><td class="num">2,70%</td></tr>
+        <tr><td>185 giri</td><td class="num">2,70%</td></tr>
+      </tbody>
+    </table>
+    <p>Tutti i valori coincidono con 1/37 = 2,70%. Un ritardo dice solo da quanto tempo il numero manca, e la ruota non ne tiene conto.</p>
+
+    <h2>Le serie dello stesso colore contro la teoria</h2>
+    <p>Una serie è una sequenza di rossi o di neri consecutivi; lo zero la interrompe. Se il colore di ogni giro è indipendente, una serie appena iniziata continua con probabilità 18/37, quindi la probabilità che sia lunga esattamente k colpi è (18/37)<sup>k−1</sup> × 19/37. Nei 10 milioni di giri ci sono 4.995.556 serie.</p>
+    <table>
+      <thead><tr><th scope="col">Lunghezza della serie</th><th scope="col" class="num">Osservato</th><th scope="col" class="num">Teoria</th></tr></thead>
+      <tbody>
+        <tr><td>1 colpo</td><td class="num">51,35%</td><td class="num">51,35%</td></tr>
+        <tr><td>2 colpi</td><td class="num">24,98%</td><td class="num">24,98%</td></tr>
+        <tr><td>3 colpi</td><td class="num">12,13%</td><td class="num">12,15%</td></tr>
+        <tr><td>4 colpi</td><td class="num">5,92%</td><td class="num">5,91%</td></tr>
+        <tr><td>5 colpi</td><td class="num">2,88%</td><td class="num">2,88%</td></tr>
+        <tr><td>6 colpi</td><td class="num">1,40%</td><td class="num">1,40%</td></tr>
+        <tr><td>7 colpi</td><td class="num">0,68%</td><td class="num">0,68%</td></tr>
+        <tr><td>8 colpi</td><td class="num">0,33%</td><td class="num">0,33%</td></tr>
+      </tbody>
+    </table>
+    <p>Le serie molto lunghe sono rare, ma su milioni di giri si contano a migliaia.</p>
+    <table>
+      <thead><tr><th scope="col">Serie di almeno</th><th scope="col" class="num">Osservate</th><th scope="col" class="num">Attese</th></tr></thead>
+      <tbody>
+        <tr><td>10 colpi</td><td class="num">7698</td><td class="num">7625</td></tr>
+        <tr><td>12 colpi</td><td class="num">1891</td><td class="num">1805</td></tr>
+        <tr><td>15 colpi</td><td class="num">192</td><td class="num">208</td></tr>
+        <tr><td>18 colpi</td><td class="num">14</td><td class="num">24</td></tr>
+      </tbody>
+    </table>
+    <p>La serie più lunga è di 24 colpi dello stesso colore. E dopo almeno dieci colpi di fila? Nei 15.005 giri giocati mentre era in corso una serie del genere lo stesso colore è uscito 7307 volte (48,70%), quello opposto 7300 volte (48,65%) e lo zero 398 volte (2,65%). Il colore rimasto indietro non ha recuperato nulla. Quanto spesso capiti una serie lunga in una singola sessione da 1000 giri lo puoi vedere nel <a href="../simulatore-roulette/">simulatore di roulette</a>, dove giri la ruota tu stesso.</p>
+
+    <h2>Numeri caldi e freddi alla prova</h2>
+    <p>Abbiamo fatto scorrere sulla sequenza una finestra di 1000 giri. In ogni finestra abbiamo preso il numero uscito più spesso (il più “caldo”) e quello uscito meno (il più “freddo”), e abbiamo contato quante volte sono usciti nei 1000 giri seguenti. Le finestre sono 9999.</p>
+    <table>
+      <thead><tr><th scope="col">Numero scelto nei 1000 giri precedenti</th><th scope="col" class="num">Frequenza nei 1000 giri seguenti</th></tr></thead>
+      <tbody>
+        <tr><td>Il più caldo</td><td class="num">2,697%</td></tr>
+        <tr><td>Il più freddo</td><td class="num">2,702%</td></tr>
+        <tr><td>Un numero qualsiasi (1/37)</td><td class="num">2,703%</td></tr>
+      </tbody>
+    </table>
+    <p>Puntare sul caldo, sul freddo o su un numero a caso dà lo stesso risultato. Per questo i sistemi costruiti sulle permanenze, dalle progressioni sui ritardatari al raddoppio dopo una serie, non cambiano il vantaggio del banco: lo mostra con altri numeri il test del sistema roulette “matematicamente infallibile”. Quanto paga ogni puntata, e con quale probabilità, lo trovi nella guida al <a href="../tavolo-roulette/">tavolo della roulette</a> e, in inglese, nella <a href="../../roulette-odds-chart/">tabella delle probabilità della roulette</a>.</p>
+
+    <h2>Analizza le tue permanenze</h2>
+    <p>Hai annotato i numeri di un tavolo o li hai copiati da un tabellone? Incollali qui, da 50 a 500, separati da spazi, virgole o a capo. La pagina conta le uscite di ogni numero, mostra il ritardo attuale (quanti giri sono passati dall’ultima uscita) e calcola il chi-quadrato sui numeri e sui colori. Tutto avviene nel tuo browser, i numeri non vengono inviati da nessuna parte.</p>
+    <div class="calc" id="perm">
+      <label for="perm-in">I tuoi numeri, dal più vecchio al più recente</label>
+      <textarea id="perm-in" spellcheck="false" placeholder="17 32 0 5 21 ..."></textarea>
+      <div class="presets">
+        <button type="button" id="perm-go">Analizza</button>
+        <button type="button" id="perm-demo">Prova con 200 numeri casuali</button>
+      </div>
+    </div>
+    <div class="out" id="perm-out" aria-live="polite"></div>
+    <p>Come leggere il risultato: con 500 giri ogni numero esce in media 13,5 volte, con una deviazione standard di circa 3,6. Nelle nostre simulazioni da 500 giri il numero meno uscito si ferma di solito a 6 uscite e il più uscito arriva a 22, quindi una forbice così è del tutto normale. Il p-value dice quanto spesso una ruota equa produrrebbe uno scarto almeno pari al tuo: sotto 0,05 merita attenzione, ma su 20 analisi di permanenze oneste una in media ci finisce per caso. Con poche centinaia di giri si vedono solo difetti enormi. Se un numero uscisse 1 volta su 35 invece che 1 su 37, il test lo segnalerebbe appena una volta su due anche dopo 170.000 giri.</p>
+
+    <h2>Cosa possono dirti le permanenze, e cosa no</h2>
+    <p>Una permanenza lunga serve soprattutto a controllare, con migliaia di lanci e un test statistico, se una ruota fisica è sbilanciata. Non è utile per scegliere la prossima puntata. Su una ruota equa ogni giro ha 1 probabilità su 37 per ciascun numero, il banco trattiene in media il 2,70% di quanto punti e nessuna lettura dei numeri passati sposta questa cifra. Se giochi, decidi prima quanto sei disposto a perdere e considera i soldi spesi come il prezzo del divertimento.</p>
+
+    <h2 class="faq">Domande frequenti sulle permanenze della roulette</h2>
+    <h3>Cosa sono le permanenze della roulette?</h3>
+    <p>Sono l’elenco in ordine cronologico dei numeri usciti a un tavolo di roulette, di solito annotati con colore, pari o dispari, manque o passe. Servono a ricostruire cosa è successo, non a prevedere il giro successivo.</p>
+    <h3>Le permanenze della roulette servono a prevedere il prossimo numero?</h3>
+    <p>No. Su 10 milioni di giri simulati il numero più uscito nei 1000 giri precedenti è uscito nei 1000 successivi il 2,70% delle volte, esattamente come uno qualsiasi degli altri 36.</p>
+    <h3>Un numero in ritardo alla roulette ha più probabilità di uscire?</h3>
+    <p>No. Nella simulazione i numeri assenti da almeno 74 giri sono usciti al giro seguente il 2,71% delle volte e quelli assenti da almeno 185 giri il 2,70%. La probabilità resta 1 su 37 qualunque sia il ritardo.</p>
+    <h3>Dove scaricare permanenze della roulette in CSV?</h3>
+    <p>In questa pagina trovi un CSV con i primi 100.000 giri simulati della ruota europea e un secondo file con le frequenze dei 37 numeri su 10 milioni di giri. Lo script Python con il seed fisso rigenera tutti i dati identici.</p>
+
+    <footer class="foot">
+      <p>Il gioco d'azzardo comporta un rischio e l'attesa del giocatore è sempre negativa. Il gioco con vincite in denaro è vietato ai minori di 18 anni. Se il gioco causa danno, <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> offre informazioni e aiuto gratuiti. 18+.</p>
+      <p><a href="../">Pagine in italiano</a></p>
+    </footer>
+
+  </main>
+</body>
+</html>

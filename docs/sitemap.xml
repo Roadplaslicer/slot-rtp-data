@@ -13,6 +13,7 @@
   <url><loc>https://roadplaslicer.github.io/slot-rtp-data/de/blackjack-simulator/</loc></url>
   <url><loc>https://roadplaslicer.github.io/slot-rtp-data/de/blackjack-tabelle/</loc></url>
   <url><loc>https://roadplaslicer.github.io/slot-rtp-data/de/roulette-gewinntabelle/</loc></url>
+  <url><loc>https://roadplaslicer.github.io/slot-rtp-data/de/roulette-kessel/</loc></url>
   <url><loc>https://roadplaslicer.github.io/slot-rtp-data/de/roulette-simulator/</loc></url>
   <url><loc>https://roadplaslicer.github.io/slot-rtp-data/de/roulette-strategie/</loc></url>
   <url><loc>https://roadplaslicer.github.io/slot-rtp-data/de/roulette-tisch/</loc></url>
@@ -22,9 +23,11 @@
   <url><loc>https://roadplaslicer.github.io/slot-rtp-data/es/escalera-real-poker/</loc></url>
   <url><loc>https://roadplaslicer.github.io/slot-rtp-data/es/ruleta-americana/</loc></url>
   <url><loc>https://roadplaslicer.github.io/slot-rtp-data/es/ruleta-casino/</loc></url>
+  <url><loc>https://roadplaslicer.github.io/slot-rtp-data/es/ruleta-europea/</loc></url>
   <url><loc>https://roadplaslicer.github.io/slot-rtp-data/es/simulador-blackjack/</loc></url>
   <url><loc>https://roadplaslicer.github.io/slot-rtp-data/es/tabla-blackjack/</loc></url>
   <url><loc>https://roadplaslicer.github.io/slot-rtp-data/es/tragamonedas/</loc></url>
+  <url><loc>https://roadplaslicer.github.io/slot-rtp-data/es/valor-cartas-blackjack/</loc></url>
   <url><loc>https://roadplaslicer.github.io/slot-rtp-data/fr/</loc></url>
   <url><loc>https://roadplaslicer.github.io/slot-rtp-data/fr/blackjack/</loc></url>
   <url><loc>https://roadplaslicer.github.io/slot-rtp-data/fr/machine-a-sous/</loc></url>
@@ -42,9 +45,11 @@
   <url><loc>https://roadplaslicer.github.io/slot-rtp-data/how-to-play-craps/</loc></url>
   <url><loc>https://roadplaslicer.github.io/slot-rtp-data/it/</loc></url>
   <url><loc>https://roadplaslicer.github.io/slot-rtp-data/it/blackjack/</loc></url>
+  <url><loc>https://roadplaslicer.github.io/slot-rtp-data/it/permanenze-roulette/</loc></url>
   <url><loc>https://roadplaslicer.github.io/slot-rtp-data/it/roulette-francese/</loc></url>
   <url><loc>https://roadplaslicer.github.io/slot-rtp-data/it/simulatore-blackjack/</loc></url>
   <url><loc>https://roadplaslicer.github.io/slot-rtp-data/it/simulatore-roulette/</loc></url>
+  <url><loc>https://roadplaslicer.github.io/slot-rtp-data/it/starburst/</loc></url>
   <url><loc>https://roadplaslicer.github.io/slot-rtp-data/it/sugar-rush/</loc></url>
   <url><loc>https://roadplaslicer.github.io/slot-rtp-data/it/sweet-bonanza/</loc></url>
   <url><loc>https://roadplaslicer.github.io/slot-rtp-data/it/tavolo-roulette/</loc></url>
@@ -52,6 +57,8 @@
   <url><loc>https://roadplaslicer.github.io/slot-rtp-data/ja/</loc></url>
   <url><loc>https://roadplaslicer.github.io/slot-rtp-data/ja/blackjack-basic-strategy/</loc></url>
   <url><loc>https://roadplaslicer.github.io/slot-rtp-data/ja/blackjack-casino-rule/</loc></url>
+  <url><loc>https://roadplaslicer.github.io/slot-rtp-data/ja/blackjack-counting/</loc></url>
+  <url><loc>https://roadplaslicer.github.io/slot-rtp-data/ja/blackjack-double-down/</loc></url>
   <url><loc>https://roadplaslicer.github.io/slot-rtp-data/ja/blackjack-ev/</loc></url>
   <url><loc>https://roadplaslicer.github.io/slot-rtp-data/kelly-criterion-calculator/</loc></url>
   <url><loc>https://roadplaslicer.github.io/slot-rtp-data/odds-calculator/</loc></url>
@@ -59,6 +66,7 @@
   <url><loc>https://roadplaslicer.github.io/slot-rtp-data/pl/</loc></url>
   <url><loc>https://roadplaslicer.github.io/slot-rtp-data/pl/blackjack/</loc></url>
   <url><loc>https://roadplaslicer.github.io/slot-rtp-data/pl/ruletka-symulator/</loc></url>
+  <url><loc>https://roadplaslicer.github.io/slot-rtp-data/pl/strategia-blackjack/</loc></url>
   <url><loc>https://roadplaslicer.github.io/slot-rtp-data/pl/symulator-blackjack/</loc></url>
   <url><loc>https://roadplaslicer.github.io/slot-rtp-data/poker-odds-calculator/</loc></url>
   <url><loc>https://roadplaslicer.github.io/slot-rtp-data/poker-rules/</loc></url>

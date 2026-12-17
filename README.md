@@ -201,6 +201,10 @@ The Spanish hub answers what blackjack is, including the search name 21 blackjac
 
 [Tabla blackjack](docs/es/tabla-blackjack/index.html): estrategia básica según las reglas de la mesa, para 1, 2 o de 4 a 8 barajas, lista para imprimir.
 
+## Valor de las cartas
+
+[Blackjack valor de las cartas](docs/es/valor-cartas-blackjack/index.html): cuánto vale cada carta, manos blandas y duras y probabilidades de las sumas iniciales.
+
 ## Simulador de blackjack
 
 [Simulador de blackjack](docs/es/simulador-blackjack/index.html): entrenador gratis y simulación de millones de manos comparada con la ventaja teórica.
@@ -222,6 +226,10 @@ The fractions, the rule effects, and the links to the Spanish chart and simulato
 ## Ruleta americana
 
 [Ruleta americana](docs/es/ruleta-americana/index.html): doble cero y ventaja de 2/38 = 5.26%, con la apuesta de cinco números al 7.89%.
+
+## Ruleta europea
+
+[Ruleta europea](docs/es/ruleta-europea/index.html): un solo cero y ventaja de 1/37 = 2.70%, sectores del cilindro y la partage al 1.35%.
 
 ## Roleta cassino
 
@@ -247,6 +255,10 @@ The Polish hub is the section map for blackjack. A natural is 32/663 from one de
 
 [Symulator blackjacka](docs/pl/symulator-blackjack/index.html): darmowy trener z podpowiedzią strategii i symulacja milionów rund.
 
+## Strategia blackjack
+
+[Strategia blackjack](docs/pl/strategia-blackjack/index.html): tabela strategii podstawowej dla 24 zestawów zasad i jej realny efekt.
+
 The fractions, the rule effects, and the links to the Polish rules, chart, calculator, and simulator are on [Blackjack](docs/pl/blackjack/index.html). The same script reprints the fractions.
 
 ## Tableau blackjack
@@ -268,6 +280,14 @@ Gambling involves risk. Play responsibly. 18+.
 ## ブラックジャック カジノルール
 
 [ブラックジャック カジノルール](docs/ja/blackjack-casino-rule/index.html): ルールごとのハウスエッジと、テーブルの条件を選んで計算できる計算機。
+
+## ブラックジャック ダブルダウン
+
+[ブラックジャック ダブルダウンとは](docs/ja/blackjack-double-down/index.html): ダブルを使う場面と期待値の差を計算する計算機。
+
+## ブラックジャック カウンティング
+
+[ブラックジャック カウンティング](docs/ja/blackjack-counting/index.html): Hi-Loの練習と、シミュレーションで見る有利さと分散。
 
 ## ブラックジャック 期待値
 
@@ -296,6 +316,10 @@ Gambling involves risk. Play responsibly. 18+.
 ## Slot Machine Simulator (DE)
 
 [Slot Machine Simulator](docs/de/slot-machine-simulator/index.html): Walzen und Auszahlungstabelle einstellen, RTP und Volatilität berechnen und simulieren.
+
+## Roulette Kessel (DE)
+
+[Roulette Kessel](docs/de/roulette-kessel/index.html): Zahlenfolge des Kessels, Nachbarn und Kesselsätze mit Trefferchance.
 
 ## Blackjack Basic Strategy (DE)
 
@@ -337,6 +361,10 @@ Wie stark die Grundstrategie den Hausvorteil senkt und warum das Spiel trotzdem 
 
 [Sugar Rush slot](docs/it/sugar-rush/index.html): RTP ufficiale del 96,50%, vincita massima di 5.000x e calcolo della perdita attesa.
 
+## Starburst (IT)
+
+[Starburst slot machine](docs/it/starburst/index.html): RTP ufficiale NetEnt, volatilità e perché le vincite sono frequenti.
+
 ## Simulatore blackjack (IT)
 
 [Simulatore blackjack](docs/it/simulatore-blackjack/index.html): allenatore con consiglio di strategia e simulazione di milioni di mani.
@@ -352,6 +380,10 @@ Wie stark die Grundstrategie den Hausvorteil senkt und warum das Spiel trotzdem 
 ## Roulette tavolo (IT)
 
 [Roulette tavolo](docs/it/tavolo-roulette/index.html): il tappeto da cliccare con nome, pagamento e probabilità di ogni puntata.
+
+## Permanenze roulette (IT)
+
+[Permanenze roulette](docs/it/permanenze-roulette/index.html): 10 milioni di giri simulati, CSV e test statistici su numeri caldi e ritardi.
 
 ## Video poker gratis (IT)
 

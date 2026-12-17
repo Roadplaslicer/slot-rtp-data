@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roulette Kessel: Zahlenfolge, Aufbau und Kesselsätze</title>
+  <meta name="description" content="Roulette Kessel mit einer Zero zum Anklicken: Zahlenfolge der 37 Fächer, Farben, Nachbarn und Kesselsätze wie Voisins du Zéro mit Stücken und Chance.">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/de/roulette-kessel/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Roulette Kessel: Zahlenfolge, Aufbau und Kesselsätze">
+  <meta property="og:description" content="Roulette Kessel mit einer Zero zum Anklicken: Zahlenfolge der 37 Fächer, Farben, Nachbarn und Kesselsätze wie Voisins du Zéro mit Stücken und Chance.">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/de/roulette-kessel/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/de/roulette-kessel/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:locale" content="de_DE">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <style>
+    .kessel-box { margin: 1em 0 1.4em; }
+    #rad { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; font-family: "DejaVu Sans", "Nimbus Sans", sans-serif; user-select: none; }
+    #rad .rand { fill: #D9A62E; }
+    #rad .fach path { stroke: #F6F2E8; stroke-width: 1.2; cursor: pointer; }
+    #rad .fach.r path { fill: #B5452B; }
+    #rad .fach.s path { fill: #1b1914; }
+    #rad .fach.g path { fill: #1F6F50; }
+    #rad .fach text { fill: #F6F2E8; font-size: 14px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+    #rad .fach.on path { fill: #D9A62E; }
+    #rad .fach.on text { fill: #1b1914; font-weight: 700; }
+    #rad .fach:focus { outline: none; }
+    #rad .fach:focus path { stroke: #1b1914; stroke-width: 3; }
+    #rad .teller { fill: #1F6F50; }
+    #rad .kreuz { stroke: #D9A62E; stroke-width: 6; stroke-linecap: round; }
+    #rad .nabe { fill: #D9A62E; }
+    .wahl { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 0.7em; font: 14px/1.4 "DejaVu Sans", "Nimbus Sans", sans-serif; }
+    .wahl select, .wahl button, #rechnen { font: inherit; padding: 6px 10px; max-width: 100%; }
+    .out dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 0.5em 0 0; font: 15px/1.45 "DejaVu Sans", "Nimbus Sans", sans-serif; }
+    .out dt { color: var(--muted); }
+    .out dd { margin: 0; }
+    @media (max-width: 520px) { .out dl { grid-template-columns: 1fr; } .out dt { margin-top: 0.4em; } }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Roulette Kessel: Zahlenfolge, Aufbau und Kesselsätze",
+  "description": "Roulette Kessel mit einer Zero zum Anklicken: Zahlenfolge der 37 Fächer, Farben, Nachbarn und Kesselsätze wie Voisins du Zéro mit Stücken und Chance.",
+  "url": "https://roadplaslicer.github.io/slot-rtp-data/de/roulette-kessel/",
+  "mainEntityOfPage": "https://roadplaslicer.github.io/slot-rtp-data/de/roulette-kessel/",
+  "image": "https://roadplaslicer.github.io/slot-rtp-data/de/roulette-kessel/cover.webp",
+  "inLanguage": "de-DE",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "author": {
+    "@type": "Organization",
+    "name": "Roadplaslicer"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Roadplaslicer"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Wie ist die Zahlenfolge im Roulette Kessel?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Im europäischen Kessel folgen im Uhrzeigersinn auf die Zero 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8, 23, 10, 5, 24, 16, 33, 1, 20, 14, 31, 9, 22, 18, 29, 7, 28, 12, 35, 3 und 26. Rot und Schwarz wechseln sich dabei ohne Unterbrechung ab."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie viele Fächer hat ein Roulette Rad?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Das europäische und das französische Roulette Rad haben 37 Fächer, die Zero und die Zahlen 1 bis 36. Das amerikanische Rad hat mit der 00 ein zusätzliches grünes Fach, also 38."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Welche Zahlen gehören zu Voisins du Zéro?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Voisins du Zéro deckt die 17 Zahlen von 22 bis 25 rund um die Zero ab: 22, 18, 29, 7, 28, 12, 35, 3, 26, 0, 32, 15, 19, 4, 21, 2 und 25. Gesetzt wird mit 9 Stücken, die Trefferchance ist 17/37, also 45,95 %."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Haben Kesselsätze bessere Chancen als normale Sätze?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein. Ein Kesselsatz besteht aus gewöhnlichen Plein-, Cheval- und Carré-Sätzen, und jedes Stück darauf verliert im Mittel 1/37 des Einsatzes. Voisins, Tiers, Orphelins und die Nachbarn haben deshalb alle denselben Hausvorteil von 2,70 %."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Glücksspiel kann süchtig machen. Spiele verantwortungsbewusst.</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">Stand 17.12.2026</p>
+    <p><a href="../">Übersicht der deutschen Seiten</a></p>
+    <h1>Roulette Kessel: Zahlenfolge und Aufbau</h1>
+    <p>Im europäischen Roulette Kessel liegen 37 Fächer in dieser Reihenfolge: 0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8, 23, 10, 5, 24, 16, 33, 1, 20, 14, 31, 9, 22, 18, 29, 7, 28, 12, 35, 3, 26, dann wieder die Zero. Rot und Schwarz wechseln sich rundherum ab, und Zahlen, die im Kessel nebeneinander liegen, stehen auf dem Tableau meist weit auseinander.</p>
+    <p>Auf dieser Zahlenfolge beruhen die Kesselsätze wie Voisins du Zéro, Tiers du Cylindre, Orphelins und die Nachbarn. Sie decken zusammenhängende Bögen des Rads ab, sind aber nur Bündel gewöhnlicher Plein-, Cheval- und Carré-Sätze, deshalb kosten sie wie jeder andere Satz 2,70 % des Einsatzes.</p>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="Roulette Kessel: ein hölzerner Roulettekessel auf grünem Tuch vor Fachwerkhäusern">
+
+    <h2>Der Kessel zum Anklicken</h2>
+    <p>Klick auf eine Zahl im Rad, und das Schema markiert sie zusammen mit ihren Nachbarn. Wie viele Nachbarn links und rechts dazukommen, stellst du darunter ein. Die Knöpfe für die Kesselsätze zeigen, welchen Bogen jede Annonce abdeckt, wie viele Stücke sie kostet und wie oft sie trifft.</p>
+    <div class="kessel-box">
+      <svg id="rad" viewBox="0 0 400 400" role="img" aria-labelledby="rad-t"><title id="rad-t">Europäischer Roulette Kessel mit 37 Fächern in der Reihenfolge von 0 bis 26</title></svg>
+      <div class="wahl">
+        <label for="nb">Nachbarn je Seite</label>
+        <select id="nb"><option value="0">0 (nur die Zahl)</option><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option></select>
+        <label for="zahl">Zahl</label>
+        <select id="zahl"></select>
+      </div>
+      <div class="wahl knoepfe">
+        <button type="button" data-set="voisins">Voisins du Zéro</button>
+        <button type="button" data-set="tiers">Tiers du Cylindre</button>
+        <button type="button" data-set="orphelins">Orphelins</button>
+        <button type="button" data-set="zero">Jeu Zéro</button>
+      </div>
+      <div class="out" id="aus" aria-live="polite"></div>
+    </div>
+
+    <h2>Die Zahlenfolge im europäischen Kessel</h2>
+    <p>Wer im Uhrzeigersinn von der Zero aus liest, bekommt diese Reihenfolge. Die zweite Zeile beginnt genau gegenüber der Zero, zwischen 10 und 5.</p>
+    <pre><code>0  32 15 19  4 21  2 25 17 34  6 27 13 36 11 30  8 23 10
+ 5 24 16 33  1 20 14 31  9 22 18 29  7 28 12 35  3 26</code></pre>
+    <p>Links neben der Zero liegt die 26, rechts die 32. Merken lässt sich die Folge am besten in den Abschnitten, die auch die Annoncen benutzen: von 22 bis 25 die große Serie um die Zero, von 27 bis 33 die kleine Serie gegenüber, und dazwischen auf beiden Seiten die übrigen acht Zahlen.</p>
+
+    <h2>Rot und Schwarz, hoch und tief, gerade und ungerade</h2>
+    <p>Die Farben wechseln lückenlos. Zwischen zwei Zahlen von 1 bis 36 gibt es im Rad kein Paar gleicher Farbe, nur die grüne Zero unterbricht die Kette zwischen der schwarzen 26 und der roten 32. Ähnlich streng sind die hohen und niedrigen Zahlen verteilt. In 34 von 35 Paaren liegt neben einer Zahl von 1 bis 18 (Manque) eine von 19 bis 36 (Passe). Die einzige Ausnahme ist das Paar 10 und 5 genau gegenüber der Zero.</p>
+    <p>Bei Gerade und Ungerade gibt es dieses Muster nicht. Von den 35 Nachbarpaaren ohne Zero haben 13 dieselbe Parität, zum Beispiel 15 und 19 oder 28 und 12. Dafür ist das Rad in sich ausgeglichen. Teilt man es an der Zero und an der Linie zwischen 10 und 5 in zwei Hälften zu je 18 Zahlen, hat jede Hälfte genau 9 rote, 9 niedrige und 9 gerade Zahlen.</p>
+    <table>
+      <thead><tr><th>Eigenschaft</th><th>Nachbarpaare mit Wechsel</th><th>Je Kesselhälfte</th></tr></thead>
+      <tbody>
+        <tr><td>Rot / Schwarz</td><td>35 von 35</td><td>9 rot, 9 schwarz</td></tr>
+        <tr><td>Manque / Passe</td><td>34 von 35</td><td>9 niedrig, 9 hoch</td></tr>
+        <tr><td>Pair / Impair</td><td>22 von 35</td><td>9 gerade, 9 ungerade</td></tr>
+      </tbody>
+    </table>
+    <p>An der Gewinnchance ändert diese Ordnung nichts. Jedes Fach ist gleich breit, und die Kugel fällt bei einem korrekt laufenden Kessel in jedes mit derselben Wahrscheinlichkeit von 1/37. Die Ordnung verteilt nur Farben und Zahlengruppen gleichmäßig über das Rad, sodass keine davon einen zusammenhängenden Block bildet.</p>
+
+    <h2>Aufbau: Kessel, Drehteller, Fächer und Rauten</h2>
+    <p>Genau genommen ist der Kessel die feststehende Schüssel. In ihr dreht sich ein Teller, der Rotor, mit dem Drehkreuz in der Mitte. An seinem Rand liegen die 37 nummerierten Fächer. Sie sind durch schmale Stege voneinander getrennt. Oberhalb der Fächer läuft die Kugel auf einer geneigten Bahn an der Kesselwand.</p>
+    <p>Der Croupier dreht den Teller in die eine Richtung und wirft die Kugel gegen diese Drehrichtung. Wird die Kugel langsamer, rollt sie nach innen, trifft auf die rautenförmigen Ablenker in der Kesselwand und springt danach noch einige Male zwischen den Fächern, bevor sie liegen bleibt. Die Rauten, die Stege und das wechselnde Tempo von Kugel und Teller sollen dafür sorgen, dass sich aus dem Wurf keine Zahl vorhersagen lässt.</p>
+
+    <h2>Roulette Rad, Kessel und Roulette Wheel</h2>
+    <p>Roulette Rad, Roulettekessel und das englische Roulette wheel meinen dasselbe Gerät. In deutschen Spielbanken heißt es traditionell Kessel, im Alltag hört man oft Rad. Im Französischen heißt das Rad auch Cylindre, daher der Name Tiers du Cylindre, ein Drittel des Rads.</p>
+    <p>Wer einen Roulettekessel für den Spieleabend kauft, sollte zuerst auf die Nullen schauen. Ein europäischer Kessel hat nur die Zero und gehört zu einem Tableau mit einer Zero. Stimmt die Zahlenfolge mit der Liste oben überein, funktionieren auch die Kesselsätze. Wie das passende Tableau aussieht, zeigt die Seite zum <a href="../roulette-tisch/">Roulette Tisch mit allen Feldern</a>.</p>
+
+    <h2>Der amerikanische Kessel mit 0 und 00</h2>
+    <p>Das amerikanische Rad hat 38 Fächer und eine ganz andere Zahlenfolge. Die 00 liegt genau gegenüber der Zero, und auch die übrigen Zahlen stehen sich paarweise gegenüber, immer als aufeinanderfolgende Zahlen wie 28 und 27 oder 1 und 2.</p>
+    <pre><code>0  28  9 26 30 11  7 20 32 17  5 22 34 15  3 24 36 13  1
+00 27 10 25 29 12  8 19 31 18  6 21 33 16  4 23 35 14  2</code></pre>
+    <p>Jede Zahl in der zweiten Zeile liegt der Zahl darüber gegenüber. Die Auszahlungen sind dieselben wie am Kessel mit einer Zero, und so steigt der Hausvorteil mit dem zweiten grünen Fach von 1/37 auf 2/38, also von 2,70 % auf 5,26 %. Die Kesselsätze dieser Seite sind für das europäische Rad gemacht und ergeben am Doppelzero-Kessel keine zusammenhängenden Bögen.</p>
+
+    <h2>Kesselsätze: Voisins, Tiers, Orphelins und Nachbarn</h2>
+    <p>Kesselsätze, in der Spielbank auch Annoncen genannt, werden dem Croupier angesagt oder online im ovalen Racetrack-Feld gesetzt. Für jede Annonce gibt es eine feste Zahl von Stücken, die auf Plein, Cheval, Carré oder den Dreiersatz 0/2/3 verteilt werden. Die übliche Setzweise sieht so aus.</p>
+    <table>
+      <thead><tr><th>Annonce</th><th>Stücke</th><th>Zahlen im Kessel</th><th>Trefferchance</th></tr></thead>
+      <tbody>
+        <tr><td>Voisins du Zéro (große Serie)</td><td>9</td><td>17, von 22 bis 25</td><td>17/37 = 45,95 %</td></tr>
+        <tr><td>Tiers du Cylindre (kleine Serie)</td><td>6</td><td>12, von 27 bis 33</td><td>12/37 = 32,43 %</td></tr>
+        <tr><td>Orphelins</td><td>5</td><td>8, in zwei Bögen</td><td>8/37 = 21,62 %</td></tr>
+        <tr><td>Jeu Zéro (Zero-Spiel)</td><td>4</td><td>7, von 12 bis 15</td><td>7/37 = 18,92 %</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Voisins du Zéro.</strong> Zwei Stücke auf den Dreiersatz 0/2/3, je ein Stück auf die Chevaux 4/7, 12/15, 18/21, 19/22 und 32/35 und zwei Stücke auf das Carré 25/26/28/29. Fällt 0, 2 oder 3, gewinnst du netto 15 Stücke, bei den übrigen 14 Zahlen 9 Stücke. Bei den restlichen 20 Zahlen sind alle 9 Stücke verloren.</p>
+    <p><strong>Tiers du Cylindre.</strong> Sechs Chevaux auf 5/8, 10/11, 13/16, 23/24, 27/30 und 33/36. Ein Treffer zahlt 17 zu 1 auf ein Stück, die anderen fünf gehen verloren, netto bleiben 12 Stücke.</p>
+    <p><strong>Orphelins.</strong> Die acht Zahlen, die weder zu Voisins noch zu Tiers gehören: 1, 20, 14, 31, 9 auf der einen und 17, 34, 6 auf der anderen Seite. Gesetzt wird ein Plein auf die 1 und die Chevaux 6/9, 14/17, 17/20 und 31/34. Weil die 17 in zwei Chevaux steckt, bringt sie netto 31 Stücke, jede andere Zahl 13. Manche setzen die Orphelins auch mit acht Pleins.</p>
+    <p><strong>Jeu Zéro.</strong> Die sieben Zahlen 12, 35, 3, 26, 0, 32 und 15, gesetzt mit den Chevaux 0/3, 12/15 und 32/35 und einem Plein auf die 26. Die 26 bringt netto 32 Stücke, die anderen sechs Zahlen 14.</p>
+    <p><strong>Nachbarn.</strong> Eine Zahl mit ihren Nachbarn wird mit lauter Pleins gesetzt, ein Stück pro Zahl. Mit zwei Nachbarn je Seite sind es 5 Stücke auf 5 Zahlen, die Trefferchance ist 5/37 = 13,51 %, und ein Treffer bringt netto 31 Stücke. Mit vier Nachbarn je Seite deckst du 9 Zahlen ab, knapp ein Viertel des Rads. In Spielbanken gibt es weitere Annoncen wie die Finales, also alle Zahlen mit derselben Endziffer. Die genaue Setzweise kann von Haus zu Haus abweichen, ausgezahlt wird aber immer nach denselben Sätzen vom Tableau.</p>
+
+    <h2>Warum Kesselsätze den Hausvorteil nicht ändern</h2>
+    <p>Ein Kesselsatz ist kein eigener Wetttyp. Das Rad bestimmt nur, welche Zahlen zusammen gesetzt werden, ausgezahlt wird jedes Stück nach seinem Platz auf dem Tableau. Ein Stück auf n Zahlen bringt bei einem Treffer 36/n Stücke zurück und trifft mit der Wahrscheinlichkeit n/37. Sein Erwartungswert ist also 36/n · n/37 − 1 = −1/37, egal ob es auf einem Plein, einem Cheval oder einem Carré liegt. Eine Summe aus Stücken mit je −1/37 hat wieder −1/37 pro Stück.</p>
+    <p>Das kleine Skript unten rechnet das für alle Annoncen durch, Fach für Fach. Es geht die 37 Zahlen des Rads durch, zählt, was jedes Stück bei dieser Zahl zurückbringt, und mittelt das Nettoergebnis.</p>
+    <pre><code>// Ein Satz = Liste von [Stücke, [Zahlen]]
+function hausvorteil(satz) {
+  const stuecke = satz.reduce((a, s) =&gt; a + s[0], 0);
+  let summe = 0;
+  for (let zahl = 0; zahl &lt;= 36; zahl++) {
+    let zurueck = 0;
+    for (const [n, zahlen] of satz)
+      if (zahlen.includes(zahl)) zurueck += n * 36 / zahlen.length;
+    summe += zurueck - stuecke;
+  }
+  return -summe / 37 / stuecke;  // Anteil des Einsatzes
+}
+hausvorteil([[1,[5,8]],[1,[10,11]],[1,[13,16]],
+             [1,[23,24]],[1,[27,30]],[1,[33,36]]]); // 0.027027…</code></pre>
+    <p><button type="button" id="rechnen">Für alle Annoncen nachrechnen</button></p>
+    <div class="out" id="beweis" aria-live="polite"></div>
+    <p>Bei jeder Annonce kommt 0,027027 heraus, also 1/37 oder 2,70 %. Unterschiedlich ist nur, wie viel pro Coup auf dem Spiel steht. Voisins du Zéro mit 9 Stücken kostet im Mittel 9/37 ≈ 0,24 Stücke pro Coup, Orphelins mit 5 Stücken 5/37 ≈ 0,14. Wer mehr Stücke setzt, trifft öfter und verliert im Mittel trotzdem mehr. Wie diese Rechnung für jeden einzelnen Satz aussieht, steht in der <a href="../roulette-gewinntabelle/">Roulette Gewinntabelle mit Quoten und Wahrscheinlichkeiten</a>.</p>
+    <p>Auch das Kesselgucken, also das Setzen auf den Bogen, in dem die Kugel zuletzt lag, oder auf Sektoren, die gerade „heiß“ sind, ändert daran nichts. Jeder Coup ist unabhängig vom vorherigen. Warum auch Progressionen wie Martingale den Vorteil der Bank nicht schlagen, zeigt die Seite zur <a href="../roulette-strategie/">Roulette Strategie im Simulator</a>, und wie sich 2,70 % über viele Coups anfühlen, kannst du ohne Geld im <a href="../roulette-simulator/">Roulette Simulator mit Statistik</a> ausprobieren.</p>
+    <p>Die Grundregeln des europäischen Roulettes mit 37 Fächern und allen Auszahlungen veröffentlicht unter anderem die <a href="https://asset.montecarlosbm.com/2018-09/rules-of-games-european-roulette-EN.pdf" rel="nofollow noopener">Société des Bains de Mer in Monte-Carlo</a>.</p>
+
+    <h2>Roulette online in Deutschland</h2>
+    <p>Online-Roulette ist nach dem Glücksspielstaatsvertrag 2021 nur dort erlaubt, wo ein Bundesland es selbst veranstaltet oder per Konzession zulässt, und die zugelassenen Anbieter stehen in der Whitelist der <a href="https://www.gluecksspiel-behoerde.de/de/fuer-spielende/uebersicht-erlaubter-anbieter-whitelist">Gemeinsamen Glücksspielbehörde der Länder</a>.</p>
+
+    <h2>Häufige Fragen</h2>
+    <h3>Wie ist die Zahlenfolge im Roulette Kessel?</h3>
+    <p>Im europäischen Kessel folgen im Uhrzeigersinn auf die Zero 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8, 23, 10, 5, 24, 16, 33, 1, 20, 14, 31, 9, 22, 18, 29, 7, 28, 12, 35, 3 und 26. Rot und Schwarz wechseln sich dabei ohne Unterbrechung ab.</p>
+    <h3>Wie viele Fächer hat ein Roulette Rad?</h3>
+    <p>Das europäische und das französische Roulette Rad haben 37 Fächer, die Zero und die Zahlen 1 bis 36. Das amerikanische Rad hat mit der 00 ein zusätzliches grünes Fach, also 38.</p>
+    <h3>Welche Zahlen gehören zu Voisins du Zéro?</h3>
+    <p>Voisins du Zéro deckt die 17 Zahlen von 22 bis 25 rund um die Zero ab: 22, 18, 29, 7, 28, 12, 35, 3, 26, 0, 32, 15, 19, 4, 21, 2 und 25. Gesetzt wird mit 9 Stücken, die Trefferchance ist 17/37, also 45,95 %.</p>
+    <h3>Haben Kesselsätze bessere Chancen als normale Sätze?</h3>
+    <p>Nein. Ein Kesselsatz besteht aus gewöhnlichen Plein-, Cheval- und Carré-Sätzen, und jedes Stück darauf verliert im Mittel 1/37 des Einsatzes. Voisins, Tiers, Orphelins und die Nachbarn haben deshalb alle denselben Hausvorteil von 2,70 %.</p>
+
+    <footer class="foot">
+      <p>Glücksspiel kann süchtig machen. Spiele verantwortungsbewusst. Hilfe bietet <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a>. 18+.</p>
+      <p><a href="../">Übersicht der deutschen Seiten</a> · <a href="../../">Slot RTP data</a></p>
+    </footer>
+  </main>
+  <script>
+(function () {
+  // --- Rechenkern (auch im Test benutzt) ---
+  var EU = [0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
+  var ROT = [1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36];
+  var N = 37;
+  var SAETZE = {
+    voisins: { name: 'Voisins du Zéro', satz: [[2,[0,2,3]],[1,[4,7]],[1,[12,15]],[1,[18,21]],[1,[19,22]],[2,[25,26,28,29]],[1,[32,35]]] },
+    tiers: { name: 'Tiers du Cylindre', satz: [[1,[5,8]],[1,[10,11]],[1,[13,16]],[1,[23,24]],[1,[27,30]],[1,[33,36]]] },
+    orphelins: { name: 'Orphelins', satz: [[1,[1]],[1,[6,9]],[1,[14,17]],[1,[17,20]],[1,[31,34]]] },
+    zero: { name: 'Jeu Zéro', satz: [[1,[0,3]],[1,[12,15]],[1,[26]],[1,[32,35]]] }
+  };
+  function nachbarn(z, k) {
+    var i = EU.indexOf(z), r = [];
+    for (var d = -k; d <= k; d++) r.push(EU[(i + d + N) % N]);
+    return r;
+  }
+  function auswerten(satz) {
+    var stuecke = 0, summe = 0, gedeckt = {}, netto = {};
+    satz.forEach(function (s) { stuecke += s[0]; });
+    for (var z = 0; z <= 36; z++) {
+      var zurueck = 0;
+      satz.forEach(function (s) { if (s[1].indexOf(z) >= 0) { zurueck += s[0] * 36 / s[1].length; gedeckt[z] = 1; } });
+      summe += zurueck - stuecke;
+      if (zurueck > 0) netto[zurueck - stuecke] = (netto[zurueck - stuecke] || 0) + 1;
+    }
+    var zahlen = Object.keys(gedeckt).map(Number);
+    return { stuecke: stuecke, zahlen: zahlen, p: zahlen.length / N, ew: summe / N, vorteil: -summe / N / stuecke, netto: netto };
+  }
+  if (typeof module !== 'undefined') { module.exports = { EU: EU, SAETZE: SAETZE, nachbarn: nachbarn, auswerten: auswerten }; return; }
+
+  // --- Anzeige ---
+  function pct(x) { return (x * 100).toFixed(2).replace('.', ',') + ' %'; }
+  function zahl(x, d) { return x.toFixed(d).replace('.', ',').replace('-', '−'); }
+  var svg = document.getElementById('rad'), NS = 'http://www.w3.org/2000/svg';
+  var cx = 200, cy = 200, ra = 188, rb = 132, step = 2 * Math.PI / N, felder = {};
+  function el(t, a) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); return e; }
+  function pt(r, w) { return [cx + r * Math.cos(w), cy + r * Math.sin(w)]; }
+  svg.appendChild(el('circle', { cx: cx, cy: cy, r: 198, 'class': 'rand' }));
+  EU.forEach(function (z, i) {
+    var w0 = -Math.PI / 2 + (i - 0.5) * step, w1 = w0 + step, wm = w0 + step / 2;
+    var a = pt(ra, w0), b = pt(ra, w1), c = pt(rb, w1), d = pt(rb, w0);
+    var g = el('g', { 'class': 'fach ' + (z === 0 ? 'g' : ROT.indexOf(z) >= 0 ? 'r' : 's'), tabindex: '0', role: 'button', 'aria-label': 'Zahl ' + z });
+    g.appendChild(el('path', { d: 'M' + a + 'A' + ra + ',' + ra + ' 0 0 1 ' + b + 'L' + c + 'A' + rb + ',' + rb + ' 0 0 0 ' + d + 'Z' }));
+    var m = pt(167, wm), t = el('text', { x: m[0], y: m[1], transform: 'rotate(' + (wm * 180 / Math.PI + 90) + ' ' + m[0] + ' ' + m[1] + ')' });
+    t.textContent = z; g.appendChild(t);
+    g.addEventListener('click', function () { waehleZahl(z); });
+    g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); waehleZahl(z); } });
+    svg.appendChild(g); felder[z] = g;
+  });
+  svg.appendChild(el('circle', { cx: cx, cy: cy, r: rb - 4, 'class': 'teller' }));
+  for (var j = 0; j < 8; j++) { var w = j * Math.PI / 4, p1 = pt(18, w), p2 = pt(78, w); svg.appendChild(el('line', { x1: p1[0], y1: p1[1], x2: p2[0], y2: p2[1], 'class': 'kreuz' })); }
+  svg.appendChild(el('circle', { cx: cx, cy: cy, r: 22, 'class': 'nabe' }));
+
+  var nb = document.getElementById('nb'), sel = document.getElementById('zahl'), aus = document.getElementById('aus');
+  EU.slice().sort(function (a, b) { return a - b; }).forEach(function (z) { var o = document.createElement('option'); o.value = z; o.textContent = z; sel.appendChild(o); });
+  function markiere(liste) { EU.forEach(function (z) { felder[z].classList.toggle('on', liste.indexOf(z) >= 0); }); }
+  function zeige(titel, zahlen, r, setz) {
+    var ns = Object.keys(r.netto).map(Number).sort(function (a, b) { return a - b; });
+    var gew = ns.map(function (n) { return '+' + n + ' Stücke (' + r.netto[n] + ' von 37 Zahlen)'; }).join(', ');
+    aus.innerHTML = '<dl><dt>Satz</dt><dd>' + titel + '</dd><dt>Zahlen im Kessel</dt><dd>' + zahlen.join(' · ') + '</dd>' +
+      '<dt>Setzweise</dt><dd>' + setz + '</dd><dt>Stücke</dt><dd>' + r.stuecke + '</dd>' +
+      '<dt>Trefferchance</dt><dd>' + r.zahlen.length + '/37 = ' + pct(r.p) + '</dd><dt>Gewinn bei Treffer</dt><dd>' + gew + '</dd>' +
+      '<dt>Verlust sonst</dt><dd>−' + r.stuecke + ' Stücke (' + (N - r.zahlen.length) + ' von 37 Zahlen)</dd>' +
+      '<dt>Erwartungswert</dt><dd>' + zahl(r.ew, 3) + ' Stücke pro Coup, Hausvorteil ' + pct(r.vorteil) + '</dd></dl>';
+  }
+  function waehleZahl(z) {
+    sel.value = z;
+    var k = +nb.value, liste = nachbarn(z, k), r = auswerten(liste.map(function (x) { return [1, [x]]; }));
+    markiere(liste);
+    zeige(k === 0 ? 'Plein auf ' + z : z + ' mit ' + k + ' Nachbarn' + ' je Seite', liste, r, liste.length + (liste.length === 1 ? ' Plein' : ' Pleins') + ', ein Stück pro Zahl');
+  }
+  function waehleSatz(key) {
+    var s = SAETZE[key], r = auswerten(s.satz);
+    var drin = function (z) { return r.zahlen.indexOf(z) >= 0; }, st = 0;
+    for (var i = 0; i < N; i++) if (drin(EU[i]) && !drin(EU[(i - 1 + N) % N])) { st = i; break; }
+    var reihe = EU.slice(st).concat(EU.slice(0, st)).filter(drin);
+    markiere(reihe);
+    var setz = s.satz.map(function (x) { return (x[0] > 1 ? x[0] + ' × ' : '') + x[1].join('/'); }).join(', ');
+    zeige(s.name, reihe, r, setz);
+  }
+  nb.addEventListener('change', function () { waehleZahl(+sel.value); });
+  sel.addEventListener('change', function () { waehleZahl(+sel.value); });
+  document.querySelectorAll('.knoepfe button').forEach(function (b) { b.addEventListener('click', function () { waehleSatz(b.getAttribute('data-set')); }); });
+  waehleSatz('voisins');
+
+  document.getElementById('rechnen').addEventListener('click', function () {
+    var zeilen = Object.keys(SAETZE).map(function (k) { var r = auswerten(SAETZE[k].satz); return [SAETZE[k].name, r.stuecke, r.zahlen.length, r.vorteil]; });
+    [1, 2, 3, 4].forEach(function (k) { var r = auswerten(nachbarn(17, k).map(function (x) { return [1, [x]]; })); zeilen.push(['17 mit ' + k + ' Nachbarn je Seite', r.stuecke, r.zahlen.length, r.vorteil]); });
+    document.getElementById('beweis').innerHTML = '<table><thead><tr><th>Satz</th><th>Stücke</th><th>Zahlen</th><th>Hausvorteil</th></tr></thead><tbody>' +
+      zeilen.map(function (z) { return '<tr><td>' + z[0] + '</td><td>' + z[1] + '</td><td>' + z[2] + '</td><td>' + zahl(z[3], 6) + '</td></tr>'; }).join('') + '</tbody></table>';
+  });
+})();
+  </script>
+</body>
+</html>

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ブラックジャック カウンティング：Hi-Loの効果を数字で検証</title>
+  <meta name="description" content="ブラックジャックのカウンティングをHi-Lo法で解説。カードの数え方、ランニングカウントとトゥルーカウントの計算、カウント練習ツールに加え、2億ラウンドのシミュレーションで出したプレイヤー有利の幅、収支のぶれ、破産リスクを、ルールとシャッフル位置を明記した表にまとめました。">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/ja/blackjack-counting/">
+  <link rel="alternate" hreflang="ja" href="https://roadplaslicer.github.io/slot-rtp-data/ja/blackjack-counting/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="ブラックジャック カウンティング：Hi-Loの効果を数字で検証">
+  <meta property="og:description" content="Hi-Lo法の数え方とトゥルーカウントの計算、カウント練習ツール、2億ラウンドのシミュレーションで出したプレイヤー有利の幅と破産リスク。">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/ja/blackjack-counting/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/ja/blackjack-counting/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ブラックジャック カウンティング：Hi-Loの効果を数字で検証">
+  <meta name="twitter:description" content="Hi-Lo法の数え方とトゥルーカウントの計算、カウント練習ツール、2億ラウンドのシミュレーションで出したプレイヤー有利の幅と破産リスク。">
+  <meta name="twitter:image" content="https://roadplaslicer.github.io/slot-rtp-data/ja/blackjack-counting/cover.webp">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <style>
+    .tr-card { display: inline-block; min-width: 96px; padding: 18px 14px; margin: 8px 0; border: 2px solid #1F6F50; border-radius: 10px; background: #fff; font-size: 40px; font-weight: 700; text-align: center; color: #1b1b1b; }
+    .tr-card.red { color: #B5452B; }
+    #tr-ask[hidden], #tr-next[hidden] { display: none; }
+    .hilo td, .hilo th { text-align: center; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "ブラックジャック カウンティング：Hi-Loの効果を数字で検証",
+      "description": "ブラックジャックのカウンティングをHi-Lo法で解説。カードの数え方、ランニングカウントとトゥルーカウントの計算、カウント練習ツールに加え、2億ラウンドのシミュレーションで出したプレイヤー有利の幅、収支のぶれ、破産リスクを、ルールとシャッフル位置を明記した表にまとめました。",
+      "url": "https://roadplaslicer.github.io/slot-rtp-data/ja/blackjack-counting/",
+      "mainEntityOfPage": "https://roadplaslicer.github.io/slot-rtp-data/ja/blackjack-counting/",
+      "image": "https://roadplaslicer.github.io/slot-rtp-data/ja/blackjack-counting/cover.webp",
+      "inLanguage": "ja",
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-17",
+      "author": {
+        "@type": "Organization",
+        "name": "Slot RTP data"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Hi-Lo カウント練習ツール",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Web browser",
+      "url": "https://roadplaslicer.github.io/slot-rtp-data/ja/blackjack-counting/#trainer",
+      "inLanguage": "ja",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ブラックジャックのカウンティングは違法ですか",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "日本では、カウンティングをするかどうか以前に、お金を賭けてブラックジャックをすること自体が刑法185条の賭博罪にあたります。海外で合法的に運営されているオンラインカジノでも、日本国内から接続して賭ければ犯罪だと警察庁は案内しています。このページの数字と練習ツールは、ゲームの数学を理解するためのものです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "カウンティングでどれくらい有利になりますか",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "6デッキ、S17、スプリット後のダブル可、配当3:2、シューの75%でシャッフルするテーブルで、トゥルーカウントに合わせて賭け金を1〜8単位に変えると、2億ラウンドのシミュレーションでプレイヤー有利は+0.28%でした。100ラウンドの期待値は+0.41単位に対して標準偏差は22.9単位あり、500単位の資金でも破産する確率は約46%です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "トゥルーカウントはどう計算しますか",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ランニングカウントを、まだ配られていない残りのデッキ数で割ります。ランニングカウントが+6で残りが3デッキならトゥルーカウントは+2です。割り切れないときは小さいほうの整数に切り下げると、表の数字と同じ基準になります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "オンラインのブラックジャックでもカウンティングはできますか",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "1ラウンドごとにカードを全部戻して切り直す方式では、カウントは毎回0に戻るので情報になりません。そもそも日本国内からオンラインカジノで賭けることは犯罪で、2025年9月25日からはオンラインカジノサイトへのリンクや広告を発信することも法律で禁止されています。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>ギャンブルにはリスクがある。責任を持って遊ぶ。</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">更新 17.12.2026</p>
+    <p><a href="../">日本語のページ</a></p>
+    <h1>ブラックジャック カウンティング：Hi-Loの実際の効果</h1>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="ブラックジャック カウンティング：木のテーブルに一列に並んだカードと色の印">
+
+    <p>ブラックジャックのカウンティングは、配られたカードを数えて山に10やAが多く残っているかを判断し、有利なときだけ賭け金を上げる方法です。いちばん広く使われるHi-Lo法で2億ラウンドを試算すると、賭け金を1〜8倍に動かしてもプレイヤー有利は+0.28%前後にとどまり、100ラウンドごとの収支のぶれは期待値の50倍以上ありました。</p>
+    <p>数え方そのものは単純で、2〜6を+1、7〜9を0、10・絵札・Aを−1として足していくだけです。難しいのは、速いテンポで数え続けることと、少ない有利を大きなぶれの中で守ることのほうです。以下では数え方と練習ツールのあとに、シミュレーションの結果をそのまま載せています。</p>
+
+    <h2>Hi-Lo法のカードの数え方</h2>
+    <p>Hi-Loは、配られたカードに3種類の値を付けて合計していく方式です。小さいカードが先に出るほど、残りの山には10とAが多くなり、プレイヤーがブラックジャックを引く確率や、11で<a href="../blackjack-double-down/">ダブルダウン</a>したときに10を引く確率が上がります。逆に10やAが先に出ると、残りは小さいカードばかりになり、ディーラーがバーストしにくくなります。</p>
+    <table class="hilo">
+      <thead><tr><th>カード</th><th>2・3・4・5・6</th><th>7・8・9</th><th>10・J・Q・K・A</th></tr></thead>
+      <tbody><tr><td>付ける値</td><td>+1</td><td>0</td><td>−1</td></tr></tbody>
+    </table>
+    <p>1デッキには+1のカードが20枚、−1のカードが20枚あるので、シューを最後まで数えると合計は必ず0に戻ります。途中で数え間違えたかどうかを確かめる目安にもなります。値の割り当ては <a href="https://wizardofodds.com/games/blackjack/card-counting/high-low/">Wizard of OddsのHi-Lo解説</a>と同じです。カードの値やゲームの流れから確認したい場合は、ブラックジャックのルールと遊び方を先に読むとわかりやすくなります。</p>
+
+    <h2>ランニングカウントとトゥルーカウント</h2>
+    <p>シャッフルしてから数え続けた合計がランニングカウントです。たとえば K、5、2、9、A、3、6、10 と出たら、−1+1+1+0−1+1+1−1で+1になります。</p>
+    <p>ただし同じ+6でも、残りが1デッキなら山はかなり偏っていますが、残りが5デッキなら偏りはごく小さくなります。そこでランニングカウントを残りのデッキ数で割ったものをトゥルーカウントと呼び、賭け金を決める基準にします。</p>
+    <table>
+      <thead><tr><th>ランニングカウント</th><th>残りのデッキ</th><th>割った値</th><th class="num">トゥルーカウント</th></tr></thead>
+      <tbody>
+        <tr><td>+6</td><td>3</td><td>2.0</td><td class="num">+2</td></tr>
+        <tr><td>+5</td><td>2</td><td>2.5</td><td class="num">+2</td></tr>
+        <tr><td>+7</td><td>2.5</td><td>2.8</td><td class="num">+2</td></tr>
+        <tr><td>−3</td><td>2</td><td>−1.5</td><td class="num">−2</td></tr>
+      </tbody>
+    </table>
+    <p>この表では端数を小さいほうの整数に切り下げています。下のシミュレーションも同じ基準で集計しました。実際のテーブルでは残りのデッキ数を正確に知る手段がないので、捨て札トレイに積まれたカードの高さから半デッキ単位で見積もるのが普通です。この見積もりの誤差は、下の数字には含まれていません。</p>
+
+    <h2 id="trainer">カウント練習ツール</h2>
+    <p>6デッキのシューからカードが1枚ずつ出ます。決めた枚数が出終わったら、そこまでのランニングカウントを入力してください。トゥルーカウントも入れると、両方を答え合わせします。カウントはシューの最初から通しで続き、75%（234枚）でカットカードに届くと新しいシューに切り替わります。</p>
+    <div class="calc">
+      <div class="fields">
+        <label>一度に出す枚数
+          <select id="tr-n">
+            <option value="10">10枚</option>
+            <option value="20" selected>20枚</option>
+            <option value="40">40枚</option>
+          </select>
+        </label>
+        <label>速さ
+          <select id="tr-speed">
+            <option value="1500">1.5秒に1枚</option>
+            <option value="1000" selected>1秒に1枚</option>
+            <option value="600">0.6秒に1枚</option>
+            <option value="0">ボタンで1枚ずつ</option>
+          </select>
+        </label>
+      </div>
+      <p><button type="button" id="tr-start">カードを配る</button> <button type="button" id="tr-next" hidden>次のカード</button> <button type="button" id="tr-reset">新しいシュー</button></p>
+      <div class="tr-card" id="tr-card" aria-live="polite">—</div>
+      <p id="tr-info"></p>
+      <form id="tr-ask" hidden>
+        <p id="tr-left"></p>
+        <div class="fields">
+          <label>ランニングカウント <input type="text" id="tr-rc" inputmode="numeric" autocomplete="off"></label>
+          <label>トゥルーカウント（任意） <input type="text" id="tr-tc" inputmode="numeric" autocomplete="off"></label>
+        </div>
+        <p><button type="submit">答え合わせ</button></p>
+      </form>
+      <div class="out"><p id="tr-res" aria-live="polite"></p></div>
+    </div>
+    <p>最初は「ボタンで1枚ずつ」で正確さを優先し、20枚を続けて間違えなくなったら速さを上げるのが近道です。実際のテーブルでは1枚ずつではなく、プレイヤー全員の手札とディーラーのカードがまとめて見えるので、+1と−1を打ち消し合うペアとして数える練習も役に立ちます。</p>
+
+    <h2>トゥルーカウントごとの期待値</h2>
+    <p>カウントが意味を持つのは、トゥルーカウントが上がるとラウンドの期待値が実際に上がるからです。6デッキ、ディーラーはソフト17でスタンド（S17）、スプリット後のダブル可、サレンダーなし、ブラックジャック配当3:2、シューの75%でシャッフルという条件で、<a href="../blackjack-basic-strategy/">ベーシックストラテジーの表</a>どおりに2億ラウンドを打った結果です。</p>
+    <table>
+      <thead><tr><th>トゥルーカウント</th><th class="num">出現する割合</th><th class="num">1ラウンドの期待値</th></tr></thead>
+      <tbody>
+        <tr><td>−2以下</td><td class="num">27.86%</td><td class="num">−1.82%</td></tr>
+        <tr><td>−1</td><td class="num">18.94%</td><td class="num">−0.64%</td></tr>
+        <tr><td>0</td><td class="num">26.60%</td><td class="num">−0.18%</td></tr>
+        <tr><td>+1</td><td class="num">11.79%</td><td class="num">+0.40%</td></tr>
+        <tr><td>+2</td><td class="num">6.48%</td><td class="num">+0.86%</td></tr>
+        <tr><td>+3</td><td class="num">3.67%</td><td class="num">+1.29%</td></tr>
+        <tr><td>+4</td><td class="num">2.09%</td><td class="num">+1.71%</td></tr>
+        <tr><td>+5以上</td><td class="num">2.56%</td><td class="num">+2.53%</td></tr>
+      </tbody>
+    </table>
+    <p>トゥルーカウントが1上がるごとに、期待値はおよそ0.4〜0.6ポイントずつ上がります。プレイヤー側がプラスになるのは+1以上のときで、全ラウンドの約27%しかありません。残りの7割強は、ふだんどおり店側が有利なラウンドです。同じ賭け金で全部打てば、全体の期待値は−0.42%で、<a href="../blackjack-ev/">手札別の期待値表</a>にあるゲーム全体の数字とほぼ同じになります。カウントを知っていても、賭け金を変えなければ結果は変わりません。</p>
+
+    <h2>賭け金を動かしたときのプレイヤー有利</h2>
+    <p>カウンターが有利になるのは、トゥルーカウントが高いときだけ賭け金を上げるからです。ここでは、トゥルーカウント+1以下は1単位、+2で2単位、+3で4単位、+4で6単位、+5以上で8単位という「1〜8」の賭け方と、+4で8単位、+5以上で12単位まで上げる「1〜12」を比べました。シャッフルの位置は75%（6デッキ中4.5デッキ）と83%（約5デッキ）の2通りです。</p>
+    <table>
+      <thead><tr><th>賭け方・シャッフル位置</th><th class="num">プレイヤー有利</th><th class="num">100ラウンドの期待値</th><th class="num">100ラウンドの標準偏差</th></tr></thead>
+      <tbody>
+        <tr><td>毎回1単位</td><td class="num">−0.42%</td><td class="num">−0.42単位</td><td class="num">11.5単位</td></tr>
+        <tr><td>1〜8、75%</td><td class="num">+0.28%</td><td class="num">+0.41単位</td><td class="num">22.9単位</td></tr>
+        <tr><td>1〜8、83%</td><td class="num">+0.47%</td><td class="num">+0.74単位</td><td class="num">25.2単位</td></tr>
+        <tr><td>1〜12、75%</td><td class="num">+0.46%</td><td class="num">+0.74単位</td><td class="num">29.3単位</td></tr>
+        <tr><td>1〜12、83%</td><td class="num">+0.71%</td><td class="num">+1.24単位</td><td class="num">33.1単位</td></tr>
+      </tbody>
+    </table>
+    <p>プレイヤー有利は、期待値を平均の賭け金で割った値です。1〜8で75%なら平均の賭け金は1.46単位なので、1ラウンドあたりの期待値は最小ベットのおよそ0.4%にすぎません。シャッフルが深いほど高いカウントが出やすくなり、賭け幅が広いほど有利は増えますが、同時に標準偏差も大きくなります。</p>
+    <p>この数字はベーシックストラテジーを変えずに打った場合です。カウントに応じて打ち方を変える方法（インデックスプレイ）や、不利な場面でテーブルを離れる方法を加えると有利はもう少し伸びますが、どちらも店側に気付かれやすくなります。テーブルのルールそのものが悪いと、この程度の有利はすぐに消えます。配当だけを6:5に変えて同じ1〜8の賭け方で5,000万ラウンドを試すと、プレイヤー有利は−1.19%で、カウントしてもマイナスのままでした。ルールごとの差は<a href="../blackjack-casino-rule/">S17・H17・6:5の違いを比べたページ</a>の計算機で確かめられます。</p>
+
+    <h2>収支のぶれと破産リスク</h2>
+    <p>プラスの期待値があっても、それが結果に表れるまでには長い時間がかかります。1〜8・75%の場合、1万ラウンド打ったときの期待値は+41単位ですが、標準偏差は229単位です。1万ラウンド後にまだ負けている確率は約43%、10万ラウンド後でも約29%残ります。</p>
+    <p>累計の期待値が標準偏差と同じ大きさになるまでに必要なラウンド数（N0）は、1〜8・75%で約32万ラウンド、1〜8・83%で約12万ラウンドでした。1時間に100ラウンド打てたとしても、前者は3,000時間を超えます。</p>
+    <p>手元の資金がなくなる確率（破産リスク）は、資金の大きさでこう変わります。「いずれ破産」は打ち続けた場合、「1万ラウンド以内」はその間に資金がなくなる確率です。</p>
+    <table>
+      <thead><tr><th>資金（最小ベットの何倍か）</th><th class="num">いずれ破産（1〜8・75%）</th><th class="num">いずれ破産（1〜8・83%）</th><th class="num">1万ラウンド以内（1〜8・75%）</th></tr></thead>
+      <tbody>
+        <tr><td>200単位</td><td class="num">73.4%</td><td class="num">62.8%</td><td class="num">32.5%</td></tr>
+        <tr><td>500単位</td><td class="num">46.1%</td><td class="num">31.2%</td><td class="num">2.0%</td></tr>
+        <tr><td>1000単位</td><td class="num">21.3%</td><td class="num">9.8%</td><td class="num">0.1%未満</td></tr>
+      </tbody>
+    </table>
+    <p>最小ベットの1000倍を用意しても、75%のシャッフルでは5回に1回は資金が尽きる計算です。数え間違い、デッキ数の見積もり誤差、気付かれて賭け金を下げざるを得ない場面が加わると、実際の有利はこの表より小さくなります。</p>
+
+    <h2>カジノがカウンティングに取る対策</h2>
+    <p>カウンティングが通用するのは、使ったカードがシャッフルまでシューに戻らないからです。そのため店側の対策は、カードの偏りを作らせないか、賭け金の動きを止めるかのどちらかになります。</p>
+    <p>ひとつは連続シャッフルマシンです。使ったカードをすぐ機械に戻して混ぜ続ける装置で、<a href="https://patents.google.com/patent/US6254096B1/en">米国特許US6254096B1</a>の明細書も、連続シャッフルがカードを数えるプレイヤーからカジノを守ると説明しています。毎ラウンド全部のカードが戻るなら、トゥルーカウントはいつも0付近にとどまり、上の表の有利はなくなります。カットカードを浅く入れるのも同じ効果があり、上の表で75%と83%を比べたとおり、シャッフルの位置が早いほど有利は小さくなります。</p>
+    <p>もうひとつは人による対応です。Wizard of Oddsの<a href="https://wizardofodds.com/games/blackjack/card-counting/introduction/">カードカウンティング入門</a>は、賭け金を上げるたびにシャッフルされる、退席を求められる、出入り禁止になるといった扱いを挙げています。賭け幅を広げるほど有利は増えますが、賭け幅の広さはそのまま目立つ原因にもなります。</p>
+
+    <h2>日本の法律とカウンティング</h2>
+    <p>日本では、カウンティングが許されるかどうかより先に、お金を賭けてブラックジャックをすること自体が問題になります。<a href="https://laws.e-gov.go.jp/law/140AC0000000045">刑法</a>185条は、賭博をした者を50万円以下の罰金または科料とし、186条1項は常習として賭博をした者を3年以下の拘禁刑としています。</p>
+    <p>オンラインカジノも例外ではありません。<a href="https://www.npa.go.jp/bureau/safetylife/hoan/onlinecasino/onlinecasino.html">警察庁</a>は、海外で合法的に運営されているオンラインカジノでも、日本国内から接続して賭博をすれば犯罪だと案内しています。さらに2025年6月に成立した改正ギャンブル等依存症対策基本法（令和7年法律第76号）により、2025年9月25日からは、国内の不特定の人に向けてオンラインカジノのサイトやアプリを示すことや、そこへ誘導する情報を発信することが禁止されました。SNSにオンラインカジノのリンクを貼ったり宣伝したりすることも、この禁止に含まれます。</p>
+    <p>このページの数字と練習ツールは、ブラックジャックの確率がどう動くかを理解するためのものです。お金を賭ける場面で使うことは想定していません。</p>
+
+    <h2>計算の前提とコード</h2>
+    <p>シミュレーションには、GitHubで公開している<a href="https://github.com/Roadplaslicer/blackjack-simulator">ブラックジャック・シミュレーター</a>の配り方と勝負の処理をそのまま使い、カウントを数える部分だけを足しました。前提は次のとおりです。</p>
+    <ul>
+      <li>6デッキ、S17、スプリット後のダブル可、サレンダーなし、ブラックジャック配当3:2、ディーラーはAか10が見えるとブラックジャックを確認する</li>
+      <li>最初の2枚ならどの合計でもダブル可、スプリットは4ハンドまで、Aのスプリットは1回で各1枚</li>
+      <li>打ち方はルールに合わせたベーシックストラテジーのみ、インシュランスなし、全ラウンドに参加</li>
+      <li>トゥルーカウントは、ラウンド開始時のランニングカウントを正確な残りデッキ数で割って切り下げた値</li>
+      <li>シャッフル位置75%で2億266万ラウンド、83%で2億424万ラウンド</li>
+    </ul>
+    <pre><code>dealt = shoe.full - shoe.counts[active]          # 配られた枚数（A,2..9,10の順）
+rc = dealt[:, 1:6].sum(1) - dealt[:, 0] - dealt[:, 9]   # 2〜6は+1、Aと10は−1
+tc = floor(rc / (shoe.counts[active].sum(1) / 52))      # 残りデッキ数で割る
+net = play_rounds(shoe, active, rules)               # 結果をトゥルーカウント別に集計</code></pre>
+    <p>破産リスクは、1ラウンドの期待値をμ、分散をσ²、資金をBとして、打ち続けた場合を exp(−2μB/σ²) で求めました。1万ラウンド以内の値は、同じμとσ²を持つ連続モデルの有限期間の式で計算しています。2億ラウンドでも統計的な誤差は残り、1〜8の賭け方のプレイヤー有利で95%信頼区間は±0.02ポイント程度です。</p>
+
+    <h2>よくある質問</h2>
+    <h3>ブラックジャックのカウンティングは違法ですか</h3>
+    <p>日本では、カウンティングをするかどうか以前に、お金を賭けてブラックジャックをすること自体が刑法185条の賭博罪にあたります。海外で合法的に運営されているオンラインカジノでも、日本国内から接続して賭ければ犯罪だと警察庁は案内しています。このページの数字と練習ツールは、ゲームの数学を理解するためのものです。</p>
+    <h3>カウンティングでどれくらい有利になりますか</h3>
+    <p>6デッキ、S17、スプリット後のダブル可、配当3:2、シューの75%でシャッフルするテーブルで、トゥルーカウントに合わせて賭け金を1〜8単位に変えると、2億ラウンドのシミュレーションでプレイヤー有利は+0.28%でした。100ラウンドの期待値は+0.41単位に対して標準偏差は22.9単位あり、500単位の資金でも破産する確率は約46%です。</p>
+    <h3>トゥルーカウントはどう計算しますか</h3>
+    <p>ランニングカウントを、まだ配られていない残りのデッキ数で割ります。ランニングカウントが+6で残りが3デッキならトゥルーカウントは+2です。割り切れないときは小さいほうの整数に切り下げると、表の数字と同じ基準になります。</p>
+    <h3>オンラインのブラックジャックでもカウンティングはできますか</h3>
+    <p>1ラウンドごとにカードを全部戻して切り直す方式では、カウントは毎回0に戻るので情報になりません。そもそも日本国内からオンラインカジノで賭けることは犯罪で、2025年9月25日からはオンラインカジノサイトへのリンクや広告を発信することも法律で禁止されています。</p>
+
+    <footer class="foot">
+      <p>ギャンブルにはリスクがある。責任を持って遊ぶ。害が出ているときは <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> が相談先を案内している。18+。</p>
+    </footer>
+  </main>
+  <script>
+(function () {
+  var RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+  var SUITS = ['♠', '♥', '♦', '♣'];
+  var DECKS = 6, CUT = 234;
+  function hiLo(rank) {
+    if (['2', '3', '4', '5', '6'].indexOf(rank) >= 0) return 1;
+    if (['7', '8', '9'].indexOf(rank) >= 0) return 0;
+    return -1;
+  }
+  function trueCount(rc, left) { return Math.floor(rc / (left / 52)); }
+  function newShoe() {
+    var s = [], d, r, k, i, j, t;
+    for (d = 0; d < DECKS; d++) for (k = 0; k < 4; k++) for (r = 0; r < 13; r++) s.push({ r: RANKS[r], s: SUITS[k] });
+    for (i = s.length - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); t = s[i]; s[i] = s[j]; s[j] = t; }
+    return s;
+  }
+  if (typeof module !== 'undefined') { module.exports = { hiLo: hiLo, trueCount: trueCount, newShoe: newShoe }; return; }
+
+  var $ = function (id) { return document.getElementById(id); };
+  var shoe, pos, rc, timer, left_in_group;
+  function reset() {
+    clearInterval(timer); shoe = newShoe(); pos = 0; rc = 0;
+    $('tr-card').textContent = '—'; $('tr-card').className = 'tr-card';
+    $('tr-ask').hidden = true; $('tr-res').textContent = '';
+    $('tr-info').textContent = '6デッキ312枚をシャッフルしました。ランニングカウント0から数え始めてください。';
+    $('tr-next').hidden = true; $('tr-start').disabled = false;
+  }
+  function show(c) {
+    var el = $('tr-card');
+    el.textContent = c.s + c.r;
+    el.className = 'tr-card' + (c.s === '♥' || c.s === '♦' ? ' red' : '');
+  }
+  function dealOne() {
+    var c = shoe[pos++]; rc += hiLo(c.r); show(c); left_in_group--;
+    $('tr-info').textContent = '配ったカード ' + pos + '枚';
+    if (left_in_group <= 0) { clearInterval(timer); setTimeout(ask, 700); }
+  }
+  function ask() {
+    $('tr-card').textContent = '?'; $('tr-card').className = 'tr-card';
+    $('tr-next').hidden = true;
+    $('tr-ask').hidden = false; $('tr-rc').value = ''; $('tr-tc').value = ''; $('tr-rc').focus();
+    var left = shoe.length - pos;
+    $('tr-left').textContent = '残りは' + left + '枚、約' + (left / 52).toFixed(1) + 'デッキです。';
+  }
+  function start() {
+    $('tr-start').disabled = true; $('tr-ask').hidden = true; $('tr-res').textContent = '';
+    if (pos >= CUT) { reset(); $('tr-start').disabled = true; }
+    left_in_group = Math.min(parseInt($('tr-n').value, 10), CUT - pos);
+    var ms = parseInt($('tr-speed').value, 10);
+    if (ms === 0) { $('tr-next').hidden = false; dealOne(); }
+    else { dealOne(); if (left_in_group > 0) timer = setInterval(dealOne, ms); }
+  }
+  function check(e) {
+    e.preventDefault();
+    var left = shoe.length - pos, tc = trueCount(rc, left);
+    var a = parseInt($('tr-rc').value, 10), b = $('tr-tc').value.trim();
+    var msg = (a === rc ? '正解です。' : '違います。') + 'ランニングカウントは' + (rc > 0 ? '+' : '') + rc + '。';
+    msg += '残り' + (left / 52).toFixed(2) + 'デッキで割ると' + (rc / (left / 52)).toFixed(2) + '、切り下げたトゥルーカウントは' + (tc > 0 ? '+' : '') + tc + 'です。';
+    if (b !== '') msg += parseInt(b, 10) === tc ? '（トゥルーカウントも正解）' : '（トゥルーカウントは不正解）';
+    if (pos >= CUT) msg += 'カットカードに届いたので、次は新しいシューから始まります。';
+    $('tr-res').textContent = msg;
+    $('tr-ask').hidden = true; $('tr-start').disabled = false;
+  }
+  $('tr-start').addEventListener('click', start);
+  $('tr-next').addEventListener('click', function () { if (left_in_group > 0) dealOne(); });
+  $('tr-reset').addEventListener('click', reset);
+  $('tr-ask').addEventListener('submit', check);
+  reset();
+})();
+  </script>
+</body>
+</html>
