@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slot demo: come funziona la modalità demo</title>
+  <meta name="description" content="Slot demo e demo slot machine gratis: cosa cambia rispetto ai soldi veri, se l&#x27;RTP è lo stesso e perché 200 giri non bastano. Con una slot demo da provare.">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/it/slot-demo/">
+  <link rel="alternate" hreflang="it" href="https://roadplaslicer.github.io/slot-rtp-data/it/slot-demo/">
+  <link rel="alternate" hreflang="en" href="https://roadplaslicer.github.io/slot-rtp-data/slot-demo/">
+  <link rel="alternate" hreflang="x-default" href="https://roadplaslicer.github.io/slot-rtp-data/slot-demo/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:title" content="Slot demo: come funziona la modalità demo">
+  <meta property="og:description" content="Slot demo e demo slot machine gratis: cosa cambia rispetto ai soldi veri, se l&#x27;RTP è lo stesso e perché 200 giri non bastano. Con una slot demo da provare.">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/it/slot-demo/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/it/slot-demo/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <style>
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0 0 12px; }
+    .cell { text-align: center; padding: 14px 4px; background: #f7f4ec; border: 1px solid var(--line);
+      font: 600 16px/1.2 "DejaVu Sans", "Nimbus Sans", sans-serif; letter-spacing: 0.02em; overflow: hidden; }
+    .cell.win { background: var(--mark); border-color: #c9a227; }
+    .calc select { font: 15px/1.3 "DejaVu Sans", "Nimbus Sans", sans-serif; padding: 6px; margin-top: 4px; max-width: 100%; }
+    .calc .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .stats td:first-child { width: 62%; }
+    .msg { font: 15px/1.4 "DejaVu Sans", "Nimbus Sans", sans-serif; min-height: 1.4em; }
+    @media (max-width: 500px) { .cell { font-size: 12px; padding: 12px 2px; } }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Slot demo: come funziona e perché non prevede le vincite",
+  "description": "Slot demo e demo slot machine gratis: cosa cambia rispetto ai soldi veri, se l'RTP è lo stesso e perché 200 giri non bastano. Con una slot demo da provare.",
+  "url": "https://roadplaslicer.github.io/slot-rtp-data/it/slot-demo/",
+  "mainEntityOfPage": "https://roadplaslicer.github.io/slot-rtp-data/it/slot-demo/",
+  "image": "https://roadplaslicer.github.io/slot-rtp-data/it/slot-demo/cover.webp",
+  "inLanguage": "it",
+  "datePublished": "2026-12-18",
+  "dateModified": "2026-12-18",
+  "author": {
+    "@type": "Organization",
+    "name": "Roadplaslicer"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Roadplaslicer"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Slot demo con RTP calcolato",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Web browser",
+  "inLanguage": "it",
+  "url": "https://roadplaslicer.github.io/slot-rtp-data/it/slot-demo/",
+  "description": "Slot demo a tre rulli e cinque linee con crediti virtuali, tre versioni con RTP teorico esatto (96,04%, 91,92% e 112,52%) e statistiche della sessione.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Cos'è una slot demo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "È la versione gratuita di una slot, in cui punti crediti virtuali invece di soldi. Simboli, tabella dei pagamenti e giri gratis sono quelli del gioco vero, ma le vincite restano sullo schermo. Serve a imparare come funziona il gioco, non a prevedere quando arriverà una vincita."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "L'RTP della slot demo è uguale a quello con soldi veri?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sullo stesso sito dovrebbe esserlo, ed è quello che chiede per esempio la norma tecnica britannica RTS 6A. Molte slot però esistono in più versioni di RTP, quindi la percentuale da guardare è quella nella schermata informazioni del gioco che stai aprendo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Le demo slot machine gratis richiedono la registrazione?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Dipende dal sito. Alcune demo partono subito nel browser, altre si aprono solo dopo l'accesso a un conto di gioco. Il gioco con vincite in denaro resta comunque vietato ai minori di 18 anni."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Se vinco alla slot machine demo vincerò anche con i soldi veri?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. I giri sono indipendenti e una serie fortunata in demo non dice niente sul giro successivo. Con la nostra slot demo al 96,04% circa una sessione da 200 giri su tre chiude in attivo, eppure alla lunga la slot trattiene quasi il 4% di ogni puntata."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Si possono incassare le vincite della modalità demo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Il saldo della demo è un numero sullo schermo che si ricarica quando finisce. Proprio per questo in demo la perdita non pesa e la slot sembra più generosa di quanto sia."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Il gioco d'azzardo comporta un rischio. Gioca in modo responsabile.</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">Aggiornamento 18.12.2026</p>
+    <p><a href="../">Pagine in italiano</a></p>
+    <h1>Slot demo: come funziona e perché non prevede le vincite</h1>
+    <p>Una slot demo è la stessa slot del gioco a soldi veri, solo che punti crediti virtuali e quello che vinci resta sullo schermo. Regole, simboli, giri gratis e, se il sito lavora correttamente, anche l'RTP sono quelli della versione reale, ma qualche centinaio di giri in demo non basta per capire se una slot paga bene o male.</p>
+    <p>Per vederlo con i tuoi occhi, più sotto trovi una slot demo costruita apposta, con tre rulli, cinque linee e un RTP calcolato su tutte le combinazioni possibili. In Italia il gioco con vincite in denaro è vietato ai minori di 18 anni (<a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2011-07-06;98~art24">art. 24, comma 20, del decreto-legge 98/2011</a>) e online è legale solo con gli operatori che compaiono nell'<a href="https://www.adm.gov.it/portale/monopoli/giochi/gioco_distanza/gioco_dist_concessionari">elenco dei concessionari autorizzati dall'Agenzia delle Dogane e dei Monopoli</a>.</p>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="Slot demo: un piccolo meccanismo di rulli su un davanzale con i tetti della città sullo sfondo">
+
+    <h2>Gira la slot demo di questa pagina</h2>
+    <p>La macchina è inventata e non imita nessun gioco in commercio. Ogni rullo ha 32 posizioni, la finestra mostra tre righe e le linee sono cinque, tre orizzontali e due in diagonale. Un giro costa 5 crediti, uno per linea, e si parte da 500 crediti finti che si ricaricano da soli quando finiscono. Puoi scegliere una delle tre versioni oppure lasciare che la pagina ne peschi una di nascosto fra la standard e la bassa. Fai qualche centinaio di giri, prova a indovinare quale sta girando e poi premi «Scopri la versione».</p>
+    <form class="calc" id="slot-form" onsubmit="return false">
+      <div class="grid" aria-live="polite">
+        <div class="cell" id="c0">7</div><div class="cell" id="c1">BAR</div><div class="cell" id="c2">STELLA</div>
+        <div class="cell" id="c3">LIMONE</div><div class="cell" id="c4">CILIEGIA</div><div class="cell" id="c5">PRUGNA</div>
+        <div class="cell" id="c6">—</div><div class="cell" id="c7">STELLA</div><div class="cell" id="c8">—</div>
+      </div>
+      <p class="msg" id="msg">Premi un pulsante per girare.</p>
+      <label>Versione
+        <select id="ver">
+          <option value="a">Standard, RTP teorico 96,04%</option>
+          <option value="b">Bassa, RTP teorico 91,92%</option>
+          <option value="v">Vetrina, RTP teorico 112,52%</option>
+          <option value="h">Nascosta: standard o bassa, a caso</option>
+        </select>
+      </label>
+      <div class="row">
+        <button type="button" data-n="1">1 giro</button>
+        <button type="button" data-n="100">100 giri</button>
+        <button type="button" data-n="1000">1.000 giri</button>
+        <button type="button" data-n="10000">10.000 giri</button>
+        <button type="button" id="reveal">Scopri la versione</button>
+        <button type="button" id="reset">Azzera</button>
+      </div>
+    </form>
+    <div class="out">
+      <table class="stats">
+        <tbody>
+          <tr><td>Giri</td><td class="num" id="s-n">0</td></tr>
+          <tr><td>Crediti puntati</td><td class="num" id="s-bet">0</td></tr>
+          <tr><td>Crediti vinti</td><td class="num" id="s-win">0</td></tr>
+          <tr><td>Ritorno realizzato</td><td class="num" id="s-ret">–</td></tr>
+          <tr><td>RTP teorico</td><td class="num" id="s-rtp">96,04%</td></tr>
+          <tr><td>Scarto, punti percentuali</td><td class="num" id="s-diff">–</td></tr>
+          <tr><td>Oscillazione normale con questi giri (circa 95%)</td><td class="num" id="s-band">–</td></tr>
+          <tr><td>Giri con una vincita (teorico 48,95%)</td><td class="num" id="s-hit">–</td></tr>
+          <tr><td>di cui vincite sotto la puntata (teorico 33,94%)</td><td class="num" id="s-ldw">–</td></tr>
+          <tr><td>Vincita più alta in un giro, crediti</td><td class="num" id="s-max">0</td></tr>
+          <tr><td>Saldo</td><td class="num" id="s-bal">500</td></tr>
+          <tr><td>Ricariche del saldo</td><td class="num" id="s-reload">0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">I numeri casuali li fornisce il generatore crittografico del browser (crypto.getRandomValues). Le posizioni sono 32 e 2³² si divide esattamente per 32, così nessuna posizione esce più spesso delle altre. Tutto gira nel tuo browser e nessun dato lascia la pagina.</p>
+
+    <h3>Rulli e tabella dei pagamenti</h3>
+    <p>I tre rulli sono identici. Più un simbolo paga, meno posizioni occupa.</p>
+    <table>
+      <thead>
+        <tr><th>Simbolo</th><th class="num">Posizioni su 32</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>7</td><td class="num">1</td></tr>
+        <tr><td>BAR</td><td class="num">2</td></tr>
+        <tr><td>STELLA</td><td class="num">3</td></tr>
+        <tr><td>PRUGNA</td><td class="num">4</td></tr>
+        <tr><td>LIMONE</td><td class="num">5</td></tr>
+        <tr><td>CILIEGIA</td><td class="num">5</td></tr>
+        <tr><td>Vuoto</td><td class="num">12</td></tr>
+      </tbody>
+    </table>
+    <p>Fermando i rulli in tutti i modi possibili si ottengono 32.768 giri con la stessa probabilità, cioè 163.840 linee giocate. Le vincite sono in crediti per una linea da 1 credito, e la ciliegia conta solo quando parte dal primo rullo della linea.</p>
+    <table>
+      <thead>
+        <tr><th>Combinazione sulla linea</th><th class="num">Linee vincenti su 163.840</th><th class="num">Paga</th><th class="num">Quota di RTP</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>7 7 7</td><td class="num">5</td><td class="num">1.000</td><td class="num">3,05%</td></tr>
+        <tr><td>BAR BAR BAR</td><td class="num">40</td><td class="num">200</td><td class="num">4,88%</td></tr>
+        <tr><td>STELLA STELLA STELLA</td><td class="num">135</td><td class="num">100 (vetrina 200)</td><td class="num">8,24% (16,48%)</td></tr>
+        <tr><td>PRUGNA PRUGNA PRUGNA</td><td class="num">320</td><td class="num">50</td><td class="num">9,77%</td></tr>
+        <tr><td>LIMONE LIMONE LIMONE</td><td class="num">625</td><td class="num">22</td><td class="num">8,39%</td></tr>
+        <tr><td>CILIEGIA CILIEGIA CILIEGIA</td><td class="num">625</td><td class="num">30</td><td class="num">11,44%</td></tr>
+        <tr><td>Due ciliegie da sinistra</td><td class="num">3.375</td><td class="num">18 (bassa 16, vetrina 22)</td><td class="num">37,08% (32,96%, 45,32%)</td></tr>
+        <tr><td>Una ciliegia sul primo rullo</td><td class="num">21.600</td><td class="num">1</td><td class="num">13,18%</td></tr>
+        <tr><td>Totale</td><td class="num"></td><td class="num"></td><td class="num">96,04% (91,92%, 112,52%)</td></tr>
+      </tbody>
+    </table>
+    <p>Nella versione standard le linee vincenti restituiscono 157.350 crediti su 163.840 puntati, quindi l'RTP è del 96,04%. Il giro più ricco possibile vale 1.052 crediti, circa 210 volte la puntata.</p>
+    <p>La versione bassa cambia una sola riga e paga 16 crediti invece di 18 per due ciliegie, così il ritorno scende al 91,92%. A vederle girare, le due versioni sono identiche.</p>
+
+    <h2>Slot machine demo e gioco a soldi veri, le differenze</h2>
+    <p>In una slot machine demo cambia la moneta, non la macchina. Il saldo è finto, torna pieno quando arriva a zero e le vincite non si incassano. Il resto coincide con il gioco vero, dal valore di ogni simbolo a quello che fa scattare i giri gratis, fino alla riga dell'RTP nella schermata delle informazioni. Molte demo si aprono direttamente nel browser, anche su smartphone e tablet, senza scaricare nulla.</p>
+    <p>In demo puoi anche farti un'idea della volatilità, cioè capire se una slot paga spesso e poco oppure di rado e tanto. Prevedere invece non si può. I giri sono indipendenti l'uno dall'altro, per cui la slot «calda», l'orario fortunato o il bonus «che sta per uscire» non esistono, né in demo né con i soldi veri.</p>
+    <p>La differenza che si sottovaluta di più è psicologica. Con un saldo che si ricarica da solo la perdita non brucia e il gioco sembra più leggero di quanto sia. Nella slot qui sopra la riga «Ricariche del saldo» conta le volte in cui, con i soldi veri, avresti dovuto rimettere mano al portafoglio.</p>
+
+    <h2>L'RTP della demo è lo stesso della versione reale?</h2>
+    <p>Se demo e gioco vero stanno sullo stesso sito, dovrebbe esserlo. La <a href="https://www.gamblingcommission.gov.uk/standards/remote-gambling-and-software-technical-standards/rts-6-result-determination-for-play-for-free-games">norma tecnica RTS 6A della Gambling Commission britannica</a> chiede che il gioco gratuito usi le stesse regole del gioco a pagamento corrispondente e rappresenti in modo corretto la probabilità di vincere e la distribuzione dei premi. Le indicazioni che la accompagnano aggiungono che le vincite in denaro virtuale vanno pagate come nel gioco vero e che la demo non deve produrre più esiti vincenti del previsto. È una regola del Regno Unito, ma descrive bene cosa aspettarsi da una demo fatta con serietà.</p>
+    <p>La stessa norma considera anche le demo sui siti dove non si gioca a soldi veri, come quelli dei fornitori. Se lì gira una versione con ritorni più alti del normale, va detto chiaramente che serve a mostrare le funzioni bonus. Nella slot qui sopra è la versione «vetrina», con un RTP del 112,52%, e su 200 giri chiude in guadagno il 61% delle sessioni, contro il 35% della standard.</p>
+    <p>Poi ci sono le versioni di RTP. Diversi fornitori pubblicano lo stesso titolo con più percentuali, e Hacksaw Gaming nella <a href="https://www.hacksawgaming.com/games/wanted-dead-or-a-wild">scheda ufficiale di Wanted Dead or a Wild</a> ne elenca quattro, 96,38%, 94,55%, 92,33% e 88,42%. Una demo trovata in rete e la stessa slot su un altro sito possono quindi restituire percentuali diverse senza alcun segno visibile. Prima di fidarti del nome del gioco, guarda il numero nella schermata informazioni o nel regolamento della slot che hai davanti.</p>
+    <p>Per alcune slot note abbiamo raccolto le cifre pubblicate dai fornitori. Trovi l'<a href="../sweet-bonanza/">RTP ufficiale e la volatilità di Sweet Bonanza</a>, la scheda di <a href="../sugar-rush/">Sugar Rush di Pragmatic Play con la griglia 7×7</a> e quella di <a href="../starburst/">Starburst di NetEnt, con le linee che pagano nei due sensi</a>.</p>
+
+    <h2>Perché 200 giri in demo non dimostrano niente</h2>
+    <p>L'RTP è una media calcolata su un numero enorme di giri. Nella slot di questa pagina un singolo giro ha uno scarto tipo di 3,65 volte la puntata, mentre in media restituisce 0,96 puntate. Quando la dispersione è quasi quattro volte la media, una sessione corta è soprattutto rumore.</p>
+    <p>Abbiamo simulato 20.000 sessioni della versione standard per ogni durata, con un generatore a seme fisso, e questo è il ritorno realizzato che ne è uscito.</p>
+    <table>
+      <thead>
+        <tr><th>Durata della sessione</th><th class="num">90% centrale delle sessioni</th><th class="num">Mediana</th><th class="num">Sessioni chiuse al 100% o sopra</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>100 giri</td><td class="num">56% – 147%</td><td class="num">90%</td><td class="num">35%</td></tr>
+        <tr><td>200 giri</td><td class="num">65% – 136%</td><td class="num">92%</td><td class="num">35%</td></tr>
+        <tr><td>1.000 giri</td><td class="num">80% – 117%</td><td class="num">94%</td><td class="num">30%</td></tr>
+      </tbody>
+    </table>
+    <p>Circa una sessione da 200 giri su tre finisce in attivo, anche se la slot trattiene in media quasi il 4% di ogni puntata. La mediana resta sotto il 96% perché la media la sollevano poche vincite grosse, e la sessione tipica è quella che non le ha incontrate. Se dopo 200 giri in demo hai l'impressione che una slot paghi, con buona probabilità sei capitato in quel terzo fortunato.</p>
+    <p>Riconoscere la versione è altrettanto difficile. Confrontando una sessione da 1.000 giri della versione bassa con una della standard, la bassa restituisce di più nel 38% dei casi. L'oscillazione normale intorno all'RTP vale circa ±1,96 × 3,65 / √n punti percentuali, dove n è il numero di giri, e si stringe lentamente.</p>
+    <table>
+      <thead>
+        <tr><th>Giri giocati</th><th class="num">Oscillazione normale (circa 95%)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>10.000</td><td class="num">±7,2 punti</td></tr>
+        <tr><td>100.000</td><td class="num">±2,3 punti</td></tr>
+        <tr><td>1.000.000</td><td class="num">±0,7 punti</td></tr>
+      </tbody>
+    </table>
+    <p>Per separare con sicurezza i 4,12 punti che dividono le due versioni servono circa 121.000 giri. Nelle slot vere ne servono spesso ancora di più, perché la vincita massima va ben oltre le 210 puntate di questo modello. Wanted Dead or a Wild, secondo la scheda del fornitore, arriva a 12.500 volte la puntata, e più la coda dei premi è lunga, più cresce la dispersione.</p>
+    <p>Nessun modo di puntare cambia questi conti. Alzare la puntata dopo una perdita, smettere dopo una vincita o giocare meno linee non sposta l'RTP. Se vuoi vedere la stessa cosa su un altro gioco, il <a href="../simulatore-roulette/">simulatore di roulette con le statistiche della sessione</a> mette i risultati accumulati accanto alla teoria.</p>
+
+    <h2>Quando la slot festeggia ma il saldo scende</h2>
+    <p>Nelle slot a più linee capita spesso di vincere meno di quanto hai puntato. Luci e suoni partono lo stesso, ma il saldo cala. Nel 2010 un gruppo di ricercatori dell'Università di Waterloo ha misurato la conduttanza cutanea di 40 giocatori alle prime armi e ha visto che queste <a href="https://pubmed.ncbi.nlm.nih.gov/20712818/">«perdite travestite da vincite»</a> provocano un'eccitazione simile a quella delle vincite vere e più forte di quella delle perdite normali.</p>
+    <p>Nella slot di questa pagina il 48,95% dei giri paga qualcosa, ma il 33,94% paga meno della puntata. È sempre la ciliegia singola sul primo rullo, che vale 1 o 2 crediti a seconda di quante linee la attraversano. Solo il 15,01% dei giri restituisce più di quanto hai messo. Le animazioni ti raccontano che vinci un giro su due, mentre il saldo cresce in meno di un giro su sei. Nelle demo luci e suoni sono gli stessi del gioco vero, quindi lì conviene guardare il saldo.</p>
+
+    <h2>Demo slot machine gratis: dove trovarle e cosa guardare</h2>
+    <p>Le demo slot machine gratis si trovano sui siti dei fornitori, nelle raccolte di demo e nei casinò online, che di solito offrono una modalità «demo» o «per divertimento». Alcune partono subito nel browser, altre si aprono solo dopo l'accesso a un conto di gioco. Prima di trarre conclusioni da una demo controlla questi punti.</p>
+    <ul>
+      <li>La percentuale di RTP nella schermata informazioni o nel regolamento del gioco.</li>
+      <li>Un eventuale avviso che si tratta di una versione dimostrativa pensata per mostrare i bonus.</li>
+      <li>Quanti giri hai giocato davvero. Sotto le decine di migliaia, il ritorno della demo dice poco o niente sulla slot.</li>
+    </ul>
+    <p>Se cerchi un gioco gratuito in cui le tue scelte contano, il video poker è più istruttivo di una slot. Nel <a href="../video-poker/">video poker gratis Jacks or Better</a> decidi quali carte tenere e il ritorno dipende da come giochi, mentre alla slot l'unica decisione è quanto puntare.</p>
+
+    <h2>Il calcolo dell'RTP in JavaScript</h2>
+    <p>L'RTP teorico della slot non viene da una simulazione ma dal conteggio di tutte le 32.768 posizioni di arresto. La funzione qui sotto è la stessa che usa la slot della pagina. Abbiamo controllato il risultato anche con un milione di giri simulati per ciascuna versione, e tutti e tre i ritorni sono rimasti dentro l'oscillazione attesa.</p>
+    <pre><code>var REEL = ["7","—","LIMONE","CILIEGIA","—","BAR","—","PRUGNA","STELLA","—","LIMONE","—","CILIEGIA","PRUGNA","—","STELLA",
+            "—","LIMONE","BAR","—","CILIEGIA","—","PRUGNA","STELLA","—","LIMONE","—","CILIEGIA","PRUGNA","—","LIMONE","CILIEGIA"];
+var LINES = [[1,1,1],[0,0,0],[2,2,2],[0,1,2],[2,1,0]]; // riga per ciascun rullo
+function lineWin(a, b, c, pt) {
+  if (a === b &amp;&amp; b === c &amp;&amp; a !== "—") return pt[a];
+  if (a === "CILIEGIA" &amp;&amp; b === "CILIEGIA") return pt.C2;
+  if (a === "CILIEGIA") return pt.C1;
+  return 0;
+}
+function exact(pt) {
+  var L = 32, ev = 0, e2 = 0, hit = 0, tot = 0;
+  for (var x = 0; x &lt; L; x++) for (var y = 0; y &lt; L; y++) for (var z = 0; z &lt; L; z++) {
+    var p = 0;
+    LINES.forEach(function (l) {
+      p += lineWin(REEL[(x + l[0]) % L], REEL[(y + l[1]) % L], REEL[(z + l[2]) % L], pt);
+    });
+    tot++; ev += p; e2 += p * p; if (p &gt; 0) hit++;
+  }
+  var m = ev / tot / 5;
+  return {rtp: m, sd: Math.sqrt(e2 / tot / 25 - m * m), hit: hit / tot};
+}
+// versione standard: rtp 0.96039, sd 3.654, hit 0.48947
+exact({"7":1000, BAR:200, STELLA:100, PRUGNA:50, LIMONE:22, CILIEGIA:30, C2:18, C1:1});</code></pre>
+
+    <h2>Domande frequenti</h2>
+    <h3>Cos'è una slot demo?</h3>
+    <p>È la versione gratuita di una slot, in cui punti crediti virtuali invece di soldi. Simboli, tabella dei pagamenti e giri gratis sono quelli del gioco vero, ma le vincite restano sullo schermo. Serve a imparare come funziona il gioco, non a prevedere quando arriverà una vincita.</p>
+    <h3>L'RTP della slot demo è uguale a quello con soldi veri?</h3>
+    <p>Sullo stesso sito dovrebbe esserlo, ed è quello che chiede per esempio la norma tecnica britannica RTS 6A. Molte slot però esistono in più versioni di RTP, quindi la percentuale da guardare è quella nella schermata informazioni del gioco che stai aprendo.</p>
+    <h3>Le demo slot machine gratis richiedono la registrazione?</h3>
+    <p>Dipende dal sito. Alcune demo partono subito nel browser, altre si aprono solo dopo l'accesso a un conto di gioco. Il gioco con vincite in denaro resta comunque vietato ai minori di 18 anni.</p>
+    <h3>Se vinco alla slot machine demo vincerò anche con i soldi veri?</h3>
+    <p>No. I giri sono indipendenti e una serie fortunata in demo non dice niente sul giro successivo. Con la nostra slot demo al 96,04% circa una sessione da 200 giri su tre chiude in attivo, eppure alla lunga la slot trattiene quasi il 4% di ogni puntata.</p>
+    <h3>Si possono incassare le vincite della modalità demo?</h3>
+    <p>No. Il saldo della demo è un numero sullo schermo che si ricarica quando finisce. Proprio per questo in demo la perdita non pesa e la slot sembra più generosa di quanto sia.</p>
+    <footer class="foot">
+      <p>Il gioco d'azzardo comporta un rischio e l'attesa del giocatore è sempre negativa. Il gioco con vincite in denaro è vietato ai minori di 18 anni. Se il gioco ti sta creando problemi, <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> offre informazioni e aiuto gratuiti. 18+.</p>
+      <p><a href="../">Pagine in italiano</a></p>
+    </footer>
+  </main>
+  <script>
+(function () {
+    var REEL = ["7","—","LIMONE","CILIEGIA","—","BAR","—","PRUGNA","STELLA","—","LIMONE","—","CILIEGIA","PRUGNA","—","STELLA",
+                "—","LIMONE","BAR","—","CILIEGIA","—","PRUGNA","STELLA","—","LIMONE","—","CILIEGIA","PRUGNA","—","LIMONE","CILIEGIA"];
+    var LINES = [[1,1,1],[0,0,0],[2,2,2],[0,1,2],[2,1,0]];
+    var VERS = {
+      a: {"7":1000,"BAR":200,"STELLA":100,"PRUGNA":50,"LIMONE":22,"CILIEGIA":30,C2:18,C1:1},
+      b: {"7":1000,"BAR":200,"STELLA":100,"PRUGNA":50,"LIMONE":22,"CILIEGIA":30,C2:16,C1:1},
+      v: {"7":1000,"BAR":200,"STELLA":200,"PRUGNA":50,"LIMONE":22,"CILIEGIA":30,C2:22,C1:1}
+    };
+    var NAMES = {a: "standard, 96,04%", b: "bassa, 91,92%"};
+    function lineWin(a, b, c, pt) {
+      if (a === b && b === c && a !== "—") return pt[a];
+      if (a === "CILIEGIA" && b === "CILIEGIA") return pt.C2;
+      if (a === "CILIEGIA") return pt.C1;
+      return 0;
+    }
+    function spin(pos, pt) {
+      var L = REEL.length, w = 0, won = [];
+      LINES.forEach(function (l, i) {
+        var p = lineWin(REEL[(pos[0] + l[0]) % L], REEL[(pos[1] + l[1]) % L], REEL[(pos[2] + l[2]) % L], pt);
+        if (p > 0) { w += p; won.push(i); }
+      });
+      return {win: w, lines: won};
+    }
+    function exact(pt) {
+      var L = REEL.length, bet = LINES.length, ev = 0, e2 = 0, tot = 0;
+      for (var x = 0; x < L; x++) for (var y = 0; y < L; y++) for (var z = 0; z < L; z++) {
+        var p = spin([x, y, z], pt).win; tot++; ev += p; e2 += p * p;
+      }
+      var m = ev / tot / bet;
+      return {rtp: m, sd: Math.sqrt(e2 / tot / bet / bet - m * m)};
+    }
+    var TH = {};
+    Object.keys(VERS).forEach(function (k) { TH[k] = exact(VERS[k]); });
+    var buf = new Uint32Array(3);
+    function stops() { crypto.getRandomValues(buf); return [buf[0] % 32, buf[1] % 32, buf[2] % 32]; }
+    function fmt(x, d) {
+      var s = Math.abs(x).toFixed(d).split("."), i = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+      return (x < 0 ? "−" : "") + i + (d ? "," + s[1] : "");
+    }
+    var $ = function (id) { return document.getElementById(id); };
+    var st, hidden, active, revealed;
+    function reset() {
+      st = {n: 0, bet: 0, win: 0, hits: 0, ldw: 0, max: 0, bal: 500, reload: 0};
+      var v = $("ver").value;
+      hidden = v === "h";
+      active = hidden ? (Math.random() < 0.5 ? "a" : "b") : v;
+      revealed = !hidden;
+      $("msg").textContent = hidden ? "Versione nascosta scelta. Gira e prova a indovinare." : "Premi un pulsante per girare.";
+      for (var i = 0; i < 9; i++) $("c" + i).className = "cell";
+      render();
+    }
+    function render() {
+      var th = TH[active];
+      $("s-n").textContent = fmt(st.n, 0);
+      $("s-bet").textContent = fmt(st.bet, 0);
+      $("s-win").textContent = fmt(st.win, 0);
+      $("s-max").textContent = fmt(st.max, 0);
+      $("s-bal").textContent = fmt(st.bal, 0);
+      $("s-reload").textContent = fmt(st.reload, 0);
+      $("s-rtp").textContent = revealed ? fmt(th.rtp * 100, 2) + "%" : "nascosto";
+      if (!st.n) {
+        ["s-ret", "s-diff", "s-band", "s-hit", "s-ldw"].forEach(function (id) { $(id).textContent = "–"; });
+        return;
+      }
+      var ret = st.win / st.bet * 100;
+      $("s-ret").textContent = fmt(ret, 2) + "%";
+      $("s-diff").textContent = revealed ? (ret >= th.rtp * 100 ? "+" : "") + fmt(ret - th.rtp * 100, 2) : "nascosto";
+      $("s-band").textContent = st.n < 1000 ? "molto ampia, distribuzione asimmetrica" : "±" + fmt(196 * th.sd / Math.sqrt(st.n), 1) + " punti";
+      $("s-hit").textContent = fmt(st.hits / st.n * 100, 2) + "%";
+      $("s-ldw").textContent = fmt(st.ldw / st.n * 100, 2) + "%";
+    }
+    function run(n) {
+      var pt = VERS[active], pos, r;
+      for (var i = 0; i < n; i++) {
+        if (st.bal < 5) { st.bal += 500; st.reload++; }
+        pos = stops(); r = spin(pos, pt);
+        st.n++; st.bet += 5; st.bal += r.win - 5; st.win += r.win;
+        if (r.win > 0) st.hits++;
+        if (r.win > 0 && r.win < 5) st.ldw++;
+        if (r.win > st.max) st.max = r.win;
+      }
+      var lit = {};
+      r.lines.forEach(function (li) { LINES[li].forEach(function (row, col) { lit[row * 3 + col] = true; }); });
+      for (var row = 0; row < 3; row++) for (var col = 0; col < 3; col++) {
+        var k = row * 3 + col;
+        $("c" + k).textContent = REEL[(pos[col] + row) % 32];
+        $("c" + k).className = lit[k] ? "cell win" : "cell";
+      }
+      var last = r.win === 0 ? "nessuna vincita" : r.win < 5 ? "vinti " + fmt(r.win, 0) + " crediti su 5 puntati, cioè una perdita" : "vinti " + fmt(r.win, 0) + " crediti";
+      $("msg").textContent = n === 1 ? "Ultimo giro: " + last + "." : "Fatti " + fmt(n, 0) + " giri. Sulla griglia c'è l'ultimo: " + last + ".";
+      render();
+    }
+    document.querySelectorAll("button[data-n]").forEach(function (b) {
+      b.addEventListener("click", function () { run(parseInt(b.getAttribute("data-n"), 10)); });
+    });
+    $("reset").addEventListener("click", reset);
+    $("ver").addEventListener("change", reset);
+    $("reveal").addEventListener("click", function () {
+      if (!hidden) { $("msg").textContent = "In questa sessione la versione non è nascosta."; return; }
+      revealed = true;
+      $("msg").textContent = "Stava girando la versione " + NAMES[active] + ".";
+      render();
+    });
+    reset();
+  }());
+  </script>
+</body>
+</html>

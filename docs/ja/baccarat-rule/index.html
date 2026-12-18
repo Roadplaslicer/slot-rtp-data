@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>バカラ ルール｜3枚目の条件・配当・控除率を表で解説</title>
+  <meta name="description" content="バカラのルールを初めての人向けに、点数の数え方、1ゲームの流れ、3枚目を引く条件の早見表、配当とバンカーの5%コミッション、6バンカーの違いまで順に解説します。8デッキを全通り数えた勝率と、プレイヤー・バンカー・タイそれぞれの控除率も表と計算コードで確認できます。">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/ja/baccarat-rule/">
+  <link rel="alternate" hreflang="ja" href="https://roadplaslicer.github.io/slot-rtp-data/ja/baccarat-rule/">
+  <link rel="alternate" hreflang="en" href="https://roadplaslicer.github.io/slot-rtp-data/baccarat-game/">
+  <link rel="alternate" hreflang="x-default" href="https://roadplaslicer.github.io/slot-rtp-data/baccarat-game/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="バカラ ルール｜3枚目の条件・配当・控除率を表で解説">
+  <meta property="og:description" content="バカラのルールを初めての人向けに、点数の数え方、1ゲームの流れ、3枚目を引く条件の早見表、配当とバンカーの5%コミッション、6バンカーの違いまで順に解説します。8デッキを全通り数えた勝率と、プレイヤー・バンカー・タイそれぞれの控除率も表と計算コードで確認できます。">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/ja/baccarat-rule/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/ja/baccarat-rule/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="バカラ ルール｜3枚目の条件・配当・控除率を表で解説">
+  <meta name="twitter:description" content="バカラのルールを初めての人向けに、点数の数え方、1ゲームの流れ、3枚目を引く条件の早見表、配当とバンカーの5%コミッション、6バンカーの違いまで順に解説します。8デッキを全通り数えた勝率と、プレイヤー・バンカー・タイそれぞれの控除率も表と計算コードで確認できます。">
+  <meta name="twitter:image" content="https://roadplaslicer.github.io/slot-rtp-data/ja/baccarat-rule/cover.webp">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <style>
+    table.sheet th.hand { font-size: 13px; }
+    .out .verdict { font-size: 20px; font-weight: 700; margin: 0 0 6px; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "バカラのルール：3枚目の条件と配当、控除率を表で解説",
+      "description": "バカラのルールを初めての人向けに、点数の数え方、1ゲームの流れ、3枚目を引く条件の早見表、配当とバンカーの5%コミッション、6バンカーの違いまで順に解説します。8デッキを全通り数えた勝率と、プレイヤー・バンカー・タイそれぞれの控除率も表と計算コードで確認できます。",
+      "url": "https://roadplaslicer.github.io/slot-rtp-data/ja/baccarat-rule/",
+      "mainEntityOfPage": "https://roadplaslicer.github.io/slot-rtp-data/ja/baccarat-rule/",
+      "image": "https://roadplaslicer.github.io/slot-rtp-data/ja/baccarat-rule/cover.webp",
+      "inLanguage": "ja",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "author": {
+        "@type": "Organization",
+        "name": "Slot RTP data"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Slot RTP data"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "バカラの3枚目はいつ引きますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "最初の2枚でどちらかが8か9（ナチュラル）なら、どちらも引きません。それ以外では、プレイヤーは合計0〜5で引き、6・7で止まります。プレイヤーが止まった場合はバンカーも0〜5で引き、プレイヤーが引いた場合はバンカーの合計とプレイヤーの3枚目の点数から早見表で決まります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "バンカーとプレイヤー、どちらに賭けるほうが有利ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "8デッキの最初の1ゲームで比べると、5%コミッションのバンカーの控除率は1.0579%、プレイヤーは1.2351%で、バンカーのほうが損は小さくなります。ただし6バンカー（ノーコミッション）のテーブルではバンカーが1.4581%になり、プレイヤーのほうが低くなります。どちらも期待値はマイナスです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "バカラの引き分け（タイ）は何倍ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "一般的な8対1なら、配当8に賭け金が戻るので受取は9倍です。控除率は14.3596%と高めです。9対1のテーブルなら受取は10倍で、控除率は4.8440%です。プレイヤーやバンカーに賭けていた場合、タイなら賭け金はそのまま戻ります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "バカラはどっちからめくりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "カードはプレイヤー、バンカー、プレイヤー、バンカーの順に配られ、開くのは一般的にプレイヤー側が先です。3枚目もプレイヤー側を先に判定し、その結果を見てバンカー側の3枚目が決まります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "罫線を見れば次の結果はわかりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "わかりません。罫線はそのシューで出た結果の記録で、次のゲームは残りのカードと3枚目のルールで決まります。罫線を見て賭け先を変えても、負けたあとに賭け金を増やしても、控除率は変わりません。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>ギャンブルにはリスクがある。責任を持って遊ぶ。</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">更新 18.12.2026</p>
+    <p><a href="../">日本語のページ</a></p>
+    <h1>バカラのルール：3枚目の条件と配当、控除率を表で解説</h1>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="バカラ ルール：緑のテーブルに置かれたカードシューと広げたカード、赤い提灯">
+    <p>バカラのルールは、プレイヤーとバンカーという2つの手のうち、カードの合計の下一桁が9に近いほうを当てるというものです。賭け先はプレイヤー、バンカー、タイ（引き分け）の3つで、3枚目を引くかどうかは決まった表に従って自動で進むため、賭けたあとに選ぶことはありません。</p>
+    <p>このページでは、点数の数え方から1ゲームの流れ、3枚目のルールの早見表、配当とバンカーの5%コミッションまでを順に説明します。後半では、8デッキ416枚の最初の1ゲームを全通り数えて、それぞれの賭け先の勝率と控除率（ハウスエッジ）を出しています。</p>
+
+    <h2>プレイヤーとバンカーは「手の名前」</h2>
+    <p>初めてバカラを見た人がまず戸惑うのが、プレイヤーとバンカーという呼び名です。プレイヤーは賭ける人のことではなく、テーブルの片側に配られる手の名前です。バンカーも胴元の手ではなく、もう片側の手を指します。お客さんはどちらの手が勝つか、あるいは同点になるかを予想して、チップを置くだけです。</p>
+    <p>ディーラーと勝負するブラックジャックとは、ここが大きく違います。ヒットやスタンドを自分で決めるブラックジャックには<a href="../blackjack-basic-strategy/">ベーシックストラテジー</a>という打ち方の正解がありますが、カジノで一般的なバカラ（プント・バンコ）には、カードについて決める場面がそもそもありません。</p>
+
+    <h2>点数の数え方は下一桁だけ</h2>
+    <p>カードの点数は、Aが1点、2〜9が数字どおり、10・J・Q・Kが0点です。スートは関係ありません。合計が10以上になったら十の位を捨て、下一桁だけを使います。7と8なら15なので5点、9と9なら18なので8点です。どれだけカードを足しても最高は9点で、最低は0点です。</p>
+    <p>「0点のカードが多い」のもバカラの特徴です。8デッキのシューでは、各ランクの枚数と点数は次のようになります。</p>
+    <table>
+      <thead><tr><th>カード</th><th class="num">点数</th><th class="num">8デッキの枚数</th></tr></thead>
+      <tbody>
+        <tr><td>A</td><td class="num">1</td><td class="num">32</td></tr>
+        <tr><td>2〜9</td><td class="num">数字どおり</td><td class="num">各32</td></tr>
+        <tr><td>10・J・Q・K</td><td class="num">0</td><td class="num">128</td></tr>
+        <tr><td>合計</td><td class="num"></td><td class="num">416</td></tr>
+      </tbody>
+    </table>
+    <p>416枚のうち128枚、ほぼ3枚に1枚が0点です。0点のカードを引いても合計は変わらないので、シューの最初なら3枚目を引いても約31%（128÷416）は点数がそのままです。</p>
+
+    <h2>1ゲームの流れ</h2>
+    <ol>
+      <li>ディーラーの合図でプレイヤー、バンカー、タイのどれかにチップを置きます。ペアなどのサイドベットがあるテーブルもあります。</li>
+      <li>カードはプレイヤー、バンカー、プレイヤー、バンカーの順に1枚ずつ配られ、それぞれ2枚になります。</li>
+      <li>プレイヤー側から先にカードを開き、続いてバンカー側を開きます。</li>
+      <li>どちらかが2枚で8か9なら、そこで勝負が決まります。そうでなければ、表に従って3枚目が配られます。</li>
+      <li>合計の下一桁を比べて、9に近いほうが勝ちです。同点ならタイになり、配当が精算されます。</li>
+    </ol>
+    <p>配る順番や3枚目の表は、ニュージーランドの内務省が定めた<a href="https://www.dia.govt.nz/diawebsite.nsf/Files/Gambling-2026/$file/Baccarat-Game-Rules-Division-5.docx" rel="noopener">バカラのゲームルール（英語）</a>のような規制当局の規則にも書かれています。カードをお客さんがめくるテーブルでも、引く枚数は同じ表で決まります。</p>
+
+    <h2>3枚目のルール（ドロールール）</h2>
+    <p>3枚目の判定は、ナチュラルの確認、プレイヤー、バンカーの順に3段階で進みます。ここがバカラのルールでいちばん覚えにくいところですが、実際にはディーラーが進めるので、遊ぶだけなら細部を覚えていなくても困りません。勝負の行方を自分で追いたい人向けに、全部を表にしておきます。</p>
+
+    <h3>ナチュラル：2枚で8か9なら終わり</h3>
+    <p>最初の2枚でどちらかが8か9になることをナチュラルと呼びます。片方でもナチュラルなら、どちらにも3枚目は配られません。プレイヤーが9でバンカーが4なら、その場でプレイヤーの勝ちです。8デッキの最初の1ゲームでは、34.3049%のゲームがナチュラルで終わります。</p>
+
+    <h3>プレイヤー側：5以下なら引く</h3>
+    <table>
+      <thead><tr><th>プレイヤーの2枚の合計</th><th>3枚目</th></tr></thead>
+      <tbody>
+        <tr><td>0〜5</td><td>引く</td></tr>
+        <tr><td>6・7</td><td>引かない</td></tr>
+        <tr><td>8・9</td><td>ナチュラル（勝負が決まる）</td></tr>
+      </tbody>
+    </table>
+    <p>プレイヤー側はこの表だけで決まり、バンカーの点数は見ません。</p>
+
+    <h3>バンカー側：プレイヤーの3枚目で決まる</h3>
+    <p>バンカーの判定は、プレイヤーが3枚目を引いたかどうかで2通りに分かれます。プレイヤーが6か7で止まった場合は、バンカーもプレイヤーと同じく0〜5なら引き、6・7なら止まります。プレイヤーが3枚目を引いた場合は、バンカーの2枚の合計とプレイヤーの3枚目の点数を、次の早見表で突き合わせます。</p>
+    <div class="legend">
+      <span><b class="s">引</b> 3枚目を引く</span>
+      <span><b class="r">止</b> 引かない</span>
+    </div>
+    <div class="sheet-wrap">
+      <table class="sheet">
+        <thead>
+          <tr><th class="hand">バンカーの合計＼プレイヤーの3枚目</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="hand">0〜2</td><td class="s">引</td><td class="s">引</td><td class="s">引</td><td class="s">引</td><td class="s">引</td><td class="s">引</td><td class="s">引</td><td class="s">引</td><td class="s">引</td><td class="s">引</td></tr>
+          <tr><td class="hand">3</td><td class="s">引</td><td class="s">引</td><td class="s">引</td><td class="s">引</td><td class="s">引</td><td class="s">引</td><td class="s">引</td><td class="s">引</td><td class="r">止</td><td class="s">引</td></tr>
+          <tr><td class="hand">4</td><td class="r">止</td><td class="r">止</td><td class="s">引</td><td class="s">引</td><td class="s">引</td><td class="s">引</td><td class="s">引</td><td class="s">引</td><td class="r">止</td><td class="r">止</td></tr>
+          <tr><td class="hand">5</td><td class="r">止</td><td class="r">止</td><td class="r">止</td><td class="r">止</td><td class="s">引</td><td class="s">引</td><td class="s">引</td><td class="s">引</td><td class="r">止</td><td class="r">止</td></tr>
+          <tr><td class="hand">6</td><td class="r">止</td><td class="r">止</td><td class="r">止</td><td class="r">止</td><td class="r">止</td><td class="r">止</td><td class="s">引</td><td class="s">引</td><td class="r">止</td><td class="r">止</td></tr>
+          <tr><td class="hand">7</td><td class="r">止</td><td class="r">止</td><td class="r">止</td><td class="r">止</td><td class="r">止</td><td class="r">止</td><td class="r">止</td><td class="r">止</td><td class="r">止</td><td class="r">止</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>言葉にすると、バンカーは0〜2なら必ず引き、7なら必ず止まります。3は相手の3枚目が8のときだけ止まり、4は2〜7、5は4〜7、6は6か7のときだけ引きます。バンカーが6で引くのは、プレイヤーが3枚目を引いた場合に限られます。</p>
+
+    <h3>例で確かめる</h3>
+    <p>プレイヤーが4と1で5点、バンカーが7と9で6点（16の下一桁）だとします。プレイヤーは5なので引き、3枚目が8なら13で3点です。バンカーの6が引くのは相手の3枚目が6か7のときだけなので、ここでは止まり、6対3でバンカーの勝ちです。</p>
+    <p>プレイヤーが6と10で6点、バンカーがAと3で4点の場合はどうでしょうか。プレイヤーは6なので止まります。相手が引かなかったので早見表は使わず、バンカーは4で引きます。表の4の行に「止」がある列を見て止まると思いがちですが、それはプレイヤーが3枚目を引いたときの話です。</p>
+
+    <h3>3枚目の判定ツール</h3>
+    <p>カードを選ぶと、ルールどおりに3枚目を配ったときの流れと勝敗を表示します。3枚目の欄は、ルール上引くことになったときだけ使われます。</p>
+    <form class="calc" id="bacc-form">
+      <div class="fields">
+        <label>プレイヤー1枚目 <select id="p1"></select></label>
+        <label>プレイヤー2枚目 <select id="p2"></select></label>
+        <label>プレイヤー3枚目 <select id="p3"></select></label>
+        <label>バンカー1枚目 <select id="b1"></select></label>
+        <label>バンカー2枚目 <select id="b2"></select></label>
+        <label>バンカー3枚目 <select id="b3"></select></label>
+      </div>
+      <p class="presets">
+        <button type="button" data-v="4,1,8,7,9,0">5対6、相手の3枚目8</button>
+        <button type="button" data-v="6,0,0,1,3,5">6で止まり、4が引く</button>
+        <button type="button" data-v="3,6,0,4,0,0">ナチュラル9</button>
+      </p>
+      <p><button type="submit">判定する</button></p>
+    </form>
+    <div class="out" id="bacc-out" aria-live="polite"><p>判定にはJavaScriptが必要です。上の早見表はそのままお使いいただけます。</p></div>
+
+    <h2>配当とバンカーの5%コミッション</h2>
+    <p>プレイヤーに賭けて当たれば、賭け金と同額の配当（1対1）がつきます。バンカーも基本は1対1ですが、勝ったときに勝ち分の5%をコミッション（手数料）として差し引かれるので、実際の配当は0.95倍です。1万円をバンカーに賭けて当たれば、受け取るのは賭け金と合わせて19,500円です。タイは8対1が一般的で、9対1のテーブルもあります。</p>
+    <p>日本語の解説では「2倍」「1.95倍」「9倍」のように、賭け金を含めた受取額で書かれることがよくあります。8対1のタイは、配当8に賭け金1が戻るので9倍です。テーブルの表示がどちらの意味なのかは、配当表で確かめておくと安心です。</p>
+    <table>
+      <thead><tr><th>賭け先</th><th>配当</th><th class="num">受取（賭け金込み）</th><th class="num">控除率（8デッキ）</th></tr></thead>
+      <tbody>
+        <tr><td>プレイヤー</td><td>1対1</td><td class="num">2倍</td><td class="num">1.2351%</td></tr>
+        <tr><td>バンカー（5%コミッション）</td><td>1対0.95</td><td class="num">1.95倍</td><td class="num">1.0579%</td></tr>
+        <tr><td>バンカー（6バンカー）</td><td>1対1、6で勝てば1対0.5</td><td class="num">2倍／1.5倍</td><td class="num">1.4581%</td></tr>
+        <tr><td>タイ</td><td>8対1</td><td class="num">9倍</td><td class="num">14.3596%</td></tr>
+        <tr><td>タイ</td><td>9対1</td><td class="num">10倍</td><td class="num">4.8440%</td></tr>
+        <tr><td>プレイヤーペア／バンカーペア</td><td>11対1</td><td class="num">12倍</td><td class="num">10.3614%</td></tr>
+      </tbody>
+    </table>
+    <p>結果がタイになったときは、プレイヤーとバンカーに賭けたチップはそのまま戻ります。負けにはなりませんが、勝ちにもなりません。</p>
+    <p>コミッションを取らないテーブルは、ノーコミッションや6バンカーと呼ばれます。バンカーが勝てば1対1で払う代わりに、合計6で勝ったときだけ配当が半分の1対0.5になります。手数料がないぶん得に見えますが、控除率は5%コミッションのテーブルより高くなります。ペアは、最初の2枚が同じランク（KとKなど。10とJは別のランク）になったときに当たるサイドベットです。</p>
+
+    <h2>8デッキを全通り数えた勝率と控除率</h2>
+    <p>3枚目のルールに従って、416枚がそろったシューから配る最初の1ゲームを全部数えると、組み合わせは4,998,398,275,503,360通りになります。416枚から6枚を順番に取り出す数で、4枚や5枚で終わるゲームは、配られなかった残りの枚数を掛けて同じ分母にそろえています。</p>
+    <table>
+      <thead><tr><th>結果</th><th class="num">通り数</th><th class="num">割合</th></tr></thead>
+      <tbody>
+        <tr><td>プレイヤーの勝ち</td><td class="num">2,230,518,282,592,256</td><td class="num">44.6247%</td></tr>
+        <tr><td>バンカーの勝ち</td><td class="num">2,292,252,566,437,888</td><td class="num">45.8597%</td></tr>
+        <tr><td>タイ</td><td class="num">475,627,426,473,216</td><td class="num">9.5156%</td></tr>
+        <tr><td>合計</td><td class="num">4,998,398,275,503,360</td><td class="num">100.0000%</td></tr>
+      </tbody>
+    </table>
+    <p>バンカーが勝つ割合は、プレイヤーより1.2351ポイント高くなります。バンカーは相手の3枚目を見てから引くかどうかが決まるので、そのぶん有利な位置にいるからです。バンカーの勝ちだけに5%のコミッションがかかるのは、この差があるためです。</p>
+    <p>控除率は、勝率と配当から次のように計算できます。タイはプレイヤーとバンカーの賭けでは損得ゼロです。</p>
+    <pre><code>P, B, T = 2230518282592256, 2292252566437888, 475627426473216
+B6 = 269232304455680        # バンカーが合計6で勝つ通り数
+N = P + B + T
+
+player  = (B - P) / N                        # 0.012351 → 1.2351%
+banker  = (P - 0.95 * B) / N                 # 0.010579 → 1.0579%
+tie_8   = 1 - 9 * T / N                      # 0.143596 → 14.3596%
+tie_9   = 1 - 10 * T / N                     # 0.048440 → 4.8440%
+six_bkr = (P - (B - B6) - 0.5 * B6) / N      # 0.014581 → 1.4581%</code></pre>
+    <p>1万円賭けるごとの平均的な損失に直すと、バンカー（5%コミッション）が約106円、プレイヤーが約124円、8対1のタイが約1,436円です。バンカーが6で勝つのは全体の5.3864%で、このときの配当が半分になるため、6バンカーの控除率は1.4581%まで上がります。5%コミッションのテーブルならバンカー、6バンカーのテーブルならプレイヤーのほうが控除率は低い、という関係です。</p>
+    <p>6デッキで同じように数えると、プレイヤー1.2374%、バンカー1.0558%、8対1のタイ14.4382%で、デッキ数による差はごくわずかです。4枚・5枚・6枚で終わるゲームを1枚ずつ数える全体のスクリプトは、<a href="https://github.com/Roadplaslicer/slot-rtp-data/blob/main/scripts/baccarat_rule.py" rel="noopener">GitHubのbaccarat_rule.py</a>に置いてあり、外部ライブラリなしで8デッキと6デッキの数字を再計算できます。</p>
+    <p>どの賭け先も控除率はプラスなので、長く続けるほど賭け金の一部が減っていくのが前提です。ブラックジャックで<a href="../blackjack-ev/">期待値がどう計算されるか</a>や、<a href="../blackjack-casino-rule/">カジノごとのルールの違いが控除率をどれだけ動かすか</a>と比べると、バカラは賭け先とテーブルのルールを選んだ時点で控除率が決まるゲームだとわかります。</p>
+
+    <h2>スクイーズ、ミニバカラ、罫線</h2>
+    <p>カードを端から少しずつめくるスクイーズ（絞り）は、開け方の演出です。誰がめくっても、配られたカードの点数も3枚目の判定も変わりません。ミニバカラはディーラーがすべてのカードを扱う小さめのテーブルで、点数の数え方と3枚目のルールは通常のバカラと同じです。</p>
+    <p>テーブルの電光掲示板や手書きのシートに並ぶ罫線は、そのシューで出たプレイヤー、バンカー、タイの記録です。同じ側が続く「ツラ」や交互に出る「テレコ」を読もうとする人もいますが、次のゲームの結果は残りのカードと3枚目のルールで決まり、過去の並びは関係しません。罫線を見て賭け先を変えても、負けたあとに賭け金を増やしても、控除率は変わりません。</p>
+    <p>残りのカードを数えて賭け方を変える手法は<a href="../blackjack-counting/">ブラックジャックのカウンティング</a>で知られていますが、ブラックジャックと違ってバカラには打ち方の選択がありません。賭ける人が決められるのは、どこにいくら賭けるかだけです。</p>
+
+    <h2>日本の法律とバカラ</h2>
+    <p>日本では、お金を賭けてバカラをすれば刑法の賭博罪にあたりえます。<a href="https://www.npa.go.jp/bureau/safetylife/hoan/onlinecasino/onlinecasino.html" rel="noopener">警察庁</a>は、海外で合法に運営されているオンラインカジノであっても、日本国内から接続して賭ければ犯罪になると案内しており、バカラも名指しで挙げています。このページはルールと確率の解説で、お金を賭けることをすすめるものではありません。</p>
+
+    <h2>よくある質問</h2>
+    <h3>バカラの3枚目はいつ引きますか？</h3>
+    <p>最初の2枚でどちらかが8か9（ナチュラル）なら、どちらも引きません。それ以外では、プレイヤーは合計0〜5で引き、6・7で止まります。プレイヤーが止まった場合はバンカーも0〜5で引き、プレイヤーが引いた場合はバンカーの合計とプレイヤーの3枚目の点数から早見表で決まります。</p>
+    <h3>バンカーとプレイヤー、どちらに賭けるほうが有利ですか？</h3>
+    <p>8デッキの最初の1ゲームで比べると、5%コミッションのバンカーの控除率は1.0579%、プレイヤーは1.2351%で、バンカーのほうが損は小さくなります。ただし6バンカー（ノーコミッション）のテーブルではバンカーが1.4581%になり、プレイヤーのほうが低くなります。どちらも期待値はマイナスです。</p>
+    <h3>バカラの引き分け（タイ）は何倍ですか？</h3>
+    <p>一般的な8対1なら、配当8に賭け金が戻るので受取は9倍です。控除率は14.3596%と高めです。9対1のテーブルなら受取は10倍で、控除率は4.8440%です。プレイヤーやバンカーに賭けていた場合、タイなら賭け金はそのまま戻ります。</p>
+    <h3>バカラはどっちからめくりますか？</h3>
+    <p>カードはプレイヤー、バンカー、プレイヤー、バンカーの順に配られ、開くのは一般的にプレイヤー側が先です。3枚目もプレイヤー側を先に判定し、その結果を見てバンカー側の3枚目が決まります。</p>
+    <h3>罫線を見れば次の結果はわかりますか？</h3>
+    <p>わかりません。罫線はそのシューで出た結果の記録で、次のゲームは残りのカードと3枚目のルールで決まります。罫線を見て賭け先を変えても、負けたあとに賭け金を増やしても、控除率は変わりません。</p>
+    <footer class="foot">
+      <p>ギャンブルにはリスクがある。責任を持って遊ぶ。害が出ているときは <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> が相談先を案内している。18+。</p>
+    </footer>
+  </main>
+  <script>
+  (function () {
+    function bankerDraws(total, third) {
+      if (total <= 2) return true;
+      if (total === 3) return third !== 8;
+      if (total === 4) return third >= 2 && third <= 7;
+      if (total === 5) return third >= 4 && third <= 7;
+      if (total === 6) return third === 6 || third === 7;
+      return false;
+    }
+
+    function judge(p1, p2, p3, b1, b2, b3) {
+      var pt = (p1 + p2) % 10, bt = (b1 + b2) % 10;
+      var pf = pt, bf = bt, steps = [];
+      steps.push("2枚の合計はプレイヤー" + pt + "、バンカー" + bt + "です。");
+      if (pt >= 8 || bt >= 8) {
+        steps.push("ナチュラルがあるので、どちらも3枚目は引きません。");
+      } else if (pt <= 5) {
+        pf = (pt + p3) % 10;
+        steps.push("プレイヤーは" + pt + "なので引きます。3枚目" + p3 + "で" + pf + "になります。");
+        if (bankerDraws(bt, p3)) {
+          bf = (bt + b3) % 10;
+          steps.push("バンカーの" + bt + "は、相手の3枚目が" + p3 + "なので引きます。3枚目" + b3 + "で" + bf + "になります。");
+        } else {
+          steps.push("バンカーの" + bt + "は、相手の3枚目が" + p3 + "なので止まります。");
+        }
+      } else {
+        steps.push("プレイヤーは" + pt + "なので止まります。");
+        if (bt <= 5) {
+          bf = (bt + b3) % 10;
+          steps.push("相手が止まったので、バンカーは" + bt + "で引きます。3枚目" + b3 + "で" + bf + "になります。");
+        } else {
+          steps.push("相手が止まったので、バンカーも" + bt + "で止まります。");
+        }
+      }
+      var winner = pf > bf ? "プレイヤーの勝ち" : bf > pf ? "バンカーの勝ち" : "タイ（引き分け）";
+      return { player: pf, banker: bf, winner: winner, steps: steps };
+    }
+
+    if (typeof module !== "undefined") { module.exports = { judge: judge, bankerDraws: bankerDraws }; return; }
+
+    var ids = ["p1", "p2", "p3", "b1", "b2", "b3"];
+    var labels = ["10・J・Q・K（0）", "A（1）", "2", "3", "4", "5", "6", "7", "8", "9"];
+    var start = [4, 1, 8, 7, 9, 0];
+    ids.forEach(function (id, i) {
+      var sel = document.getElementById(id);
+      labels.forEach(function (t, v) {
+        var o = document.createElement("option");
+        o.value = v; o.textContent = t;
+        sel.appendChild(o);
+      });
+      sel.value = start[i];
+    });
+
+    function show() {
+      var v = ids.map(function (id) { return Number(document.getElementById(id).value); });
+      var r = judge(v[0], v[1], v[2], v[3], v[4], v[5]);
+      var box = document.getElementById("bacc-out");
+      box.textContent = "";
+      var h = document.createElement("p");
+      h.className = "verdict";
+      h.textContent = r.player + " 対 " + r.banker + "で" + r.winner;
+      box.appendChild(h);
+      r.steps.forEach(function (s) {
+        var p = document.createElement("p");
+        p.textContent = s;
+        box.appendChild(p);
+      });
+    }
+
+    var form = document.getElementById("bacc-form");
+    form.addEventListener("submit", function (e) { e.preventDefault(); show(); });
+    form.querySelectorAll("button[data-v]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        btn.getAttribute("data-v").split(",").forEach(function (x, i) {
+          document.getElementById(ids[i]).value = x;
+        });
+        show();
+      });
+    });
+    show();
+  })();
+  </script>
+</body>
+</html>

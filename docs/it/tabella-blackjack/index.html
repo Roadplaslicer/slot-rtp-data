@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tabella blackjack: strategia base per il tuo tavolo</title>
+  <meta name="description" content="Tabella blackjack con la strategia base per tavolo europeo e americano: scegli 17 morbido, raddoppio e resa, leggi la mossa giusta e stampa lo schema.">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/it/tabella-blackjack/">
+  <link rel="alternate" hreflang="it" href="https://roadplaslicer.github.io/slot-rtp-data/it/tabella-blackjack/">
+  <link rel="alternate" hreflang="en" href="https://roadplaslicer.github.io/slot-rtp-data/blackjack-chart/">
+  <link rel="alternate" hreflang="de" href="https://roadplaslicer.github.io/slot-rtp-data/de/blackjack-tabelle/">
+  <link rel="alternate" hreflang="fr" href="https://roadplaslicer.github.io/slot-rtp-data/fr/tableau-blackjack/">
+  <link rel="alternate" hreflang="es" href="https://roadplaslicer.github.io/slot-rtp-data/es/tabla-blackjack/">
+  <link rel="alternate" hreflang="pt" href="https://roadplaslicer.github.io/slot-rtp-data/pt/tabela-blackjack/">
+  <link rel="alternate" hreflang="ja" href="https://roadplaslicer.github.io/slot-rtp-data/ja/blackjack-basic-strategy/">
+  <link rel="alternate" hreflang="x-default" href="https://roadplaslicer.github.io/slot-rtp-data/blackjack-chart/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:title" content="Tabella blackjack: strategia base per il tuo tavolo">
+  <meta property="og:description" content="Tabella blackjack con la strategia base per tavolo europeo e americano: scegli 17 morbido, raddoppio e resa, leggi la mossa giusta e stampa lo schema.">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/it/tabella-blackjack/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/it/tabella-blackjack/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <style>
+    .rules { display: flex; flex-wrap: wrap; gap: 0 18px; }
+    .rules fieldset { flex: 1 1 200px; }
+    .rules fieldset:disabled { opacity: 0.45; }
+    .chart-title { font: 600 15px/1.4 "DejaVu Sans", "Nimbus Sans", sans-serif; margin: 1.2em 0 0.3em; }
+    #print-chart { font: 14px/1.3 "DejaVu Sans", "Nimbus Sans", sans-serif; background: var(--green-2); color: var(--ink); border: 1px solid var(--green); padding: 8px 10px; cursor: pointer; }
+    @media print {
+      body { background: #fff; }
+      body * { visibility: hidden; }
+      #chart, #chart * { visibility: visible; }
+      #chart { position: absolute; top: 0; left: 0; right: 0; }
+      table.sheet { min-width: 0; font-size: 11px; }
+    }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Tabella blackjack: strategia base per il tuo tavolo",
+  "description": "Tabella blackjack con la strategia base per tavolo europeo e americano: scegli 17 morbido, raddoppio e resa, leggi la mossa giusta e stampa lo schema.",
+  "url": "https://roadplaslicer.github.io/slot-rtp-data/it/tabella-blackjack/",
+  "mainEntityOfPage": "https://roadplaslicer.github.io/slot-rtp-data/it/tabella-blackjack/",
+  "image": "https://roadplaslicer.github.io/slot-rtp-data/it/tabella-blackjack/cover.webp",
+  "inLanguage": "it",
+  "datePublished": "2026-12-08",
+  "dateModified": "2026-12-18",
+  "author": {
+    "@type": "Organization",
+    "name": "Roadplaslicer"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Roadplaslicer"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Cos'è la tabella blackjack?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "È una griglia con la tua mano sulle righe e la carta scoperta del banco sulle colonne. In ogni casella c'è la mossa con il valore atteso migliore: chiedere carta, stare, raddoppiare, dividere o, dove è ammessa, arrendersi. Vale solo per le regole per cui è calcolata, quindi prima di usarla controlla quando il banco prende la seconda carta e cosa fa sul 17 morbido."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Lo schema blackjack è uguale per tutti i tavoli?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Da quattro a otto mazzi la tabella non cambia, ma cambia con la regola europea senza carta coperta, con il banco che chiede sul 17 morbido, con il raddoppio dopo la divisione e con la resa. Al tavolo europeo, per esempio, l'11 contro un 10 si gioca chiedendo carta e la coppia di 8 contro un 10 o un asso non si divide."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Si può scaricare la tabella blackjack in PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sì. Imposta le regole del tuo tavolo, premi «Stampa la tabella» e nel menu di stampa del browser scegli «Salva come PDF». Esce solo la griglia, con la riga delle regole che hai scelto."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Conviene prendere l'assicurazione a blackjack?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, la strategia base non la prende mai. L'assicurazione paga 2 a 1, quindi renderebbe solo se la carta nascosta del banco fosse un 10 in più di un caso su tre. Con sei mazzi, tolti l'asso del banco e le tue due carte, i 10 rimasti sono al massimo 96 su 309, cioè il 31%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "La tabella blackjack fa vincere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Ti fa perdere il meno possibile, ma il ritorno resta negativo: con la regola europea a sei mazzi, banco fermo sul 17 e raddoppio su 9-11 e dopo la divisione, è −0,61% della puntata iniziale. In una serata puoi chiudere in attivo o in perdita, sul lungo periodo il vantaggio del banco resta."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Il gioco d'azzardo comporta un rischio. Gioca in modo responsabile.</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">Aggiornamento 18.12.2026 · <a href="../">Pagine in italiano</a></p>
+    <h1>Tabella blackjack: la strategia base per le regole del tuo tavolo</h1>
+    <p>La tabella blackjack ti dice, per ogni mano che ricevi e per ogni carta scoperta del banco, se chiedere carta, stare, raddoppiare, dividere o arrenderti. Qui sotto parte dalle regole europee del Casinò di Venezia, con il banco che prende la seconda carta dopo di te e sta sul 17, e si ricompone quando cambi il 17 morbido, il raddoppio o la resa.</p>
+    <p>Ogni casella contiene la mossa con il valore atteso più alto, calcolata sulle carte che restano davvero nel sabot. Seguirla alla lettera riduce la perdita ma non la cancella. A sei mazzi con le regole europee lasci comunque al banco circa 61 centesimi ogni 100 euro di puntata iniziale.</p>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="Tabella blackjack: una scheda di strategia a quadretti colorati sul tavolo verde accanto a un canale">
+
+    <h2>Imposta il tuo tavolo e leggi la mossa</h2>
+    <form class="calc rules no-print" id="rules">
+      <fieldset>
+        <legend>Regola della seconda carta</legend>
+        <label><input type="radio" name="rule" value="EU" checked> Europea (senza carta coperta)</label>
+        <label><input type="radio" name="rule" value="US"> Americana (il banco controlla il blackjack)</label>
+      </fieldset>
+      <fieldset>
+        <legend>Banco sul 17 morbido</legend>
+        <label><input type="radio" name="soft" value="S17" checked> Sta</label>
+        <label><input type="radio" name="soft" value="H17"> Chiede carta</label>
+      </fieldset>
+      <fieldset>
+        <legend>Raddoppio dopo la divisione</legend>
+        <label><input type="radio" name="das" value="DAS" checked> Ammesso</label>
+        <label><input type="radio" name="das" value="noDAS"> Non ammesso</label>
+      </fieldset>
+      <fieldset id="f-dbl">
+        <legend>Raddoppio (regola europea)</legend>
+        <label><input type="radio" name="dbl" value="911" checked> Solo su 9, 10, 11</label>
+        <label><input type="radio" name="dbl" value="any"> Con qualsiasi due carte</label>
+      </fieldset>
+      <fieldset id="f-ls" disabled>
+        <legend>Resa (regola americana)</legend>
+        <label><input type="radio" name="ls" value="noLS" checked> Non ammessa</label>
+        <label><input type="radio" name="ls" value="LS"> Resa tardiva</label>
+      </fieldset>
+    </form>
+    <section id="chart">
+      <p class="chart-title" id="chart-rules" aria-live="polite">Regola europea, il banco prende la seconda carta dopo di te, da 4 a 8 mazzi, banco fermo sul 17 morbido, raddoppio solo su 9, 10 e 11, raddoppio dopo la divisione ammesso</p>
+      <div class="legend">
+        <span><b class="z">C</b> Carta</span>
+        <span><b class="s">S</b> Stai</span>
+        <span><b class="v">R</b> Raddoppia, altrimenti carta</span>
+        <span><b class="v">Rs</b> Raddoppia, altrimenti stai</span>
+        <span><b class="t">D</b> Dividi</span>
+        <span><b class="r">Ac</b> Resa, altrimenti carta</span>
+        <span><b class="r">As</b> Resa, altrimenti stai</span>
+        <span><b class="r">Ad</b> Resa, altrimenti dividi</span>
+      </div>
+      <div class="sheet-wrap">
+      <table class="sheet" id="t-hard">
+        <thead><tr><th scope="col" class="hand">Dure</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th><th scope="col">10</th><th scope="col">A</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" class="hand">5–7</th><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td></tr>
+          <tr><th scope="row" class="hand">8</th><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td></tr>
+          <tr><th scope="row" class="hand">9</th><td class="z">C</td><td class="v">R</td><td class="v">R</td><td class="v">R</td><td class="v">R</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td></tr>
+          <tr><th scope="row" class="hand">10</th><td class="v">R</td><td class="v">R</td><td class="v">R</td><td class="v">R</td><td class="v">R</td><td class="v">R</td><td class="v">R</td><td class="v">R</td><td class="z">C</td><td class="z">C</td></tr>
+          <tr><th scope="row" class="hand">11</th><td class="v">R</td><td class="v">R</td><td class="v">R</td><td class="v">R</td><td class="v">R</td><td class="v">R</td><td class="v">R</td><td class="v">R</td><td class="z">C</td><td class="z">C</td></tr>
+          <tr><th scope="row" class="hand">12</th><td class="z">C</td><td class="z">C</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td></tr>
+          <tr><th scope="row" class="hand">13</th><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td></tr>
+          <tr><th scope="row" class="hand">14</th><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td></tr>
+          <tr><th scope="row" class="hand">15</th><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td></tr>
+          <tr><th scope="row" class="hand">16</th><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td></tr>
+          <tr><th scope="row" class="hand">17</th><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td></tr>
+          <tr><th scope="row" class="hand">18+</th><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td></tr>
+        </tbody>
+      </table>
+      <table class="sheet" id="t-soft">
+        <thead><tr><th scope="col" class="hand">Morbide</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th><th scope="col">10</th><th scope="col">A</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" class="hand">A,2</th><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td></tr>
+          <tr><th scope="row" class="hand">A,3</th><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td></tr>
+          <tr><th scope="row" class="hand">A,4</th><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td></tr>
+          <tr><th scope="row" class="hand">A,5</th><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td></tr>
+          <tr><th scope="row" class="hand">A,6</th><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td></tr>
+          <tr><th scope="row" class="hand">A,7</th><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="z">C</td><td class="z">C</td><td class="z">C</td></tr>
+          <tr><th scope="row" class="hand">A,8</th><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td></tr>
+          <tr><th scope="row" class="hand">A,9</th><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td></tr>
+        </tbody>
+      </table>
+      <table class="sheet" id="t-pairs">
+        <thead><tr><th scope="col" class="hand">Coppie</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th><th scope="col">10</th><th scope="col">A</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" class="hand">A,A</th><td class="t">D</td><td class="t">D</td><td class="t">D</td><td class="t">D</td><td class="t">D</td><td class="t">D</td><td class="t">D</td><td class="t">D</td><td class="t">D</td><td class="z">C</td></tr>
+          <tr><th scope="row" class="hand">10,10</th><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td><td class="s">S</td></tr>
+          <tr><th scope="row" class="hand">9,9</th><td class="t">D</td><td class="t">D</td><td class="t">D</td><td class="t">D</td><td class="t">D</td><td class="s">S</td><td class="t">D</td><td class="t">D</td><td class="s">S</td><td class="s">S</td></tr>
+          <tr><th scope="row" class="hand">8,8</th><td class="t">D</td><td class="t">D</td><td class="t">D</td><td class="t">D</td><td class="t">D</td><td class="t">D</td><td class="t">D</td><td class="t">D</td><td class="z">C</td><td class="z">C</td></tr>
+          <tr><th scope="row" class="hand">7,7</th><td class="t">D</td><td class="t">D</td><td class="t">D</td><td class="t">D</td><td class="t">D</td><td class="t">D</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td></tr>
+          <tr><th scope="row" class="hand">6,6</th><td class="t">D</td><td class="t">D</td><td class="t">D</td><td class="t">D</td><td class="t">D</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td></tr>
+          <tr><th scope="row" class="hand">5,5</th><td class="v">R</td><td class="v">R</td><td class="v">R</td><td class="v">R</td><td class="v">R</td><td class="v">R</td><td class="v">R</td><td class="v">R</td><td class="z">C</td><td class="z">C</td></tr>
+          <tr><th scope="row" class="hand">4,4</th><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="t">D</td><td class="t">D</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td></tr>
+          <tr><th scope="row" class="hand">3,3</th><td class="t">D</td><td class="t">D</td><td class="t">D</td><td class="t">D</td><td class="t">D</td><td class="t">D</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td></tr>
+          <tr><th scope="row" class="hand">2,2</th><td class="t">D</td><td class="t">D</td><td class="t">D</td><td class="t">D</td><td class="t">D</td><td class="t">D</td><td class="z">C</td><td class="z">C</td><td class="z">C</td><td class="z">C</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <p class="no-print"><button type="button" id="print-chart">Stampa la tabella</button></p>
+    <p>Sulle righe c'è la tua mano, sulle colonne la carta scoperta del banco: A è l'asso, 10 vale per il dieci e per fante, donna e re. Tutte le varianti danno per scontati il blackjack pagato 3 a 2, la divisione fino a quattro mani e una sola carta sugli assi divisi. Il pulsante di stampa manda su carta solo la griglia con la riga delle regole, e dal menu di stampa del browser puoi salvarla come PDF da tenere sul telefono.</p>
+
+    <h2>Schema blackjack: in che ordine si consulta</h2>
+    <p>Lo schema blackjack si legge in tre passi, e l'ordine conta. Prima controlli se hai una coppia, poi se la mano è morbida, e solo alla fine la cerchi tra le dure. Una mano è morbida quando contiene un asso che vale 11 senza farti sballare. Asso e 6 è un 17 morbido e, a differenza del 17 duro, non ti ci fermi mai: chiedi carta o raddoppi. Due 5 non si dividono mai e si giocano come un 10 duro.</p>
+    <p>Raddoppio e divisione sono ammessi solo sulle prime due carte, per questo alcune caselle hanno due lettere. Se hai già tre carte, R diventa carta e Rs diventa stai. Lo stesso vale per la resa, che al tavolo europeo non esiste e compare solo con la regola americana.</p>
+    <p>Qualche indicazione resta uguale in tutte le varianti. Su 17 duro o più stai, salvo la resa contro l'asso dove il tavolo la concede. Due 10 non si dividono mai, due 8 si dividono sempre contro un banco da 2 a 9, e l'assicurazione non si prende. Se il valore delle carte ti crea ancora dubbi, parti dal valore delle carte nel blackjack; se ti serve lo svolgimento completo di una mano, leggi prima le <a href="../regole-blackjack/">regole del blackjack passo per passo</a>.</p>
+
+    <h2>Regola europea: le caselle che cambiano senza carta coperta</h2>
+    <p>Al tavolo europeo il banco riceve la seconda carta solo quando tutti hanno finito di giocare. Se a quel punto completa un blackjack, nella versione classica si prende tutto quello che hai sul tavolo, comprese le poste aggiunte per raddoppiare o dividere. Al tavolo americano invece il banco controlla subito e tu giochi sapendo che non ha blackjack. Contro un 10 o un asso, quindi, aggiungere fiches costa di più con la regola europea, e con le stesse regole di raddoppio la tabella cambia in queste caselle:</p>
+    <table>
+      <thead>
+        <tr><th>La tua mano contro il banco</th><th>Regola europea</th><th>Regola americana</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>11 duro contro 10</td><td>C</td><td>R</td></tr>
+        <tr><td>11 duro contro asso, se il banco chiede sul 17 morbido</td><td>C</td><td>R</td></tr>
+        <tr><td>Coppia di 8 contro 10</td><td>C</td><td>D</td></tr>
+        <tr><td>Coppia di 8 contro asso</td><td>C</td><td>D</td></tr>
+        <tr><td>Coppia di assi contro asso</td><td>C</td><td>D</td></tr>
+      </tbody>
+    </table>
+    <p>Prendi un 11 contro un 10 con sei mazzi. Tolte le tre carte già sul tavolo, nel sabot restano 309 carte e 24 assi, quindi nel 7,8% dei casi la seconda carta del banco gli dà il blackjack e, se hai raddoppiato, perdi due unità invece di una. Sulla media delle quattro coppie di carte che fanno 11 (9-2, 8-3, 7-4, 6-5), chiedere carta vale +0,031 per ogni unità puntata e raddoppiare +0,008, per cui la casella dice carta.</p>
+    <p>La coppia di 8 contro un 10 è la decisione più tirata di tutta la tabella. Chiedere carta vale −0,571, stare −0,573 e dividere −0,616. Perdi in ogni caso, e la carta è solo il male minore. Alcuni tavoli, quando il banco fa blackjack, ti tolgono soltanto la puntata iniziale e restituiscono raddoppi e divisioni. In quel caso le mosse tornano quelle americane, quindi scegli la regola americana nei selettori.</p>
+
+    <h2>Banco sul 17 morbido, raddoppio libero e raddoppio dopo la divisione</h2>
+    <p>Le altre regole spostano poche caselle, ma conviene sapere quali. La prima da controllare è il 17 morbido. Il banco può chiedere carta (in inglese H17) oppure fermarsi (S17).</p>
+    <table>
+      <thead>
+        <tr><th>Regola del tavolo</th><th>Caselle che cambiano</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Banco che chiede sul 17 morbido, regola europea con raddoppio su 9-11</td><td>Nessuna</td></tr>
+        <tr><td>Banco che chiede sul 17 morbido, raddoppio con qualsiasi due carte</td><td>Asso e 7 contro 2, asso e 8 contro 6: Rs. Alla regola americana anche 11 contro asso diventa R e, se la resa è ammessa, 15 e 17 duri e la coppia di 8 contro asso passano alla resa</td></tr>
+        <tr><td>Niente raddoppio dopo la divisione</td><td>2-2 e 3-3 contro 2 e 3, 4-4 contro 5 e 6, 6-6 contro 2: da D a C</td></tr>
+        <tr><td>Raddoppio con qualsiasi due carte invece che su 9-11</td><td>18 raddoppi in più, tutti su mani morbide, da asso e 2 fino ad asso e 7</td></tr>
+      </tbody>
+    </table>
+    <p>Che il banco chieda carta sul 17 morbido non tocca la tabella europea con raddoppio su 9-11, ma ti costa lo stesso: a sei mazzi il ritorno scende di 0,22 punti percentuali. Senza raddoppio dopo la divisione, invece, le coppie piccole perdono il motivo per cui si dividono contro le carte basse del banco, cioè la possibilità di raddoppiare una buona seconda carta.</p>
+
+    <h2>Quanti mazzi: quando la tabella cambia davvero</h2>
+    <p>Con quattro, sei o otto mazzi la tabella esce identica in tutte le combinazioni di regole, ed è per questo che tra i selettori il numero di mazzi non c'è. Con meno carte nel sabot ogni carta uscita pesa di più. Con due mazzi, regola americana e banco fermo sul 17, senza contare la resa cambiano quattro caselle rispetto alla tabella a sei mazzi:</p>
+    <table>
+      <thead>
+        <tr><th>Mano contro banco</th><th>Da 4 a 8 mazzi</th><th>2 mazzi</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>9 duro contro 2</td><td>C</td><td>R</td></tr>
+        <tr><td>11 duro contro asso</td><td>C</td><td>R</td></tr>
+        <tr><td>6-6 contro 7</td><td>C</td><td>D, se puoi raddoppiare dopo la divisione</td></tr>
+        <tr><td>7-7 contro 8</td><td>C</td><td>D, se puoi raddoppiare dopo la divisione</td></tr>
+      </tbody>
+    </table>
+    <p>Con un mazzo solo le differenze sono molte di più. Per esempio, raddoppi l'8 duro contro 5 e 6 e stai su asso e 7 contro l'asso. Ai tavoli italiani uno o due mazzi sono rari, ma se ne trovi uno la <a href="../../blackjack-chart/">tabella in inglese</a> ha le versioni per uno e due mazzi, calcolate allo stesso modo.</p>
+
+    <h2>Il regolamento del Casinò di Venezia e i tavoli online</h2>
+    <p>Il <a href="https://www.comune.venezia.it/sites/comune.venezia.it/files/documenti/Personale/BLACK%20JACK%20MANUALE%20TECNICO.pdf">regolamento del black jack del Casinò di Venezia</a>, pubblicato dal Comune, descrive proprio il gioco europeo. Si gioca con sei mazzi da 52 carte, il banco scopre una sola carta per sé e si dà la seconda quando tutti hanno finito, poi chiede carta fino a 16 e si ferma da 17 in su. Il blackjack si paga 3 a 2, l'assicurazione 2 a 1, sugli assi divisi arriva una sola carta, e la resa non è prevista.</p>
+    <p>Sul raddoppio il regolamento è più largo del classico 9-11: ammette qualsiasi punteggio fino a 11 e porta l'esempio di un 8 con un asso, cioè una mano morbida contata con l'asso a 1. A un tavolo così puoi scegliere «con qualsiasi due carte». La tabella parte comunque dal 9-11 perché è la variante più prudente: se il tavolo concede di più, rinunci a circa un decimo di punto percentuale, mentre una tabella con raddoppi che il croupier non accetta ti lascia senza mossa.</p>
+    <p>Online le regole possono cambiare da un tavolo all'altro anche sullo stesso sito, quindi prima di sederti apri il regolamento del gioco e cerca tre cose: quando il banco controlla il blackjack, cosa fa sul 17 morbido e se puoi raddoppiare dopo una divisione. In Italia si gioca legalmente a distanza solo sui siti con concessione dell'Agenzia delle Dogane e dei Monopoli, che pubblica l'<a href="https://www.adm.gov.it/portale/monopoli/giochi/gioco_distanza/gioco_dist_concessionari">elenco dei concessionari autorizzati</a>.</p>
+
+    <h2>Blackjack chart: le sigle inglesi tradotte</h2>
+    <p>Molte tabelle che circolano in rete sono copie del blackjack chart americano, con le sigle in inglese. Ecco come leggerle con le lettere di questa pagina:</p>
+    <table>
+      <thead>
+        <tr><th>Sigla inglese</th><th>Significato</th><th>Qui</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>H (hit)</td><td>chiedi carta</td><td>C</td></tr>
+        <tr><td>S (stand)</td><td>stai</td><td>S</td></tr>
+        <tr><td>D, Dh, Ds (double)</td><td>raddoppia, altrimenti carta o stai</td><td>R, Rs</td></tr>
+        <tr><td>P, SP (split)</td><td>dividi</td><td>D</td></tr>
+        <tr><td>R, SUR (surrender)</td><td>resa</td><td>Ac, As, Ad</td></tr>
+      </tbody>
+    </table>
+    <p>Attento alla D, che in inglese indica il raddoppio e qui la divisione. L'errore che costa di più però è un altro: quasi tutti i chart americani danno per scontato che il banco controlli subito il blackjack, e al tavolo europeo vanno corretti nelle caselle elencate sopra per la regola senza carta coperta.</p>
+
+    <h2>Quanto vale la tabella contro il vantaggio del banco</h2>
+    <p>Anche giocata senza errori, la tabella lascia il vantaggio al banco. Questi sono i ritorni attesi per unità di puntata iniziale a sei mazzi, regola europea e blackjack pagato 3 a 2:</p>
+    <table>
+      <thead>
+        <tr><th>Regole</th><th class="num">Ritorno atteso</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Banco fermo sul 17, raddoppio su 9-11 e dopo la divisione</td><td class="num">−0,61%</td></tr>
+        <tr><td>Come sopra, con raddoppio su qualsiasi due carte</td><td class="num">−0,51%</td></tr>
+        <tr><td>Raddoppio su 9-11, senza raddoppio dopo la divisione</td><td class="num">−0,74%</td></tr>
+        <tr><td>Raddoppio su 9-11, banco che chiede sul 17 morbido</td><td class="num">−0,83%</td></tr>
+      </tbody>
+    </table>
+    <p>Per la prima riga la <a href="https://wizardofodds.com/games/blackjack/strategy/european/">tabella del blackjack europeo di Wizard of Odds</a> indica un vantaggio del banco dello 0,62%. La differenza di un centesimo sta nei dettagli del calcolo, per esempio nella semplificazione sulle mani divise descritta più sotto. Il pagamento 6 a 5 sul blackjack e le altre regole che pesano sul ritorno sono raccolti nella pagina sul <a href="../blackjack/">vantaggio del banco nel blackjack</a>.</p>
+    <p>Nessun modo di puntare cambia questi numeri, e alzare la posta dopo una perdita non migliora il valore atteso di nessuna mano. La tabella non tiene conto nemmeno delle carte uscite nelle mani precedenti: per quello serve il conteggio delle carte, che è un'altra tecnica. Se vuoi vedere quanto oscilla il saldo prima che il vantaggio del banco venga fuori, prova questa strategia nel <a href="../simulatore-blackjack/">simulatore di blackjack</a> su qualche milione di mani, e per capire perché ogni riga è fatta così passa alla guida sulla strategia base del blackjack.</p>
+
+    <h2>Come è calcolata ogni casella</h2>
+    <p>Uno script Python prende ogni mano iniziale di due carte contro ogni carta scoperta del banco e, da un sabot vero da cui ha tolto quelle tre carte, calcola in modo esatto il valore di stare, chiedere carta, raddoppiare e dividere. Dopo ogni carta sceglie di nuovo la mossa migliore con le carte rimaste. Nella regola europea la seconda carta del banco arriva per ultima, e se completa un blackjack porta via tutte le poste. Nelle divisioni c'è una semplificazione: ogni mano divisa tiene conto delle carte della coppia, ma non di quelle date all'altra mano.</p>
+    <p>Nelle righe dure e morbide la casella riporta la mossa migliore in media su tutte le mani di due carte che formano quel totale, pesate per quanto spesso escono: il 12 contro un 4 mescola 10-2, 9-3, 8-4 e 7-5. Le caselle delle coppie vengono dalla coppia stessa. La tabella europea con banco fermo sul 17, raddoppio su 9-11 e raddoppio dopo la divisione coincide casella per casella con quella di Wizard of Odds, e lo stesso vale per le tabelle americane da quattro a otto mazzi, con il banco fermo o no sul 17. Il codice usa solo Python standard e calcola una regola alla volta, per esempio <code>python3 scripts/tabella_blackjack.py 6 S17</code>.</p>
+
+    <h2 class="faq">Domande frequenti</h2>
+    <h3>Cos'è la tabella blackjack?</h3>
+    <p>È una griglia con la tua mano sulle righe e la carta scoperta del banco sulle colonne. In ogni casella c'è la mossa con il valore atteso migliore: chiedere carta, stare, raddoppiare, dividere o, dove è ammessa, arrendersi. Vale solo per le regole per cui è calcolata, quindi prima di usarla controlla quando il banco prende la seconda carta e cosa fa sul 17 morbido.</p>
+    <h3>Lo schema blackjack è uguale per tutti i tavoli?</h3>
+    <p>No. Da quattro a otto mazzi la tabella non cambia, ma cambia con la regola europea senza carta coperta, con il banco che chiede sul 17 morbido, con il raddoppio dopo la divisione e con la resa. Al tavolo europeo, per esempio, l'11 contro un 10 si gioca chiedendo carta e la coppia di 8 contro un 10 o un asso non si divide.</p>
+    <h3>Si può scaricare la tabella blackjack in PDF?</h3>
+    <p>Sì. Imposta le regole del tuo tavolo, premi «Stampa la tabella» e nel menu di stampa del browser scegli «Salva come PDF». Esce solo la griglia, con la riga delle regole che hai scelto.</p>
+    <h3>Conviene prendere l'assicurazione a blackjack?</h3>
+    <p>No, la strategia base non la prende mai. L'assicurazione paga 2 a 1, quindi renderebbe solo se la carta nascosta del banco fosse un 10 in più di un caso su tre. Con sei mazzi, tolti l'asso del banco e le tue due carte, i 10 rimasti sono al massimo 96 su 309, cioè il 31%.</p>
+    <h3>La tabella blackjack fa vincere?</h3>
+    <p>No. Ti fa perdere il meno possibile, ma il ritorno resta negativo: con la regola europea a sei mazzi, banco fermo sul 17 e raddoppio su 9-11 e dopo la divisione, è −0,61% della puntata iniziale. In una serata puoi chiudere in attivo o in perdita, sul lungo periodo il vantaggio del banco resta.</p>
+
+    <footer class="foot">
+      <p>Il gioco d'azzardo comporta un rischio. Gioca in modo responsabile. Se il gioco causa danno, <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> offre informazioni e aiuto. 18+.</p>
+    </footer>
+  </main>
+  <script type="application/json" id="chart-data">{"EU|S17|DAS|any":{"hard":[["5–7",["C","C","C","C","C","C","C","C","C","C"]],["8",["C","C","C","C","C","C","C","C","C","C"]],["9",["C","R","R","R","R","C","C","C","C","C"]],["10",["R","R","R","R","R","R","R","R","C","C"]],["11",["R","R","R","R","R","R","R","R","C","C"]],["12",["C","C","S","S","S","C","C","C","C","C"]],["13",["S","S","S","S","S","C","C","C","C","C"]],["14",["S","S","S","S","S","C","C","C","C","C"]],["15",["S","S","S","S","S","C","C","C","C","C"]],["16",["S","S","S","S","S","C","C","C","C","C"]],["17",["S","S","S","S","S","S","S","S","S","S"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["C","C","C","R","R","C","C","C","C","C"]],["A,3",["C","C","C","R","R","C","C","C","C","C"]],["A,4",["C","C","R","R","R","C","C","C","C","C"]],["A,5",["C","C","R","R","R","C","C","C","C","C"]],["A,6",["C","R","R","R","R","C","C","C","C","C"]],["A,7",["S","Rs","Rs","Rs","Rs","S","S","C","C","C"]],["A,8",["S","S","S","S","S","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["D","D","D","D","D","D","D","D","D","C"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["D","D","D","D","D","S","D","D","S","S"]],["8,8",["D","D","D","D","D","D","D","D","C","C"]],["7,7",["D","D","D","D","D","D","C","C","C","C"]],["6,6",["D","D","D","D","D","C","C","C","C","C"]],["5,5",["R","R","R","R","R","R","R","R","C","C"]],["4,4",["C","C","C","D","D","C","C","C","C","C"]],["3,3",["D","D","D","D","D","D","C","C","C","C"]],["2,2",["D","D","D","D","D","D","C","C","C","C"]]]},"EU|S17|DAS|911":{"hard":[["5–7",["C","C","C","C","C","C","C","C","C","C"]],["8",["C","C","C","C","C","C","C","C","C","C"]],["9",["C","R","R","R","R","C","C","C","C","C"]],["10",["R","R","R","R","R","R","R","R","C","C"]],["11",["R","R","R","R","R","R","R","R","C","C"]],["12",["C","C","S","S","S","C","C","C","C","C"]],["13",["S","S","S","S","S","C","C","C","C","C"]],["14",["S","S","S","S","S","C","C","C","C","C"]],["15",["S","S","S","S","S","C","C","C","C","C"]],["16",["S","S","S","S","S","C","C","C","C","C"]],["17",["S","S","S","S","S","S","S","S","S","S"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["C","C","C","C","C","C","C","C","C","C"]],["A,3",["C","C","C","C","C","C","C","C","C","C"]],["A,4",["C","C","C","C","C","C","C","C","C","C"]],["A,5",["C","C","C","C","C","C","C","C","C","C"]],["A,6",["C","C","C","C","C","C","C","C","C","C"]],["A,7",["S","S","S","S","S","S","S","C","C","C"]],["A,8",["S","S","S","S","S","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["D","D","D","D","D","D","D","D","D","C"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["D","D","D","D","D","S","D","D","S","S"]],["8,8",["D","D","D","D","D","D","D","D","C","C"]],["7,7",["D","D","D","D","D","D","C","C","C","C"]],["6,6",["D","D","D","D","D","C","C","C","C","C"]],["5,5",["R","R","R","R","R","R","R","R","C","C"]],["4,4",["C","C","C","D","D","C","C","C","C","C"]],["3,3",["D","D","D","D","D","D","C","C","C","C"]],["2,2",["D","D","D","D","D","D","C","C","C","C"]]]},"EU|S17|noDAS|any":{"hard":[["5–7",["C","C","C","C","C","C","C","C","C","C"]],["8",["C","C","C","C","C","C","C","C","C","C"]],["9",["C","R","R","R","R","C","C","C","C","C"]],["10",["R","R","R","R","R","R","R","R","C","C"]],["11",["R","R","R","R","R","R","R","R","C","C"]],["12",["C","C","S","S","S","C","C","C","C","C"]],["13",["S","S","S","S","S","C","C","C","C","C"]],["14",["S","S","S","S","S","C","C","C","C","C"]],["15",["S","S","S","S","S","C","C","C","C","C"]],["16",["S","S","S","S","S","C","C","C","C","C"]],["17",["S","S","S","S","S","S","S","S","S","S"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["C","C","C","R","R","C","C","C","C","C"]],["A,3",["C","C","C","R","R","C","C","C","C","C"]],["A,4",["C","C","R","R","R","C","C","C","C","C"]],["A,5",["C","C","R","R","R","C","C","C","C","C"]],["A,6",["C","R","R","R","R","C","C","C","C","C"]],["A,7",["S","Rs","Rs","Rs","Rs","S","S","C","C","C"]],["A,8",["S","S","S","S","S","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["D","D","D","D","D","D","D","D","D","C"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["D","D","D","D","D","S","D","D","S","S"]],["8,8",["D","D","D","D","D","D","D","D","C","C"]],["7,7",["D","D","D","D","D","D","C","C","C","C"]],["6,6",["C","D","D","D","D","C","C","C","C","C"]],["5,5",["R","R","R","R","R","R","R","R","C","C"]],["4,4",["C","C","C","C","C","C","C","C","C","C"]],["3,3",["C","C","D","D","D","D","C","C","C","C"]],["2,2",["C","C","D","D","D","D","C","C","C","C"]]]},"EU|S17|noDAS|911":{"hard":[["5–7",["C","C","C","C","C","C","C","C","C","C"]],["8",["C","C","C","C","C","C","C","C","C","C"]],["9",["C","R","R","R","R","C","C","C","C","C"]],["10",["R","R","R","R","R","R","R","R","C","C"]],["11",["R","R","R","R","R","R","R","R","C","C"]],["12",["C","C","S","S","S","C","C","C","C","C"]],["13",["S","S","S","S","S","C","C","C","C","C"]],["14",["S","S","S","S","S","C","C","C","C","C"]],["15",["S","S","S","S","S","C","C","C","C","C"]],["16",["S","S","S","S","S","C","C","C","C","C"]],["17",["S","S","S","S","S","S","S","S","S","S"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["C","C","C","C","C","C","C","C","C","C"]],["A,3",["C","C","C","C","C","C","C","C","C","C"]],["A,4",["C","C","C","C","C","C","C","C","C","C"]],["A,5",["C","C","C","C","C","C","C","C","C","C"]],["A,6",["C","C","C","C","C","C","C","C","C","C"]],["A,7",["S","S","S","S","S","S","S","C","C","C"]],["A,8",["S","S","S","S","S","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["D","D","D","D","D","D","D","D","D","C"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["D","D","D","D","D","S","D","D","S","S"]],["8,8",["D","D","D","D","D","D","D","D","C","C"]],["7,7",["D","D","D","D","D","D","C","C","C","C"]],["6,6",["C","D","D","D","D","C","C","C","C","C"]],["5,5",["R","R","R","R","R","R","R","R","C","C"]],["4,4",["C","C","C","C","C","C","C","C","C","C"]],["3,3",["C","C","D","D","D","D","C","C","C","C"]],["2,2",["C","C","D","D","D","D","C","C","C","C"]]]},"US|S17|DAS|noLS":{"hard":[["5–7",["C","C","C","C","C","C","C","C","C","C"]],["8",["C","C","C","C","C","C","C","C","C","C"]],["9",["C","R","R","R","R","C","C","C","C","C"]],["10",["R","R","R","R","R","R","R","R","C","C"]],["11",["R","R","R","R","R","R","R","R","R","C"]],["12",["C","C","S","S","S","C","C","C","C","C"]],["13",["S","S","S","S","S","C","C","C","C","C"]],["14",["S","S","S","S","S","C","C","C","C","C"]],["15",["S","S","S","S","S","C","C","C","C","C"]],["16",["S","S","S","S","S","C","C","C","C","C"]],["17",["S","S","S","S","S","S","S","S","S","S"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["C","C","C","R","R","C","C","C","C","C"]],["A,3",["C","C","C","R","R","C","C","C","C","C"]],["A,4",["C","C","R","R","R","C","C","C","C","C"]],["A,5",["C","C","R","R","R","C","C","C","C","C"]],["A,6",["C","R","R","R","R","C","C","C","C","C"]],["A,7",["S","Rs","Rs","Rs","Rs","S","S","C","C","C"]],["A,8",["S","S","S","S","S","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["D","D","D","D","D","D","D","D","D","D"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["D","D","D","D","D","S","D","D","S","S"]],["8,8",["D","D","D","D","D","D","D","D","D","D"]],["7,7",["D","D","D","D","D","D","C","C","C","C"]],["6,6",["D","D","D","D","D","C","C","C","C","C"]],["5,5",["R","R","R","R","R","R","R","R","C","C"]],["4,4",["C","C","C","D","D","C","C","C","C","C"]],["3,3",["D","D","D","D","D","D","C","C","C","C"]],["2,2",["D","D","D","D","D","D","C","C","C","C"]]]},"US|S17|DAS|LS":{"hard":[["5–7",["C","C","C","C","C","C","C","C","C","C"]],["8",["C","C","C","C","C","C","C","C","C","C"]],["9",["C","R","R","R","R","C","C","C","C","C"]],["10",["R","R","R","R","R","R","R","R","C","C"]],["11",["R","R","R","R","R","R","R","R","R","C"]],["12",["C","C","S","S","S","C","C","C","C","C"]],["13",["S","S","S","S","S","C","C","C","C","C"]],["14",["S","S","S","S","S","C","C","C","C","C"]],["15",["S","S","S","S","S","C","C","C","Ac","C"]],["16",["S","S","S","S","S","C","C","Ac","Ac","Ac"]],["17",["S","S","S","S","S","S","S","S","S","S"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["C","C","C","R","R","C","C","C","C","C"]],["A,3",["C","C","C","R","R","C","C","C","C","C"]],["A,4",["C","C","R","R","R","C","C","C","C","C"]],["A,5",["C","C","R","R","R","C","C","C","C","C"]],["A,6",["C","R","R","R","R","C","C","C","C","C"]],["A,7",["S","Rs","Rs","Rs","Rs","S","S","C","C","C"]],["A,8",["S","S","S","S","S","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["D","D","D","D","D","D","D","D","D","D"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["D","D","D","D","D","S","D","D","S","S"]],["8,8",["D","D","D","D","D","D","D","D","D","D"]],["7,7",["D","D","D","D","D","D","C","C","C","C"]],["6,6",["D","D","D","D","D","C","C","C","C","C"]],["5,5",["R","R","R","R","R","R","R","R","C","C"]],["4,4",["C","C","C","D","D","C","C","C","C","C"]],["3,3",["D","D","D","D","D","D","C","C","C","C"]],["2,2",["D","D","D","D","D","D","C","C","C","C"]]]},"US|S17|noDAS|noLS":{"hard":[["5–7",["C","C","C","C","C","C","C","C","C","C"]],["8",["C","C","C","C","C","C","C","C","C","C"]],["9",["C","R","R","R","R","C","C","C","C","C"]],["10",["R","R","R","R","R","R","R","R","C","C"]],["11",["R","R","R","R","R","R","R","R","R","C"]],["12",["C","C","S","S","S","C","C","C","C","C"]],["13",["S","S","S","S","S","C","C","C","C","C"]],["14",["S","S","S","S","S","C","C","C","C","C"]],["15",["S","S","S","S","S","C","C","C","C","C"]],["16",["S","S","S","S","S","C","C","C","C","C"]],["17",["S","S","S","S","S","S","S","S","S","S"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["C","C","C","R","R","C","C","C","C","C"]],["A,3",["C","C","C","R","R","C","C","C","C","C"]],["A,4",["C","C","R","R","R","C","C","C","C","C"]],["A,5",["C","C","R","R","R","C","C","C","C","C"]],["A,6",["C","R","R","R","R","C","C","C","C","C"]],["A,7",["S","Rs","Rs","Rs","Rs","S","S","C","C","C"]],["A,8",["S","S","S","S","S","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["D","D","D","D","D","D","D","D","D","D"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["D","D","D","D","D","S","D","D","S","S"]],["8,8",["D","D","D","D","D","D","D","D","D","D"]],["7,7",["D","D","D","D","D","D","C","C","C","C"]],["6,6",["C","D","D","D","D","C","C","C","C","C"]],["5,5",["R","R","R","R","R","R","R","R","C","C"]],["4,4",["C","C","C","C","C","C","C","C","C","C"]],["3,3",["C","C","D","D","D","D","C","C","C","C"]],["2,2",["C","C","D","D","D","D","C","C","C","C"]]]},"US|S17|noDAS|LS":{"hard":[["5–7",["C","C","C","C","C","C","C","C","C","C"]],["8",["C","C","C","C","C","C","C","C","C","C"]],["9",["C","R","R","R","R","C","C","C","C","C"]],["10",["R","R","R","R","R","R","R","R","C","C"]],["11",["R","R","R","R","R","R","R","R","R","C"]],["12",["C","C","S","S","S","C","C","C","C","C"]],["13",["S","S","S","S","S","C","C","C","C","C"]],["14",["S","S","S","S","S","C","C","C","C","C"]],["15",["S","S","S","S","S","C","C","C","Ac","C"]],["16",["S","S","S","S","S","C","C","Ac","Ac","Ac"]],["17",["S","S","S","S","S","S","S","S","S","S"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["C","C","C","R","R","C","C","C","C","C"]],["A,3",["C","C","C","R","R","C","C","C","C","C"]],["A,4",["C","C","R","R","R","C","C","C","C","C"]],["A,5",["C","C","R","R","R","C","C","C","C","C"]],["A,6",["C","R","R","R","R","C","C","C","C","C"]],["A,7",["S","Rs","Rs","Rs","Rs","S","S","C","C","C"]],["A,8",["S","S","S","S","S","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["D","D","D","D","D","D","D","D","D","D"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["D","D","D","D","D","S","D","D","S","S"]],["8,8",["D","D","D","D","D","D","D","D","D","D"]],["7,7",["D","D","D","D","D","D","C","C","C","C"]],["6,6",["C","D","D","D","D","C","C","C","C","C"]],["5,5",["R","R","R","R","R","R","R","R","C","C"]],["4,4",["C","C","C","C","C","C","C","C","C","C"]],["3,3",["C","C","D","D","D","D","C","C","C","C"]],["2,2",["C","C","D","D","D","D","C","C","C","C"]]]},"EU|H17|DAS|any":{"hard":[["5–7",["C","C","C","C","C","C","C","C","C","C"]],["8",["C","C","C","C","C","C","C","C","C","C"]],["9",["C","R","R","R","R","C","C","C","C","C"]],["10",["R","R","R","R","R","R","R","R","C","C"]],["11",["R","R","R","R","R","R","R","R","C","C"]],["12",["C","C","S","S","S","C","C","C","C","C"]],["13",["S","S","S","S","S","C","C","C","C","C"]],["14",["S","S","S","S","S","C","C","C","C","C"]],["15",["S","S","S","S","S","C","C","C","C","C"]],["16",["S","S","S","S","S","C","C","C","C","C"]],["17",["S","S","S","S","S","S","S","S","S","S"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["C","C","C","R","R","C","C","C","C","C"]],["A,3",["C","C","C","R","R","C","C","C","C","C"]],["A,4",["C","C","R","R","R","C","C","C","C","C"]],["A,5",["C","C","R","R","R","C","C","C","C","C"]],["A,6",["C","R","R","R","R","C","C","C","C","C"]],["A,7",["Rs","Rs","Rs","Rs","Rs","S","S","C","C","C"]],["A,8",["S","S","S","S","Rs","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["D","D","D","D","D","D","D","D","D","C"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["D","D","D","D","D","S","D","D","S","S"]],["8,8",["D","D","D","D","D","D","D","D","C","C"]],["7,7",["D","D","D","D","D","D","C","C","C","C"]],["6,6",["D","D","D","D","D","C","C","C","C","C"]],["5,5",["R","R","R","R","R","R","R","R","C","C"]],["4,4",["C","C","C","D","D","C","C","C","C","C"]],["3,3",["D","D","D","D","D","D","C","C","C","C"]],["2,2",["D","D","D","D","D","D","C","C","C","C"]]]},"EU|H17|DAS|911":{"hard":[["5–7",["C","C","C","C","C","C","C","C","C","C"]],["8",["C","C","C","C","C","C","C","C","C","C"]],["9",["C","R","R","R","R","C","C","C","C","C"]],["10",["R","R","R","R","R","R","R","R","C","C"]],["11",["R","R","R","R","R","R","R","R","C","C"]],["12",["C","C","S","S","S","C","C","C","C","C"]],["13",["S","S","S","S","S","C","C","C","C","C"]],["14",["S","S","S","S","S","C","C","C","C","C"]],["15",["S","S","S","S","S","C","C","C","C","C"]],["16",["S","S","S","S","S","C","C","C","C","C"]],["17",["S","S","S","S","S","S","S","S","S","S"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["C","C","C","C","C","C","C","C","C","C"]],["A,3",["C","C","C","C","C","C","C","C","C","C"]],["A,4",["C","C","C","C","C","C","C","C","C","C"]],["A,5",["C","C","C","C","C","C","C","C","C","C"]],["A,6",["C","C","C","C","C","C","C","C","C","C"]],["A,7",["S","S","S","S","S","S","S","C","C","C"]],["A,8",["S","S","S","S","S","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["D","D","D","D","D","D","D","D","D","C"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["D","D","D","D","D","S","D","D","S","S"]],["8,8",["D","D","D","D","D","D","D","D","C","C"]],["7,7",["D","D","D","D","D","D","C","C","C","C"]],["6,6",["D","D","D","D","D","C","C","C","C","C"]],["5,5",["R","R","R","R","R","R","R","R","C","C"]],["4,4",["C","C","C","D","D","C","C","C","C","C"]],["3,3",["D","D","D","D","D","D","C","C","C","C"]],["2,2",["D","D","D","D","D","D","C","C","C","C"]]]},"EU|H17|noDAS|any":{"hard":[["5–7",["C","C","C","C","C","C","C","C","C","C"]],["8",["C","C","C","C","C","C","C","C","C","C"]],["9",["C","R","R","R","R","C","C","C","C","C"]],["10",["R","R","R","R","R","R","R","R","C","C"]],["11",["R","R","R","R","R","R","R","R","C","C"]],["12",["C","C","S","S","S","C","C","C","C","C"]],["13",["S","S","S","S","S","C","C","C","C","C"]],["14",["S","S","S","S","S","C","C","C","C","C"]],["15",["S","S","S","S","S","C","C","C","C","C"]],["16",["S","S","S","S","S","C","C","C","C","C"]],["17",["S","S","S","S","S","S","S","S","S","S"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["C","C","C","R","R","C","C","C","C","C"]],["A,3",["C","C","C","R","R","C","C","C","C","C"]],["A,4",["C","C","R","R","R","C","C","C","C","C"]],["A,5",["C","C","R","R","R","C","C","C","C","C"]],["A,6",["C","R","R","R","R","C","C","C","C","C"]],["A,7",["Rs","Rs","Rs","Rs","Rs","S","S","C","C","C"]],["A,8",["S","S","S","S","Rs","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["D","D","D","D","D","D","D","D","D","C"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["D","D","D","D","D","S","D","D","S","S"]],["8,8",["D","D","D","D","D","D","D","D","C","C"]],["7,7",["D","D","D","D","D","D","C","C","C","C"]],["6,6",["C","D","D","D","D","C","C","C","C","C"]],["5,5",["R","R","R","R","R","R","R","R","C","C"]],["4,4",["C","C","C","C","C","C","C","C","C","C"]],["3,3",["C","C","D","D","D","D","C","C","C","C"]],["2,2",["C","C","D","D","D","D","C","C","C","C"]]]},"EU|H17|noDAS|911":{"hard":[["5–7",["C","C","C","C","C","C","C","C","C","C"]],["8",["C","C","C","C","C","C","C","C","C","C"]],["9",["C","R","R","R","R","C","C","C","C","C"]],["10",["R","R","R","R","R","R","R","R","C","C"]],["11",["R","R","R","R","R","R","R","R","C","C"]],["12",["C","C","S","S","S","C","C","C","C","C"]],["13",["S","S","S","S","S","C","C","C","C","C"]],["14",["S","S","S","S","S","C","C","C","C","C"]],["15",["S","S","S","S","S","C","C","C","C","C"]],["16",["S","S","S","S","S","C","C","C","C","C"]],["17",["S","S","S","S","S","S","S","S","S","S"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["C","C","C","C","C","C","C","C","C","C"]],["A,3",["C","C","C","C","C","C","C","C","C","C"]],["A,4",["C","C","C","C","C","C","C","C","C","C"]],["A,5",["C","C","C","C","C","C","C","C","C","C"]],["A,6",["C","C","C","C","C","C","C","C","C","C"]],["A,7",["S","S","S","S","S","S","S","C","C","C"]],["A,8",["S","S","S","S","S","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["D","D","D","D","D","D","D","D","D","C"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["D","D","D","D","D","S","D","D","S","S"]],["8,8",["D","D","D","D","D","D","D","D","C","C"]],["7,7",["D","D","D","D","D","D","C","C","C","C"]],["6,6",["C","D","D","D","D","C","C","C","C","C"]],["5,5",["R","R","R","R","R","R","R","R","C","C"]],["4,4",["C","C","C","C","C","C","C","C","C","C"]],["3,3",["C","C","D","D","D","D","C","C","C","C"]],["2,2",["C","C","D","D","D","D","C","C","C","C"]]]},"US|H17|DAS|noLS":{"hard":[["5–7",["C","C","C","C","C","C","C","C","C","C"]],["8",["C","C","C","C","C","C","C","C","C","C"]],["9",["C","R","R","R","R","C","C","C","C","C"]],["10",["R","R","R","R","R","R","R","R","C","C"]],["11",["R","R","R","R","R","R","R","R","R","R"]],["12",["C","C","S","S","S","C","C","C","C","C"]],["13",["S","S","S","S","S","C","C","C","C","C"]],["14",["S","S","S","S","S","C","C","C","C","C"]],["15",["S","S","S","S","S","C","C","C","C","C"]],["16",["S","S","S","S","S","C","C","C","C","C"]],["17",["S","S","S","S","S","S","S","S","S","S"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["C","C","C","R","R","C","C","C","C","C"]],["A,3",["C","C","C","R","R","C","C","C","C","C"]],["A,4",["C","C","R","R","R","C","C","C","C","C"]],["A,5",["C","C","R","R","R","C","C","C","C","C"]],["A,6",["C","R","R","R","R","C","C","C","C","C"]],["A,7",["Rs","Rs","Rs","Rs","Rs","S","S","C","C","C"]],["A,8",["S","S","S","S","Rs","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["D","D","D","D","D","D","D","D","D","D"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["D","D","D","D","D","S","D","D","S","S"]],["8,8",["D","D","D","D","D","D","D","D","D","D"]],["7,7",["D","D","D","D","D","D","C","C","C","C"]],["6,6",["D","D","D","D","D","C","C","C","C","C"]],["5,5",["R","R","R","R","R","R","R","R","C","C"]],["4,4",["C","C","C","D","D","C","C","C","C","C"]],["3,3",["D","D","D","D","D","D","C","C","C","C"]],["2,2",["D","D","D","D","D","D","C","C","C","C"]]]},"US|H17|DAS|LS":{"hard":[["5–7",["C","C","C","C","C","C","C","C","C","C"]],["8",["C","C","C","C","C","C","C","C","C","C"]],["9",["C","R","R","R","R","C","C","C","C","C"]],["10",["R","R","R","R","R","R","R","R","C","C"]],["11",["R","R","R","R","R","R","R","R","R","R"]],["12",["C","C","S","S","S","C","C","C","C","C"]],["13",["S","S","S","S","S","C","C","C","C","C"]],["14",["S","S","S","S","S","C","C","C","C","C"]],["15",["S","S","S","S","S","C","C","C","Ac","Ac"]],["16",["S","S","S","S","S","C","C","Ac","Ac","Ac"]],["17",["S","S","S","S","S","S","S","S","S","As"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["C","C","C","R","R","C","C","C","C","C"]],["A,3",["C","C","C","R","R","C","C","C","C","C"]],["A,4",["C","C","R","R","R","C","C","C","C","C"]],["A,5",["C","C","R","R","R","C","C","C","C","C"]],["A,6",["C","R","R","R","R","C","C","C","C","C"]],["A,7",["Rs","Rs","Rs","Rs","Rs","S","S","C","C","C"]],["A,8",["S","S","S","S","Rs","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["D","D","D","D","D","D","D","D","D","D"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["D","D","D","D","D","S","D","D","S","S"]],["8,8",["D","D","D","D","D","D","D","D","D","Ad"]],["7,7",["D","D","D","D","D","D","C","C","C","C"]],["6,6",["D","D","D","D","D","C","C","C","C","C"]],["5,5",["R","R","R","R","R","R","R","R","C","C"]],["4,4",["C","C","C","D","D","C","C","C","C","C"]],["3,3",["D","D","D","D","D","D","C","C","C","C"]],["2,2",["D","D","D","D","D","D","C","C","C","C"]]]},"US|H17|noDAS|noLS":{"hard":[["5–7",["C","C","C","C","C","C","C","C","C","C"]],["8",["C","C","C","C","C","C","C","C","C","C"]],["9",["C","R","R","R","R","C","C","C","C","C"]],["10",["R","R","R","R","R","R","R","R","C","C"]],["11",["R","R","R","R","R","R","R","R","R","R"]],["12",["C","C","S","S","S","C","C","C","C","C"]],["13",["S","S","S","S","S","C","C","C","C","C"]],["14",["S","S","S","S","S","C","C","C","C","C"]],["15",["S","S","S","S","S","C","C","C","C","C"]],["16",["S","S","S","S","S","C","C","C","C","C"]],["17",["S","S","S","S","S","S","S","S","S","S"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["C","C","C","R","R","C","C","C","C","C"]],["A,3",["C","C","C","R","R","C","C","C","C","C"]],["A,4",["C","C","R","R","R","C","C","C","C","C"]],["A,5",["C","C","R","R","R","C","C","C","C","C"]],["A,6",["C","R","R","R","R","C","C","C","C","C"]],["A,7",["Rs","Rs","Rs","Rs","Rs","S","S","C","C","C"]],["A,8",["S","S","S","S","Rs","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["D","D","D","D","D","D","D","D","D","D"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["D","D","D","D","D","S","D","D","S","S"]],["8,8",["D","D","D","D","D","D","D","D","D","D"]],["7,7",["D","D","D","D","D","D","C","C","C","C"]],["6,6",["C","D","D","D","D","C","C","C","C","C"]],["5,5",["R","R","R","R","R","R","R","R","C","C"]],["4,4",["C","C","C","C","C","C","C","C","C","C"]],["3,3",["C","C","D","D","D","D","C","C","C","C"]],["2,2",["C","C","D","D","D","D","C","C","C","C"]]]},"US|H17|noDAS|LS":{"hard":[["5–7",["C","C","C","C","C","C","C","C","C","C"]],["8",["C","C","C","C","C","C","C","C","C","C"]],["9",["C","R","R","R","R","C","C","C","C","C"]],["10",["R","R","R","R","R","R","R","R","C","C"]],["11",["R","R","R","R","R","R","R","R","R","R"]],["12",["C","C","S","S","S","C","C","C","C","C"]],["13",["S","S","S","S","S","C","C","C","C","C"]],["14",["S","S","S","S","S","C","C","C","C","C"]],["15",["S","S","S","S","S","C","C","C","Ac","Ac"]],["16",["S","S","S","S","S","C","C","Ac","Ac","Ac"]],["17",["S","S","S","S","S","S","S","S","S","As"]],["18+",["S","S","S","S","S","S","S","S","S","S"]]],"soft":[["A,2",["C","C","C","R","R","C","C","C","C","C"]],["A,3",["C","C","C","R","R","C","C","C","C","C"]],["A,4",["C","C","R","R","R","C","C","C","C","C"]],["A,5",["C","C","R","R","R","C","C","C","C","C"]],["A,6",["C","R","R","R","R","C","C","C","C","C"]],["A,7",["Rs","Rs","Rs","Rs","Rs","S","S","C","C","C"]],["A,8",["S","S","S","S","Rs","S","S","S","S","S"]],["A,9",["S","S","S","S","S","S","S","S","S","S"]]],"pairs":[["A,A",["D","D","D","D","D","D","D","D","D","D"]],["10,10",["S","S","S","S","S","S","S","S","S","S"]],["9,9",["D","D","D","D","D","S","D","D","S","S"]],["8,8",["D","D","D","D","D","D","D","D","D","Ad"]],["7,7",["D","D","D","D","D","D","C","C","C","C"]],["6,6",["C","D","D","D","D","C","C","C","C","C"]],["5,5",["R","R","R","R","R","R","R","R","C","C"]],["4,4",["C","C","C","C","C","C","C","C","C","C"]],["3,3",["C","C","D","D","D","D","C","C","C","C"]],["2,2",["C","C","D","D","D","D","C","C","C","C"]]]}}</script>
+  <script>
+  (function () {
+    var data = JSON.parse(document.getElementById("chart-data").textContent);
+    var form = document.getElementById("rules");
+    var klass = {C: "z", S: "s", R: "v", Rs: "v", D: "t", Ac: "r", As: "r", Ad: "r"};
+
+    function value(name) {
+      return form.querySelector('input[name="' + name + '"]:checked').value;
+    }
+
+    function chartKey(rule, soft, das, dbl, ls) {
+      return rule === "EU" ? ["EU", soft, das, dbl].join("|") : ["US", soft, das, ls].join("|");
+    }
+
+    function fill(section, rows) {
+      var body = document.querySelector("#t-" + section + " tbody");
+      while (body.firstChild) body.removeChild(body.firstChild);
+      rows.forEach(function (row) {
+        var tr = document.createElement("tr");
+        var th = document.createElement("th");
+        th.scope = "row";
+        th.className = "hand";
+        th.textContent = row[0];
+        tr.appendChild(th);
+        row[1].forEach(function (code) {
+          var td = document.createElement("td");
+          td.className = klass[code];
+          td.textContent = code;
+          tr.appendChild(td);
+        });
+        body.appendChild(tr);
+      });
+    }
+
+    function draw() {
+      var rule = value("rule"), soft = value("soft"), das = value("das"), dbl = value("dbl"), ls = value("ls");
+      document.getElementById("f-dbl").disabled = rule !== "EU";
+      document.getElementById("f-ls").disabled = rule === "EU";
+      var chart = data[chartKey(rule, soft, das, dbl, ls)];
+      fill("hard", chart.hard);
+      fill("soft", chart.soft);
+      fill("pairs", chart.pairs);
+      var parts = [
+        rule === "EU" ? "Regola europea, il banco prende la seconda carta dopo di te" : "Regola americana, il banco controlla subito il blackjack",
+        "da 4 a 8 mazzi",
+        soft === "S17" ? "banco fermo sul 17 morbido" : "banco che chiede carta sul 17 morbido",
+        rule === "EU" ? (dbl === "911" ? "raddoppio solo su 9, 10 e 11" : "raddoppio con qualsiasi due carte") : "raddoppio con qualsiasi due carte",
+        das === "DAS" ? "raddoppio dopo la divisione ammesso" : "niente raddoppio dopo la divisione"
+      ];
+      if (rule === "US") parts.push(ls === "LS" ? "resa tardiva ammessa" : "senza resa");
+      document.getElementById("chart-rules").textContent = parts.join(", ");
+    }
+
+    form.addEventListener("change", draw);
+    document.getElementById("print-chart").addEventListener("click", function () {
+      window.print();
+    });
+    draw();
+  })();
+
+  </script>
+</body>
+</html>

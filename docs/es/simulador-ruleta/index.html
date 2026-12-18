@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ruleta online simulador: gira gratis y ve la estadística</title>
+  <meta name="description" content="Ruleta online simulador gratis: gira la europea o la americana con fichas de juego, sin registro, y compara tu balance con el −2.70% y el −5.26% teóricos.">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/es/simulador-ruleta/">
+  <link rel="alternate" hreflang="en" href="https://roadplaslicer.github.io/slot-rtp-data/free-roulette-simulator/">
+  <link rel="alternate" hreflang="de" href="https://roadplaslicer.github.io/slot-rtp-data/de/roulette-simulator/">
+  <link rel="alternate" hreflang="fr" href="https://roadplaslicer.github.io/slot-rtp-data/fr/simulateur-roulette/">
+  <link rel="alternate" hreflang="it" href="https://roadplaslicer.github.io/slot-rtp-data/it/simulatore-roulette/">
+  <link rel="alternate" hreflang="es" href="https://roadplaslicer.github.io/slot-rtp-data/es/simulador-ruleta/">
+  <link rel="alternate" hreflang="pl" href="https://roadplaslicer.github.io/slot-rtp-data/pl/ruletka-symulator/">
+  <link rel="alternate" hreflang="x-default" href="https://roadplaslicer.github.io/slot-rtp-data/free-roulette-simulator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ruleta online simulador: gira gratis y ve la estadística">
+  <meta property="og:description" content="Ruleta online simulador gratis: gira la europea o la americana con fichas de juego, sin registro, y compara tu balance con el −2.70% y el −5.26% teóricos.">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/es/simulador-ruleta/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/es/simulador-ruleta/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:locale" content="es_MX">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ruleta online simulador: gira gratis y ve la estadística">
+  <meta name="twitter:description" content="Ruleta online simulador gratis: gira la europea o la americana con fichas de juego, sin registro, y compara tu balance con el −2.70% y el −5.26% teóricos.">
+  <meta name="twitter:image" content="https://roadplaslicer.github.io/slot-rtp-data/es/simulador-ruleta/cover.webp">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script src="../../assets/promo.js" defer></script>
+  <style>
+    #game .top { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: end; font: 14px/1.4 "DejaVu Sans", "Nimbus Sans", sans-serif; }
+    #game .top select { display: block; margin-top: 4px; padding: 7px; font: 15px/1.3 "DejaVu Sans", "Nimbus Sans", sans-serif; border: 1px solid var(--line); background: #fff; color: var(--ink); }
+    #game .check { display: inline-flex; gap: 6px; align-items: center; padding-bottom: 8px; }
+    #game .bank { margin: 0 0 8px auto; font-size: 15px; }
+    .play { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 12px; }
+    .wheel-box { flex: 0 1 280px; margin: 0 auto; text-align: center; }
+    .wheel-box svg { width: 100%; max-width: 280px; height: auto; }
+    .wheel { transform-origin: 160px 170px; transform-box: view-box; }
+    .wheel text { fill: #f6f2e8; font: 600 11px "DejaVu Sans", "Nimbus Sans", sans-serif; }
+    .res { min-height: 2.6em; font: 15px/1.4 "DejaVu Sans", "Nimbus Sans", sans-serif; }
+    .board-box { flex: 1 1 420px; min-width: 0; }
+    .board { display: flex; gap: 3px; overflow-x: auto; padding-bottom: 4px; }
+    .zeros { display: flex; flex-direction: column; gap: 3px; flex: 0 0 40px; }
+    .zeros .b { flex: 1; }
+    .nums { display: grid; grid-template-columns: repeat(13, minmax(30px, 1fr)); gap: 3px; flex: 1; min-width: 430px; }
+    .b { position: relative; min-height: 40px; padding: 2px; border: 1px solid #17563e; border-radius: 3px; cursor: pointer;
+         background: #1f6f50; color: #f6f2e8; font: 600 14px/1.1 "DejaVu Sans", "Nimbus Sans", sans-serif; }
+    .b.r { background: #b5452b; } .b.k { background: #1b1914; } .b.g { background: #1f6f50; }
+    .b.o { font-size: 12px; } .b.w4 { grid-column: span 4; } .b.w2 { grid-column: span 2; }
+    .b.on { outline: 3px solid #d9a62e; outline-offset: -3px; }
+    .b i { position: absolute; right: 2px; bottom: 2px; min-width: 16px; padding: 1px 3px; border-radius: 8px; background: #d9a62e; color: #1b1914; font: 600 10px/1.2 "DejaVu Sans", sans-serif; }
+    .b i:empty { display: none; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .actions button, #b-reset { font: 15px/1.3 "DejaVu Sans", "Nimbus Sans", sans-serif; padding: 9px 13px; cursor: pointer; background: #f6f2e8; color: #1b1914; border: 1px solid #0f5c4c; }
+    .actions button.main { background: #d9a62e; border-color: #a77c19; font-weight: 600; }
+    #b-reset.plain { background: transparent; border-color: var(--line); font-size: 14px; padding: 6px 10px; }
+    .ball { display: inline-flex; align-items: center; justify-content: center; min-width: 34px; height: 34px; padding: 0 4px; border-radius: 17px; color: #f6f2e8; font: 600 16px/1 "DejaVu Sans", sans-serif; vertical-align: middle; }
+    .ball.sm { min-width: 26px; height: 26px; font-size: 12px; margin: 0 3px 3px 0; }
+    .ball.red { background: #b5452b; } .ball.black { background: #1b1914; } .ball.green { background: #1f6f50; }
+    table.stats th { text-transform: none; letter-spacing: 0; font-size: 14px; }
+    .last { min-height: 30px; }
+    .zeros { align-self: flex-start; height: 126px; }
+    .nums .b { height: 40px; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Simulador de ruleta online gratis",
+  "headline": "Ruleta online simulador: gira gratis y ve la estadística",
+  "description": "Ruleta online simulador gratis: gira la europea o la americana con fichas de juego, sin registro, y compara tu balance con el −2.70% y el −5.26% teóricos.",
+  "url": "https://roadplaslicer.github.io/slot-rtp-data/es/simulador-ruleta/",
+  "image": "https://roadplaslicer.github.io/slot-rtp-data/es/simulador-ruleta/cover.webp",
+  "inLanguage": "es-MX",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Cualquiera (funciona en el navegador)",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "MXN"
+  },
+  "datePublished": "2026-12-18",
+  "dateModified": "2026-12-18",
+  "author": {
+    "@type": "Organization",
+    "name": "Roadplaslicer"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Roadplaslicer"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿El simulador de ruleta online es gratis?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. Juegas con fichas de juego en el navegador, sin registro, sin descargas y sin depósito. Cuando se acaban las fichas sumas otras 1,000 con un clic. No se gana ni se pierde dinero real."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Un roulette simulator da los mismos resultados que una ruleta real?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Da las mismas probabilidades. Cada una de las 37 casillas de la europea, o de las 38 de la americana, tiene la misma probabilidad y los pagos son los de la mesa, de 35 a 1 en un pleno a 1 a 1 en rojo o negro. Por eso la ventaja de la casa queda en 2.70% con un cero y en 5.26% con cero y doble cero."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuántos giros hacen falta para ver la ventaja de la casa?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Apostando a rojo en la ruleta europea, hacia los 5,300 giros el rango del 95% de resultados posibles queda completo por debajo de cero. En la americana bastan unos 1,400. Con un pleno la variación es casi seis veces mayor y hacen falta unos 180,000 giros en la europea."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Sirve un simulador de ruleta para encontrar una estrategia ganadora?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Sirve para ver cómo se mueve el saldo con cada forma de apostar, pero ninguna combinación de apuestas cambia la ventaja de la casa. El simulador la calcula para tu mesa y siempre sale 2.70% en la europea y 5.26% en la americana, salvo la partage de la francesa, que la baja a 1.35% en las apuestas sencillas."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>El juego de apuestas implica riesgo. Juega de forma responsable.</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">Actualizado 18.12.2026</p>
+    <p><a href="../">Páginas en español</a></p>
+    <h1>Ruleta online simulador: gira gratis y compara tus giros con la teoría</h1>
+    <p>Este simulador de ruleta online te deja girar una ruleta europea, francesa o americana con fichas de juego, sin registro y sin dinero. Debajo del cilindro una tabla va sumando cada giro y pone tu balance junto al que marca la matemática, una pérdida promedio de 2.70% de lo apostado con un cero y de 5.26% con cero y doble cero.</p>
+    <p>Puedes girar de uno en uno o lanzar series de 10, 100 y 1,000 giros con las mismas apuestas, y ver cómo las rachas de suerte se diluyen conforme crece la muestra. Funciona igual en la computadora y en el celular.</p>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="Ruleta online simulador: cilindro de ruleta junto a barras de frecuencia de los números">
+
+    <h2>Simulador de ruleta: elige la mesa y gira</h2>
+    <div class="out" id="game">
+      <div class="top">
+        <label>Ruleta
+          <select id="variant">
+            <option value="european" selected>Europea, un cero</option>
+            <option value="french">Francesa, un cero con la partage</option>
+            <option value="american">Americana, 0 y 00</option>
+          </select>
+        </label>
+        <label>Ficha
+          <select id="chip">
+            <option value="1">1</option>
+            <option value="5" selected>5</option>
+            <option value="25">25</option>
+            <option value="100">100</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" id="mode-remove"> El clic quita la apuesta</label>
+        <p class="bank">Fichas: <b id="chips">1,000</b></p>
+      </div>
+      <div class="play">
+        <div class="wheel-box">
+          <svg viewBox="0 0 320 330" role="img" aria-label="Cilindro de la ruleta">
+            <g id="wheel-g" class="wheel"></g>
+            <path d="M152 0 L168 0 L160 22 Z" fill="#d9a62e" stroke="#1b1914" stroke-width="1"/>
+          </svg>
+          <p class="res"><span id="result"></span> <span id="msg" aria-live="polite">Pon tus fichas y gira.</span></p>
+        </div>
+        <div class="board-box">
+          <div id="board" class="board"></div>
+          <p class="note" id="lay" aria-live="polite"></p>
+          <div class="actions">
+            <button type="button" id="b-spin" class="main">Girar</button>
+            <button type="button" id="b-10">Girar 10×</button>
+            <button type="button" id="b-100">Girar 100×</button>
+            <button type="button" id="b-1000">Girar 1,000×</button>
+            <button type="button" id="b-clear">Quitar apuestas</button>
+            <button type="button" id="b-top">Sumar 1,000 fichas</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <table class="stats">
+      <tbody>
+        <tr><th scope="row">Giros</th><td class="num" id="s-spins">0</td><th scope="row">Fichas apostadas</th><td class="num" id="s-staked">0</td></tr>
+        <tr><th scope="row">Tu resultado</th><td class="num" id="s-net">0</td><th scope="row">Rango del 95% para tus apuestas</th><td class="num" id="s-range">–</td></tr>
+        <tr><th scope="row">Retorno real</th><td class="num" id="s-act">–</td><th scope="row">Retorno teórico</th><td class="num" id="s-th">−2.70%</td></tr>
+        <tr><th scope="row">Rojo / negro / cero</th><td class="num" id="s-col">–</td><th scope="row">Esperado</th><td class="num" id="s-col-exp">–</td></tr>
+        <tr><th scope="row">Número que más salió</th><td class="num" id="s-hot" colspan="3">–</td></tr>
+      </tbody>
+    </table>
+    <p class="note"><span id="s-verdict"></span> <span id="s-topups"></span></p>
+    <p class="last" id="s-last" aria-label="Últimos 15 números"></p>
+    <p><button type="button" id="b-reset" class="plain">Borrar estadísticas</button></p>
+
+    <div class="promo-slot" data-slot="in-article"></div>
+
+    <h2>Roulette simulator paso a paso</h2>
+    <p>Arriba eliges la ruleta y el valor de la ficha. Cada clic en un número o en una apuesta exterior, como rojo, par, una docena o una columna, suma una ficha en esa casilla. Si marcas la opción para quitar, el clic borra la apuesta. Antes de girar, el texto bajo el paño te dice cuántas fichas hay en la mesa, qué probabilidad tienes de terminar ese giro con ganancia y cuánto pierdes en promedio por giro con esa combinación.</p>
+    <p>El botón Girar hace un solo giro con animación. Los botones de 10, 100 y 1,000 giros repiten tu misma mesa sin animación hasta completar la serie o hasta que se acaben las fichas. Empiezas con 1,000 fichas, y si te quedas sin saldo puedes sumar otras 1,000. Esas recargas aparecen anotadas para que no se mezclen con tu resultado.</p>
+    <p>Si buscas las reglas de cada apuesta antes de jugar, la guía de <a href="../ruleta-casino/">ruleta de casino con reglas y pagos</a> las explica una por una. Aquí nos concentramos en lo que pasa cuando juegas muchas rondas seguidas.</p>
+
+    <h2>Cómo leer la estadística de tus giros</h2>
+    <p>La tabla bajo la ruleta junta todo lo que pasó desde que abriste la página o borraste las estadísticas. Fichas apostadas es la suma de lo que pusiste en todos los giros, y tu resultado es lo que ganaste o perdiste en total. El retorno real divide ese resultado entre lo apostado. Al lado aparece el retorno teórico de la ruleta que elegiste, −2.70% en la europea y −5.26% en la americana.</p>
+    <p>El rango del 95% es la parte más útil. Se calcula con la varianza exacta de tus apuestas giro por giro e indica entre qué valores terminan 95 de cada 100 sesiones como la tuya. Si tu balance queda adentro, lo que viste es suerte normal, para bien o para mal. Si queda afuera, pasó algo que ocurre más o menos una vez cada 20 sesiones, y tampoco significa que la ruleta esté cargada.</p>
+    <p>La fila de rojo, negro y cero compara lo que salió con lo esperado. En 1,000 giros de la europea esperas unos 486 rojos, 486 negros y 27 ceros. En la americana el cero y el doble cero juntos suman unos 53 y cada color baja a unos 474.</p>
+
+    <h2>Series de 10, 100, 1,000 y 10,000 giros</h2>
+    <p>Con pocas rondas casi todo puede pasar. Esta tabla muestra qué esperar si apuestas una ficha a rojo en cada giro. El primer número es la pérdida promedio en fichas y el segundo la mitad del rango del 95%. La última columna es la probabilidad de terminar la serie arriba, con más fichas de las que tenías.</p>
+    <table>
+      <thead><tr><th scope="col">Giros a rojo</th><th scope="col">Europea</th><th scope="col">Americana</th><th scope="col">Terminar arriba (europea / americana)</th></tr></thead>
+      <tbody>
+        <tr><td>10</td><td>−0.3 ± 6.2</td><td>−0.5 ± 6.2</td><td>34.4% / 31.4%</td></tr>
+        <tr><td>100</td><td>−2.7 ± 19.6</td><td>−5.3 ± 19.6</td><td>35.5% / 26.5%</td></tr>
+        <tr><td>1,000</td><td>−27.0 ± 62.0</td><td>−52.6 ± 61.9</td><td>18.8% / 4.5%</td></tr>
+        <tr><td>10,000</td><td>−270.3 ± 195.9</td><td>−526.3 ± 195.7</td><td>0.3% / menos de 0.1%</td></tr>
+      </tbody>
+    </table>
+    <p>La pérdida promedio crece en proporción a los giros, pero el ruido solo crece con la raíz cuadrada. Por eso, en una tarde de 100 giros, más de un tercio de los jugadores de la europea se va con ganancia, y en 10,000 giros casi nadie. Con un pleno, que paga 35 a 1, la variación es casi seis veces mayor. Después de 1,000 giros a un solo número en la europea, todavía un 45% termina arriba, y el rango del 95% solo queda por completo bajo cero hacia los 180,000 giros.</p>
+    <p>Los porcentajes salen de la distribución binomial exacta. El rango usa la desviación estándar de una apuesta a rojo, 0.9996 fichas por giro en la europea, multiplicada por 1.96 y por la raíz del número de giros.</p>
+
+    <h2>Rachas y números calientes en el simulador</h2>
+    <p>Si giras 1,000 veces vas a ver números que salieron 35 o 40 veces y otros que apenas llegaron a 20. Es lo normal. Cada número de la europea debería salir unas 27 veces en promedio, pero en una simulación de 4,000 series de 1,000 giros el número más frecuente de cada serie apareció 38 veces en la mediana, y el menos frecuente solo 17.</p>
+    <p>Con los colores pasa lo mismo. En 1,000 giros de la europea, la probabilidad de ver al menos una racha de 10 o más rojos o 10 o más negros seguidos es de 53%. Diez rojos en las próximas diez rondas, en cambio, tienen una probabilidad de 0.074%, y después de diez rojos la siguiente ronda sigue teniendo 18 rojos entre 37 casillas. El cilindro no recuerda nada, así que la lista de los últimos 15 números en el simulador sirve para ver qué salió, no para adivinar qué sigue.</p>
+
+    <h2>Europea, francesa o americana: qué cambia en la estadística</h2>
+    <p>Cambiar de ruleta borra la estadística, porque mezclar giros de cilindros distintos no daría un retorno comparable. La europea tiene 37 casillas y la ventaja de la casa es 1/37. La francesa usa el mismo cilindro y agrega la partage, que devuelve la mitad de las apuestas sencillas cuando sale el cero, así que rojo, negro, par, impar, falta y pasa quedan en 1.35%. La americana suma el doble cero, tiene 38 casillas y la ventaja sube a 2/38.</p>
+    <p>Si juegas las mismas series en las dos versiones, la diferencia se nota rápido en la columna de retorno real. El detalle del cilindro de un cero, sus sectores y la partage está en la página de <a href="../ruleta-europea/">probabilidades y pagos de la ruleta europea</a>, y la cuenta completa del 5.26% con su tabla de apuestas en la de <a href="../ruleta-americana/">ruleta americana con doble cero</a>.</p>
+
+    <h2>Probar martingala y otros sistemas sin dinero</h2>
+    <p>Un simulador de ruleta es la forma más barata de probar un sistema de apuestas. Si doblas la apuesta después de cada pérdida, vas a ver muchas series cortas con ganancia pequeña y, de vez en cuando, una racha que se come el saldo. El texto bajo la mesa te muestra la ventaja de la casa para cada combinación que armes, y con cualquier mezcla de plenos, docenas y colores sale el mismo 2.70% en la europea. Lo único que cambia es cómo se reparten las ganancias y las pérdidas entre las series.</p>
+    <p>Lo mismo vale para otros juegos de mesa. Si quieres ver cómo se comporta el blackjack en millones de manos, el <a href="../simulador-blackjack/">simulador de blackjack con estadísticas</a> funciona con la misma idea.</p>
+
+    <h2>El código detrás de cada giro</h2>
+    <p>Cada giro usa el generador criptográfico del navegador, <a href="https://developer.mozilla.org/es/docs/Web/API/Crypto/getRandomValues">crypto.getRandomValues</a>, y descarta los valores del extremo para que ninguna casilla salga con más frecuencia que otra. La función es esta:</p>
+    <pre><code>function randomIndex(n, rand32) {
+  var limit = Math.floor(4294967296 / n) * n, x;
+  do { x = rand32(); } while (x &gt;= limit);
+  return x % n;
+}</code></pre>
+    <p>El resto del motor calcula, para cada casilla del cilindro, cuántas fichas te devuelve tu mesa, y de ahí saca el promedio, la varianza y la probabilidad de ganar de cada giro. Todo corre en tu navegador y nada se envía a ningún servidor. El código completo, con pruebas, está publicado como <a href="https://github.com/Roadplaslicer/free-roulette-simulator">simulador de ruleta de código abierto en GitHub</a>.</p>
+
+    <div class="promo-slot" data-slot="end"></div>
+
+    <h2 class="faq">Preguntas frecuentes</h2>
+    <h3>¿El simulador de ruleta online es gratis?</h3>
+    <p>Sí. Juegas con fichas de juego en el navegador, sin registro, sin descargas y sin depósito. Cuando se acaban las fichas sumas otras 1,000 con un clic. No se gana ni se pierde dinero real.</p>
+    <h3>¿Un roulette simulator da los mismos resultados que una ruleta real?</h3>
+    <p>Da las mismas probabilidades. Cada una de las 37 casillas de la europea, o de las 38 de la americana, tiene la misma probabilidad y los pagos son los de la mesa, de 35 a 1 en un pleno a 1 a 1 en rojo o negro. Por eso la ventaja de la casa queda en 2.70% con un cero y en 5.26% con cero y doble cero.</p>
+    <h3>¿Cuántos giros hacen falta para ver la ventaja de la casa?</h3>
+    <p>Apostando a rojo en la ruleta europea, hacia los 5,300 giros el rango del 95% de resultados posibles queda completo por debajo de cero. En la americana bastan unos 1,400. Con un pleno la variación es casi seis veces mayor y hacen falta unos 180,000 giros en la europea.</p>
+    <h3>¿Sirve un simulador de ruleta para encontrar una estrategia ganadora?</h3>
+    <p>No. Sirve para ver cómo se mueve el saldo con cada forma de apostar, pero ninguna combinación de apuestas cambia la ventaja de la casa. El simulador la calcula para tu mesa y siempre sale 2.70% en la europea y 5.26% en la americana, salvo la partage de la francesa, que la baja a 1.35% en las apuestas sencillas.</p>
+    <footer class="foot">
+      <p>El juego de apuestas implica riesgo. Juega de forma responsable. Si el juego causa daño, <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> ofrece información y ayuda. 18+.</p>
+    </footer>
+  </main>
+  <script>
+  // Motor de la ruleta: orden del cilindro, números que cubre cada apuesta, pagos y cálculo exacto de una mesa. Sin bibliotecas.
+  var RL = (function () {
+    var EU = [0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8, 23, 10, 5, 24, 16, 33, 1, 20, 14, 31, 9, 22, 18, 29, 7, 28, 12, 35, 3, 26];
+    var US = [0, 28, 9, 26, 30, 11, 7, 20, 32, 17, 5, 22, 34, 15, 3, 24, 36, 13, 1, "00", 27, 10, 25, 29, 12, 8, 19, 31, 18, 6, 21, 33, 16, 4, 23, 35, 14, 2];
+    var RED = [1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36];
+    var EVEN_MONEY = { red: 1, black: 1, odd: 1, even: 1, low: 1, high: 1 };
+
+    function wheel(variant) { return variant === "american" ? US : EU; }
+    function color(p) { return (p === 0 || p === "00") ? "green" : (RED.indexOf(p) >= 0 ? "red" : "black"); }
+
+    // Does bet `key` win on pocket p? Keys: n0, n00, n1..n36, red, black, odd, even, low, high, d1..d3, c1..c3.
+    function covers(key, p) {
+      if (key.charAt(0) === "n") return key.slice(1) === String(p);
+      if (p === 0 || p === "00") return false;
+      switch (key) {
+        case "red": return color(p) === "red";
+        case "black": return color(p) === "black";
+        case "odd": return p % 2 === 1;
+        case "even": return p % 2 === 0;
+        case "low": return p <= 18;
+        case "high": return p >= 19;
+        case "d1": return p <= 12;
+        case "d2": return p >= 13 && p <= 24;
+        case "d3": return p >= 25;
+        case "c1": return p % 3 === 1;
+        case "c2": return p % 3 === 2;
+        case "c3": return p % 3 === 0;
+      }
+      return false;
+    }
+    function odds(key) { return key.charAt(0) === "n" ? 35 : (EVEN_MONEY[key] ? 1 : 2); }
+
+    // Chips returned to the player (stake included) when pocket p comes up.
+    function payout(bets, p, variant) {
+      var back = 0, key, a;
+      for (key in bets) {
+        a = bets[key];
+        if (!a) continue;
+        if (covers(key, p)) back += a * (odds(key) + 1);
+        else if (variant === "french" && p === 0 && EVEN_MONEY[key]) back += a / 2; // la partage
+      }
+      return back;
+    }
+    function staked(bets) { var s = 0, k; for (k in bets) s += bets[k] || 0; return s; }
+
+    // Exact figures for one spin of this layout: expected net, variance, chance the spin shows a profit.
+    function layoutStats(bets, variant) {
+      var w = wheel(variant), n = w.length, s = staked(bets), mean = 0, sq = 0, win = 0, i, net;
+      for (i = 0; i < n; i++) {
+        net = payout(bets, w[i], variant) - s;
+        mean += net / n; sq += net * net / n;
+        if (net > 0) win += 1 / n;
+      }
+      return { stake: s, mean: mean, variance: sq - mean * mean, winChance: win, edge: s ? -mean / s : 0 };
+    }
+
+    // Uniform pocket index from the browser's cryptographic generator, with rejection to avoid bias.
+    function randomIndex(n, rand32) {
+      var limit = Math.floor(4294967296 / n) * n, x;
+      do { x = rand32(); } while (x >= limit);
+      return x % n;
+    }
+    return { EU: EU, US: US, wheel: wheel, color: color, covers: covers, odds: odds, payout: payout,
+             staked: staked, layoutStats: layoutStats, randomIndex: randomIndex };
+  })();
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    var fmt = function (x, d) { return x.toLocaleString("es-MX", { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); };
+    var sign = function (x, d) { return (x > 0 ? "+" : x < 0 ? "−" : "") + fmt(Math.abs(x), d); };
+    var pct = function (x, d) { return sign(x * 100, d === undefined ? 2 : d) + "%"; };
+    var rand32 = function () { var a = new Uint32Array(1); window.crypto.getRandomValues(a); return a[0]; };
+    var THEORY = { european: "−2.70%", french: "−2.70% (−1.35% en apuestas sencillas)", american: "−5.26%" };
+    var LABEL = { red: "Rojo", black: "Negro", odd: "Impar", even: "Par", low: "1–18", high: "19–36",
+                  d1: "1ª docena", d2: "2ª docena", d3: "3ª docena", c1: "2 a 1", c2: "2 a 1", c3: "2 a 1" };
+
+    var st = { variant: "european", chip: 5, bets: {}, chips: 1000, topups: 0, rot: 0, busy: false };
+    function fresh() { return { spins: 0, staked: 0, net: 0, ev: 0, varSum: 0, zeros: 0, reds: 0, blacks: 0, hits: {}, last: [] }; }
+    var S = fresh();
+
+    // Wheel drawing
+    function drawWheel() {
+      var w = RL.wheel(st.variant), n = w.length, seg = 360 / n, r = 150, cx = 160, cy = 170, svg = [], i, a0, a1, p, col, mid, tx, ty;
+      function pt(rad, ang) { var t = (ang - 90) * Math.PI / 180; return [cx + rad * Math.cos(t), cy + rad * Math.sin(t)]; }
+      svg.push('<circle cx="160" cy="170" r="158" fill="#8a5a2b"/>');
+      for (i = 0; i < n; i++) {
+        p = w[i]; a0 = i * seg; a1 = a0 + seg; mid = a0 + seg / 2;
+        col = RL.color(p) === "red" ? "#b5452b" : RL.color(p) === "black" ? "#1b1914" : "#1f6f50";
+        var A = pt(r, a0), B = pt(r, a1), C = pt(92, a1), D = pt(92, a0);
+        svg.push('<path d="M' + A + 'A' + r + ',' + r + ' 0 0 1 ' + B + 'L' + C + 'A92,92 0 0 0 ' + D + 'Z" fill="' + col + '" stroke="#d9a62e" stroke-width="1"/>');
+        tx = pt(132, mid); ty = mid;
+        svg.push('<text x="' + tx[0].toFixed(1) + '" y="' + tx[1].toFixed(1) + '" transform="rotate(' + ty.toFixed(1) + ' ' + tx[0].toFixed(1) + ' ' + tx[1].toFixed(1) + ')" text-anchor="middle" dominant-baseline="middle">' + p + '</text>');
+      }
+      svg.push('<circle cx="160" cy="170" r="92" fill="#f6f2e8" stroke="#d9a62e" stroke-width="3"/><circle cx="160" cy="170" r="22" fill="#d9a62e"/>');
+      $("wheel-g").innerHTML = svg.join("");
+      st.rot = 0; $("wheel-g").style.transition = "none"; $("wheel-g").style.transform = "rotate(0deg)";
+    }
+
+    // Betting board
+    function cell(key, text, cls) {
+      return '<button type="button" class="b ' + (cls || "") + '" data-k="' + key + '"><span>' + text + '</span><i></i></button>';
+    }
+    function drawBoard() {
+      var h = [], row, c, n;
+      h.push('<div class="zeros">' + cell("n0", "0", "g") + (st.variant === "american" ? cell("n00", "00", "g") : "") + "</div>");
+      h.push('<div class="nums">');
+      for (row = 3; row >= 1; row--) {
+        for (c = 0; c < 12; c++) { n = c * 3 + row; h.push(cell("n" + n, n, RL.color(n) === "red" ? "r" : "k")); }
+        h.push(cell("c" + row, "2 a 1", "o"));
+      }
+      h.push(cell("d1", "1ª 12", "o w4") + cell("d2", "2ª 12", "o w4") + cell("d3", "3ª 12", "o w4"));
+      h.push(cell("low", "1–18", "o w2") + cell("even", "Par", "o w2") + cell("red", "Rojo", "o w2 r") +
+             cell("black", "Negro", "o w2 k") + cell("odd", "Impar", "o w2") + cell("high", "19–36", "o w2"));
+      h.push("</div>");
+      $("board").innerHTML = h.join("");
+      showBets();
+    }
+    function showBets() {
+      var btns = $("board").querySelectorAll("button.b"), i, k;
+      for (i = 0; i < btns.length; i++) { k = btns[i].getAttribute("data-k"); btns[i].querySelector("i").textContent = st.bets[k] ? st.bets[k] : ""; btns[i].classList.toggle("on", !!st.bets[k]); }
+      var L = RL.layoutStats(st.bets, st.variant);
+      if (!L.stake) { $("lay").textContent = "Todavía no hay fichas en la mesa. Haz clic en un número o en una apuesta exterior."; }
+      else {
+        $("lay").innerHTML = "En la mesa: <b>" + fmt(L.stake) + "</b> fichas. Probabilidad de terminar el giro con ganancia: <b>" + fmt(L.winChance * 100, 1) +
+          "%</b>. Resultado promedio por giro: <b>" + sign(L.mean, 2) + "</b> fichas. Ventaja de la casa con estas apuestas: <b>" + fmt(L.edge * 100, 2) + "%</b>.";
+      }
+      $("chips").textContent = fmt(st.chips, st.chips % 1 ? 1 : 0);
+    }
+
+    function settle(p) {
+      var L = RL.layoutStats(st.bets, st.variant), back = RL.payout(st.bets, p, st.variant), net = back - L.stake;
+      st.chips += net;
+      S.spins++; S.staked += L.stake; S.net += net; S.ev += L.mean; S.varSum += L.variance;
+      if (p === 0 || p === "00") S.zeros++; else if (RL.color(p) === "red") S.reds++; else S.blacks++;
+      S.hits[p] = (S.hits[p] || 0) + 1;
+      S.last.unshift(p); if (S.last.length > 15) S.last.pop();
+      return net;
+    }
+    function canSpin() {
+      var s = RL.staked(st.bets);
+      if (!s) { $("msg").textContent = "Primero pon al menos una ficha."; return false; }
+      if (s > st.chips) { $("msg").textContent = "No alcanzan las fichas para estas apuestas. Suma 1,000 fichas de juego o quita alguna apuesta."; return false; }
+      return true;
+    }
+    function spin() {
+      if (st.busy || !canSpin()) return;
+      var w = RL.wheel(st.variant), i = RL.randomIndex(w.length, rand32), p = w[i], seg = 360 / w.length;
+      var target = -(i * seg + seg / 2), cur = ((st.rot % 360) + 360) % 360, delta = ((target - cur) % 360 + 360) % 360;
+      st.rot += 360 * 4 + delta; st.busy = true;
+      var g = $("wheel-g"), reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      g.style.transition = reduce ? "none" : "transform 2.6s cubic-bezier(.17,.67,.24,1)";
+      g.style.transform = "rotate(" + st.rot + "deg)";
+      setTimeout(function () {
+        var net = settle(p);
+        $("result").innerHTML = '<span class="ball ' + RL.color(p) + '">' + p + "</span>";
+        $("msg").textContent = net > 0 ? "Ganas " + fmt(net, net % 1 ? 1 : 0) + " fichas en este giro." : net < 0 ? "Pierdes " + fmt(-net, -net % 1 ? 1 : 0) + " fichas en este giro." : "Giro sin ganancia ni pérdida.";
+        st.busy = false; render();
+      }, reduce ? 50 : 2700);
+    }
+    function autoSpin(n) {
+      if (st.busy || !canSpin()) return;
+      var w = RL.wheel(st.variant), s = RL.staked(st.bets), done = 0, p;
+      while (done < n && st.chips >= s) { p = w[RL.randomIndex(w.length, rand32)]; settle(p); done++; }
+      $("result").innerHTML = '<span class="ball ' + RL.color(p) + '">' + p + "</span>";
+      $("msg").textContent = fmt(done) + " giros jugados" + (done < n ? ", luego se acabaron las fichas." : ".");
+      render();
+    }
+
+    function render() {
+      showBets();
+      $("s-spins").textContent = fmt(S.spins);
+      $("s-staked").textContent = fmt(S.staked, S.staked % 1 ? 1 : 0);
+      $("s-net").textContent = sign(S.net, S.net % 1 ? 1 : 0);
+      $("s-act").textContent = S.staked ? pct(S.net / S.staked) : "–";
+      $("s-th").textContent = S.staked ? pct(S.ev / S.staked) : THEORY[st.variant];
+      if (S.spins) {
+        var sd = Math.sqrt(S.varSum), lo = S.ev - 1.96 * sd, hi = S.ev + 1.96 * sd;
+        $("s-range").textContent = "de " + sign(lo, 0) + " a " + sign(hi, 0);
+        $("s-verdict").textContent = (S.net >= lo && S.net <= hi) ? "Tu resultado está dentro del rango donde cae el 95% de las sesiones como la tuya." :
+          "Tu resultado quedó fuera del rango habitual del 95%. Pasa más o menos en 1 de cada 20 sesiones.";
+      } else { $("s-range").textContent = "–"; $("s-verdict").textContent = ""; }
+      var N = RL.wheel(st.variant).length, z = st.variant === "american" ? 2 : 1;
+      $("s-col").textContent = S.spins ? fmt(S.reds) + " / " + fmt(S.blacks) + " / " + fmt(S.zeros) : "–";
+      $("s-col-exp").textContent = S.spins ? fmt(S.spins * 18 / N, 1) + " / " + fmt(S.spins * 18 / N, 1) + " / " + fmt(S.spins * z / N, 1) : "–";
+      var best = null, k; for (k in S.hits) if (best === null || S.hits[k] > S.hits[best]) best = k;
+      $("s-hot").textContent = best === null ? "–" : best + " (" + S.hits[best] + " veces, esperadas " + fmt(S.spins / N, 1) + ")";
+      $("s-last").innerHTML = S.last.map(function (p) { return '<span class="ball sm ' + RL.color(p) + '">' + p + "</span>"; }).join("");
+      $("s-topups").textContent = st.topups ? "Fichas de juego agregadas: " + fmt(st.topups * 1000) + "." : "";
+    }
+
+    $("board").addEventListener("click", function (e) {
+      var b = e.target.closest("button.b"); if (!b || st.busy) return;
+      var k = b.getAttribute("data-k");
+      if ($("mode-remove").checked) { delete st.bets[k]; } else { st.bets[k] = (st.bets[k] || 0) + st.chip; }
+      showBets();
+    });
+    $("chip").addEventListener("change", function () { st.chip = +this.value; });
+    $("variant").addEventListener("change", function () {
+      if (st.busy) return;
+      st.variant = this.value; if (st.variant !== "american") delete st.bets.n00;
+      S = fresh(); drawWheel(); drawBoard(); $("result").innerHTML = ""; $("msg").textContent = "Ruleta nueva, estadísticas desde cero."; render();
+    });
+    $("b-spin").addEventListener("click", spin);
+    $("b-10").addEventListener("click", function () { autoSpin(10); });
+    $("b-100").addEventListener("click", function () { autoSpin(100); });
+    $("b-1000").addEventListener("click", function () { autoSpin(1000); });
+    $("b-clear").addEventListener("click", function () { if (!st.busy) { st.bets = {}; showBets(); } });
+    $("b-top").addEventListener("click", function () { st.chips += 1000; st.topups++; render(); });
+    $("b-reset").addEventListener("click", function () { if (!st.busy) { S = fresh(); st.chips = 1000; st.topups = 0; $("result").innerHTML = ""; $("msg").textContent = "Estadísticas borradas."; render(); } });
+    drawWheel(); drawBoard(); render();
+  })();
+  </script>
+</body>
+</html>

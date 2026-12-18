@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ポーカー 役一覧：強さの順番と出現確率（5枚・7枚）</title>
+  <meta name="description" content="ポーカー 役一覧を強い順の早見表で整理しました。ロイヤルフラッシュからハイカードまで10の役の条件とカードの例、全通りを数えた5枚と7枚（テキサスホールデム）での出現確率、同じ役になったときのキッカーの比べ方、手札の役を判定するツールまでまとめています。">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/ja/poker-yaku/">
+  <link rel="alternate" hreflang="ja" href="https://roadplaslicer.github.io/slot-rtp-data/ja/poker-yaku/">
+  <link rel="alternate" hreflang="en" href="https://roadplaslicer.github.io/slot-rtp-data/poker-rules/">
+  <link rel="alternate" hreflang="x-default" href="https://roadplaslicer.github.io/slot-rtp-data/poker-rules/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="ポーカー 役一覧：強さの順番と出現確率（5枚・7枚）">
+  <meta property="og:description" content="ポーカーの10の役を強い順に、カードの例と5枚・7枚での出現確率つきで解説。同じ役のときのキッカーの比べ方と役判定ツールもあります。">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/ja/poker-yaku/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/ja/poker-yaku/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ポーカー 役一覧：強さの順番と出現確率（5枚・7枚）">
+  <meta name="twitter:description" content="ポーカーの10の役を強い順に、カードの例と5枚・7枚での出現確率つきで解説。同じ役のときのキッカーの比べ方と役判定ツールもあります。">
+  <meta name="twitter:image" content="https://roadplaslicer.github.io/slot-rtp-data/ja/poker-yaku/cover.webp">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <style>
+    .deck { display: grid; grid-template-columns: repeat(13, 1fr); gap: 4px; margin: 12px 0; }
+    .deck button { padding: 6px 0; font-size: 15px; min-width: 0; border: 1px solid #c9c1ae; background: #fff; border-radius: 4px; cursor: pointer; color: #1d1d1d; }
+    .deck button.red { color: #B5452B; }
+    .deck button.inA { background: #1F6F50; color: #fff; border-color: #1F6F50; }
+    .deck button.inB { background: #B5452B; color: #fff; border-color: #B5452B; }
+    .deck button.inBoard { background: #D9A62E; color: #1d1d1d; border-color: #D9A62E; }
+    .slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .slots div { border: 1px solid #c9c1ae; border-radius: 6px; padding: 8px; background: #fff; }
+    .slots b { display: block; margin-bottom: 4px; }
+    .hand-cards { min-height: 1.6em; font-size: 17px; letter-spacing: 1px; }
+    @media (max-width: 700px) { .deck button { font-size: 12px; padding: 5px 0; } .slots { grid-template-columns: 1fr; } }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "ポーカー 役一覧：強さの順番と出現確率（5枚・7枚）",
+      "description": "ポーカーの10の役を強い順に、カードの例、5枚と7枚での出現確率、同じ役のときのキッカーの比べ方とあわせて解説します。",
+      "url": "https://roadplaslicer.github.io/slot-rtp-data/ja/poker-yaku/",
+      "mainEntityOfPage": "https://roadplaslicer.github.io/slot-rtp-data/ja/poker-yaku/",
+      "image": "https://roadplaslicer.github.io/slot-rtp-data/ja/poker-yaku/cover.webp",
+      "inLanguage": "ja",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "author": {
+        "@type": "Organization",
+        "name": "Slot RTP data"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "ポーカーの役判定ツール",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ja",
+      "url": "https://roadplaslicer.github.io/slot-rtp-data/ja/poker-yaku/#tool",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "JPY"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ポーカーの役で一番強いのは何ですか",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ロイヤルフラッシュです。同じスートのA・K・Q・J・10で、5枚で配られて揃う確率は649,740回に1回です。ジョーカーを入れるローカルルールでは、その上にファイブカードを置くことがあります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ストレートとフラッシュはどちらが強いですか",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "フラッシュのほうが強い役です。5枚で配られたとき、フラッシュは約509回に1回、ストレートは約255回に1回で、出にくいフラッシュが上に置かれています。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "フルハウスとフラッシュはどっちが強いですか",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "フルハウスが上です。5枚ではフルハウスが約694回に1回、フラッシュが約509回に1回で、ホールデムの7枚でもフルハウスのほうが出にくくなっています。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "同じ役のときはどうやって勝ち負けを決めますか",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "まず役を作っているカードの数字を比べ、同じなら役に使っていない残りのカード（キッカー）を大きい順に比べます。比べるのは最強の5枚だけで、5枚がすべて同じ数字なら引き分けとしてポットを分けます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ポーカーでスートに強さはありますか",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "テキサスホールデムなど一般的なポーカーでは、スートで役の強弱や勝敗は決めません。数字まで同じなら引き分けです。スートが使われるのは、スタッドで割り切れない端数のチップを誰に渡すかといった進行上の決まりだけです。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>ギャンブルにはリスクがある。責任を持って遊ぶ。</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">更新 18.12.2026</p>
+    <p><a href="../">日本語のページ</a></p>
+    <h1>ポーカー 役一覧：強い順の早見表と出現確率</h1>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="ポーカー 役一覧：緑のポーカーテーブルに並んだ5枚のカードとチップ">
+    <p>ポーカーの役は、強い順にロイヤルフラッシュ、ストレートフラッシュ、フォーカード、フルハウス、フラッシュ、ストレート、スリーカード、ツーペア、ワンペア、ハイカードの10種類です。出にくい役ほど強く、どの役も5枚のカードで作ります。</p>
+    <p>このポーカー 役一覧では、それぞれの役の条件とカードの例、5枚で配られたときとテキサスホールデムのように7枚から選ぶときの出現確率、同じ役どうしの勝ち負けを決めるキッカーのルールを順に説明します。手元のカードが何の役になるかは、下の判定ツールで確かめられます。</p>
+
+    <h2>ポーカーの役一覧（強い順の早見表）</h2>
+    <p>まずは全体を一枚の表で見ておきましょう。カードの例は♠♥♦♣のスートと数字で書いています。日本で広く使われる呼び名のほか、海外のルールブックや大会で使われる英語の呼び名も並べました。</p>
+    <table>
+      <thead>
+        <tr><th>強さ</th><th>役名（英語での呼び名）</th><th>条件</th><th>カードの例</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">1</td><td>ロイヤルフラッシュ（Royal Flush）</td><td>同じスートのA・K・Q・J・10</td><td>A♠ K♠ Q♠ J♠ 10♠</td></tr>
+        <tr><td class="num">2</td><td>ストレートフラッシュ（Straight Flush）</td><td>同じスートで数字が5つ連続</td><td>9♥ 8♥ 7♥ 6♥ 5♥</td></tr>
+        <tr><td class="num">3</td><td>フォーカード（Four of a Kind）</td><td>同じ数字が4枚</td><td>Q♠ Q♥ Q♦ Q♣ 7♠</td></tr>
+        <tr><td class="num">4</td><td>フルハウス（Full House）</td><td>同じ数字3枚と別の数字2枚</td><td>J♠ J♥ J♣ 4♦ 4♠</td></tr>
+        <tr><td class="num">5</td><td>フラッシュ（Flush）</td><td>同じスートが5枚（数字は連続しない）</td><td>K♦ 10♦ 8♦ 5♦ 2♦</td></tr>
+        <tr><td class="num">6</td><td>ストレート（Straight）</td><td>スートを問わず数字が5つ連続</td><td>8♣ 7♦ 6♠ 5♥ 4♣</td></tr>
+        <tr><td class="num">7</td><td>スリーカード（Three of a Kind）</td><td>同じ数字が3枚</td><td>7♠ 7♥ 7♦ K♣ 2♠</td></tr>
+        <tr><td class="num">8</td><td>ツーペア（Two Pair）</td><td>同じ数字2枚の組が2つ</td><td>A♥ A♣ 9♠ 9♦ 5♥</td></tr>
+        <tr><td class="num">9</td><td>ワンペア（One Pair）</td><td>同じ数字が2枚</td><td>10♠ 10♥ K♦ 6♣ 3♠</td></tr>
+        <tr><td class="num">10</td><td>ハイカード（High Card）</td><td>上のどれにも当てはまらない</td><td>A♦ J♠ 8♥ 6♣ 2♦</td></tr>
+      </tbody>
+    </table>
+    <p>カードの数字はAが一番強く、K、Q、J、10、9…と下がって2が一番弱くなります。スートの♠♥♦♣には強さの差がなく、役が同じなら数字だけで比べます。</p>
+
+    <h2>10の役の条件とカードの例</h2>
+    <p>早見表だけでは迷いやすいところを、役ごとに補足します。特にストレートとAの扱い、フルハウスとフラッシュの順番は、初めて覚えるときに間違えやすい点です。</p>
+
+    <h3>1. ロイヤルフラッシュ</h3>
+    <p>同じスートのA・K・Q・J・10が揃った手で、ポーカーで最も強い役です。仕組みとしては「Aで終わるストレートフラッシュ」なので、ストレートフラッシュの最上位を特別な名前で呼んでいると考えるとわかりやすいでしょう。スートは4種類あるので、5枚の組み合わせとしては全部で4通りしかありません。</p>
+
+    <h3>2. ストレートフラッシュ</h3>
+    <p>同じスートで数字が5つ続いた手です。例：9♥ 8♥ 7♥ 6♥ 5♥。Aは5♦ 4♦ 3♦ 2♦ A♦のように一番下にも使えて、これがストレートフラッシュの中で最も弱い形になります。</p>
+
+    <h3>3. フォーカード</h3>
+    <p>同じ数字が4枚揃った手で、英語ではフォーオブアカインド（Four of a Kind）、略してクワッズとも呼ばれます。残りの1枚は役には関係しませんが、同じフォーカードどうしになったときに勝ち負けを決めるカードになります。</p>
+
+    <h3>4. フルハウス</h3>
+    <p>スリーカードとワンペアが同時にできた手です。例：J♠ J♥ J♣ 4♦ 4♠ は「ジャックのフルハウス」と呼ばれ、3枚の側の数字が強さを決めます。フラッシュより上なのは、5枚で配られたときにフラッシュより出にくいからです。</p>
+
+    <h3>5. フラッシュ</h3>
+    <p>5枚すべてが同じスートの手です。数字が連続していればストレートフラッシュになるので、フラッシュと呼ぶのは連続していない場合だけです。強さは一番大きいカードから順に比べ、K♦から始まるフラッシュより、A♣から始まるフラッシュのほうが強くなります。</p>
+
+    <h3>6. ストレート</h3>
+    <p>スートに関係なく数字が5つ連続した手です。一番強いのはA・K・Q・J・10、一番弱いのはA・2・3・4・5（5ハイのストレート）です。Aは一番上か一番下にしか使えないため、Q・K・A・2・3のように角をまたぐ並びはストレートになりません。</p>
+
+    <h3>7. スリーカード</h3>
+    <p>同じ数字が3枚の手で、英語ではスリーオブアカインド（Three of a Kind）です。テキサスホールデムでは、手札のペアに場のカードが1枚加わったものをセット、手札1枚と場のペアでできたものをトリップスと呼び分けることがありますが、役としての強さは同じです。</p>
+
+    <h3>8. ツーペア</h3>
+    <p>ペアが2組ある手です。例：A♥ A♣ 9♠ 9♦ 5♥ は「Aと9のツーペア」で、上のペア、下のペア、残りの1枚の順に比べます。7枚から選ぶゲームでペアが3組できても、使えるのは強い2組と残りの最も強い1枚だけです。</p>
+
+    <h3>9. ワンペア</h3>
+    <p>同じ数字が2枚だけの手です。ペアの数字が強さを決め、同じペアなら残り3枚を大きい順に比べます。</p>
+
+    <h3>10. ハイカード</h3>
+    <p>どの役もできていない手で、日本では俗に「ブタ」とも呼ばれます。役なしでも勝負はでき、一番大きいカードから順に比べて強いほうが勝ちます。</p>
+
+    <h2>5枚で配られたときの役の出現確率</h2>
+    <p>ドローポーカーのように最初に5枚を配る場合、52枚から5枚を選ぶ組み合わせは2,598,960通りあります。すべての組み合わせをプログラムで1つずつ判定して数えた結果が次の表です。</p>
+    <table>
+      <thead>
+        <tr><th>役</th><th class="num">組み合わせの数</th><th class="num">確率</th><th class="num">およそ何回に1回</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>ロイヤルフラッシュ</td><td class="num">4</td><td class="num">0.00015%</td><td class="num">649,740</td></tr>
+        <tr><td>ストレートフラッシュ</td><td class="num">36</td><td class="num">0.0014%</td><td class="num">72,193</td></tr>
+        <tr><td>フォーカード</td><td class="num">624</td><td class="num">0.024%</td><td class="num">4,165</td></tr>
+        <tr><td>フルハウス</td><td class="num">3,744</td><td class="num">0.144%</td><td class="num">694</td></tr>
+        <tr><td>フラッシュ</td><td class="num">5,108</td><td class="num">0.197%</td><td class="num">509</td></tr>
+        <tr><td>ストレート</td><td class="num">10,200</td><td class="num">0.392%</td><td class="num">255</td></tr>
+        <tr><td>スリーカード</td><td class="num">54,912</td><td class="num">2.11%</td><td class="num">47</td></tr>
+        <tr><td>ツーペア</td><td class="num">123,552</td><td class="num">4.75%</td><td class="num">21</td></tr>
+        <tr><td>ワンペア</td><td class="num">1,098,240</td><td class="num">42.26%</td><td class="num">2.4</td></tr>
+        <tr><td>ハイカード</td><td class="num">1,302,540</td><td class="num">50.12%</td><td class="num">2.0</td></tr>
+      </tbody>
+    </table>
+    <p>ストレートフラッシュの36通りにはロイヤルフラッシュを含めていません。表を上から見ると、組み合わせの数が少ない役ほど上に並んでいて、強さの順番が出にくさの順番そのものだとわかります。</p>
+    <p>数え方は電卓でも確かめられます。たとえばフルハウスは、3枚の数字が13通り、その3枚のスートの選び方が4通り、2枚の数字が残り12通り、2枚のスートの選び方が6通りで、13×4×12×6＝3,744通りです。フラッシュは、1つのスートの13枚から5枚を選ぶ1,287通りからストレートフラッシュとロイヤルフラッシュの10通りを引き、4スート分で4×1,277＝5,108通りになります。</p>
+
+    <h2>テキサスホールデムの役の確率（7枚から5枚を選ぶ）</h2>
+    <p>テキサスホールデムでは、自分だけの手札2枚と全員で使う場のカード5枚、合わせて7枚から最も強い5枚を選んで役を作ります。7枚の組み合わせは133,784,560通りで、こちらもすべて判定して数えました。手札2枚と場の5枚が最後まで開いたときに、最終的にどの役になっているかの確率です。</p>
+    <table>
+      <thead>
+        <tr><th>役</th><th class="num">組み合わせの数</th><th class="num">確率</th><th class="num">およそ何回に1回</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>ロイヤルフラッシュ</td><td class="num">4,324</td><td class="num">0.0032%</td><td class="num">30,940</td></tr>
+        <tr><td>ストレートフラッシュ</td><td class="num">37,260</td><td class="num">0.028%</td><td class="num">3,591</td></tr>
+        <tr><td>フォーカード</td><td class="num">224,848</td><td class="num">0.168%</td><td class="num">595</td></tr>
+        <tr><td>フルハウス</td><td class="num">3,473,184</td><td class="num">2.60%</td><td class="num">38.5</td></tr>
+        <tr><td>フラッシュ</td><td class="num">4,047,644</td><td class="num">3.03%</td><td class="num">33.1</td></tr>
+        <tr><td>ストレート</td><td class="num">6,180,020</td><td class="num">4.62%</td><td class="num">21.6</td></tr>
+        <tr><td>スリーカード</td><td class="num">6,461,620</td><td class="num">4.83%</td><td class="num">20.7</td></tr>
+        <tr><td>ツーペア</td><td class="num">31,433,400</td><td class="num">23.50%</td><td class="num">4.3</td></tr>
+        <tr><td>ワンペア</td><td class="num">58,627,800</td><td class="num">43.82%</td><td class="num">2.3</td></tr>
+        <tr><td>ハイカード</td><td class="num">23,294,460</td><td class="num">17.41%</td><td class="num">5.7</td></tr>
+      </tbody>
+    </table>
+    <p>ツーペアより上の役は、7枚になるとずっとできやすくなります。ロイヤルフラッシュは5枚のときの約21倍、フルハウスは約18倍の出やすさです。</p>
+    <p>注目したいのは下のほうの役です。7枚から選べるとハイカードで終わる確率は17.41%まで下がり、ツーペア（23.50%）より低くなります。スリーカードとストレートもほぼ同じ確率です。それでも役の順番は5枚のときのまま変わらず、ホールデムのルールでもハイカードはツーペアより弱い役として扱われます。7枚で役なしに終わるのは、およそ6回に1回です。</p>
+
+    <h2>同じ役どうしの勝ち負けとキッカー</h2>
+    <p>相手と同じ役になったときは、役を作っているカードの数字を比べ、それでも同じなら役に使っていない残りのカードを大きい順に比べます。この残りのカードをキッカーと呼びます。比べるのは最強の5枚だけで、6枚目と7枚目のカードは勝敗に関係しません。</p>
+    <table>
+      <thead>
+        <tr><th>役</th><th>最初に比べるもの</th><th>同じならその次</th><th class="num">強さの段階の数</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>ストレートフラッシュ・ストレート</td><td>一番上のカード</td><td>なし（引き分け）</td><td class="num">各10</td></tr>
+        <tr><td>フォーカード</td><td>4枚の数字</td><td>キッカー1枚</td><td class="num">156</td></tr>
+        <tr><td>フルハウス</td><td>3枚の数字</td><td>2枚の数字</td><td class="num">156</td></tr>
+        <tr><td>フラッシュ・ハイカード</td><td>一番大きいカード</td><td>2枚目から5枚目まで順に</td><td class="num">各1,277</td></tr>
+        <tr><td>スリーカード</td><td>3枚の数字</td><td>キッカー2枚を大きい順に</td><td class="num">858</td></tr>
+        <tr><td>ツーペア</td><td>上のペア</td><td>下のペア、キッカー1枚</td><td class="num">858</td></tr>
+        <tr><td>ワンペア</td><td>ペアの数字</td><td>キッカー3枚を大きい順に</td><td class="num">2,860</td></tr>
+      </tbody>
+    </table>
+    <p>右の列は、スートを区別しないで数えたときに、その役の中に何段階の強さがあるかです。ロイヤルフラッシュはストレートフラッシュの10段階の最上位として数えていて、全部を足すとちょうど7,462段階になります。ワンペアだけでも2,860段階あるので、同じワンペアどうしの勝負ではキッカーの差で決まる場面がよく出てきます。</p>
+    <p>ホールデムでの例を見てみましょう。場が K♠ 9♦ 7♣ 4♥ 2♠ で、あなたの手札が K♥ Q♣、相手が K♦ J♥ だとします。どちらもKのワンペアですが、残りの3枚はあなたが Q・9・7、相手が J・9・7 なので、Qのキッカーを持つあなたの勝ちです。</p>
+    <p>反対に、場が A♠ K♦ Q♥ J♣ 10♠ のときは、手札が何であっても場だけでA・K・Q・J・10のストレートができています。誰もこれより強い役を作れなければ全員が同じ5枚を使うことになり、引き分けでポットを分けます。日本のポーカールームではこれをチョップと呼ぶこともあります。</p>
+    <p>スートで勝ち負けが決まることはありません。ポットを分けたときに割り切れない端数のチップは、ポーカー大会の運営ルールを定める国際団体 <a href="https://www.pokertda.com/view-poker-tda-rules/" rel="noopener">Poker TDA のルール</a>（2026年版の第21条）では、ホールデムのように場のカードを使うゲームならボタンの左隣の最初の席に渡すと決められています。このルールでスートが関わるのは、スタッド系のゲームで端数のチップを渡す相手を決める場面だけです。</p>
+
+    <h2 id="tool">ポーカーの役判定ツール</h2>
+    <p>カードを選ぶと、その中から最も強い5枚を選んで役を表示します。5枚のポーカーなら手Aだけに5枚、ホールデムなら手Aと手Bに2枚ずつ、場に3〜5枚を入れてください。手Bにもカードがあれば、どちらが勝つかと、キッカーで決まったのかどうかも表示します。もう一度押すとカードを外せます。</p>
+    <div class="calc">
+      <div class="fields">
+        <label>カードを入れる先
+          <select id="target">
+            <option value="A" selected>手A</option>
+            <option value="B">手B</option>
+            <option value="Board">場（共通カード）</option>
+          </select>
+        </label>
+        <label>&nbsp;
+          <button type="button" id="clear">すべて外す</button>
+        </label>
+      </div>
+      <div class="deck" id="deck"></div>
+      <div class="slots">
+        <div><b>手A</b><span class="hand-cards" id="showA">なし</span></div>
+        <div><b>手B</b><span class="hand-cards" id="showB">なし</span></div>
+        <div><b>場</b><span class="hand-cards" id="showBoard">なし</span></div>
+      </div>
+      <div class="out" id="pkout" aria-live="polite"><p>カードを選んでください。</p></div>
+    </div>
+    <p class="note">ジョーカーは使わない52枚のトランプで判定します。手と場を合わせて5〜7枚になると役が表示されます。</p>
+
+    <h2>ジョーカーを入れるローカルルールとファイブカード</h2>
+    <p>家庭や友人どうしで遊ぶ5枚のポーカーでは、ジョーカーを1枚入れて好きなカードの代わりに使うルールがよくあります。この場合は同じ数字が5枚揃うファイブカードができ、ロイヤルフラッシュより上の最強の役として扱うことが多いです。ジョーカーが入ると各役の出やすさも変わるので、上の確率の表はジョーカーなしの52枚で遊ぶときの値として見てください。カジノやポーカールームのテキサスホールデムでは、ジョーカーは使いません。</p>
+
+    <h2>役の確率を覚えても有利にはならない</h2>
+    <p>役の強さと確率を知っておくと、自分の手がどれくらい珍しいのかを判断しやすくなります。ただ、それで勝ちが保証されるわけではありません。ポーカーは配られるカードが毎回ランダムで、短い回数では強い手が負けることもよくあります。カジノがディーラーと勝負させる形のポーカーでは、どう打っても長く続けるほどカジノ側が有利になるように配当が決められています。</p>
+    <p>ほかのカジノゲームの仕組みも同じ考え方で整理しています。カードの合計で勝負する<a href="../blackjack-rule/">ブラックジャックの基本ルール</a>や、配られたカードの点数を比べる<a href="../baccarat-rule/">バカラのルールと賭け方</a>、数字の出る確率と配当の関係がわかる<a href="../casino-roulette/">ルーレットの賭け方と確率</a>、長く続けたときの平均の損得を示す<a href="../blackjack-ev/">ブラックジャックの期待値</a>もあわせて読むと、どのゲームでも平均すれば賭け金が少しずつ減っていく理由がつかめるはずです。</p>
+    <p>なお、日本国内から海外のオンラインカジノに接続して賭けることは、運営国で合法なサイトであっても賭博罪にあたると<a href="https://www.npa.go.jp/bureau/safetylife/hoan/onlinecasino/onlinecasino.html" rel="noopener">警察庁</a>が案内しています。友人とのゲームでも、お金を賭けずに役と確率を楽しむのがいちばん安全です。</p>
+
+    <h2>よくある質問</h2>
+    <h3>ポーカーの役で一番強いのは何ですか</h3>
+    <p>ロイヤルフラッシュです。同じスートのA・K・Q・J・10で、5枚で配られて揃う確率は649,740回に1回です。ジョーカーを入れるローカルルールでは、その上にファイブカードを置くことがあります。</p>
+    <h3>ストレートとフラッシュはどちらが強いですか</h3>
+    <p>フラッシュのほうが強い役です。5枚で配られたとき、フラッシュは約509回に1回、ストレートは約255回に1回で、出にくいフラッシュが上に置かれています。</p>
+    <h3>フルハウスとフラッシュはどっちが強いですか</h3>
+    <p>フルハウスが上です。5枚ではフルハウスが約694回に1回、フラッシュが約509回に1回で、ホールデムの7枚でもフルハウスのほうが出にくくなっています。</p>
+    <h3>同じ役のときはどうやって勝ち負けを決めますか</h3>
+    <p>まず役を作っているカードの数字を比べ、同じなら役に使っていない残りのカード（キッカー）を大きい順に比べます。比べるのは最強の5枚だけで、5枚がすべて同じ数字なら引き分けとしてポットを分けます。</p>
+    <h3>ポーカーでスートに強さはありますか</h3>
+    <p>テキサスホールデムなど一般的なポーカーでは、スートで役の強弱や勝敗は決めません。数字まで同じなら引き分けです。スートが使われるのは、スタッドで割り切れない端数のチップを誰に渡すかといった進行上の決まりだけです。</p>
+
+    <footer class="foot">
+      <p>ギャンブルにはリスクがある。責任を持って遊ぶ。害が出ているときは <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> が相談先を案内している。18+。</p>
+    </footer>
+  </main>
+  <script>
+(function () {
+/* EVAL-START */
+var RANKS = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
+var SUITS = ['♠', '♥', '♦', '♣'];
+var NAMES = ['ハイカード', 'ワンペア', 'ツーペア', 'スリーカード', 'ストレート', 'フラッシュ', 'フルハウス', 'フォーカード', 'ストレートフラッシュ', 'ロイヤルフラッシュ'];
+function rankOf(c) { return c % 13; }
+function suitOf(c) { return Math.floor(c / 13); }
+function label(c) { return RANKS[rankOf(c)] + SUITS[suitOf(c)]; }
+// 5枚の強さ: key = [役, 比べる数字...]、cards = 比べる順に並べた5枚
+function eval5(cs) {
+  var byRank = {}, flush = true, i;
+  for (i = 0; i < 5; i++) {
+    var r = rankOf(cs[i]);
+    (byRank[r] = byRank[r] || []).push(cs[i]);
+    if (suitOf(cs[i]) !== suitOf(cs[0])) flush = false;
+  }
+  var groups = Object.keys(byRank).map(function (r) { return { r: +r, cards: byRank[r] }; });
+  groups.sort(function (a, b) { return b.cards.length - a.cards.length || b.r - a.r; });
+  var ordered = [];
+  groups.forEach(function (g) { ordered = ordered.concat(g.cards); });
+  var top = -1;
+  if (groups.length === 5) {
+    var rs = groups.map(function (g) { return g.r; });
+    if (rs[0] - rs[4] === 4) top = rs[0];
+    else if (rs[0] === 12 && rs[1] === 3 && rs[4] === 0) { top = 3; ordered = ordered.slice(1).concat(ordered[0]); }
+  }
+  var cat;
+  if (top >= 0 && flush) cat = top === 12 ? 9 : 8;
+  else if (groups[0].cards.length === 4) cat = 7;
+  else if (groups[0].cards.length === 3 && groups[1].cards.length === 2) cat = 6;
+  else if (flush) cat = 5;
+  else if (top >= 0) cat = 4;
+  else if (groups[0].cards.length === 3) cat = 3;
+  else if (groups[0].cards.length === 2 && groups[1].cards.length === 2) cat = 2;
+  else if (groups[0].cards.length === 2) cat = 1;
+  else cat = 0;
+  var key = [cat === 9 ? 8 : cat];
+  if (top >= 0) key.push(top); else groups.forEach(function (g) { key.push(g.r); });
+  return { cat: cat, key: key, cards: ordered };
+}
+function cmp(a, b) {
+  for (var i = 0; i < Math.max(a.length, b.length); i++) {
+    var x = a[i] === undefined ? -1 : a[i], y = b[i] === undefined ? -1 : b[i];
+    if (x !== y) return x > y ? 1 : -1;
+  }
+  return 0;
+}
+function best(cards) {
+  var n = cards.length, res = null;
+  if (n < 5 || n > 7) return null;
+  for (var a = 0; a < n; a++) for (var b = a + 1; b < n; b++) for (var c = b + 1; c < n; c++)
+    for (var d = c + 1; d < n; d++) for (var e = d + 1; e < n; e++) {
+      var h = eval5([cards[a], cards[b], cards[c], cards[d], cards[e]]);
+      if (!res || cmp(h.key, res.key) > 0) res = h;
+    }
+  return res;
+}
+// 何で勝負が決まったか（0=役、1..=比べた位置）
+var MAIN = { 1: 1, 2: 2, 3: 1, 6: 2, 7: 1 };
+function decide(ha, hb) {
+  var c = cmp(ha.key, hb.key);
+  if (ha.key[0] !== hb.key[0]) return { winner: c, why: '役の強さ' };
+  if (c === 0) return { winner: 0, why: '同じ強さ' };
+  for (var i = 1; i < ha.key.length; i++) if (ha.key[i] !== hb.key[i]) break;
+  var cat = ha.key[0], why;
+  if (cat === 4 || cat === 8) why = 'ストレートの一番上のカード';
+  else if (cat === 0 || cat === 5) why = (i === 1 ? '一番大きいカード' : '上から' + i + '枚目のカード');
+  else if (i <= MAIN[cat]) why = (cat === 2 ? (i === 1 ? '上のペアの数字' : '下のペアの数字') : (cat === 6 && i === 2 ? '2枚の側の数字' : '役を作っている数字'));
+  else why = 'キッカー（' + RANKS[ha.key[i]] + 'と' + RANKS[hb.key[i]] + '）';
+  return { winner: c, why: why };
+}
+/* EVAL-END */
+var $ = function (id) { return document.getElementById(id); };
+var where = {};
+var deck = $('deck');
+for (var s = 0; s < 4; s++) for (var r = 12; r >= 0; r--) {
+  var id = s * 13 + r, btn = document.createElement('button');
+  btn.type = 'button'; btn.textContent = label(id); btn.dataset.card = id;
+  if (s === 1 || s === 2) btn.className = 'red';
+  deck.appendChild(btn);
+}
+function list(t) { return Object.keys(where).filter(function (k) { return where[k] === t; }).map(Number); }
+function show(t) { var l = list(t).sort(function (x, y) { return rankOf(y) - rankOf(x) || suitOf(x) - suitOf(y); }); $('show' + t).textContent = l.length ? l.map(label).join(' ') : 'なし'; }
+function describe(h) { return NAMES[h.cat] + '（' + h.cards.map(label).join(' ') + '）'; }
+function run() {
+  Array.prototype.forEach.call(deck.children, function (b) {
+    var w = where[b.dataset.card];
+    b.classList.toggle('inA', w === 'A'); b.classList.toggle('inB', w === 'B'); b.classList.toggle('inBoard', w === 'Board');
+  });
+  ['A', 'B', 'Board'].forEach(show);
+  var board = list('Board'), A = list('A').concat(board), B = list('B').concat(board), out = $('pkout');
+  if (A.length > 7 || B.length > 7) { out.innerHTML = '<p>手と場を合わせて7枚までにしてください。</p>'; return; }
+  var ha = best(A), hb = list('B').length ? best(B) : null;
+  if (!ha) { out.innerHTML = '<p>手Aと場を合わせて5枚以上選ぶと役が表示されます（いま' + A.length + '枚）。</p>'; return; }
+  var html = '<p class="verdict">手A：' + describe(ha) + '</p>';
+  if (hb) {
+    html += '<p class="verdict">手B：' + describe(hb) + '</p>';
+    var d = decide(ha, hb);
+    html += '<p>' + (d.winner === 0 ? '引き分けです。最強の5枚が同じ強さなので、ポットを分けます。' : (d.winner > 0 ? '手A' : '手B') + 'の勝ち。決め手は' + d.why + 'です。') + '</p>';
+  } else if (list('B').length) {
+    html += '<p>手Bは場と合わせて5枚以上になると判定します。</p>';
+  }
+  out.innerHTML = html;
+}
+deck.addEventListener('click', function (e) {
+  var c = e.target.dataset && e.target.dataset.card;
+  if (c === undefined) return;
+  if (where[c]) delete where[c]; else where[c] = $('target').value;
+  run();
+});
+$('clear').addEventListener('click', function () { where = {}; run(); });
+run();
+})();
+  </script>
+</body>
+</html>

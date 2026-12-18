@@ -231,6 +231,10 @@ The fractions, the rule effects, and the links to the Spanish chart and simulato
 
 [Ruleta europea](docs/es/ruleta-europea/index.html): un solo cero y ventaja de 1/37 = 2.70%, sectores del cilindro y la partage al 1.35%.
 
+## Simulador de ruleta
+
+[Simulador de ruleta](docs/es/simulador-ruleta/index.html): ruleta europea, francesa o americana gratis, series de giros y estadística contra el 2.70% y el 5.26% teóricos.
+
 ## Roleta cassino
 
 [Roleta cassino](docs/pt/roleta-cassino/index.html): regras, pagamentos, vantagem da casa de 2,70%, 5,26% e 1,35% e calculadora de sessão.
@@ -277,6 +281,24 @@ python3 scripts/tableau_blackjack.py
 
 Gambling involves risk. Play responsibly. 18+.
 
+## バカラ ルール
+
+Baccarat rules on the Japanese page are punto banco. The third card is forced. Unless either hand is a natural 8 or 9, the player draws on a two-card total of 0 to 5 and stands on 6 or 7. If the player stands, the banker uses that same split. If the player draws, the banker draws from 0 to 2 always, stands on 3 only when the player's third card is 8, draws on 4 against 2 to 7, on 5 against 4 to 7, on 6 against 6 or 7, and stands on 7.
+
+`scripts/baccarat_rule.py` counts the first coup of a full shoe, with no burn. From 8 decks the denominator is 4,998,398,275,503,360. Player wins 2,230,518,282,592,256 (44.6247%), banker wins 2,292,252,566,437,888 (45.8597%), and the tie is 475,627,426,473,216 (9.5156%). With a 5% commission the banker house edge is 1.0579% of stake. The player bet is 1.2351%. A tie paying 8 to 1 is 14.3596%, and 9 to 1 is 4.8440%. Paying the banker even money, except 0.5 when that hand wins on a total of 6, is 1.4581%.
+
+The table, the counts, and one dealt example are on [バカラ ルール](docs/ja/baccarat-rule/index.html).
+
+From this folder:
+
+```bash
+python3 scripts/baccarat_rule.py
+```
+
+## ブラックジャック ルール
+
+[ブラックジャック ルール](docs/ja/blackjack-rule/index.html): カードの数え方と1ゲームの流れ、トランプで遊ぶときのやり方。
+
 ## ブラックジャック カジノルール
 
 [ブラックジャック カジノルール](docs/ja/blackjack-casino-rule/index.html): ルールごとのハウスエッジと、テーブルの条件を選んで計算できる計算機。
@@ -296,6 +318,10 @@ Gambling involves risk. Play responsibly. 18+.
 ## ブラックジャック ベーシックストラテジー表
 
 [ブラックジャック ベーシックストラテジー表](docs/ja/blackjack-basic-strategy/index.html): デッキ数やS17・H17などのルールに合わせて切り替わる基本戦略表。
+
+## ポーカー 役一覧
+
+[ポーカー 役一覧](docs/ja/poker-yaku/index.html): 強い順の表と、5枚・7枚（ホールデム）で全通り数えた出現確率。
 
 ## Roulette Tisch
 
@@ -333,6 +359,10 @@ Wie stark die Grundstrategie den Hausvorteil senkt und warum das Spiel trotzdem 
 
 [Machine à sous](docs/fr/machine-a-sous/index.html) : générateur aléatoire, table de paiement et RTP d'une machine d'essai à 95 %.
 
+## Tabella blackjack
+
+[Tabella blackjack](docs/it/tabella-blackjack/index.html): strategia base europea e americana con le regole del tavolo da scegliere. Script: `scripts/tabella_blackjack.py`.
+
 ## Vidéo poker gratuit (FR)
 
 [Vidéo poker gratuit](docs/fr/video-poker/index.html) : Jacks or Better sans mise, conseil des cartes à garder et taux de retour de la table 9/6.
@@ -353,6 +383,14 @@ Wie stark die Grundstrategie den Hausvorteil senkt und warum das Spiel trotzdem 
 
 [Tapis de roulette](docs/fr/tapis-roulette/index.html): table à un zéro à cliquer, nom officiel de chaque mise, paiement et probabilité.
 
+## Slot demo (IT)
+
+[Slot demo](docs/it/slot-demo/index.html): come funziona la modalità demo, RTP della demo e una slot didattica con tre versioni da provare.
+
+## Gates of Olympus (IT)
+
+[Gates of Olympus slot](docs/it/gates-of-olympus/index.html): RTP ufficiale del 96,50%, moltiplicatore totale con un esempio e vincita massima delle quattro versioni.
+
 ## Sweet Bonanza (IT)
 
 [Sweet Bonanza slot](docs/it/sweet-bonanza/index.html): RTP ufficiale del 96,48%, alta volatilità, confronto con 1000, 2500 e Super Scatter e simulatore di sessioni.
@@ -364,6 +402,10 @@ Wie stark die Grundstrategie den Hausvorteil senkt und warum das Spiel trotzdem 
 ## Starburst (IT)
 
 [Starburst slot machine](docs/it/starburst/index.html): RTP ufficiale NetEnt, volatilità e perché le vincite sono frequenti.
+
+## Regole blackjack (IT)
+
+[Regole blackjack](docs/it/regole-blackjack/index.html): come si gioca una mano passo per passo, le mosse, il pagamento 3 a 2 e le regole dei casinò di Venezia e Campione
 
 ## Simulatore blackjack (IT)
 
@@ -396,6 +438,10 @@ Wie stark die Grundstrategie den Hausvorteil senkt und warum das Spiel trotzdem 
 ## Roulette française
 
 [Roulette française](docs/fr/roulette-francaise/index.html) : la partage et la prison calculées, annonces voisins du zéro, tiers et orphelins.
+
+## カジノ ルーレット
+
+[カジノ ルーレット](docs/ja/casino-roulette/index.html): 賭け方ごとの配当と確率、ヨーロピアン・アメリカン・フレンチの控除率。
 
 ## Questions
 
