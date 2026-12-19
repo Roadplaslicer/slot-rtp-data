@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contar cartas blackjack: Hi-Lo con números reales</title>
+  <meta name="description" content="Contar cartas en blackjack con el Hi-Lo: valores, conteo real, simulador para practicar y cuánta ventaja deja de verdad tras 200 millones de manos.">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/es/contar-cartas-blackjack/">
+  <link rel="alternate" hreflang="de" href="https://roadplaslicer.github.io/slot-rtp-data/de/kartenzaehlen-blackjack/">
+  <link rel="alternate" hreflang="es" href="https://roadplaslicer.github.io/slot-rtp-data/es/contar-cartas-blackjack/">
+  <link rel="alternate" hreflang="ja" href="https://roadplaslicer.github.io/slot-rtp-data/ja/blackjack-counting/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Contar cartas blackjack: Hi-Lo con números reales">
+  <meta property="og:description" content="Contar cartas en blackjack con el Hi-Lo: valores, conteo real, simulador para practicar y cuánta ventaja deja de verdad tras 200 millones de manos.">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/es/contar-cartas-blackjack/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/es/contar-cartas-blackjack/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:locale" content="es_MX">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Contar cartas blackjack: Hi-Lo con números reales">
+  <meta name="twitter:description" content="Contar cartas en blackjack con el Hi-Lo: valores, conteo real, simulador para practicar y cuánta ventaja deja de verdad tras 200 millones de manos.">
+  <meta name="twitter:image" content="https://roadplaslicer.github.io/slot-rtp-data/es/contar-cartas-blackjack/cover.webp">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script src="../../assets/promo.js" defer></script>
+  <style>
+    .tr-card { display: inline-block; min-width: 96px; padding: 18px 14px; margin: 8px 0; border: 2px solid #1F6F50; border-radius: 10px; background: #fff; font-size: 40px; font-weight: 700; text-align: center; color: #1b1b1b; }
+    .tr-card.red { color: #B5452B; }
+    #tr-ask[hidden], #tr-next[hidden] { display: none; }
+    .hilo td, .hilo th { text-align: center; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Contar cartas blackjack: Hi-Lo con números reales",
+  "description": "Contar cartas en blackjack con el Hi-Lo: valores, conteo real, simulador para practicar y cuánta ventaja deja de verdad tras 200 millones de manos.",
+  "url": "https://roadplaslicer.github.io/slot-rtp-data/es/contar-cartas-blackjack/",
+  "mainEntityOfPage": "https://roadplaslicer.github.io/slot-rtp-data/es/contar-cartas-blackjack/",
+  "image": "https://roadplaslicer.github.io/slot-rtp-data/es/contar-cartas-blackjack/cover.webp",
+  "inLanguage": "es-MX",
+  "datePublished": "2026-12-19",
+  "dateModified": "2026-12-19",
+  "author": {
+    "@type": "Organization",
+    "name": "Roadplaslicer"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Roadplaslicer"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Contar cartas en blackjack es trampa?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Contar de memoria es solo poner atención a las cartas que ya se vieron, sin tocar el zapato ni usar aparatos. Pero eso no te garantiza seguir jugando. El casino puede barajar cada vez que subes la apuesta, limitarte o pedirte que dejes la mesa, y usar una barajadora continua para que el conteo no sirva."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuánta ventaja da el conteo de cartas en blackjack?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Poca. Con seis barajas, crupier plantado en 17 blando, doblar después de dividir, blackjack 3 a 2 y barajado al 75%, apostando de 1 a 8 unidades según el conteo real, la simulación de más de 200 millones de manos dio +0.28% para el jugador. En 100 manos el esperado es +0.41 unidades y la desviación 22.9, así que con 500 apuestas mínimas de bankroll el riesgo de perderlo todo tarde o temprano es de 46%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo se calcula el conteo real?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divides el conteo corriente entre las barajas que faltan por repartir. Con un conteo corriente de +6 y tres barajas en el zapato, el conteo real es +2. Si la división no da exacta, redondea hacia abajo al entero menor; así están calculadas las tablas de arriba."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Se pueden contar cartas en blackjack en línea?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No en el blackjack en línea que baraja todo el mazo en cada mano, porque el conteo vuelve a cero cada vez y no te dice nada. Con una barajadora continua en una mesa física pasa algo parecido: el conteo real casi no se aleja de 0. El conteo solo tiene sentido cuando las cartas jugadas se quedan fuera hasta el siguiente barajado."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>El juego de apuestas implica riesgo. Juega de forma responsable.</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="crumbs"><a href="../">Páginas en español</a></p>
+    <h1>Contar cartas en blackjack: el Hi-Lo y lo que de verdad te da</h1>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="Contar cartas en blackjack: una fila de cartas sobre una mesa de madera frente a un campo de agaves">
+    <p>Contar cartas en blackjack es llevar la cuenta de las cartas que ya salieron para saber si en el zapato quedan más dieces y ases de lo normal, y subir la apuesta solo en esos momentos. En más de 200 millones de manos simuladas con el Hi-Lo, el método más usado, mover la apuesta de 1 a 8 unidades dejó al jugador una ventaja de apenas +0.28%, mientras que cada 100 manos el resultado se mueve hacia arriba o hacia abajo unas 23 unidades.</p>
+    <p>La cuenta en sí es fácil de aprender. Lo difícil es sostenerla al ritmo de una mesa real, sin equivocarte, y aguantar una ventaja tan chica dentro de rachas tan largas. Primero va cómo se cuenta y un simulador para practicar; después, los números de la simulación tal como salieron.</p>
+
+    <h2>Cómo contar cartas en blackjack con el Hi-Lo</h2>
+    <p>El Hi-Lo le pone a cada carta uno de tres valores y tú vas sumando. Si salen muchas cartas bajas, lo que queda en el zapato trae más dieces y ases. Eso te favorece porque sale blackjack más seguido (y lo cobras 3 a 2) y, cuando doblas con 11, es más probable que te llegue un 10. El crupier, en cambio, tiene que pedir hasta llegar a 17 y se pasa más cuando quedan muchas cartas altas.</p>
+    <table class="hilo">
+      <thead><tr><th>Carta</th><th>2, 3, 4, 5, 6</th><th>7, 8, 9</th><th>10, J, Q, K, A</th></tr></thead>
+      <tbody><tr><td>Valor en el Hi-Lo</td><td>+1</td><td>0</td><td>−1</td></tr></tbody>
+    </table>
+    <p>Cada baraja tiene 20 cartas que valen +1 y 20 que valen −1, así que si cuentas un zapato completo terminas exactamente en 0. Ese cero te sirve para comprobar si te equivocaste en algún momento. Los valores son los mismos que publica <a href="https://wizardofodds.com/games/blackjack/card-counting/high-low/">la guía del Hi-Lo de Wizard of Odds</a>. Si todavía dudas cuánto vale cada carta en la mano, repásalo en <a href="../valor-cartas-blackjack/">el valor de las cartas en blackjack</a>.</p>
+    <div class="promo-slot" data-slot="in-article"></div>
+
+    <h2>Conteo corriente y conteo real</h2>
+    <p>La suma que llevas desde que barajaron se llama conteo corriente. Si salen 5, K, 3, 8, A, 2, 6, 10 y 4, la cuenta es +1 −1 +1 +0 −1 +1 +1 −1 +1, o sea +2.</p>
+    <p>Pero un +6 no significa lo mismo con una baraja por repartir que con cinco. Con poca baraja restante el zapato está muy cargado; con mucha, la diferencia apenas se nota. Por eso el conteo corriente se divide entre las barajas que faltan, y el resultado se llama conteo real. Es el número que usas para decidir cuánto apostar.</p>
+    <table>
+      <thead><tr><th>Conteo corriente</th><th>Barajas restantes</th><th>División</th><th>Conteo real</th></tr></thead>
+      <tbody>
+        <tr><td>+6</td><td>3</td><td>2.0</td><td>+2</td></tr>
+        <tr><td>+5</td><td>2</td><td>2.5</td><td>+2</td></tr>
+        <tr><td>+4</td><td>1.5</td><td>2.7</td><td>+2</td></tr>
+        <tr><td>−3</td><td>2</td><td>−1.5</td><td>−2</td></tr>
+      </tbody>
+    </table>
+    <p>Aquí redondeamos siempre hacia abajo, al entero menor, y la simulación de más adelante usa el mismo criterio. En la mesa nadie te dice cuántas barajas quedan; se calcula a ojo por la altura de las cartas en la bandeja de descartes, normalmente en medias barajas. Ese error de cálculo no está metido en los números de abajo, así que en la práctica la ventaja sale algo menor.</p>
+
+    <h2 id="practica">Practica el conteo de cartas</h2>
+    <p>El simulador reparte un zapato de seis barajas carta por carta. Cuando termina cada tanda, escribe tu conteo corriente; si quieres, también el real, y se revisan los dos. La cuenta sigue desde el inicio del zapato y se reinicia al llegar a la carta de corte, en el 75% (234 cartas).</p>
+    <div class="calc">
+      <div class="fields">
+        <label>Cartas por tanda
+          <select id="tr-n">
+            <option value="10">10 cartas</option>
+            <option value="20" selected>20 cartas</option>
+            <option value="40">40 cartas</option>
+          </select>
+        </label>
+        <label>Velocidad
+          <select id="tr-speed">
+            <option value="1500">1 carta cada 1.5 s</option>
+            <option value="1000" selected>1 carta por segundo</option>
+            <option value="600">1 carta cada 0.6 s</option>
+            <option value="0">Una por una con botón</option>
+          </select>
+        </label>
+      </div>
+      <p><button type="button" id="tr-start">Repartir</button> <button type="button" id="tr-next" hidden>Siguiente carta</button> <button type="button" id="tr-reset">Zapato nuevo</button></p>
+      <div class="tr-card" id="tr-card" aria-live="polite">—</div>
+      <p id="tr-info"></p>
+      <form id="tr-ask" hidden>
+        <p id="tr-left"></p>
+        <div class="fields">
+          <label>Conteo corriente <input type="text" id="tr-rc" inputmode="numeric" autocomplete="off"></label>
+          <label>Conteo real (opcional) <input type="text" id="tr-tc" inputmode="numeric" autocomplete="off"></label>
+        </div>
+        <p><button type="submit">Revisar</button></p>
+      </form>
+      <div class="out"><p id="tr-res" aria-live="polite"></p></div>
+    </div>
+    <p>Empieza con "Una por una con botón" para cuidar la precisión, y sube la velocidad cuando ya no falles en tandas de 20. En una mesa de verdad las cartas no llegan de una en una, porque ves de golpe las manos de todos y la del crupier. Ayuda mucho acostumbrarte a cancelar parejas, porque un 5 y una K juntos suman cero y te los puedes saltar.</p>
+
+    <h2>Cuánto cambia la ventaja con cada conteo real</h2>
+    <p>Contar sirve porque el valor esperado de la mano sube de verdad cuando sube el conteo real. Lo medimos con seis barajas, crupier que se planta en 17 blando, doblar después de dividir permitido, sin rendición, blackjack pagado 3 a 2 y barajado al 75% del zapato, jugando siempre la <a href="../tabla-blackjack/">tabla de estrategia básica</a> y apostando lo mismo en todas las manos.</p>
+    <table>
+      <thead><tr><th>Conteo real</th><th>Manos con ese conteo</th><th>Valor esperado por mano</th></tr></thead>
+      <tbody>
+        <tr><td>−2 o menos</td><td>27.86%</td><td>−1.82%</td></tr>
+        <tr><td>−1</td><td>18.94%</td><td>−0.64%</td></tr>
+        <tr><td>0</td><td>26.60%</td><td>−0.18%</td></tr>
+        <tr><td>+1</td><td>11.79%</td><td>+0.40%</td></tr>
+        <tr><td>+2</td><td>6.48%</td><td>+0.86%</td></tr>
+        <tr><td>+3</td><td>3.67%</td><td>+1.29%</td></tr>
+        <tr><td>+4</td><td>2.09%</td><td>+1.71%</td></tr>
+        <tr><td>+5 o más</td><td>2.56%</td><td>+2.53%</td></tr>
+      </tbody>
+    </table>
+    <p>Cada punto de conteo real sube el valor esperado entre 0.4 y 0.6 puntos porcentuales, más o menos. El jugador queda arriba solo desde +1, y eso pasa en cerca del 27% de las manos. En el otro 73% la casa sigue teniendo ventaja, igual que siempre. Si apuestas lo mismo en todas, el resultado total es −0.42% por mano.</p>
+
+    <h2>Cuánto gana de verdad quien cuenta cartas</h2>
+    <p>La ventaja aparece solo si apuestas más cuando el conteo real es alto. Comparamos dos maneras de mover la apuesta. En la de 1 a 8, con conteo real de +1 o menos apuestas 1 unidad, con +2 apuestas 2, con +3 apuestas 4, con +4 apuestas 6 y con +5 o más apuestas 8. La de 1 a 12 es igual, salvo que con +4 sube a 8 unidades y con +5 o más a 12. Además del barajado al 75% probamos uno más profundo, al 83% del zapato.</p>
+    <table>
+      <thead><tr><th>Apuesta y barajado</th><th>Ventaja del jugador</th><th>Esperado en 100 manos</th><th>Desviación en 100 manos</th></tr></thead>
+      <tbody>
+        <tr><td>Siempre 1 unidad</td><td>−0.42%</td><td>−0.42 u</td><td>11.5 u</td></tr>
+        <tr><td>De 1 a 8, al 75%</td><td>+0.28%</td><td>+0.41 u</td><td>22.9 u</td></tr>
+        <tr><td>De 1 a 8, al 83%</td><td>+0.47%</td><td>+0.74 u</td><td>25.2 u</td></tr>
+        <tr><td>De 1 a 12, al 75%</td><td>+0.46%</td><td>+0.74 u</td><td>29.3 u</td></tr>
+        <tr><td>De 1 a 12, al 83%</td><td>+0.71%</td><td>+1.24 u</td><td>33.1 u</td></tr>
+      </tbody>
+    </table>
+    <p>La ventaja es lo que ganas en promedio dividido entre tu apuesta promedio. Con 1 a 8 y barajado al 75% apuestas en promedio 1.46 unidades, así que cada mano te deja apenas un 0.4% de la apuesta mínima. En una mesa de 100 pesos, cien manos te dan en promedio unos 41 pesos a favor, con una desviación de unos 2,290 pesos. Más profundidad de barajado y más diferencia entre la apuesta chica y la grande suben la ventaja, pero también la desviación.</p>
+    <p>Todo esto es sin cambiar la estrategia básica. Hay contadores que además ajustan sus jugadas según el conteo o se levantan de la mesa cuando el conteo es malo, y así ganan un poco más, pero esas dos cosas también llaman más la atención. Y si la mesa paga el blackjack 6 a 5, no hay conteo que alcance. Con la misma apuesta de 1 a 8 y barajado al 75%, la simulación dio −1.19% para el jugador.</p>
+
+    <h2>La varianza: por qué puedes perder contando bien</h2>
+    <p>Una ventaja positiva tarda muchísimo en notarse. Con 1 a 8 y barajado al 75%, en 10,000 manos esperas ganar 41 unidades, pero la desviación es de 229. La probabilidad de ir perdiendo después de 10,000 manos es de 43%, y después de 100,000 manos todavía es de 29%.</p>
+    <p>Para que la ganancia esperada alcance el tamaño de una desviación se necesitan unas 318 mil manos con 1 a 8 al 75%, y unas 116 mil con barajado al 83%. A 100 manos por hora, lo primero son más de 3,100 horas de mesa.</p>
+    <p>El riesgo de quedarte sin dinero depende de cuántas apuestas mínimas tengas de respaldo. "Tarde o temprano" es la probabilidad si juegas sin parar; "en 10,000 manos" es la de perderlo todo dentro de ese tramo.</p>
+    <table>
+      <thead><tr><th>Bankroll en apuestas mínimas</th><th>Tarde o temprano, 1 a 8 al 75%</th><th>Tarde o temprano, 1 a 8 al 83%</th><th>En 10,000 manos, 1 a 8 al 75%</th></tr></thead>
+      <tbody>
+        <tr><td>200</td><td>73.4%</td><td>62.8%</td><td>32.5%</td></tr>
+        <tr><td>500</td><td>46.1%</td><td>31.2%</td><td>2.0%</td></tr>
+        <tr><td>1,000</td><td>21.3%</td><td>9.8%</td><td>menos de 0.1%</td></tr>
+      </tbody>
+    </table>
+    <p>En la mesa de 100 pesos, un bankroll de 100,000 pesos (1,000 apuestas mínimas) todavía termina en cero una de cada cinco veces con barajado al 75%. Y eso contando sin errores: si te equivocas en la cuenta, calculas mal las barajas o tienes que bajar la apuesta para no llamar la atención, la ventaja real queda por debajo de esta tabla.</p>
+
+    <h2>El casino puede barajar, limitarte o pedirte que te vayas</h2>
+    <p>Contar de memoria no es tocar las cartas ni usar aparatos. Aun así, la guía de <a href="https://wizardofodds.com/games/blackjack/card-counting/introduction/">introducción al conteo de Wizard of Odds</a> describe lo que hacen los casinos con quien detectan contando: barajar cada vez que subes la apuesta, ponerte condiciones peores, pedirte que dejes la mesa o prohibirte la entrada. Mientras más grande sea la diferencia entre tu apuesta chica y la grande, más ventaja tienes y más fácil es que te vean.</p>
+    <p>La otra defensa es mecánica. El conteo funciona porque las cartas jugadas no regresan al zapato hasta el barajado. Una barajadora continua las devuelve a la máquina y las sigue mezclando, y la propia <a href="https://patents.google.com/patent/US6254096B1/en">patente US6254096B1</a> la presenta como una protección del casino contra quien cuenta cartas. Si todas las cartas regresan en cada mano, el conteo real se queda cerca de 0 y la tabla de arriba deja de aplicar.</p>
+    <p>Lo mismo pasa en el blackjack en línea con generador de números aleatorios, donde cada mano empieza con el mazo completo, así que no hay nada que contar. Si quieres ver cuánto se mueve el saldo jugando solo con estrategia básica, el <a href="../simulador-blackjack/">simulador de blackjack</a> te deja jugar miles de manos sin apostar nada.</p>
+
+    <h2>Card counting in blackjack: de dónde salen estos números</h2>
+    <p>En inglés el conteo de cartas se llama card counting, y casi todo lo que encuentras sobre el Hi-Lo viene de ahí. Running count es el conteo corriente, true count el conteo real y bet spread la relación entre tu apuesta mínima y la máxima. Las cifras de esta página salen del <a href="https://github.com/Roadplaslicer/blackjack-simulator">simulador de blackjack en GitHub</a>, con el mismo reparto y la misma resolución de manos, más una capa que lleva la cuenta. Estos son los supuestos:</p>
+    <ul>
+      <li>6 barajas, el crupier se planta en 17 blando, doblar después de dividir permitido, sin rendición, blackjack 3 a 2, y el crupier revisa si tiene blackjack cuando muestra as o 10.</li>
+      <li>Se puede doblar con cualquier par de cartas iniciales, dividir hasta 4 manos y dividir ases una sola vez con una carta para cada uno.</li>
+      <li>Solo estrategia básica para esas reglas, sin seguro, jugando todas las manos.</li>
+      <li>El conteo real es el conteo corriente al empezar la mano dividido entre las barajas que quedan exactamente, redondeado hacia abajo.</li>
+      <li>202.67 millones de manos con barajado al 75% y 204.25 millones al 83%.</li>
+    </ul>
+    <pre><code>dealt = shoe.full - shoe.counts[active]                  # cartas repartidas (A, 2..9, 10)
+rc = dealt[:, 1:6].sum(1) - dealt[:, 0] - dealt[:, 9]    # 2 a 6 suman +1, A y 10 restan 1
+tc = floor(rc / (shoe.counts[active].sum(1) / 52))       # entre las barajas que quedan
+net = play_rounds(shoe, active, rules)                   # resultado por conteo real</code></pre>
+    <p>El riesgo de ruina jugando sin límite se calcula como exp(−2μB/σ²), donde μ es el valor esperado por mano, σ² su varianza y B el bankroll. Para 10,000 manos se usa la fórmula de horizonte finito del mismo modelo continuo con esa μ y esa σ². Incluso con 200 millones de manos queda error estadístico: para la ventaja con apuesta de 1 a 8, el intervalo de confianza de 95% es de unos ±0.02 puntos.</p>
+
+    <div class="promo-slot" data-slot="end"></div>
+    <h2>Preguntas frecuentes</h2>
+    <h3>¿Contar cartas en blackjack es trampa?</h3>
+    <p>Contar de memoria es solo poner atención a las cartas que ya se vieron, sin tocar el zapato ni usar aparatos. Pero eso no te garantiza seguir jugando. El casino puede barajar cada vez que subes la apuesta, limitarte o pedirte que dejes la mesa, y usar una barajadora continua para que el conteo no sirva.</p>
+    <h3>¿Cuánta ventaja da el conteo de cartas en blackjack?</h3>
+    <p>Poca. Con seis barajas, crupier plantado en 17 blando, doblar después de dividir, blackjack 3 a 2 y barajado al 75%, apostando de 1 a 8 unidades según el conteo real, la simulación de más de 200 millones de manos dio +0.28% para el jugador. En 100 manos el esperado es +0.41 unidades y la desviación 22.9, así que con 500 apuestas mínimas de bankroll el riesgo de perderlo todo tarde o temprano es de 46%.</p>
+    <h3>¿Cómo se calcula el conteo real?</h3>
+    <p>Divides el conteo corriente entre las barajas que faltan por repartir. Con un conteo corriente de +6 y tres barajas en el zapato, el conteo real es +2. Si la división no da exacta, redondea hacia abajo al entero menor; así están calculadas las tablas de arriba.</p>
+    <h3>¿Se pueden contar cartas en blackjack en línea?</h3>
+    <p>No en el blackjack en línea que baraja todo el mazo en cada mano, porque el conteo vuelve a cero cada vez y no te dice nada. Con una barajadora continua en una mesa física pasa algo parecido: el conteo real casi no se aleja de 0. El conteo solo tiene sentido cuando las cartas jugadas se quedan fuera hasta el siguiente barajado.</p>
+    <footer class="foot">
+      <p>El juego de apuestas implica riesgo. Juega de forma responsable. Si el juego causa daño, <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> ofrece información y ayuda. 18+.</p>
+    </footer>
+  </main>
+  <script>
+(function () {
+  var RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+  var SUITS = ['♠', '♥', '♦', '♣'];
+  var DECKS = 6, CUT = 234;
+  function hiLo(rank) {
+    if (['2', '3', '4', '5', '6'].indexOf(rank) >= 0) return 1;
+    if (['7', '8', '9'].indexOf(rank) >= 0) return 0;
+    return -1;
+  }
+  function num(v) { return v.trim().replace(/[\u2212\u2013]/g, '-'); }
+  function trueCount(rc, left) { return Math.floor(rc / (left / 52)); }
+  function newShoe() {
+    var s = [], d, r, k, i, j, t;
+    for (d = 0; d < DECKS; d++) for (k = 0; k < 4; k++) for (r = 0; r < 13; r++) s.push({ r: RANKS[r], s: SUITS[k] });
+    for (i = s.length - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); t = s[i]; s[i] = s[j]; s[j] = t; }
+    return s;
+  }
+  if (typeof module !== 'undefined') { module.exports = { num: num, hiLo: hiLo, trueCount: trueCount, newShoe: newShoe }; return; }
+
+  var $ = function (id) { return document.getElementById(id); };
+  var shoe, pos, rc, timer, left_in_group;
+  function reset() {
+    clearInterval(timer); shoe = newShoe(); pos = 0; rc = 0;
+    $('tr-card').textContent = '—'; $('tr-card').className = 'tr-card';
+    $('tr-ask').hidden = true; $('tr-res').textContent = '';
+    $('tr-info').textContent = 'Zapato nuevo: 6 barajas, 312 cartas. Empieza a contar desde 0.';
+    $('tr-next').hidden = true; $('tr-start').disabled = false;
+  }
+  function show(c) {
+    var el = $('tr-card');
+    el.textContent = c.s + c.r;
+    el.className = 'tr-card' + (c.s === '♥' || c.s === '♦' ? ' red' : '');
+  }
+  function dealOne() {
+    var c = shoe[pos++]; rc += hiLo(c.r); show(c); left_in_group--;
+    $('tr-info').textContent = 'Cartas repartidas: ' + pos;
+    if (left_in_group <= 0) { clearInterval(timer); setTimeout(ask, 700); }
+  }
+  function ask() {
+    $('tr-card').textContent = '?'; $('tr-card').className = 'tr-card';
+    $('tr-next').hidden = true;
+    $('tr-ask').hidden = false; $('tr-rc').value = ''; $('tr-tc').value = ''; $('tr-rc').focus();
+    var left = shoe.length - pos;
+    $('tr-left').textContent = 'Quedan ' + left + ' cartas, unas ' + (left / 52).toFixed(1) + ' barajas.';
+  }
+  function start() {
+    $('tr-start').disabled = true; $('tr-ask').hidden = true; $('tr-res').textContent = '';
+    if (pos >= CUT) { reset(); $('tr-start').disabled = true; }
+    left_in_group = Math.min(parseInt($('tr-n').value, 10), CUT - pos);
+    var ms = parseInt($('tr-speed').value, 10);
+    if (ms === 0) { $('tr-next').hidden = false; dealOne(); }
+    else { dealOne(); if (left_in_group > 0) timer = setInterval(dealOne, ms); }
+  }
+  function check(e) {
+    e.preventDefault();
+    var left = shoe.length - pos, tc = trueCount(rc, left);
+    var a = parseInt(num($('tr-rc').value), 10), b = num($('tr-tc').value);
+    var msg = (a === rc ? 'Correcto. ' : 'No es correcto. ') + 'El conteo corriente es ' + (rc > 0 ? '+' : '') + rc + '. ';
+    msg += 'Entre ' + (left / 52).toFixed(2) + ' barajas restantes da ' + (rc / (left / 52)).toFixed(2) + ', y redondeado hacia abajo el conteo real es ' + (tc > 0 ? '+' : '') + tc + '.';
+    if (b !== '') msg += parseInt(b, 10) === tc ? ' Tu conteo real también es correcto.' : ' Tu conteo real no coincide.';
+    if (pos >= CUT) msg += ' Llegaste a la carta de corte: la siguiente tanda empieza con un zapato nuevo.';
+    $('tr-res').textContent = msg;
+    $('tr-ask').hidden = true; $('tr-start').disabled = false;
+  }
+  $('tr-start').addEventListener('click', start);
+  $('tr-next').addEventListener('click', function () { if (left_in_group > 0) dealOne(); });
+  $('tr-reset').addEventListener('click', reset);
+  $('tr-ask').addEventListener('submit', check);
+  reset();
+})();
+
+  </script>
+</body>
+</html>

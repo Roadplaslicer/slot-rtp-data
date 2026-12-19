@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orfanelli alla roulette: numeri, puntate e probabilità</title>
+  <meta name="description" content="Orfanelli alla roulette: gli 8 numeri, come si puntano con 5 fiche o 8 pieni, quanto paga ogni numero e perché il banco tiene sempre il 2,70%.">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/it/orfanelli-roulette/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:title" content="Orfanelli alla roulette: numeri, puntate e probabilità">
+  <meta property="og:description" content="Orfanelli alla roulette: gli 8 numeri, come si puntano con 5 fiche o 8 pieni, quanto paga ogni numero e perché il banco tiene sempre il 2,70%.">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/it/orfanelli-roulette/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/it/orfanelli-roulette/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <style>
+    .cil-box { margin: 1em 0 1.4em; }
+    #cil { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; font-family: "DejaVu Sans", "Nimbus Sans", sans-serif; user-select: none; }
+    #cil .rand { fill: #D9A62E; }
+    #cil .cas path { stroke: #F6F2E8; stroke-width: 1.2; cursor: pointer; }
+    #cil .cas.r path { fill: #B5452B; }
+    #cil .cas.n path { fill: #1b1914; }
+    #cil .cas.v path { fill: #1F6F50; }
+    #cil .cas text { fill: #F6F2E8; font-size: 14px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+    #cil .cas.on path { fill: #D9A62E; }
+    #cil .cas.on text { fill: #1b1914; font-weight: 700; }
+    #cil .cas.sel path { stroke: #1b1914; stroke-width: 3.5; }
+    #cil .cas:focus { outline: none; }
+    #cil .cas:focus path { stroke: #1b1914; stroke-width: 3; }
+    #cil .piatto { fill: #1F6F50; }
+    #cil .croce { stroke: #D9A62E; stroke-width: 6; stroke-linecap: round; }
+    #cil .mozzo { fill: #D9A62E; }
+    .scelta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 0.7em; font: 14px/1.4 "DejaVu Sans", "Nimbus Sans", sans-serif; }
+    .scelta button, .scelta input { font: inherit; padding: 6px 10px; max-width: 100%; }
+    .scelta input { width: 7em; }
+    .scelta button[aria-pressed="true"] { font-weight: 700; outline: 2px solid #1F6F50; }
+    .out dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 0.5em 0 0; font: 15px/1.45 "DejaVu Sans", "Nimbus Sans", sans-serif; }
+    .out dt { color: var(--muted); }
+    .out dd { margin: 0; }
+    @media (max-width: 520px) { .out dl { grid-template-columns: 1fr; } .out dt { margin-top: 0.4em; } }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Orfanelli alla roulette: numeri, puntate e probabilità",
+  "description": "Orfanelli alla roulette: gli 8 numeri, come si puntano con 5 fiche o 8 pieni, quanto paga ogni numero e perché il banco tiene sempre il 2,70%.",
+  "url": "https://roadplaslicer.github.io/slot-rtp-data/it/orfanelli-roulette/",
+  "mainEntityOfPage": "https://roadplaslicer.github.io/slot-rtp-data/it/orfanelli-roulette/",
+  "image": "https://roadplaslicer.github.io/slot-rtp-data/it/orfanelli-roulette/cover.webp",
+  "inLanguage": "it",
+  "datePublished": "2026-12-19",
+  "dateModified": "2026-12-19",
+  "author": {
+    "@type": "Organization",
+    "name": "Roadplaslicer"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Roadplaslicer"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Quali sono i numeri degli orfanelli alla roulette?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sono 1, 6, 9, 14, 17, 20, 31 e 34. Sul cilindro europeo formano due spicchi separati, 17-34-6 da una parte e 1-20-14-31-9 dall'altra, e sono gli 8 numeri che non appartengono né ai Vicini dello zero né alla Serie 5/8."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Come si giocano gli orfanelli alla roulette?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nella forma classica con 5 fiche: una in pieno sull'1 e una su ciascuno dei cavalli 6/9, 14/17, 17/20 e 31/34. In alternativa si possono giocare gli stessi otto numeri in pieno con 8 fiche. Al tavolo basta annunciare gli orfanelli al croupier con il valore della fiche."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quanto pagano gli orfanelli?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Con 5 fiche a cavallo, se esce l'1 o il 17 ti tornano 36 fiche e il guadagno netto è di 31; se esce il 6, il 9, il 14, il 20, il 31 o il 34 ti tornano 18 fiche, cioè +13; con qualsiasi altro numero perdi 5 fiche. Nella forma in pieno ogni orfanello vale +28 fiche su 8 giocate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Qual è la probabilità di vincere con gli orfanelli?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Gli orfanelli coprono 8 numeri su 37, quindi vincono nel 21,62% dei giri. Il vantaggio del banco resta del 2,70%, come per ogni altra puntata della roulette a un solo zero: con 5 fiche la perdita media è di 5/37 di fiche a giro."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Conviene puntare sugli orfanelli?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non più di qualsiasi altra puntata. Gli orfanelli sono composti da pieni e cavalli normali, quindi pagano allo stesso prezzo e il banco trattiene in media 1 fiche su 37. Cambiano solo il costo per giro e la frequenza delle vincite, non il risultato atteso, che resta negativo."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Il gioco d'azzardo comporta un rischio. Gioca in modo responsabile.</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">Aggiornamento 19.12.2026</p>
+    <p><a href="../">Pagine in italiano</a></p>
+    <h1>Orfanelli alla roulette: numeri, puntate e probabilità</h1>
+    <p>Gli orfanelli alla roulette sono gli 8 numeri del cilindro che restano fuori dai Vicini dello zero e dalla Serie 5/8: 17, 34 e 6 da una parte, 1, 20, 14, 31 e 9 dall'altra. Si puntano con 5 fiche, una in pieno sull'1 e quattro a cavallo su 6/9, 14/17, 17/20 e 31/34, e vincono in media in 8 giri su 37, cioè nel 21,62% dei casi.</p>
+    <p>Sotto trovi il cilindro con i due archi evidenziati, quanto rende ogni singolo numero, la variante con otto pieni e il conto che porta sempre allo stesso vantaggio del banco, il 2,70% della roulette a un solo zero.</p>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="Orfanelli alla roulette: un foglio con i numeri usciti e un piccolo cilindro accanto a un canale">
+
+    <h2>Perché si chiamano orfanelli</h2>
+    <p>Sul cilindro europeo i numeri non seguono l'ordine del tappeto. Partendo dallo zero in senso orario la sequenza è 0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27 e così via fino al 26, che chiude il giro accanto allo zero. Gli annunci dividono questa sequenza in settori. I Vicini dello zero prendono i 17 numeri attorno allo zero, dal 22 al 25. La Serie 5/8, detta anche terzo del cilindro, prende i 12 numeri di fronte, dal 27 al 33.</p>
+    <p>Quello che avanza non forma un blocco unico. Restano due spicchi separati, uno di 3 numeri tra il 25 e il 27 e uno di 5 numeri tra il 33 e il 22. Sono numeri senza una "famiglia", e da qui il nome francese orphelins, in italiano orfanelli. Vicini, Serie e orfanelli insieme coprono tutti i 37 numeri, senza sovrapposizioni.</p>
+    <table>
+      <thead><tr><th>Spicchio</th><th>Numeri nell'ordine del cilindro</th><th>Tra</th></tr></thead>
+      <tbody>
+        <tr><td>Piccolo</td><td>17 · 34 · 6</td><td>25 e 27</td></tr>
+        <tr><td>Grande</td><td>1 · 20 · 14 · 31 · 9</td><td>33 e 22</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Come si puntano: 5 fiche a cavallo o 8 in pieno</h2>
+    <p>Il <a href="https://www.casinovenezia.it/gioco/roulette-francese/" rel="nofollow noopener">regolamento della roulette francese del Casinò di Venezia</a> descrive le due forme ammesse. Quella classica è a cavallo con cinque gettoni, l'altra copre gli stessi otto numeri in pieno con otto gettoni.</p>
+    <p>La forma a cavallo sfrutta il fatto che sul tappeto alcuni orfanelli sono uno sopra l'altro. Il 6 e il 9 stanno nella stessa colonna in righe vicine, e lo stesso vale per 14 e 17, per 17 e 20 e per 31 e 34. L'1 invece confina solo con lo 0, il 2 e il 4, che non sono orfanelli, quindi va giocato da solo in pieno. Il 17 compare in due cavalli, per questo le 5 fiche coprono 8 numeri e non 9.</p>
+    <table>
+      <thead><tr><th>Fiche</th><th>Dove va</th><th>Numeri coperti</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Pieno sull'1</td><td>1</td></tr>
+        <tr><td>1</td><td>Cavallo 6/9</td><td>6, 9</td></tr>
+        <tr><td>1</td><td>Cavallo 14/17</td><td>14, 17</td></tr>
+        <tr><td>1</td><td>Cavallo 17/20</td><td>17, 20</td></tr>
+        <tr><td>1</td><td>Cavallo 31/34</td><td>31, 34</td></tr>
+      </tbody>
+    </table>
+    <p>Al tavolo dal vivo basta annunciare "orfanelli" o "orphelins" al croupier con il valore della fiche, per esempio "orfanelli da 2", e lui piazza le cinque puntate. Gli orfanelli da 2 euro costano quindi 10 euro.</p>
+
+    <h2>Il cilindro con gli orfanelli evidenziati</h2>
+    <p>Scegli una puntata e sul cilindro si accendono i numeri che copre. Poi clicca su un numero qualsiasi per vedere quanto vinci o perdi se esce proprio quello. Il valore della fiche lo cambi nel campo sotto i pulsanti, e i risultati si aggiornano in euro.</p>
+    <div class="cil-box">
+      <svg id="cil" viewBox="0 0 400 400" role="img" aria-labelledby="cil-t"><title id="cil-t">Cilindro della roulette europea con 37 caselle nell'ordine da 0 a 26</title></svg>
+      <div class="scelta tasti">
+        <button type="button" data-set="orf" aria-pressed="true">Orfanelli a cavallo</button>
+        <button type="button" data-set="orfp" aria-pressed="false">Orfanelli in pieno</button>
+        <button type="button" data-set="vic" aria-pressed="false">Vicini dello zero</button>
+        <button type="button" data-set="ser" aria-pressed="false">Serie 5/8</button>
+      </div>
+      <div class="scelta">
+        <label for="fiche">Valore della fiche (€)</label>
+        <input id="fiche" type="number" min="0.1" step="0.1" value="1" inputmode="decimal">
+      </div>
+      <div class="out" id="esito" aria-live="polite"></div>
+    </div>
+
+    <h2>Quanto paga ogni numero degli orfanelli</h2>
+    <p>Il pieno paga 35 volte la posta e il cavallo 17 volte, come su qualsiasi tavolo a un solo zero. Quando esce un orfanello vince solo la fiche che lo copre, le altre quattro vanno perse. Per questo il risultato netto della puntata da 5 fiche cambia molto a seconda del numero.</p>
+    <table>
+      <thead><tr><th>Numero uscito</th><th>Ti torna</th><th>Risultato netto</th><th>Probabilità</th></tr></thead>
+      <tbody>
+        <tr><td>1 (pieno)</td><td>36 fiche</td><td>+31 fiche</td><td>1/37</td></tr>
+        <tr><td>17 (due cavalli)</td><td>36 fiche</td><td>+31 fiche</td><td>1/37</td></tr>
+        <tr><td>6, 9, 14, 20, 31, 34</td><td>18 fiche</td><td>+13 fiche</td><td>6/37 = 16,22%</td></tr>
+        <tr><td>Uno degli altri 29</td><td>0</td><td>−5 fiche</td><td>29/37 = 78,38%</td></tr>
+      </tbody>
+    </table>
+    <p>Il 17 rende quanto l'1 perché è coperto da due cavalli: 18 fiche dal 14/17 e altre 18 dal 17/20. Con fiche da 1 euro l'uscita dell'1 o del 17 vale +31 euro, uno degli altri sei orfanelli +13 euro, tutto il resto −5 euro.</p>
+    <p>Nella forma in pieno ogni orfanello vale lo stesso. Esce uno degli otto e incassi 36 fiche contro le 8 giocate, quindi +28; esce un altro numero e perdi 8 fiche. Le due forme coprono gli stessi numeri con la stessa probabilità, ma la versione in pieno costa 8 fiche invece di 5 e oscilla di più. La deviazione standard del risultato di un giro è di circa 14,8 fiche in pieno e di circa 9,9 fiche a cavallo.</p>
+
+    <h2>Probabilità e vantaggio del banco sugli orfanelli</h2>
+    <p>La probabilità che esca un orfanello è 8/37, cioè il 21,62%. Nel 78,38% dei giri la puntata perde. Il valore atteso si ottiene sommando i risultati per la loro probabilità:</p>
+    <pre><code>(2 × 31 + 6 × 13 − 29 × 5) / 37 = (62 + 78 − 145) / 37 = −5/37 fiche a giro</code></pre>
+    <p>Su 5 fiche giocate la perdita media è quindi di 5/37 di fiche, cioè 1/37 di ogni fiche giocata, il 2,70%. Con gli otto pieni il conto è (8 × 28 − 29 × 8) / 37 = −8/37, di nuovo 1/37 di ogni fiche. Lo stesso vale per i Vicini dello zero con 9 fiche e per la Serie 5/8 con 6: ogni fiche sta su un pieno, un cavallo, una terzina o un carré, e ognuna di queste puntate restituisce in media 36 parti su 37.</p>
+    <p>In pratica, giocando 100 giri gli orfanelli da 1 euro metti in gioco 500 euro e la perdita attesa è di 500/37, circa 13,51 euro. Il risultato reale di una serata può allontanarsi parecchio da questa media in entrambe le direzioni, ma nessun modo di combinare gli annunci la rende positiva. Se qualcuno ti presenta gli orfanelli come un metodo, la pagina su un sistema per la roulette matematicamente infallibile spiega perché i conti non tornano mai a tuo favore.</p>
+    <p>Il calcolo lo puoi rifare con poche righe di Python, che controllano tutti i 37 numeri uno per uno:</p>
+    <pre><code>orfanelli = [(1, [1]), (1, [6, 9]), (1, [14, 17]), (1, [17, 20]), (1, [31, 34])]
+fiche = sum(f for f, _ in orfanelli)
+totale = 0
+for n in range(37):
+    ritorno = sum(f * 36 // len(nn) for f, nn in orfanelli if n in nn)
+    totale += ritorno - fiche
+print(totale, "/ 37 fiche a giro")          # -5 / 37
+print(-totale / 37 / fiche * 100, "%")      # 2.7027...</code></pre>
+
+    <h2>Roulette orfanelli a confronto con gli altri settori</h2>
+    <p>I tre annunci classici si distinguono per quante fiche costano e per quanti numeri coprono, non per il prezzo che il banco fa pagare.</p>
+    <table>
+      <thead><tr><th>Annuncio</th><th>Fiche</th><th>Numeri e probabilità</th><th>Vantaggio del banco</th></tr></thead>
+      <tbody>
+        <tr><td>Vicini dello zero</td><td>9</td><td>17 = 45,95%</td><td>2,70%</td></tr>
+        <tr><td>Serie 5/8</td><td>6</td><td>12 = 32,43%</td><td>2,70%</td></tr>
+        <tr><td>Orfanelli a cavallo</td><td>5</td><td>8 = 21,62%</td><td>2,70%</td></tr>
+        <tr><td>Orfanelli in pieno</td><td>8</td><td>8 = 21,62%</td><td>2,70%</td></tr>
+      </tbody>
+    </table>
+    <p>Gli orfanelli sono l'annuncio più economico dei tre e anche quello che esce meno spesso. Chi li gioca vince di rado ma, quando arriva l'1 o il 17, la vincita copre sei giri persi. Se giochi Vicini, Serie e orfanelli tutti insieme copri l'intero cilindro con 20 fiche e quanto ti torna dipende solo dal numero: 36 fiche con l'1 o il 17, 24 con lo 0, il 2 o il 3 della terzina doppia, 18 con tutti gli altri. In media ne torna sempre 1/37 in meno di quanto giochi.</p>
+    <p>Sul tavolo della roulette francese c'è una regola in più per lo zero, la partage, ma vale solo per rosso e nero, pari e dispari, manque e passe. Gli annunci non ne beneficiano, come spiega la guida alla <a href="../roulette-francese/">roulette francese con la partage e le sue probabilità</a>.</p>
+
+    <h2>Gli orfanelli sulla pista, online e alla roulette americana</h2>
+    <p>Nelle roulette online e in quelle dal vivo trasmesse in video gli annunci si giocano dalla pista, un ovale accanto al tappeto con i numeri nell'ordine del cilindro. Di solito basta toccare il campo degli orfanelli e il software piazza da solo le cinque fiche, che poi vedi comparire sul tappeto. Dove si trovano pieni e cavalli sul tracciato lo vedi meglio sul <a href="../tavolo-roulette/">tavolo della roulette con pagamenti e probabilità di ogni puntata</a>.</p>
+    <p>In Italia la roulette con vincite in denaro online è legale solo sui siti con concessione ADM, e nella sezione dell'<a href="https://www.adm.gov.it/portale/monopoli/giochi/gioco_distanza" rel="noopener">Agenzia delle Dogane e dei Monopoli sul gioco a distanza</a> trovi l'elenco dei concessionari autorizzati e l'autoesclusione. La pubblicità del gioco con vincite in denaro è vietata dal Decreto Dignità, quindi le informazioni sulle regole di un tavolo vanno cercate nel regolamento del gioco e non nei messaggi promozionali.</p>
+    <p>La roulette americana ha 38 caselle con lo zero e il doppio zero, e il suo cilindro segue un'altra sequenza. Lì i numeri 1, 6, 9, 14, 17, 20, 31 e 34 non formano due spicchi vicini, quindi l'annuncio perde il suo senso. Su quella ruota il vantaggio del banco sulle puntate normali sale al 5,26%.</p>
+    <p>Gli annunci si imparano senza rischiare nulla con il <a href="../simulatore-roulette/">simulatore di roulette gratis con le statistiche</a>, dove puoi vedere quanto spesso escono davvero gli orfanelli su migliaia di giri.</p>
+
+    <h2>Orfanelli in ritardo: cosa dicono le permanenze</h2>
+    <p>Un orfanello esce in media una volta ogni 4,6 giri, ma le pause lunghe sono normali. La probabilità che in 10 giri di fila non ne esca nessuno è (29/37)<sup>10</sup>, circa l'8,7%, quindi capita circa una volta ogni 11 sequenze da dieci giri. Un ritardo non rende più probabile il giro successivo: ogni lancio resta a 8 su 37.</p>
+    <table>
+      <thead><tr><th>Giri</th><th>Almeno un orfanello</th><th>Nessun orfanello</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>21,62%</td><td>78,38%</td></tr>
+        <tr><td>5</td><td>70,42%</td><td>29,58%</td></tr>
+        <tr><td>10</td><td>91,25%</td><td>8,75%</td></tr>
+        <tr><td>20</td><td>99,23%</td><td>0,77%</td></tr>
+      </tbody>
+    </table>
+    <p>Se vuoi controllare queste frequenze su dati veri, nelle <a href="../permanenze-roulette/">permanenze della roulette simulate</a> trovi un file di 100.000 giri da scaricare e contare per settore.</p>
+
+    <h2>Domande frequenti sugli orfanelli alla roulette</h2>
+    <h3>Quali sono i numeri degli orfanelli alla roulette?</h3>
+    <p>Sono 1, 6, 9, 14, 17, 20, 31 e 34. Sul cilindro europeo formano due spicchi separati, 17-34-6 da una parte e 1-20-14-31-9 dall'altra, e sono gli 8 numeri che non appartengono né ai Vicini dello zero né alla Serie 5/8.</p>
+    <h3>Come si giocano gli orfanelli alla roulette?</h3>
+    <p>Nella forma classica con 5 fiche: una in pieno sull'1 e una su ciascuno dei cavalli 6/9, 14/17, 17/20 e 31/34. In alternativa si possono giocare gli stessi otto numeri in pieno con 8 fiche. Al tavolo basta annunciare gli orfanelli al croupier con il valore della fiche.</p>
+    <h3>Quanto pagano gli orfanelli?</h3>
+    <p>Con 5 fiche a cavallo, se esce l'1 o il 17 ti tornano 36 fiche e il guadagno netto è di 31; se esce il 6, il 9, il 14, il 20, il 31 o il 34 ti tornano 18 fiche, cioè +13; con qualsiasi altro numero perdi 5 fiche. Nella forma in pieno ogni orfanello vale +28 fiche su 8 giocate.</p>
+    <h3>Qual è la probabilità di vincere con gli orfanelli?</h3>
+    <p>Gli orfanelli coprono 8 numeri su 37, quindi vincono nel 21,62% dei giri. Il vantaggio del banco resta del 2,70%, come per ogni altra puntata della roulette a un solo zero: con 5 fiche la perdita media è di 5/37 di fiche a giro.</p>
+    <h3>Conviene puntare sugli orfanelli?</h3>
+    <p>Non più di qualsiasi altra puntata. Gli orfanelli sono composti da pieni e cavalli normali, quindi pagano allo stesso prezzo e il banco trattiene in media 1 fiche su 37. Cambiano solo il costo per giro e la frequenza delle vincite, non il risultato atteso, che resta negativo.</p>
+    <footer class="foot">
+      <p>Il gioco d'azzardo comporta un rischio e l'attesa del giocatore è sempre negativa. Il gioco con vincite in denaro è vietato ai minori di 18 anni. Se il gioco causa danno, <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> offre informazioni e aiuto gratuiti. 18+.</p>
+      <p><a href="../">Pagine in italiano</a></p>
+    </footer>
+  </main>
+  <script>
+(function () {
+  // --- calcolo (usato anche nel test) ---
+  var EU = [0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
+  var ROSSI = [1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36];
+  var N = 37;
+  var PUNTATE = {
+    orf: { nome: 'Orfanelli a cavallo', p: [[1,[1]],[1,[6,9]],[1,[14,17]],[1,[17,20]],[1,[31,34]]] },
+    orfp: { nome: 'Orfanelli in pieno', p: [[1,[1]],[1,[6]],[1,[9]],[1,[14]],[1,[17]],[1,[20]],[1,[31]],[1,[34]]] },
+    vic: { nome: 'Vicini dello zero', p: [[2,[0,2,3]],[1,[4,7]],[1,[12,15]],[1,[18,21]],[1,[19,22]],[2,[25,26,28,29]],[1,[32,35]]] },
+    ser: { nome: 'Serie 5/8', p: [[1,[5,8]],[1,[10,11]],[1,[13,16]],[1,[23,24]],[1,[27,30]],[1,[33,36]]] }
+  };
+  function fiche(p) { var f = 0; p.forEach(function (x) { f += x[0]; }); return f; }
+  function ritorno(p, n) { var r = 0; p.forEach(function (x) { if (x[1].indexOf(n) >= 0) r += x[0] * 36 / x[1].length; }); return r; }
+  function analizza(p) {
+    var f = fiche(p), somma = 0, coperti = [], netti = {};
+    for (var n = 0; n < N; n++) {
+      var r = ritorno(p, n);
+      somma += r - f;
+      if (r > 0) { coperti.push(n); netti[r - f] = (netti[r - f] || 0) + 1; }
+    }
+    return { fiche: f, coperti: coperti, prob: coperti.length / N, atteso: somma / N, vantaggio: -somma / N / f, netti: netti };
+  }
+  if (typeof module !== 'undefined') { module.exports = { EU: EU, PUNTATE: PUNTATE, ritorno: ritorno, analizza: analizza }; return; }
+
+  // --- visualizzazione ---
+  function pct(x) { return (x * 100).toFixed(2).replace('.', ',') + '%'; }
+  function euro(x) { var s = Math.abs(x).toFixed(2).replace('.', ','); return (x < 0 ? '−' : x > 0 ? '+' : '') + s + ' €'; }
+  var svg = document.getElementById('cil'), NS = 'http://www.w3.org/2000/svg';
+  var cx = 200, cy = 200, ra = 188, rb = 132, step = 2 * Math.PI / N, caselle = {};
+  function el(t, a) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); return e; }
+  function pt(r, w) { return [cx + r * Math.cos(w), cy + r * Math.sin(w)]; }
+  svg.appendChild(el('circle', { cx: cx, cy: cy, r: 198, 'class': 'rand' }));
+  EU.forEach(function (z, i) {
+    var w0 = -Math.PI / 2 + (i - 0.5) * step, w1 = w0 + step, wm = w0 + step / 2;
+    var a = pt(ra, w0), b = pt(ra, w1), c = pt(rb, w1), d = pt(rb, w0);
+    var g = el('g', { 'class': 'cas ' + (z === 0 ? 'v' : ROSSI.indexOf(z) >= 0 ? 'r' : 'n'), tabindex: '0', role: 'button', 'aria-label': 'Numero ' + z });
+    g.appendChild(el('path', { d: 'M' + a + 'A' + ra + ',' + ra + ' 0 0 1 ' + b + 'L' + c + 'A' + rb + ',' + rb + ' 0 0 0 ' + d + 'Z' }));
+    var m = pt(167, wm), t = el('text', { x: m[0], y: m[1], transform: 'rotate(' + (wm * 180 / Math.PI + 90) + ' ' + m[0] + ' ' + m[1] + ')' });
+    t.textContent = z; g.appendChild(t);
+    g.addEventListener('click', function () { scegliNumero(z); });
+    g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); scegliNumero(z); } });
+    svg.appendChild(g); caselle[z] = g;
+  });
+  svg.appendChild(el('circle', { cx: cx, cy: cy, r: rb - 4, 'class': 'piatto' }));
+  for (var j = 0; j < 8; j++) { var w = j * Math.PI / 4, p1 = pt(18, w), p2 = pt(78, w); svg.appendChild(el('line', { x1: p1[0], y1: p1[1], x2: p2[0], y2: p2[1], 'class': 'croce' })); }
+  svg.appendChild(el('circle', { cx: cx, cy: cy, r: 22, 'class': 'mozzo' }));
+
+  var esito = document.getElementById('esito'), campo = document.getElementById('fiche');
+  var attuale = 'orf', numero = null;
+  function valore() { var v = parseFloat(String(campo.value).replace(',', '.')); return v > 0 ? v : 1; }
+  function disegna() {
+    var s = PUNTATE[attuale], r = analizza(s.p), v = valore();
+    var dentro = function (z) { return r.coperti.indexOf(z) >= 0; }, st = 0;
+    for (var i = 0; i < N; i++) if (dentro(EU[i]) && !dentro(EU[(i - 1 + N) % N])) { st = i; break; }
+    var ordine = EU.slice(st).concat(EU.slice(0, st)).filter(dentro);
+    EU.forEach(function (z) { caselle[z].classList.toggle('on', dentro(z)); caselle[z].classList.toggle('sel', z === numero); });
+    var come = s.p.map(function (x) { return (x[0] > 1 ? x[0] + ' × ' : '') + x[1].join('/'); }).join(', ');
+    var nn = Object.keys(r.netti).map(Number).sort(function (a, b) { return b - a; });
+    var vinc = nn.map(function (n) { return euro(n * v) + ' (' + r.netti[n] + ' numeri su 37)'; }).join(', ');
+    var riga = '';
+    if (numero !== null) {
+      var net = ritorno(s.p, numero) - r.fiche;
+      riga = '<dt>Se esce il ' + numero + '</dt><dd><strong>' + euro(net * v) + '</strong>' + (net > 0 ? ' (ti tornano ' + euro(ritorno(s.p, numero) * v).replace('+', '') + ')' : '') + '</dd>';
+    }
+    esito.innerHTML = '<dl><dt>Puntata</dt><dd>' + s.nome + '</dd><dt>Numeri sul cilindro</dt><dd>' + ordine.join(' · ') + '</dd>' +
+      '<dt>Come si piazza</dt><dd>' + come + '</dd><dt>Costo</dt><dd>' + r.fiche + ' fiche = ' + euro(r.fiche * v).replace('+', '') + '</dd>' +
+      '<dt>Probabilità di vincere</dt><dd>' + r.coperti.length + '/37 = ' + pct(r.prob) + '</dd><dt>Vincita netta</dt><dd>' + vinc + '</dd>' +
+      '<dt>Perdita</dt><dd>' + euro(-r.fiche * v) + ' (' + (N - r.coperti.length) + ' numeri su 37)</dd>' +
+      '<dt>Media per giro</dt><dd>' + euro(r.atteso * v) + ', vantaggio del banco ' + pct(r.vantaggio) + '</dd>' + riga + '</dl>';
+  }
+  function scegliNumero(z) { numero = z; disegna(); }
+  document.querySelectorAll('.tasti button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      attuale = b.getAttribute('data-set');
+      document.querySelectorAll('.tasti button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      disegna();
+    });
+  });
+  campo.addEventListener('input', disegna);
+  disegna();
+})();
+  </script>
+</body>
+</html>

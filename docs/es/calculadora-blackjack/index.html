@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blackjack calculator: mejor jugada y valor esperado</title>
+  <meta name="description" content="Blackjack calculator en español: pon tus cartas y la del crupier y ve el valor esperado de pedir, plantarse, doblar, dividir o rendirse según las reglas.">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/es/calculadora-blackjack/">
+  <link rel="alternate" hreflang="en" href="https://roadplaslicer.github.io/slot-rtp-data/blackjack-calculator/">
+  <link rel="alternate" hreflang="es" href="https://roadplaslicer.github.io/slot-rtp-data/es/calculadora-blackjack/">
+  <link rel="alternate" hreflang="x-default" href="https://roadplaslicer.github.io/slot-rtp-data/blackjack-calculator/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="Blackjack calculator: mejor jugada y valor esperado">
+  <meta property="og:description" content="Blackjack calculator en español: pon tus cartas y la del crupier y ve el valor esperado de pedir, plantarse, doblar, dividir o rendirse según las reglas.">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/es/calculadora-blackjack/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/es/calculadora-blackjack/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Blackjack calculator: mejor jugada y valor esperado">
+  <meta name="twitter:description" content="Blackjack calculator en español: pon tus cartas y la del crupier y ve el valor esperado de pedir, plantarse, doblar, dividir o rendirse según las reglas.">
+  <meta name="twitter:image" content="https://roadplaslicer.github.io/slot-rtp-data/es/calculadora-blackjack/cover.webp">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script src="../../assets/promo.js" defer></script>
+  <style>
+    .calc { background: #fffdf8; border: 1px solid var(--line); border-top: 4px solid #1F6F50; padding: 18px 18px 8px; margin: 1.2em 0 1.6em; }
+    .calc fieldset { border: 0; padding: 0; margin: 0 0 16px; }
+    .calc legend { font-weight: 650; margin-bottom: 6px; padding: 0; }
+    .pad { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 5px; }
+    .pad button { min-height: 44px; border: 1px solid var(--line); border-radius: 5px; background: #fff; font: 600 1rem/1 Georgia, serif; color: var(--ink); cursor: pointer; }
+    .pad button:hover { border-color: #1F6F50; }
+    .pad button[aria-pressed="true"] { background: #1F6F50; border-color: #1F6F50; color: #fff; }
+    .hand { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 46px; margin-top: 8px; }
+    .hand .card { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 46px; background: #fff; border: 1px solid #b9ae95; border-radius: 4px; font: 600 1.05rem Georgia, serif; }
+    .linkbtn { background: none; border: 0; color: #B5452B; text-decoration: underline; cursor: pointer; font: inherit; padding: 4px 2px; margin-right: 10px; }
+    .tablerules { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px 16px; }
+    .tablerules label { display: flex; flex-direction: column; gap: 3px; font-size: .92rem; color: var(--muted); }
+    .tablerules label.check { flex-direction: row; align-items: center; gap: 8px; color: var(--ink); }
+    .calc select, .calc input[type="text"] { font: inherit; font-size: 1rem; padding: 6px 8px; border: 1px solid #b9ae95; border-radius: 4px; background: #fff; color: var(--ink); }
+    .calc input[type="checkbox"] { width: 18px; height: 18px; accent-color: #1F6F50; }
+    .calc input[type="text"] { width: 100%; }
+    .calc :focus-visible { outline: 3px solid #D9A62E; outline-offset: 2px; }
+    .out { border-top: 1px solid var(--line); padding-top: 12px; }
+    .verdict { font-size: 1.2rem; margin: 0 0 8px; min-height: 1.5em; }
+    .status { color: var(--muted); font-size: .92rem; min-height: 1.3em; margin: 0 0 8px; }
+    .status.err { color: #B5452B; }
+    #evTable tr.best td { font-weight: 700; }
+    #evTable tr.best td:first-child::after { content: "  best"; font-size: .8rem; color: #1F6F50; }
+    @media (max-width: 640px) { .pad { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Calculadora de blackjack",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Cualquiera (navegador web)",
+  "url": "https://roadplaslicer.github.io/slot-rtp-data/es/calculadora-blackjack/",
+  "image": "https://roadplaslicer.github.io/slot-rtp-data/es/calculadora-blackjack/cover.webp",
+  "description": "Valor esperado exacto de pedir, plantarse, doblar, dividir y rendirse para cualquier mano de blackjack contra cualquier carta del crupier, de 1 a 8 barajas y con las reglas de tu mesa.",
+  "inLanguage": "es-MX",
+  "dateModified": "2026-12-19",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "MXN" },
+  "author": { "@type": "Organization", "name": "Slot RTP data", "url": "https://roadplaslicer.github.io/slot-rtp-data/" }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Cómo funciona una calculadora de blackjack?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Marcas tus cartas, la carta visible del crupier y las reglas de la mesa. La calculadora sigue cada carta que pueden sacar tú y el crupier del resto del zapato, pondera cada resultado por su probabilidad y da el valor esperado de pedir, plantarse, doblar, dividir y rendirse. La jugada con el EV más alto es la mejor."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Pido o me planto con 16 contra un 10?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pide. Con 10,6 contra un 10 y seis barajas, pedir vale en promedio −0.5347 de la apuesta y plantarse −0.5410. Si la mesa permite rendición tardía, rendirse con −0.5 es mejor que las dos. Con algunos 16 de tres o más cartas, como 7,5,4 o 4,4,4,4, plantarse sale mejor, así que revisa tus cartas exactas."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué significa un EV negativo en blackjack?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Es lo que pierdes en promedio por cada unidad apostada si repites la misma jugada muchas veces. Un EV de −0.25 en una apuesta de $200 pesos equivale a una pérdida media de $50 en esa decisión. Cuando todas las opciones son negativas, la mejor es la que queda más cerca de cero."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿La calculadora de blackjack sirve para ganarle al casino?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Encuentra la jugada que pierde menos en cada mano, y eso deja la ventaja de la casa en el mínimo que permiten las reglas, cerca de 0.40% con seis barajas, S17, DAS y blackjack 3:2. La ventaja sigue siendo del casino, y con un pago de 6:5 sube a cerca de 1.76%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuándo conviene rendirse en blackjack?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Solo cuando todas las demás opciones pierden más de media apuesta. Con seis barajas y rendición tardía pasa con 16 duro contra 9, 10 o as y con 15 duro contra un 10. La excepción es un par de ochos, que conviene dividir. Con 10,6 contra un 10, rendirse vale −0.5 y pedir −0.5347."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>El juego de apuestas implica riesgo. Juega de forma responsable.</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">Actualizado 19.12.2026 · <a href="../">Páginas en español</a></p>
+    <h1>Blackjack calculator: la mejor jugada y el valor esperado de cada opción</h1>
+    <p>Esta calculadora de blackjack (en inglés, blackjack calculator) te dice cuánto vale, en promedio, pedir, plantarse, doblar, dividir o rendirse con tus cartas exactas contra la carta visible del crupier, según las reglas de tu mesa. La opción con el valor esperado (EV) más alto es la mejor jugada, y la distancia a la segunda te dice cuánto pierdes si te equivocas.</p>
+    <p>No es una simulación. El programa recorre todas las cartas que pueden salir del resto del zapato con su probabilidad exacta, y con seis barajas y el crupier plantado en 17 blando sus cifras coinciden con las tablas publicadas mano por mano. Muchas veces la mejor jugada solo es la que pierde menos. Con seis barajas, S17, doblar después de dividir y blackjack pagado 3:2, aun jugando perfecto la casa se queda con cerca de 0.40% de todo lo apostado.</p>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="Blackjack calculator: tu mano y la carta del crupier junto a cinco pilas de fichas que comparan el valor esperado de cada jugada">
+
+    <h2>Calculadora: tus cartas, la carta del crupier y las reglas</h2>
+    <p>Toca las cartas de tu mano y luego la carta que muestra el crupier. Al abrir, la calculadora ya tiene 10,6 contra un 10, el 16 duro que más dudas genera en la mesa. El botón 10 vale para cualquier carta de 10 puntos, así que una J, una Q o una K se marcan igual. Si no recuerdas cuánto suma tu mano o cuándo el as vale 1 y cuándo 11, revisa primero el <a href="../valor-cartas-blackjack/">valor de las cartas en blackjack</a>.</p>
+
+    <section class="calc" aria-label="Calculadora de blackjack">
+      <fieldset>
+        <legend>Tus cartas</legend>
+        <div class="pad" id="playerPad" role="group" aria-label="Agregar una carta a tu mano"></div>
+        <div class="hand" id="playerHand" aria-live="polite"></div>
+        <button type="button" class="linkbtn" id="undo">Quitar la última carta</button><button type="button" class="linkbtn" id="clear">Borrar la mano</button>
+      </fieldset>
+      <fieldset>
+        <legend>Carta visible del crupier</legend>
+        <div class="pad" id="dealerPad" role="group" aria-label="Carta visible del crupier"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Reglas de la mesa</legend>
+        <div class="tablerules">
+          <label>Barajas <select id="decks"><option>1</option><option>2</option><option>4</option><option>5</option><option selected>6</option><option>8</option></select></label>
+          <label>17 blando <select id="h17"><option value="s17" selected>El crupier se planta (S17)</option><option value="h17">El crupier pide (H17)</option></select></label>
+          <label>El blackjack paga <select id="bj"><option value="1.5" selected>3:2</option><option value="1.2">6:5</option></select></label>
+          <label>Doblar con <select id="doubleOn"><option value="any" selected>Cualquier par de cartas</option><option value="9-11">9 a 11 duros</option><option value="10-11">10 y 11 duros</option></select></label>
+          <label>Dividir hasta <select id="maxSplit"><option value="2">2 manos</option><option value="3">3 manos</option><option value="4" selected>4 manos</option></select></label>
+          <label class="check"><input type="checkbox" id="das" checked> Doblar después de dividir (DAS)</label>
+          <label class="check"><input type="checkbox" id="ls"> Rendición tardía</label>
+          <label class="check"><input type="checkbox" id="rsa"> Volver a dividir ases</label>
+          <label class="check"><input type="checkbox" id="hsa"> Pedir con ases divididos</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <label for="removed"><strong>Otras cartas que ya salieron del zapato</strong> (opcional, por ejemplo 5 5 K A)</label>
+        <input type="text" id="removed" autocomplete="off" spellcheck="false">
+      </fieldset>
+      <div class="out" aria-live="polite">
+        <p class="verdict" id="verdict"></p>
+        <p class="status" id="status" role="status"></p>
+        <table id="evTable">
+          <thead><tr><th>Jugada</th><th class="num">EV por apuesta</th><th class="num">Por cada 100</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <table id="dealerTable">
+          <thead><tr><th>El crupier termina en</th><th class="num">Probabilidad</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="promo-slot" data-slot="in-article"></div>
+
+    <h2>Qué significan los números</h2>
+    <p>El EV se mide en apuestas iniciales. Con 10,6 contra un 10, pedir marca −0.5347 y plantarse −0.5410. Si jugaras esa mano miles de veces, pidiendo perderías en promedio unos 53 centavos por cada peso apostado y plantándote un poco más. En la columna "Por cada 100" la diferencia se ve mejor. Pedir te ahorra 0.63 por cada 100 apostados, unos $3 en una mano de $500 pesos. Es poco, pero es la jugada correcta.</p>
+    <p>Doblar y dividir incluyen el dinero extra que pones en la mesa y aun así se expresan por apuesta inicial. Por eso doblar una mano mala puede mostrar una pérdida mayor que 1. Rendirse siempre vale −0.5, porque entregas la mitad de tu apuesta y recuperas la otra mitad.</p>
+    <p>Cuando el crupier muestra un as o un 10, revisa su carta oculta antes de que tú juegues. Si tiene blackjack, la mano termina ahí y no decides nada, así que la calculadora da los valores para el momento real de la decisión, cuando ya sabes que no lo tiene. Debajo del veredicto aparece la probabilidad de que la mano hubiera terminado en esa revisión: con 10,6 contra un 10 y seis barajas es 7.77%, y contra un as sube a 30.74%.</p>
+
+    <h2>Cuánto cuesta equivocarse en cada mano</h2>
+    <p>Una tabla de estrategia te da una letra por casilla y no dice si la decisión está reñida o si fallarla sale caro. Aquí tienes diez manos con seis barajas, crupier plantado en 17 blando, doblar después de dividir y blackjack pagado 3:2. La última columna es lo que pierdes por cada 100 apostados si haces la segunda mejor jugada en vez de la mejor.</p>
+    <table>
+      <thead><tr><th>Mano contra crupier</th><th>Mejor jugada (EV)</th><th>Segunda (EV)</th><th class="num">Costo por 100</th></tr></thead>
+      <tbody>
+        <tr><td>10,6 contra 10</td><td>Pedir (−0.5347)</td><td>Plantarse (−0.5410)</td><td class="num">0.63</td></tr>
+        <tr><td>10,3 contra 2</td><td>Plantarse (−0.2958)</td><td>Pedir (−0.3071)</td><td class="num">1.14</td></tr>
+        <tr><td>8,3 contra as</td><td>Pedir (+0.1473)</td><td>Doblar (+0.1241)</td><td class="num">2.32</td></tr>
+        <tr><td>A,6 contra 3</td><td>Doblar (+0.0580)</td><td>Pedir (+0.0301)</td><td class="num">2.79</td></tr>
+        <tr><td>9,9 contra 7</td><td>Plantarse (+0.3996)</td><td>Dividir (+0.3689)</td><td class="num">3.06</td></tr>
+        <tr><td>8,8 contra 10</td><td>Dividir (−0.4749)</td><td>Pedir (−0.5354)</td><td class="num">6.05</td></tr>
+        <tr><td>2,2 contra 7</td><td>Dividir (+0.0086)</td><td>Pedir (−0.0888)</td><td class="num">9.74</td></tr>
+        <tr><td>10,5 contra 7</td><td>Pedir (−0.3689)</td><td>Plantarse (−0.4757)</td><td class="num">10.68</td></tr>
+        <tr><td>10,10 contra 6</td><td>Plantarse (+0.7028)</td><td>Dividir (+0.5658)</td><td class="num">13.70</td></tr>
+        <tr><td>A,A contra 10</td><td>Dividir (+0.1822)</td><td>Pedir (−0.0663)</td><td class="num">24.85</td></tr>
+      </tbody>
+    </table>
+    <p>El 16 contra un 10, que tanto se discute en la mesa, es de los errores más baratos. Plantarte con 15 contra un 7 cuesta casi diecisiete veces más, y separar dos dieces contra un 6 "porque el crupier está débil" regala casi 14 por cada 100. Si solo vas a memorizar unas cuantas jugadas, las de abajo de la tabla son las que valen dinero.</p>
+
+    <h2>Las reglas de la mesa cambian la jugada</h2>
+    <p>Las mismas cartas pueden pedir otra decisión en otra mesa. Estos son cuatro casos con seis barajas, salvo donde se indica otra cosa.</p>
+    <table>
+      <thead><tr><th>Mano contra crupier</th><th>Regla</th><th>EV de las dos mejores</th><th>Mejor</th></tr></thead>
+      <tbody>
+        <tr><td>8,3 contra as</td><td>S17, seis barajas</td><td>pedir +0.1473, doblar +0.1241</td><td>Pedir</td></tr>
+        <tr><td>8,3 contra as</td><td>H17, seis barajas</td><td>doblar +0.1188, pedir +0.1074</td><td>Doblar</td></tr>
+        <tr><td>8,3 contra as</td><td>S17, una baraja</td><td>doblar +0.2057, pedir +0.1709</td><td>Doblar</td></tr>
+        <tr><td>A,7 contra 2</td><td>S17</td><td>plantarse +0.1240, doblar +0.1210</td><td>Plantarse</td></tr>
+        <tr><td>A,7 contra 2</td><td>H17</td><td>doblar +0.1163, plantarse +0.1131</td><td>Doblar</td></tr>
+        <tr><td>6,6 contra 2</td><td>Con DAS</td><td>dividir −0.1965, pedir −0.2533</td><td>Dividir</td></tr>
+        <tr><td>6,6 contra 2</td><td>Sin DAS</td><td>pedir −0.2533, dividir −0.2720</td><td>Pedir</td></tr>
+        <tr><td>10,6 contra 10</td><td>Rendición tardía</td><td>rendirse −0.5000, pedir −0.5347</td><td>Rendirse</td></tr>
+      </tbody>
+    </table>
+    <p>Cuando el crupier pide con 17 blando (H17), su mano mejora un poco y a ti te conviene doblar más seguido. Con DAS, dividir un par bajo vale más, porque cada mano nueva puede convertirse en una apuesta doble si te llega buena carta. La rendición tardía, cuando la ofrecen, te deja salir de los peores 15 y 16 con media apuesta.</p>
+    <p>El pago del blackjack no cambia ninguna decisión, pero sí cuánto vale el juego. Así queda la ventaja de la casa con juego perfecto en cada mano, empezando por la mesa típica de seis barajas, S17, DAS y 3:2:</p>
+    <table>
+      <thead><tr><th>Reglas</th><th class="num">Ventaja de la casa</th></tr></thead>
+      <tbody>
+        <tr><td>6 barajas, S17, DAS, 3:2</td><td class="num">0.40%</td></tr>
+        <tr><td>Igual, con rendición tardía</td><td class="num">0.33%</td></tr>
+        <tr><td>Igual, sin doblar después de dividir</td><td class="num">0.54%</td></tr>
+        <tr><td>Igual, con H17</td><td class="num">0.62%</td></tr>
+        <tr><td>8 barajas, S17, DAS, 3:2</td><td class="num">0.43%</td></tr>
+        <tr><td>2 barajas, S17, DAS, 3:2</td><td class="num">0.18%</td></tr>
+        <tr><td>6 barajas, S17, DAS, 6:5</td><td class="num">1.76%</td></tr>
+        <tr><td>1 baraja, S17, DAS, 6:5</td><td class="num">1.21%</td></tr>
+      </tbody>
+    </table>
+    <p>Menos barajas ayudan al jugador, pero el pago pesa más. Una mesa de una sola baraja que paga 6:5 le cobra al jugador 1.21%, tres veces lo que cobra una de seis barajas con 3:2. Antes de sentarte, fíjate en lo que dice el paño sobre el pago del blackjack y el 17 blando.</p>
+
+    <h2>Contra qué carta del crupier vale la pena plantarse</h2>
+    <p>La segunda tabla de la calculadora muestra en qué total termina el crupier o si se pasa. Con un 12 a 16 en la mano solo ganas si él se pasa, así que esa probabilidad decide casi todo. Con tu 10,6 y seis barajas queda así, contando las cartas que ya tienes en la mano:</p>
+    <table>
+      <thead><tr><th>Carta del crupier</th><th class="num">Se pasa</th><th>Carta del crupier</th><th class="num">Se pasa</th></tr></thead>
+      <tbody>
+        <tr><td>2</td><td class="num">35.32%</td><td>7</td><td class="num">26.18%</td></tr>
+        <tr><td>3</td><td class="num">37.40%</td><td>8</td><td class="num">24.33%</td></tr>
+        <tr><td>4</td><td class="num">39.58%</td><td>9</td><td class="num">22.87%</td></tr>
+        <tr><td>5</td><td class="num">41.84%</td><td>10</td><td class="num">22.95%</td></tr>
+        <tr><td>6</td><td class="num">42.12%</td><td>As</td><td class="num">16.76%</td></tr>
+      </tbody>
+    </table>
+    <p>Para el 10 y el as son cifras después de la revisión de blackjack. Del 2 al 6 el crupier se pasa tan seguido que plantarte con 13 a 16 suele ser lo mejor; del 7 en adelante casi siempre conviene arriesgar otra carta.</p>
+
+    <h2>Calculadora o tabla de estrategia básica</h2>
+    <p>Las dos dicen lo mismo en casi todas las manos, porque la tabla se construye con estos mismos valores esperados. La tabla resume cada caso en una letra para un juego de reglas, y eso es lo que te conviene aprender y llevar en la cabeza. La calculadora conserva los números, así que ves si una jugada gana con claridad o si es casi un volado, y cuánto cuesta desviarte.</p>
+    <p>Úsala para revisar una mano que te dejó con dudas o para entender por qué la tabla dice lo que dice. La cuadrícula completa según barajas y reglas está en la <a href="../tabla-blackjack/">tabla de blackjack para tu mesa</a>, y la lógica detrás de cada jugada, con la versión corta para memorizar, en la guía de estrategia básica de blackjack.</p>
+
+    <h2>Mismo total, cartas distintas</h2>
+    <p>La tabla trabaja con totales; la calculadora mira las cartas. Contra un 4, la estrategia básica dice plantarse con 12. Con 9,3 es correcto (plantarse −0.2080, pedir −0.2154), pero con 10,2 pedir sale apenas mejor (−0.2104 contra −0.2111), porque el diez que tienes en la mano es un diez menos que te puede pasar.</p>
+    <p>Con más cartas el efecto crece. Un 16 formado por 4,4,4,4 contra un 10 se planta (−0.5431 contra −0.5534 al pedir), mientras que 10,6 se pide. Cuatro cartas bajas fuera dejan el zapato un poco más cargado de dieces.</p>
+    <p>El campo de cartas que ya salieron lleva la idea más lejos. Escribe las que viste en otras manos y los valores se recalculan para ese zapato. Con 10,6 contra un 10 y seis barajas:</p>
+    <table>
+      <thead><tr><th>Cartas que ya salieron</th><th class="num">Plantarse</th><th class="num">Pedir</th><th>Mejor</th></tr></thead>
+      <tbody>
+        <tr><td>Ninguna</td><td class="num">−0.5410</td><td class="num">−0.5347</td><td>Pedir</td></tr>
+        <tr><td>Ocho dieces</td><td class="num">−0.5397</td><td class="num">−0.5178</td><td>Pedir</td></tr>
+        <tr><td>Ocho cincos</td><td class="num">−0.5477</td><td class="num">−0.5761</td><td>Plantarse</td></tr>
+      </tbody>
+    </table>
+    <p>Es la idea del conteo, hecha de forma exacta para una sola mano. Cómo se lleva la cuenta en la mesa y qué tanto mueve la ventaja lo explicamos en la página sobre <a href="../contar-cartas-blackjack/">contar cartas en blackjack</a>.</p>
+
+    <h2>Cómo se calculan los valores</h2>
+    <p>El zapato se trata como diez montones, uno por valor, con todas las cartas de 10 puntos juntas. Para cada jugada el programa sigue cada carta que el crupier podría sacar de lo que queda, con su probabilidad exacta, hasta que se planta o se pasa. Pedir se calcula igual, y después de cada carta posible se toma lo mejor entre plantarse y volver a pedir. Con un as o un 10 a la vista, la carta oculta del crupier se reparte sabiendo que no completa blackjack.</p>
+    <p>Las manos divididas ven el zapato sin las cartas del par, el mismo método de las <a href="https://wizardofodds.com/games/blackjack/appendix/9/6ds17r4/" rel="noopener">tablas de valor esperado para seis barajas de Wizard of Odds</a>. Contra sus 540 filas, plantarse, pedir y doblar coinciden hasta el sexto decimal, y el rendimiento total del juego con seis barajas, S17 y DAS da −0.4026%, igual que esa fuente. El motor completo es un solo archivo de JavaScript sin dependencias, en el repositorio <a href="https://github.com/Roadplaslicer/blackjack-calculator" rel="noopener">blackjack-calculator</a>.</p>
+
+    <h2>Lo que ninguna calculadora cambia</h2>
+    <p>Algunas manos tienen EV positivo, como un par de ases contra un 10, pero en el juego completo pesan más las manos perdedoras. Jugar cada mano con el EV más alto deja la ventaja de la casa en el mínimo que permiten las reglas, y en una mesa normal esa ventaja sigue del lado del casino. Ni una calculadora ni un sistema de apuestas la voltea.</p>
+    <p>En sesiones cortas los resultados brincan mucho. En el <a href="../simulador-blackjack/">simulador de blackjack</a> puedes jugar millones de manos y ver qué tan lejos del promedio quedan. Decide antes cuánto estás dispuesto a gastar y toma lo que pierdas dentro de ese límite como el precio del juego.</p>
+
+    <div class="promo-slot" data-slot="end"></div>
+
+    <h2 class="faq">Preguntas frecuentes</h2>
+    <h3>¿Cómo funciona una calculadora de blackjack?</h3>
+    <p>Marcas tus cartas, la carta visible del crupier y las reglas de la mesa. La calculadora sigue cada carta que pueden sacar tú y el crupier del resto del zapato, pondera cada resultado por su probabilidad y da el valor esperado de pedir, plantarse, doblar, dividir y rendirse. La jugada con el EV más alto es la mejor.</p>
+    <h3>¿Pido o me planto con 16 contra un 10?</h3>
+    <p>Pide. Con 10,6 contra un 10 y seis barajas, pedir vale en promedio −0.5347 de la apuesta y plantarse −0.5410. Si la mesa permite rendición tardía, rendirse con −0.5 es mejor que las dos. Con algunos 16 de tres o más cartas, como 7,5,4 o 4,4,4,4, plantarse sale mejor, así que revisa tus cartas exactas.</p>
+    <h3>¿Qué significa un EV negativo en blackjack?</h3>
+    <p>Es lo que pierdes en promedio por cada unidad apostada si repites la misma jugada muchas veces. Un EV de −0.25 en una apuesta de $200 pesos equivale a una pérdida media de $50 en esa decisión. Cuando todas las opciones son negativas, la mejor es la que queda más cerca de cero.</p>
+    <h3>¿La calculadora de blackjack sirve para ganarle al casino?</h3>
+    <p>No. Encuentra la jugada que pierde menos en cada mano, y eso deja la ventaja de la casa en el mínimo que permiten las reglas, cerca de 0.40% con seis barajas, S17, DAS y blackjack 3:2. La ventaja sigue siendo del casino, y con un pago de 6:5 sube a cerca de 1.76%.</p>
+    <h3>¿Cuándo conviene rendirse en blackjack?</h3>
+    <p>Solo cuando todas las demás opciones pierden más de media apuesta. Con seis barajas y rendición tardía pasa con 16 duro contra 9, 10 o as y con 15 duro contra un 10. La excepción es un par de ochos, que conviene dividir. Con 10,6 contra un 10, rendirse vale −0.5 y pedir −0.5347.</p>
+    <footer class="foot">
+      <p>El juego de apuestas implica riesgo. Juega de forma responsable. Si el juego te está causando daño, <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> ofrece información y ayuda. 18+.</p>
+    </footer>
+  </main>
+  <script>
+// Exact composition-dependent expected values for blackjack decisions.
+// Runs unchanged in Node (ES module) and in the browser.
+//
+// Cards are ranks 1..10: 1 is the ace, 10 is any ten-value card.
+// Every EV is in units of the initial bet. With an ace or a ten up the
+// dealer peeks, and the values are conditioned on the dealer not holding
+// blackjack, the moment at which the player actually decides.
+
+const DEFAULT_RULES = Object.freeze({
+  decks: 6,
+  hitSoft17: false,      // H17 when true, S17 when false
+  doubleAfterSplit: true,
+  doubleOn: 'any',       // 'any' | '9-11' | '10-11' (hard totals of two cards)
+  maxSplitHands: 4,      // 2, 3 or 4
+  resplitAces: false,
+  hitSplitAces: false,
+  alwaysResplit: false,  // true resplits every pair card; Wizard of Odds Appendix 9 split values match this
+  lateSurrender: false,
+  blackjackPays: 1.5,    // 1.5 for 3:2, 1.2 for 6:5
+});
+
+const BUST = 5; // index in dealer outcome arrays: 17, 18, 19, 20, 21, bust
+// Dealer draws are memoised by the multiset of drawn cards, 4 bits per rank.
+// 16 ** 9 is past 32 bits, so this uses plain numbers, not bit shifts.
+const RANK_CODE = Array.from({ length: 11 }, (_, c) => (c ? 16 ** (c - 1) : 0));
+
+function parseCard(c) {
+  if (typeof c === 'number') {
+    if (Number.isInteger(c) && c >= 1 && c <= 11) return c === 11 ? 1 : c;
+    throw new Error(`bad card: ${c}`);
+  }
+  const s = String(c).trim().toUpperCase();
+  if (s === 'A') return 1;
+  if (['T', 'J', 'Q', 'K', '10'].includes(s)) return 10;
+  const n = Number(s);
+  if (Number.isInteger(n) && n >= 2 && n <= 9) return n;
+  throw new Error(`bad card: ${c}`);
+}
+
+function fullShoe(decks) {
+  if (!Number.isInteger(decks) || decks < 1 || decks > 8) throw new Error('decks must be 1..8');
+  const s = new Array(11).fill(4 * decks);
+  s[0] = 0;
+  s[10] = 16 * decks;
+  return s;
+}
+
+function shoeTotal(s) {
+  let t = 0;
+  for (let i = 1; i <= 10; i++) t += s[i];
+  return t;
+}
+
+function handValue(cards) {
+  let t = 0, aces = 0;
+  for (const c of cards) { t += c; if (c === 1) aces++; }
+  const soft = aces > 0 && t + 10 <= 21;
+  return { total: soft ? t + 10 : t, soft };
+}
+
+// Adds one card to a (hard sum, has ace) pair and returns [best total, soft].
+function addCard(hard, hasAce, c) {
+  const h = hard + c;
+  const a = hasAce || c === 1;
+  return a && h + 10 <= 21 ? [h + 10, true, h, a] : [h, false, h, a];
+}
+
+function normRules(rules) {
+  const r = { ...DEFAULT_RULES, ...(rules || {}) };
+  if (![2, 3, 4].includes(r.maxSplitHands)) throw new Error('maxSplitHands must be 2, 3 or 4');
+  if (!['any', '9-11', '10-11'].includes(r.doubleOn)) throw new Error("doubleOn must be 'any', '9-11' or '10-11'");
+  return r;
+}
+
+// One Calculator per rule set keeps its dealer cache between calls.
+class Calculator {
+  constructor(rules) {
+    this.rules = normRules(rules);
+    this.dealerCache = new Map();
+  }
+
+  // Card the dealer cannot have in the hole once the peek showed no blackjack.
+  bjCard(up) {
+    if (up === 1) return 10;
+    if (up === 10) return 1;
+    return 0;
+  }
+
+  // P(no dealer blackjack | shoe) for upcard `up`.
+  noBJ(shoe, up) {
+    const b = this.bjCard(up);
+    return b ? 1 - shoe[b] / shoeTotal(shoe) : 1;
+  }
+
+  // Dealer final totals [17,18,19,20,21,bust], weighted by P(no blackjack).
+  // The weights sum to noBJ(shoe, up).
+  dealer(shoe, up) {
+    const key = up + '|' + shoe.join(',');
+    let d = this.dealerCache.get(key);
+    if (d) return d;
+    if (this.dealerCache.size > 400000) this.dealerCache.clear();
+    const h17 = this.rules.hitSoft17;
+    const s = shoe.slice();
+    let n = shoeTotal(s);
+    const memo = new Map();
+    let code = 0; // multiset of drawn cards, 4 bits per rank
+
+    const rec = (hard, hasAce) => {
+      const soft = hasAce && hard + 10 <= 21;
+      const tot = soft ? hard + 10 : hard;
+      const out = [0, 0, 0, 0, 0, 0];
+      if (tot > 21) { out[BUST] = 1; return out; }
+      if (tot > 17 || (tot === 17 && !(soft && h17))) { out[tot - 17] = 1; return out; }
+      const m = memo.get(code);
+      if (m) return m;
+      for (let c = 1; c <= 10; c++) {
+        if (!s[c]) continue;
+        const p = s[c] / n;
+        s[c]--; n--; code += RANK_CODE[c];
+        const r = rec(hard + c, hasAce || c === 1);
+        s[c]++; n++; code -= RANK_CODE[c];
+        for (let i = 0; i < 6; i++) out[i] += p * r[i];
+      }
+      memo.set(code, out);
+      return out;
+    };
+
+    d = [0, 0, 0, 0, 0, 0];
+    const b = this.bjCard(up);
+    for (let c = 1; c <= 10; c++) {
+      if (!s[c] || c === b) continue;
+      const p = s[c] / n;
+      s[c]--; n--; code = RANK_CODE[c];
+      const r = rec(up + c, up === 1 || c === 1);
+      s[c]++; n++;
+      for (let i = 0; i < 6; i++) d[i] += p * r[i];
+    }
+    this.dealerCache.set(key, d);
+    return d;
+  }
+
+  // Weighted EV of standing on `total` (bust totals lose).
+  standW(total, shoe, up) {
+    if (total > 21) return -this.noBJ(shoe, up);
+    const d = this.dealer(shoe, up);
+    let ev = d[BUST];
+    for (let t = 17; t <= 21; t++) {
+      if (total > t) ev += d[t - 17];
+      else if (total < t) ev -= d[t - 17];
+    }
+    return ev;
+  }
+
+  canDouble(total, soft) {
+    const r = this.rules.doubleOn;
+    if (r === 'any') return true;
+    if (soft) return false;
+    return r === '9-11' ? total >= 9 && total <= 11 : total >= 10 && total <= 11;
+  }
+
+  // Weighted EV of hitting once and then playing on by hit or stand,
+  // each later decision made on the exact remaining shoe.
+  hitW(hard, hasAce, shoe, up, memo) {
+    const key = hard + (hasAce ? 'a' : 'h') + shoe.join(',');
+    const m = memo.get(key);
+    if (m !== undefined) return m;
+    const n = shoeTotal(shoe);
+    let ev = 0;
+    for (let c = 1; c <= 10; c++) {
+      if (!shoe[c]) continue;
+      const p = shoe[c] / n;
+      shoe[c]--;
+      const [tot, , h, a] = addCard(hard, hasAce, c);
+      let v;
+      if (tot > 21) v = -this.noBJ(shoe, up);
+      else {
+        v = this.standW(tot, shoe, up);
+        if (tot < 21) v = Math.max(v, this.hitW(h, a, shoe, up, memo));
+      }
+      shoe[c]++;
+      ev += p * v;
+    }
+    memo.set(key, ev);
+    return ev;
+  }
+
+  doubleW(hard, hasAce, shoe, up) {
+    const n = shoeTotal(shoe);
+    let ev = 0;
+    for (let c = 1; c <= 10; c++) {
+      if (!shoe[c]) continue;
+      const p = shoe[c] / n;
+      shoe[c]--;
+      const [tot] = addCard(hard, hasAce, c);
+      ev += p * 2 * this.standW(tot, shoe, up);
+      shoe[c]++;
+    }
+    return ev;
+  }
+
+  // Best weighted EV of a two-card hand after a split (no further split here).
+  splitHandW(p, c, shoe, up, memo) {
+    const hard = p + c;
+    const hasAce = p === 1 || c === 1;
+    const [tot] = addCard(p, p === 1, c);
+    if (p === 1 && !this.rules.hitSplitAces) return this.standW(tot, shoe, up);
+    let v = this.standW(tot, shoe, up);
+    if (tot < 21) v = Math.max(v, this.hitW(hard, hasAce, shoe, up, memo));
+    if (this.rules.doubleAfterSplit && this.canDouble(tot, tot !== hard)) {
+      v = Math.max(v, this.doubleW(hard, hasAce, shoe, up));
+    }
+    return v;
+  }
+
+  // Split EV. Like Wizard of Odds Appendix 9, each split hand sees the shoe
+  // minus the pair cards dealt so far, not the other cards of other hands.
+  splitW(p, shoe, up) {
+    const r = this.rules;
+    const H = p === 1 && !r.resplitAces ? 2 : r.maxSplitHands;
+    const terms = []; // per extra pair cards removed: [pP, A(r), B(r)]
+    const term = (k) => {
+      if (terms[k]) return terms[k];
+      const s = shoe.slice();
+      s[p] -= k;
+      const n = shoeTotal(s);
+      const memo = new Map();
+      let A = 0;
+      for (let c = 1; c <= 10; c++) {
+        if (c === p || !s[c]) continue;
+        s[c]--;
+        A += (s[c] + 1) / n * this.splitHandW(p, c, s, up, memo);
+        s[c]++;
+      }
+      const pP = s[p] / n;
+      let B = 0;
+      if (pP > 0) {
+        s[p]--;
+        B = this.splitHandW(p, p, s, up, memo);
+      }
+      return (terms[k] = { pP, A, B });
+    };
+    const f = (q, h, k) => {
+      if (q === 0) return 0;
+      const { pP, A, B } = term(k);
+      let v = A + (1 - pP) * f(q - 1, h, k);
+      if (pP > 0) {
+        // A pair card on a split hand: keep it as a hand or resplit,
+        // whichever is worth more (resplitting is never forced).
+        let keep = B + f(q - 1, h, k + 1);
+        if (h < H) keep = r.alwaysResplit ? f(q + 1, h + 1, k + 1) : Math.max(keep, f(q + 1, h + 1, k + 1));
+        v += pP * keep;
+      }
+      return v;
+    };
+    return f(2, 2, 0);
+  }
+
+  // Main entry: EV of every legal action for a hand against an upcard.
+  evaluate(playerCards, dealerUp, opts = {}) {
+    const player = playerCards.map(parseCard);
+    const up = parseCard(dealerUp);
+    if (player.length < 2) throw new Error('need at least two player cards');
+    const shoe = opts.shoe ? opts.shoe.slice() : fullShoe(this.rules.decks);
+    for (const c of [...player, up, ...(opts.removed || []).map(parseCard)]) {
+      if (shoe[c] <= 0) throw new Error(`no ${c === 1 ? 'ace' : c} left in the shoe`);
+      shoe[c]--;
+    }
+    const { total, soft } = handValue(player);
+    const hard = player.reduce((a, b) => a + b, 0);
+    const hasAce = player.includes(1);
+    const N0 = this.noBJ(shoe, up);
+    const two = player.length === 2;
+    const res = {
+      player: player.slice(), dealer: up, total, soft,
+      pDealerBlackjack: 1 - N0,
+      actions: {},
+    };
+    if (total > 21) { res.actions.bust = -1; res.best = 'bust'; return res; }
+    if (two && total === 21) {
+      res.blackjack = true;
+      res.actions.stand = this.rules.blackjackPays;
+      res.best = 'stand';
+      return res;
+    }
+    const memo = new Map();
+    const a = res.actions;
+    a.stand = this.standW(total, shoe, up) / N0;
+    if (total < 21) a.hit = this.hitW(hard, hasAce, shoe, up, memo) / N0;
+    if (two && this.canDouble(total, soft)) a.double = this.doubleW(hard, hasAce, shoe, up) / N0;
+    if (two && player[0] === player[1]) a.split = this.splitW(player[0], shoe, up) / N0;
+    if (two && this.rules.lateSurrender) a.surrender = -0.5;
+    res.best = Object.keys(a).reduce((x, y) => (a[y] > a[x] ? y : x));
+    res.dealerOutcomes = this.dealerOutcomes(up, shoe);
+    return res;
+  }
+
+  // Dealer final-total probabilities given no blackjack, for display.
+  dealerOutcomes(up, shoe) {
+    const d = this.dealer(shoe, up);
+    const n = d.reduce((x, y) => x + y, 0);
+    return { 17: d[0] / n, 18: d[1] / n, 19: d[2] / n, 20: d[3] / n, 21: d[4] / n, bust: d[5] / n };
+  }
+}
+
+// Convenience wrapper: evaluate(['A', 7], 9, { decks: 6, hitSoft17: false })
+function evaluate(playerCards, dealerUp, rules = {}, opts = {}) {
+  return new Calculator(rules).evaluate(playerCards, dealerUp, opts);
+}
+
+(function () {
+  var LABELS = ['', 'A', '2', '3', '4', '5', '6', '7', '8', '9', '10'];
+  var NAMES = { stand: 'Plantarse', hit: 'Pedir', double: 'Doblar', split: 'Dividir', surrender: 'Rendirse', bust: 'Te pasaste' };
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { hand: [10, 6], up: 10 };
+  var calc = null, calcKey = '', timer = 0;
+
+  for (var c = 1; c <= 10; c++) {
+    (function (c) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = LABELS[c];
+      b.setAttribute('aria-label', 'Agregar ' + (c === 1 ? 'un as' : c === 10 ? 'una carta de 10 puntos' : 'un ' + c));
+      b.addEventListener('click', function () { if (state.hand.length < 11) { state.hand.push(c); update(); } });
+      $('playerPad').appendChild(b);
+      var d = document.createElement('button');
+      d.type = 'button'; d.textContent = LABELS[c]; d.dataset.card = c;
+      d.setAttribute('aria-label', 'El crupier muestra ' + (c === 1 ? 'un as' : 'un ' + c));
+      d.addEventListener('click', function () { state.up = c; update(); });
+      $('dealerPad').appendChild(d);
+    })(c);
+  }
+  $('undo').addEventListener('click', function () { state.hand.pop(); update(); });
+  $('clear').addEventListener('click', function () { state.hand = []; update(); });
+  ['decks', 'h17', 'doubleOn', 'maxSplit', 'bj', 'das', 'ls', 'rsa', 'hsa'].forEach(function (id) { $(id).addEventListener('change', update); });
+  $('removed').addEventListener('input', update);
+
+  function rules() {
+    return {
+      decks: Number($('decks').value), hitSoft17: $('h17').value === 'h17', doubleOn: $('doubleOn').value,
+      maxSplitHands: Number($('maxSplit').value), blackjackPays: Number($('bj').value),
+      doubleAfterSplit: $('das').checked, lateSurrender: $('ls').checked,
+      resplitAces: $('rsa').checked, hitSplitAces: $('hsa').checked
+    };
+  }
+  function fmt(x, d) { return (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(d); }
+  function clearOut() { $('verdict').textContent = ''; $('evTable').tBodies[0].innerHTML = ''; $('dealerTable').tBodies[0].innerHTML = ''; }
+  function esError(msg) {
+    var m = /^bad card: (.*)$/.exec(msg);
+    if (m) return '"' + m[1] + '" no es una carta. Usa A, 2 a 9, 10, J, Q o K.';
+    m = /^no (ace|\d+) left in the shoe$/.exec(msg);
+    if (m) return 'Ya no quedan ' + (m[1] === 'ace' ? 'ases' : 'cartas de ' + m[1]) + ' en el zapato. Revisa las cartas que escribiste.';
+    return msg;
+  }
+
+  function update() {
+    Array.prototype.forEach.call($('dealerPad').children, function (b) { b.setAttribute('aria-pressed', String(Number(b.dataset.card) === state.up)); });
+    $('playerHand').innerHTML = state.hand.map(function (c) { return '<span class="card">' + LABELS[c] + '</span>'; }).join('');
+    clearTimeout(timer);
+    $('status').className = 'status';
+    if (state.hand.length < 2) { clearOut(); $('status').textContent = 'Agrega al menos dos cartas a tu mano.'; return; }
+    $('status').textContent = 'Calculando…';
+    timer = setTimeout(run, 30);
+  }
+
+  function run() {
+    var r = rules(), key = JSON.stringify(r), res;
+    if (key !== calcKey) { calc = new Calculator(r); calcKey = key; }
+    var removed = $('removed').value.split(/[\s,]+/).filter(Boolean);
+    try { res = calc.evaluate(state.hand, state.up, { removed: removed }); }
+    catch (e) {
+      clearOut(); $('status').className = 'status err';
+      $('status').textContent = esError(e.message);
+      return;
+    }
+    var tb = $('evTable').tBodies[0]; tb.innerHTML = '';
+    if (res.best === 'bust') {
+      $('verdict').textContent = 'Tu mano suma ' + res.total + ': te pasaste.';
+    } else if (res.blackjack) {
+      $('verdict').innerHTML = 'Blackjack. Paga <strong>' + res.actions.stand + '</strong> a 1, salvo que el crupier también tenga blackjack.';
+    } else {
+      var total = res.total + (res.soft ? ' blando' : '');
+      $('verdict').innerHTML = res.player.map(function (c) { return LABELS[c]; }).join(',') + ' (' + total + ') contra ' + (res.dealer === 1 ? 'as' : LABELS[res.dealer]) + ': <strong>' + NAMES[res.best] + '</strong>';
+    }
+    var rows = Object.keys(res.actions).map(function (k) { return [k, res.actions[k]]; }).sort(function (a, b) { return b[1] - a[1]; });
+    rows.forEach(function (row) {
+      var tr = document.createElement('tr');
+      if (row[0] === res.best && rows.length > 1) tr.className = 'best';
+      tr.innerHTML = '<td>' + (NAMES[row[0]] || row[0]) + '</td><td class="num">' + fmt(row[1], 4) + '</td><td class="num">' + fmt(row[1] * 100, 2) + '</td>';
+      tb.appendChild(tr);
+    });
+    var db = $('dealerTable').tBodies[0]; db.innerHTML = '';
+    if (res.dealerOutcomes) {
+      Object.keys(res.dealerOutcomes).forEach(function (k) {
+        var tr = document.createElement('tr');
+        tr.innerHTML = '<td>' + (k === 'bust' ? 'Se pasa' : k) + '</td><td class="num">' + (res.dealerOutcomes[k] * 100).toFixed(2) + '%</td>';
+        db.appendChild(tr);
+      });
+    }
+    $('status').textContent = res.pDealerBlackjack > 0 ? 'Valores después de que el crupier revisó si tenía blackjack. Probabilidad de que lo tuviera: ' + (res.pDealerBlackjack * 100).toFixed(2) + '%.' : '';
+  }
+
+  update();
+})();
+  </script>
+</body>
+</html>

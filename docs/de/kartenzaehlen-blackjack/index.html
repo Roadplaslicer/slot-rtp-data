@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kartenzählen beim Blackjack: Hi-Lo mit echten Zahlen</title>
+  <meta name="description" content="Kartenzählen beim Blackjack mit Hi-Lo: Zählwerte, True Count, Trainer zum Üben und 200 Mio. simulierte Runden zu Vorteil, Schwankung und Ruinrisiko.">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/de/kartenzaehlen-blackjack/">
+  <link rel="alternate" hreflang="de" href="https://roadplaslicer.github.io/slot-rtp-data/de/kartenzaehlen-blackjack/">
+  <link rel="alternate" hreflang="es" href="https://roadplaslicer.github.io/slot-rtp-data/es/contar-cartas-blackjack/">
+  <link rel="alternate" hreflang="ja" href="https://roadplaslicer.github.io/slot-rtp-data/ja/blackjack-counting/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Kartenzählen beim Blackjack: Hi-Lo mit echten Zahlen">
+  <meta property="og:description" content="Hi-Lo-Werte, True Count, Zähltrainer und eine Simulation über 200 Millionen Runden: wie klein der Vorteil ist und wie groß die Schwankung.">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/de/kartenzaehlen-blackjack/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/de/kartenzaehlen-blackjack/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:locale" content="de_DE">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kartenzählen beim Blackjack: Hi-Lo mit echten Zahlen">
+  <meta name="twitter:description" content="Hi-Lo-Werte, True Count, Zähltrainer und eine Simulation über 200 Millionen Runden: wie klein der Vorteil ist und wie groß die Schwankung.">
+  <meta name="twitter:image" content="https://roadplaslicer.github.io/slot-rtp-data/de/kartenzaehlen-blackjack/cover.webp">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <style>
+    .tr-card { display: inline-block; min-width: 96px; padding: 18px 14px; margin: 8px 0; border: 2px solid #1F6F50; border-radius: 10px; background: #fff; font-size: 40px; font-weight: 700; text-align: center; color: #1b1b1b; }
+    .tr-card.red { color: #B5452B; }
+    #tr-ask[hidden], #tr-next[hidden] { display: none; }
+    .hilo td, .hilo th { text-align: center; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Kartenzählen beim Blackjack: Hi-Lo mit echten Zahlen",
+      "description": "Kartenzählen beim Blackjack mit Hi-Lo: Zählwerte, True Count, Trainer zum Üben und 200 Mio. simulierte Runden zu Vorteil, Schwankung und Ruinrisiko.",
+      "url": "https://roadplaslicer.github.io/slot-rtp-data/de/kartenzaehlen-blackjack/",
+      "mainEntityOfPage": "https://roadplaslicer.github.io/slot-rtp-data/de/kartenzaehlen-blackjack/",
+      "image": "https://roadplaslicer.github.io/slot-rtp-data/de/kartenzaehlen-blackjack/cover.webp",
+      "inLanguage": "de",
+      "datePublished": "2026-12-19",
+      "dateModified": "2026-12-19",
+      "author": {
+        "@type": "Organization",
+        "name": "Slot RTP data"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Hi-Lo Zähltrainer",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Web browser",
+      "url": "https://roadplaslicer.github.io/slot-rtp-data/de/kartenzaehlen-blackjack/#trainer",
+      "inLanguage": "de",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Ist Kartenzählen beim Blackjack in Deutschland erlaubt?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ein ausdrückliches Verbot findest du zum Beispiel in der bayerischen Spielbankordnung nicht, das Kartenzählen kommt darin gar nicht vor. Die Spielbank darf dich aber aufgrund ihres Hausrechts ohne Angabe von Gründen ausschließen, die Sperre an andere Spielbanken weitergeben und technische Hilfsmittel wie Zählgeräte verbieten."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie viel Vorteil bringt Kartenzählen beim Blackjack?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An einem Tisch mit sechs Decks, S17, Verdoppeln nach dem Teilen, Blackjack 3:2 und Mischen nach 75 % des Schuhs kommt Hi-Lo mit Einsätzen von einer bis acht Einheiten in 200 Millionen simulierten Runden auf etwa 0,28 %. Über 100 Runden erwartest du 0,41 Einheiten Gewinn bei einer Standardabweichung von 22,9 Einheiten."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie berechnet man den True Count?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Du teilst den laufenden Zählstand durch die Zahl der Decks, die noch im Schuh sind. Bei einem Running Count von +6 und drei Restdecks ist der True Count +2. Ergibt sich ein Bruch, rundest du nach unten ab."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kann man beim Online-Blackjack Karten zählen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nicht, wenn vor jeder Runde neu gemischt wird, denn dann beginnt der Zählstand jedes Mal bei null. An Live-Tischen mit echtem Schuh ist Zählen möglich, aber der Anbieter bestimmt, wie tief ausgeteilt wird, und je früher gemischt wird, desto kleiner wird der Vorteil."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Glücksspiel kann süchtig machen. Spiele verantwortungsbewusst.</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">Stand 19.12.2026</p>
+    <p><a href="../">Übersicht der deutschen Seiten</a></p>
+    <h1>Kartenzählen beim Blackjack: Hi-Lo mit echten Zahlen</h1>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="Kartenzählen beim Blackjack: ein Notizblatt mit Strichlisten neben einem Kartenstapel vor Fachwerkhäusern">
+
+    <p>Kartenzählen beim Blackjack heißt, die ausgeteilten Karten mitzuzählen, um zu erkennen, wann im Schuh überdurchschnittlich viele Zehner und Asse stecken, und nur dann höher zu setzen. Mit dem verbreiteten Hi-Lo-System und Einsätzen zwischen einer und acht Einheiten kommt ein fehlerfrei zählender Spieler in unserer Simulation über 200 Millionen Runden auf einen Vorteil von rund 0,28 %, während die Schwankung über 100 Runden mehr als fünfzigmal so groß ist wie der erwartete Gewinn.</p>
+    <p>Die Zählregel selbst ist schnell gelernt. Schwierig ist, sie im Tempo eines vollen Tisches fehlerfrei durchzuhalten. Dazu kommt, dass sich der kleine Vorteil erst nach Zehntausenden Runden zeigt und eine Spielbank dich ohne Angabe von Gründen vom Spiel ausschließen kann. Unten findest du die Zählwerte, einen Zähltrainer und die Ergebnisse der Simulation.</p>
+
+    <h2>Die Hi-Lo-Werte: plus eins, null, minus eins</h2>
+    <p>Hi-Lo gibt jeder Karte, die auf den Tisch kommt, einen von drei Werten. Kleine Karten zählen plus eins, mittlere null, Zehner, Bildkarten und Asse minus eins. Fallen viele kleine Karten, bleibt ein Schuh mit vielen hohen Karten übrig. Dann bekommst du öfter einen Blackjack, der 3:2 zahlt, du triffst beim Verdoppeln auf 10 oder 11 häufiger eine Zehn, und der Dealer, der bis 16 ziehen muss, überkauft sich öfter.</p>
+    <table class="hilo">
+      <thead><tr><th>Karte</th><th>2, 3, 4, 5, 6</th><th>7, 8, 9</th><th>10, B, D, K, A</th></tr></thead>
+      <tbody><tr><td>Zählwert</td><td>+1</td><td>0</td><td>−1</td></tr></tbody>
+    </table>
+    <p>In jedem Deck stecken 20 Karten mit plus eins und 20 mit minus eins. Zählst du einen Schuh bis zur letzten Karte durch, landest du deshalb immer bei null, und genau daran merkst du beim Üben, ob du dich verzählt hast. Die Werte entsprechen der <a href="https://wizardofodds.com/games/blackjack/card-counting/high-low/">Beschreibung des High-Low-Systems bei Wizard of Odds</a>. Falls dir noch unklar ist, wie eine Runde abläuft und was eine Hand wert ist, lies vorher, wie Blackjack gespielt wird.</p>
+
+    <h2>Vom laufenden Zählstand zum True Count</h2>
+    <p>Die Summe seit dem Mischen heißt laufender Zählstand, englisch Running Count. Kommen zum Beispiel K, 5, 2, 9, A, 3, 6 und 10, rechnest du −1 +1 +1 +0 −1 +1 +1 −1 und stehst bei +1.</p>
+    <p>Ein Running Count von +6 bedeutet aber nicht immer dasselbe. Ist nur noch ein Deck im Schuh, ist der Rest stark mit hohen Karten angereichert, bei fünf Decks kaum. Deshalb teilst du den laufenden Zählstand durch die Zahl der Decks, die noch nicht ausgeteilt sind. Das Ergebnis ist der True Count, auf Deutsch auch echter Zählstand, und nach ihm richtest du deinen Einsatz.</p>
+    <table>
+      <thead><tr><th>Running Count</th><th class="num">Restdecks</th><th class="num">Quotient</th><th class="num">True Count</th></tr></thead>
+      <tbody>
+        <tr><td>+6</td><td class="num">3</td><td class="num">2,0</td><td class="num">+2</td></tr>
+        <tr><td>+5</td><td class="num">2</td><td class="num">2,5</td><td class="num">+2</td></tr>
+        <tr><td>+7</td><td class="num">2,5</td><td class="num">2,8</td><td class="num">+2</td></tr>
+        <tr><td>−3</td><td class="num">2</td><td class="num">−1,5</td><td class="num">−2</td></tr>
+      </tbody>
+    </table>
+    <p>Wir runden immer nach unten ab, auch bei negativen Werten, und genauso ist die Simulation weiter unten ausgewertet. Am Tisch weißt du nicht exakt, wie viele Karten noch im Schuh sind. Üblich ist, den Stapel im Ablagefach anzuschauen und auf ein halbes Deck genau zu schätzen. Dieser Schätzfehler steckt in unseren Zahlen nicht drin.</p>
+
+    <h2 id="trainer">Zähltrainer: der Blackjack Card Counter zum Üben</h2>
+    <p>Der Trainer teilt aus einem Schuh mit sechs Decks eine Karte nach der anderen aus. Nach der gewählten Zahl von Karten hält er an und fragt nach deinem laufenden Zählstand, wenn du willst auch nach dem True Count. Der Zählstand läuft über den ganzen Schuh weiter. Bei 75 % (234 Karten) liegt die Schnittkarte, danach wird neu gemischt.</p>
+    <div class="calc">
+      <div class="fields">
+        <label>Karten am Stück
+          <select id="tr-n">
+            <option value="10">10 Karten</option>
+            <option value="20" selected>20 Karten</option>
+            <option value="40">40 Karten</option>
+          </select>
+        </label>
+        <label>Tempo
+          <select id="tr-speed">
+            <option value="1500">alle 1,5 Sekunden</option>
+            <option value="1000" selected>jede Sekunde</option>
+            <option value="600">alle 0,6 Sekunden</option>
+            <option value="0">per Klick</option>
+          </select>
+        </label>
+      </div>
+      <p><button type="button" id="tr-start">Austeilen</button> <button type="button" id="tr-next" hidden>Nächste Karte</button> <button type="button" id="tr-reset">Neuer Schuh</button></p>
+      <div class="tr-card" id="tr-card" aria-live="polite">–</div>
+      <p id="tr-info"></p>
+      <form id="tr-ask" hidden>
+        <p id="tr-left"></p>
+        <div class="fields">
+          <label>Running Count <input type="text" id="tr-rc" inputmode="numeric" autocomplete="off"></label>
+          <label>True Count (optional) <input type="text" id="tr-tc" inputmode="numeric" autocomplete="off"></label>
+        </div>
+        <p><button type="submit">Prüfen</button></p>
+      </form>
+      <div class="out"><p id="tr-res" aria-live="polite"></p></div>
+    </div>
+    <p>Fang mit „per Klick“ an und erhöhe das Tempo erst, wenn du einen ganzen Schuh ohne Fehler schaffst. Am echten Tisch liegen die Karten aller Spieler gleichzeitig offen. Hilfreich ist deshalb, Paare aus plus eins und minus eins sofort zu streichen, statt jede Karte einzeln zu addieren. Die Spielstrategie selbst muss dabei längst sitzen. Wer beim Zählen noch in der <a href="../blackjack-tabelle/">Blackjack Tabelle</a> nachdenken muss, verliert mehr, als das Zählen einbringt. Zählgeräte und Apps am Tisch kann dir eine Spielbank verbieten, dazu mehr im Abschnitt über Spielbanken.</p>
+
+    <h2>Was ein Punkt True Count wert ist</h2>
+    <p>Zählen hat nur deshalb einen Sinn, weil der erwartete Ausgang einer Runde mit dem True Count steigt. Die Tabelle zeigt das für einen Tisch mit sechs Decks, bei dem der Dealer auf weicher 17 stehen bleibt (S17), Verdoppeln nach dem Teilen erlaubt ist, es kein Aufgeben gibt und Blackjack 3:2 zahlt. Gemischt wird nach 75 % des Schuhs, gespielt wird stur nach der <a href="../blackjack-basic-strategy/">Blackjack Basic Strategy</a>, insgesamt rund 203 Millionen Runden.</p>
+    <table>
+      <thead><tr><th>True Count</th><th class="num">Anteil der Runden</th><th class="num">Erwartung pro Runde</th></tr></thead>
+      <tbody>
+        <tr><td>−2 und tiefer</td><td class="num">27,86 %</td><td class="num">−1,82 %</td></tr>
+        <tr><td>−1</td><td class="num">18,94 %</td><td class="num">−0,64 %</td></tr>
+        <tr><td>0</td><td class="num">26,60 %</td><td class="num">−0,18 %</td></tr>
+        <tr><td>+1</td><td class="num">11,79 %</td><td class="num">+0,40 %</td></tr>
+        <tr><td>+2</td><td class="num">6,48 %</td><td class="num">+0,86 %</td></tr>
+        <tr><td>+3</td><td class="num">3,67 %</td><td class="num">+1,29 %</td></tr>
+        <tr><td>+4</td><td class="num">2,09 %</td><td class="num">+1,71 %</td></tr>
+        <tr><td>+5 und höher</td><td class="num">2,56 %</td><td class="num">+2,53 %</td></tr>
+      </tbody>
+    </table>
+    <p>Jeder Punkt True Count verschiebt die Erwartung um etwa 0,4 bis 0,6 Prozentpunkte. Im Plus bist du erst ab +1, und das sind nur knapp 27 % aller Runden. In den übrigen knapp drei Vierteln hat das Haus wie gewohnt den Vorteil. Setzt du immer gleich viel, liegst du bei −0,42 %, also praktisch beim Hausvorteil des ganzen Spiels. Wer zählt, aber seinen Einsatz nicht verändert, gewinnt dadurch nichts.</p>
+
+    <h2>Einsatzspreizung: woher der Vorteil kommt</h2>
+    <p>Den Vorteil holt sich ein Zähler über die Einsatzhöhe. Wir haben zwei Staffeln verglichen. Bei „1 bis 8“ setzt du bis True Count +1 eine Einheit, bei +2 zwei, bei +3 vier, bei +4 sechs und ab +5 acht Einheiten. Bei „1 bis 12“ sind es bei +4 acht und ab +5 zwölf Einheiten. Gemischt wird entweder nach 75 % des Schuhs (4,5 von 6 Decks) oder nach 83 % (etwa 5 Decks).</p>
+    <table>
+      <thead><tr><th>Staffel, Mischpunkt</th><th class="num">Vorteil</th><th class="num">Erwartung je 100 Runden</th><th class="num">Standardabweichung je 100 Runden</th></tr></thead>
+      <tbody>
+        <tr><td>immer 1 Einheit</td><td class="num">−0,42 %</td><td class="num">−0,42 Einheiten</td><td class="num">11,5 Einheiten</td></tr>
+        <tr><td>1 bis 8, 75 %</td><td class="num">+0,28 %</td><td class="num">+0,41 Einheiten</td><td class="num">22,9 Einheiten</td></tr>
+        <tr><td>1 bis 8, 83 %</td><td class="num">+0,47 %</td><td class="num">+0,74 Einheiten</td><td class="num">25,2 Einheiten</td></tr>
+        <tr><td>1 bis 12, 75 %</td><td class="num">+0,46 %</td><td class="num">+0,74 Einheiten</td><td class="num">29,3 Einheiten</td></tr>
+        <tr><td>1 bis 12, 83 %</td><td class="num">+0,71 %</td><td class="num">+1,24 Einheiten</td><td class="num">33,1 Einheiten</td></tr>
+      </tbody>
+    </table>
+    <p>Der Vorteil ist die Erwartung geteilt durch den durchschnittlichen Einsatz. Bei 1 bis 8 und 75 % setzt du im Schnitt 1,46 Einheiten. Mit einem Mindesteinsatz von 10 € und 100 Runden pro Stunde erwartest du rund 4 € Gewinn in der Stunde, das Ergebnis einer einzelnen Stunde weicht aber typischerweise um 229 € nach oben oder unten ab. Tieferes Mischen und eine breitere Spreizung erhöhen den Vorteil, aber immer auch die Schwankung.</p>
+    <p>Alle Werte gelten für reines Zählen mit unveränderter Grundstrategie. Profis weichen bei bestimmten True Counts von der Strategie ab (Indexspiele) oder verlassen den Tisch, wenn der Zählstand stark fällt. Beides bringt etwas mehr, fällt aber auch schneller auf. Schlechte Tischregeln machen den ganzen Vorteil sofort zunichte. Zahlt Blackjack nur 6:5, kommt dieselbe Staffel 1 bis 8 in 52 Millionen simulierten Runden auf −1,19 %, du verlierst also trotz Zählen. Wie stark einzelne Regeln wirken, kannst du im <a href="../blackjack-simulator/">Blackjack Simulator mit eigenen Tischregeln</a> nachspielen.</p>
+
+    <h2>Schwankung, Bankroll und Ruinrisiko</h2>
+    <p>Ein positiver Erwartungswert zeigt sich nur sehr langsam. Bei 1 bis 8 und 75 % erwartest du nach 10.000 Runden ein Plus von 41 Einheiten, die Standardabweichung liegt aber bei 229 Einheiten. Mit etwa 43 % Wahrscheinlichkeit liegst du nach 10.000 Runden noch im Minus, nach 100.000 Runden immer noch mit etwa 29 %.</p>
+    <p>Eine anschauliche Größe ist die Zahl der Runden, nach der der erwartete Gewinn so groß ist wie eine Standardabweichung, meist N0 genannt. Für 1 bis 8 sind das bei 75 % rund 318.000 Runden, bei 83 % rund 116.000 Runden. Mit 100 Runden pro Stunde brauchst du für den ersten Fall über 3.000 Stunden am Tisch.</p>
+    <p>Wie wahrscheinlich es ist, dass dein Spielkapital vorher aufgebraucht ist, hängt von seiner Größe ab. „Irgendwann pleite“ gilt für endloses Weiterspielen, die letzte Spalte für die ersten 10.000 Runden.</p>
+    <table>
+      <thead><tr><th>Kapital in Mindesteinsätzen (bei 10 €)</th><th class="num">irgendwann pleite, 1 bis 8, 75 %</th><th class="num">irgendwann pleite, 1 bis 8, 83 %</th><th class="num">pleite in 10.000 Runden, 1 bis 8, 75 %</th></tr></thead>
+      <tbody>
+        <tr><td>200 (2.000 €)</td><td class="num">73,4 %</td><td class="num">62,8 %</td><td class="num">32,5 %</td></tr>
+        <tr><td>500 (5.000 €)</td><td class="num">46,1 %</td><td class="num">31,2 %</td><td class="num">2,0 %</td></tr>
+        <tr><td>1.000 (10.000 €)</td><td class="num">21,3 %</td><td class="num">9,8 %</td><td class="num">unter 0,1 %</td></tr>
+      </tbody>
+    </table>
+    <p>Selbst mit dem Tausendfachen des Mindesteinsatzes geht bei 75 % Mischpunkt etwa jedes fünfte Spielkapital verloren, bevor sich der Vorteil durchsetzt. Zählfehler, eine ungenaue Schätzung der Restdecks und Phasen, in denen du deine Einsätze aus Vorsicht nicht erhöhst, drücken den echten Vorteil unter die Werte der Tabelle.</p>
+
+    <h2>Kartenzählen in deutschen Spielbanken</h2>
+    <p>Spielbanken sind in Deutschland Ländersache, jedes Land hat eigene Vorschriften. Als Beispiel taugt die <a href="https://www.gesetze-bayern.de/Content/Document/BaySpielBO-5">bayerische Spielbankordnung</a>, die Black Jack ausdrücklich zu den zugelassenen Spielen zählt. Das Kartenzählen kommt in ihr nicht vor. Sie gibt der Spielbank aber in § 5 Absatz 2 das Recht, aufgrund des Hausrechts den Zutritt ohne Angabe von Gründen zu verweigern oder Gäste zum Gehen aufzufordern. Wer so ein Hausverbot hat, darf nach § 3 Nr. 4 nicht mehr spielen, und nach § 6 Absatz 3 kann die Sperre anderen Spielbanken mitgeteilt werden, die sie übernehmen können. § 9 erlaubt der Spielbank außerdem, technische Hilfsmittel jeder Art zu untersagen. Darunter fallen auch Zählgeräte und Apps. Bayerische Spielbanken lassen übrigens erst ab 21 Jahren spielen (§ 3 Nr. 1).</p>
+    <p>Ein Hausverbot ist nicht die einzige Gegenwehr. Wizard of Odds beschreibt in seiner <a href="https://wizardofodds.com/games/blackjack/card-counting/introduction/">Einführung ins Kartenzählen</a>, dass Casinos bei auffälligen Zählern neu mischen, sobald diese ihren Einsatz erhöhen, sie zum Gehen auffordern oder ihnen das Spiel verbieten. Dazu kommt die Technik. Kontinuierliche Mischmaschinen führen die gespielten Karten sofort in den Vorrat zurück, und die <a href="https://patents.google.com/patent/US6254096B1/en">Patentschrift US6254096B1</a> nennt den Schutz vor Kartenzählern ausdrücklich als Zweck. Kommen nach jeder Runde alle Karten zurück, bleibt der True Count um null, und der Vorteil aus der Tabelle verschwindet. Dieselbe Wirkung, nur schwächer, hat eine früh gelegte Schnittkarte, wie der Vergleich von 75 % und 83 % zeigt.</p>
+    <p>Gegen dich arbeitet auch die Spreizung selbst. Je weiter du die Einsätze auseinanderziehst, desto größer wird der Vorteil, und desto leichter erkennt das Personal das Muster.</p>
+
+    <h2>Online-Blackjack und Live-Tische</h2>
+    <p>Bei Online-Blackjack, bei dem ein Zufallsgenerator vor jeder Runde neu mischt, gibt es nichts zu zählen, denn der Zählstand startet jede Runde wieder bei null. An Live-Tischen wird mit einem echten Schuh gespielt. Wie tief dort ausgeteilt wird, legt der Anbieter fest, und wie stark ein früher Mischpunkt den Vorteil drückt, zeigen die Tabellen oben. In Deutschland gelten solche Spiele nach dem <a href="https://www.revosax.sachsen.de/vorschrift/19073-Gluecksspielstaatsvertrag-2021">Glücksspielstaatsvertrag 2021</a> als Online-Casinospiele, und ob und wie sie in einem Land angeboten werden dürfen, entscheidet nach § 22c das jeweilige Land.</p>
+
+    <h2>Wie wir gerechnet haben</h2>
+    <p>Die Simulation nutzt das Austeilen und die Abrechnung unseres <a href="https://github.com/Roadplaslicer/blackjack-simulator">Blackjack-Simulators auf GitHub</a> unverändert, ergänzt um die Zählung. Die Annahmen:</p>
+    <ul>
+      <li>sechs Decks, S17, Verdoppeln nach dem Teilen erlaubt, kein Aufgeben, Blackjack zahlt 3:2, der Dealer prüft bei Ass oder Zehn auf Blackjack</li>
+      <li>Verdoppeln auf jede Starthand, Teilen bis zu vier Hände, geteilte Asse bekommen je eine Karte und werden nicht nochmals geteilt</li>
+      <li>nur Grundstrategie für diese Regeln, keine Versicherung, jede Runde wird gespielt</li>
+      <li>True Count zu Rundenbeginn aus dem laufenden Zählstand, geteilt durch die exakte Zahl der Restdecks, nach unten abgerundet</li>
+      <li>202,7 Millionen Runden bei 75 % Mischpunkt, 204,2 Millionen bei 83 %</li>
+    </ul>
+    <pre><code>dealt = shoe.full - shoe.counts[active]          # ausgeteilte Karten je Rang (A, 2..9, 10)
+rc = dealt[:, 1:6].sum(1) - dealt[:, 0] - dealt[:, 9]   # 2 bis 6 plus eins, A und 10 minus eins
+tc = floor(rc / (shoe.counts[active].sum(1) / 52))      # durch die Restdecks teilen
+net = play_rounds(shoe, active, rules)               # Ergebnis nach True Count verbuchen</code></pre>
+    <p>Das Ruinrisiko bei endlosem Spiel ist exp(−2μB/σ²) mit der Erwartung μ und der Varianz σ² einer Runde und dem Kapital B. Für die ersten 10.000 Runden haben wir die Formel einer Brownschen Bewegung mit Drift über einen endlichen Zeitraum verwendet. Auch nach 200 Millionen Runden bleibt eine statistische Unsicherheit. Beim Vorteil der Staffel 1 bis 8 liegt das 95-%-Konfidenzintervall bei etwa ±0,02 Prozentpunkten.</p>
+    <p>Anders sieht es an Tischen ohne Hole Card aus, an denen der Dealer seine zweite Karte erst nach den Spielern bekommt und ein Dealer-Blackjack auch verdoppelte und geteilte Einsätze nimmt. Diese Regel kostet laut unserer <a href="../blackjack-tabelle/">Übersicht der Regeländerungen</a> rund 0,11 Prozentpunkte und verschwindet auch durch Zählen nicht. An solchen Tischen sind unsere Zahlen also zu optimistisch, ebenso bei acht statt sechs Decks, weil sich derselbe Zählstand dann auf mehr Karten verteilt.</p>
+
+    <h2>Fragen zum Kartenzählen</h2>
+    <h3>Ist Kartenzählen beim Blackjack in Deutschland erlaubt?</h3>
+    <p>Ein ausdrückliches Verbot findest du zum Beispiel in der bayerischen Spielbankordnung nicht, das Kartenzählen kommt darin gar nicht vor. Die Spielbank darf dich aber aufgrund ihres Hausrechts ohne Angabe von Gründen ausschließen, die Sperre an andere Spielbanken weitergeben und technische Hilfsmittel wie Zählgeräte verbieten.</p>
+    <h3>Wie viel Vorteil bringt Kartenzählen beim Blackjack?</h3>
+    <p>An einem Tisch mit sechs Decks, S17, Verdoppeln nach dem Teilen, Blackjack 3:2 und Mischen nach 75 % des Schuhs kommt Hi-Lo mit Einsätzen von einer bis acht Einheiten in 200 Millionen simulierten Runden auf etwa 0,28 %. Über 100 Runden erwartest du 0,41 Einheiten Gewinn bei einer Standardabweichung von 22,9 Einheiten.</p>
+    <h3>Wie berechnet man den True Count?</h3>
+    <p>Du teilst den laufenden Zählstand durch die Zahl der Decks, die noch im Schuh sind. Bei einem Running Count von +6 und drei Restdecks ist der True Count +2. Ergibt sich ein Bruch, rundest du nach unten ab.</p>
+    <h3>Kann man beim Online-Blackjack Karten zählen?</h3>
+    <p>Nicht, wenn vor jeder Runde neu gemischt wird, denn dann beginnt der Zählstand jedes Mal bei null. An Live-Tischen mit echtem Schuh ist Zählen möglich, aber der Anbieter bestimmt, wie tief ausgeteilt wird, und je früher gemischt wird, desto kleiner wird der Vorteil.</p>
+
+    <footer class="foot">
+      <p>Glücksspiel kann süchtig machen. Spiele verantwortungsbewusst. Hilfe bietet <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a>, anonyme Selbsttests und Beratung in Deutschland findest du bei <a href="https://www.check-dein-spiel.de/">Check dein Spiel</a>, einem Angebot des Bundesinstituts für Öffentliche Gesundheit. 18+.</p>
+      <p><a href="../">Übersicht der deutschen Seiten</a> · <a href="../../">Slot RTP data</a></p>
+    </footer>
+  </main>
+  <script>
+(function () {
+  var RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'B', 'D', 'K'];
+  var SUITS = ['♠', '♥', '♦', '♣'];
+  var DECKS = 6, CUT = 234;
+  function hiLo(rank) {
+    if (['2', '3', '4', '5', '6'].indexOf(rank) >= 0) return 1;
+    if (['7', '8', '9'].indexOf(rank) >= 0) return 0;
+    return -1;
+  }
+  function trueCount(rc, left) { return Math.floor(rc / (left / 52)); }
+  function newShoe() {
+    var s = [], d, r, k, i, j, t;
+    for (d = 0; d < DECKS; d++) for (k = 0; k < 4; k++) for (r = 0; r < 13; r++) s.push({ r: RANKS[r], s: SUITS[k] });
+    for (i = s.length - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); t = s[i]; s[i] = s[j]; s[j] = t; }
+    return s;
+  }
+  if (typeof module !== 'undefined') { module.exports = { hiLo: hiLo, trueCount: trueCount, newShoe: newShoe }; return; }
+
+  var $ = function (id) { return document.getElementById(id); };
+  var sign = function (n) { return (n > 0 ? '+' : '') + n; };
+  var de = function (x, k) { return x.toFixed(k).replace('.', ','); };
+  var shoe, pos, rc, timer, left_in_group;
+  function reset() {
+    clearInterval(timer); shoe = newShoe(); pos = 0; rc = 0;
+    $('tr-card').textContent = '–'; $('tr-card').className = 'tr-card';
+    $('tr-ask').hidden = true; $('tr-res').textContent = '';
+    $('tr-info').textContent = 'Sechs Decks mit 312 Karten sind gemischt. Du beginnst bei 0.';
+    $('tr-next').hidden = true; $('tr-start').disabled = false;
+  }
+  function show(c) {
+    var el = $('tr-card');
+    el.textContent = c.s + c.r;
+    el.className = 'tr-card' + (c.s === '♥' || c.s === '♦' ? ' red' : '');
+  }
+  function dealOne() {
+    var c = shoe[pos++]; rc += hiLo(c.r); show(c); left_in_group--;
+    $('tr-info').textContent = 'Ausgegeben: ' + pos + ' Karten';
+    if (left_in_group <= 0) { clearInterval(timer); $('tr-next').hidden = true; setTimeout(ask, 700); }
+  }
+  function ask() {
+    $('tr-card').textContent = '?'; $('tr-card').className = 'tr-card';
+    $('tr-next').hidden = true;
+    $('tr-ask').hidden = false; $('tr-rc').value = ''; $('tr-tc').value = ''; $('tr-rc').focus();
+    var left = shoe.length - pos;
+    $('tr-left').textContent = 'Im Schuh sind noch ' + left + ' Karten, also etwa ' + de(left / 52, 1) + ' Decks.';
+  }
+  function start() {
+    $('tr-start').disabled = true; $('tr-ask').hidden = true; $('tr-res').textContent = '';
+    if (pos >= CUT) { reset(); $('tr-start').disabled = true; }
+    left_in_group = Math.min(parseInt($('tr-n').value, 10), CUT - pos);
+    var ms = parseInt($('tr-speed').value, 10);
+    if (ms === 0) { $('tr-next').hidden = false; dealOne(); }
+    else { dealOne(); if (left_in_group > 0) timer = setInterval(dealOne, ms); }
+  }
+  function check(e) {
+    e.preventDefault();
+    var left = shoe.length - pos, tc = trueCount(rc, left);
+    var a = parseInt($('tr-rc').value.replace('−', '-'), 10), b = $('tr-tc').value.trim().replace('−', '-');
+    var msg = (a === rc ? 'Richtig. ' : 'Nicht ganz. ') + 'Der laufende Zählstand ist ' + sign(rc) + '. ';
+    msg += 'Geteilt durch ' + de(left / 52, 2) + ' Restdecks ergibt das ' + de(rc / (left / 52), 2) + ', abgerundet ist der True Count ' + sign(tc) + '.';
+    if (b !== '') msg += parseInt(b, 10) === tc ? ' Dein True Count stimmt auch.' : ' Dein True Count weicht ab.';
+    if (pos >= CUT) msg += ' Die Schnittkarte ist erreicht, beim nächsten Austeilen kommt ein frisch gemischter Schuh.';
+    $('tr-res').textContent = msg;
+    $('tr-ask').hidden = true; $('tr-start').disabled = false;
+  }
+  $('tr-start').addEventListener('click', start);
+  $('tr-next').addEventListener('click', function () { if (left_in_group > 0) dealOne(); });
+  $('tr-reset').addEventListener('click', reset);
+  $('tr-ask').addEventListener('submit', check);
+  reset();
+})();
+  </script>
+</body>
+</html>

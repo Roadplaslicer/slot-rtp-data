@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Poker simulator: equity delle mani con simulazione</title>
+  <meta name="description" content="Poker simulator gratis per il Texas Hold&#x27;em: equity, vittorie e pareggi della tua mano contro 1-5 avversari, con flop, turn, river e margine d&#x27;errore.">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/it/simulatore-poker/">
+  <link rel="alternate" hreflang="en" href="https://roadplaslicer.github.io/slot-rtp-data/poker-odds-calculator/">
+  <link rel="alternate" hreflang="es" href="https://roadplaslicer.github.io/slot-rtp-data/es/simulador-poker/">
+  <link rel="alternate" hreflang="it" href="https://roadplaslicer.github.io/slot-rtp-data/it/simulatore-poker/">
+  <link rel="alternate" hreflang="x-default" href="https://roadplaslicer.github.io/slot-rtp-data/poker-odds-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Poker simulator: equity delle mani con simulazione">
+  <meta property="og:description" content="Poker simulator gratis per il Texas Hold&#x27;em: equity, vittorie e pareggi della tua mano contro 1-5 avversari, con flop, turn, river e margine d&#x27;errore.">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/it/simulatore-poker/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/it/simulatore-poker/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <style>
+    .pk-row { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; font: 15px/1.4 "DejaVu Sans", "Nimbus Sans", sans-serif; margin: 0 0 12px; }
+    .pk-row label { display: flex; flex-direction: column; gap: 4px; }
+    .pk-row select { font: 15px/1.3 "DejaVu Sans", "Nimbus Sans", sans-serif; padding: 6px; }
+    .pk-ex button { font-size: 14px; }
+    .deck { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 4px; margin: 4px 0 12px; }
+    .deck button { background: #fffdf8; border: 1px solid #d9d1c0; color: #1b1914; padding: 8px 0; font: 700 15px/1 "DejaVu Sans", "Nimbus Sans", sans-serif; cursor: pointer; min-width: 0; }
+    .deck button.red { color: #b5452b; }
+    .deck button.inH { background: #1f6f50; color: #fff; border-color: #1f6f50; }
+    .deck button.inV { background: #b5452b; color: #fff; border-color: #b5452b; }
+    .deck button.inB { background: #d9a62e; color: #1b1914; border-color: #d9a62e; }
+    .pk-sel { margin: 0 0 12px; }
+    .pk-row button.main { background: #1f6f50; color: #fff; border: 0; padding: 10px 22px; font: 700 15px/1 "DejaVu Sans", "Nimbus Sans", sans-serif; cursor: pointer; }
+    .pk-row button.plain { background: #fffdf8; color: #1b1914; border: 1px solid #d9d1c0; padding: 8px 12px; font: 14px/1.2 "DejaVu Sans", "Nimbus Sans", sans-serif; cursor: pointer; }
+    .pk-row button:disabled { opacity: 0.6; cursor: wait; }
+    .verdict { font-weight: 700; }
+    @media (max-width: 640px) { .deck { grid-template-columns: repeat(7, minmax(0, 1fr)); } .deck button { padding: 10px 0; } }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Poker simulator Texas Hold'em",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Browser web",
+  "inLanguage": "it",
+  "url": "https://roadplaslicer.github.io/slot-rtp-data/it/simulatore-poker/",
+  "image": "https://roadplaslicer.github.io/slot-rtp-data/it/simulatore-poker/cover.webp",
+  "description": "Poker simulator gratis per il Texas Hold'em: equity, vittorie e pareggi della tua mano contro 1-5 avversari, con flop, turn, river e margine d'errore.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "Roadplaslicer"
+  },
+  "datePublished": "2026-12-19",
+  "dateModified": "2026-12-19"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Cos'è un poker simulator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Un poker simulator distribuisce a caso le carte che non conosci migliaia di volte e conta quante volte la tua mano vince, pareggia o perde. Da questi conteggi ricava l'equity, cioè la quota media di piatto che ti spetta, con un margine d'errore che scende quando aumentano le simulazioni."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Come si calcola l'equity nel poker?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "L'equity è la percentuale di vittorie più la tua parte dei pareggi, dove un pareggio a due conta metà e a tre un terzo. Si ottiene provando tutti i board possibili oppure, quando le combinazioni sono troppe, con una simulazione Monte Carlo come quella di questa pagina."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quanto è precisa la simulazione?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Con 50.000 mani simulate il margine al 95% è al massimo di ±0,44 punti percentuali, con 200.000 mani di ±0,22. Il simulatore mostra il margine calcolato sulla tua mano, che di solito è un po' più stretto."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Esiste un poker online simulator gratis?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sì, questo simulatore funziona nel browser, anche dal cellulare, gratis e senza registrazione. Non si gioca con soldi veri, il simulatore calcola solo le probabilità delle mani di Texas Hold'em."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Che equity ha una coppia d'assi?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Prima del flop la coppia d'assi ha circa l'85% di equity contro una mano casuale, il 64% contro tre avversari e il 49% contro cinque. Contro K♠ K♥ l'equity è dell'82,6%."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Il gioco d'azzardo comporta un rischio. Gioca in modo responsabile.</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">Aggiornamento 19.12.2026 · <a href="../">Tutte le pagine in italiano</a></p>
+    <h1>Poker simulator: equity delle mani con simulazione</h1>
+    <p>Questo poker simulator calcola in pochi secondi quante volte la tua mano di Texas Hold'em vince, pareggia o perde contro uno fino a cinque avversari. Scegli le due carte, aggiungi se vuoi il flop, il turn o il river, e il simulatore distribuisce le carte mancanti a caso decine di migliaia di volte.</p>
+    <p>Il risultato è l'equity, cioè la parte di piatto che la mano porta a casa in media, con accanto il margine d'errore della simulazione. Il simulatore è gratuito, non usa soldi e non chiede registrazione. Serve a capire quanto vale una mano prima di decidere se giocarla.</p>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="Poker simulator: due carte e una nuvola di punti di una simulazione Monte Carlo">
+
+    <h2>Simula l'equity della tua mano</h2>
+    <div class="out" id="sim">
+      <div class="pk-row">
+        <label>Dove va la carta che scegli
+          <select id="target">
+            <option value="H">Le tue carte (2)</option>
+            <option value="V">Avversario 1, se conosci la sua mano (2)</option>
+            <option value="B">Board (fino a 5)</option>
+          </select>
+        </label>
+        <label>Avversari
+          <select id="opp">
+            <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+          </select>
+        </label>
+        <label>Simulazioni
+          <select id="trials">
+            <option value="10000">10.000</option>
+            <option value="50000" selected>50.000</option>
+            <option value="200000">200.000</option>
+          </select>
+        </label>
+      </div>
+      <div id="deck" class="deck" aria-label="Mazzo da 52 carte"></div>
+      <table class="pk-sel">
+        <tbody>
+          <tr><th scope="row">Le tue carte</th><td id="showH">nessuna</td></tr>
+          <tr><th scope="row">Avversario 1</th><td id="showV">mano casuale</td></tr>
+          <tr><th scope="row">Board</th><td id="showB">vuoto</td></tr>
+        </tbody>
+      </table>
+      <p class="pk-row">
+        <button type="button" id="run" class="main">Simula</button>
+        <button type="button" id="clear" class="plain">Azzera le carte</button>
+      </p>
+      <p class="pk-row pk-ex">Esempi:
+        <button type="button" class="plain" data-ex="AsAh|KsKh||1">A♠ A♥ contro K♠ K♥</button>
+        <button type="button" class="plain" data-ex="AhKh||Qh7h2c|1">A♥ K♥ su flop Q♥ 7♥ 2♣</button>
+        <button type="button" class="plain" data-ex="7s2h|||5">7♠ 2♥ contro 5 avversari</button>
+      </p>
+      <div id="pkout" aria-live="polite"><p>Scegli le tue due carte nel mazzo, poi premi Simula.</p></div>
+    </div>
+    <p class="note">Le mani degli avversari che non hai indicato sono casuali, come se tutti restassero in gioco fino allo showdown. Il calcolo gira nel tuo browser e il codice si legge nel sorgente della pagina.</p>
+
+    <h2>Vittorie, pareggi ed equity: come leggere il risultato</h2>
+    <p>Vittorie e sconfitte sono semplici frequenze, per esempio in quante delle 50.000 mani simulate la tua mano era la migliore allo showdown. Il pareggio vuol dire che almeno un avversario aveva una mano dello stesso valore, e allora il piatto si divide. Con due giocatori ti tocca metà del piatto, con tre giocatori alla pari un terzo.</p>
+    <p>L'equity mette insieme le due cose ed è la quota media di piatto che ti spetta, contando le vittorie intere e le frazioni dei pareggi. Per questo il 7♠ 2♥ contro un avversario vince solo il 31,7% delle volte ma ha un'equity del 34,6%. Pareggia spesso, perché quando le cinque carte migliori sono tutte sul board le due mani si dividono il piatto.</p>
+    <p>Sotto i risultati il simulatore mostra anche con quale combinazione finisci la mano, dalla carta alta alla scala reale. Con A♥ K♥ su un flop Q♥ 7♥ 2♣ chiudi con un colore circa il 35% delle volte, il che corrisponde ai 9 cuori rimasti nel mazzo.</p>
+
+    <h2>Quanto è precisa una simulazione Monte Carlo</h2>
+    <p>Il simulatore non prova tutte le combinazioni possibili, ma ne estrae un campione casuale, come nel metodo descritto da <a href="https://doi.org/10.1080/01621459.1949.10483310">Metropolis e Ulam nel 1949</a>. Prima del flop, in un testa a testa con le mani note, i board possibili sono 1.712.304, e contro più avversari con mani casuali le combinazioni diventano miliardi. Un campione di qualche decina di migliaia di mani basta per un risultato preciso al punto percentuale.</p>
+    <p>Il margine che vedi accanto all'equity è l'intervallo di confidenza al 95%, pari a 1,96 volte la deviazione standard della quota vinta, divisa per la radice del numero di simulazioni. Per dimezzare l'errore servono quattro volte tante mani. Nel caso peggiore, con una mano al 50%, il margine scende così:</p>
+    <table>
+      <thead><tr><th class="num">Simulazioni</th><th class="num">Margine al 95%</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1.000</td><td class="num">±3,1 punti</td></tr>
+        <tr><td class="num">10.000</td><td class="num">±1,0 punti</td></tr>
+        <tr><td class="num">100.000</td><td class="num">±0,31 punti</td></tr>
+        <tr><td class="num">1.000.000</td><td class="num">±0,10 punti</td></tr>
+      </tbody>
+    </table>
+    <p>Per controllare il motore abbiamo calcolato alcune sfide anche in modo esatto, provando tutti i 1.712.304 board con un programma scritto a parte. A♠ A♥ contro K♠ K♥ vince l'82,36% delle volte, pareggia lo 0,54% e ha un'equity dell'82,64%; A♥ K♥ contro Q♠ Q♣ ha un'equity del 46,21%. Con 400.000 simulazioni il motore della pagina dà 82,7% ± 0,12 e 46,3% ± 0,15, dentro il margine.</p>
+
+    <h2>Quanto vale una mano contro 1, 3 o 5 avversari</h2>
+    <p>Più avversari restano in gioco, più scende l'equity anche delle mani migliori. La tabella riporta l'equity prima del flop contro mani casuali, calcolata con 2 milioni di simulazioni per casella (margine sotto ±0,1 punti). Le carte dello stesso seme sono indicate con s, quelle di semi diversi con o.</p>
+    <table>
+      <thead><tr><th>Mano</th><th class="num">1 avversario</th><th class="num">3 avversari</th><th class="num">5 avversari</th></tr></thead>
+      <tbody>
+        <tr><td>A A</td><td class="num">85,2%</td><td class="num">63,9%</td><td class="num">49,2%</td></tr>
+        <tr><td>K K</td><td class="num">82,4%</td><td class="num">58,3%</td><td class="num">43,0%</td></tr>
+        <tr><td>8 8</td><td class="num">69,1%</td><td class="num">37,6%</td><td class="num">24,1%</td></tr>
+        <tr><td>A K s</td><td class="num">67,0%</td><td class="num">41,5%</td><td class="num">31,0%</td></tr>
+        <tr><td>J 10 s</td><td class="num">57,6%</td><td class="num">33,9%</td><td class="num">24,9%</td></tr>
+        <tr><td>7 2 o</td><td class="num">34,6%</td><td class="num">14,3%</td><td class="num">8,6%</td></tr>
+      </tbody>
+    </table>
+    <p>La coppia di 8 batte A K dello stesso seme contro un solo avversario, ma contro tre o cinque scende sotto, e con cinque avversari la supera di poco anche J 10 dello stesso seme. Una coppia media vince spesso da sola contro una mano, mentre con tanti avversari servono scale e colori, che le carte vicine e dello stesso seme formano più spesso. Con cinque avversari anche la coppia d'assi vince meno di una mano su due.</p>
+    <p>Sono numeri contro mani casuali che arrivano tutte allo showdown, quindi più bassi di quelli reali per le mani forti. Al tavolo molti avversari passano prima del flop e quelli che restano hanno in media mani migliori di una mano a caso.</p>
+
+    <h2>Outs e regola del 4 e del 2</h2>
+    <p>Dopo il flop il simulatore fa lo stesso lavoro, ma molti giocatori fanno il conto a mente con gli outs, le carte rimaste nel mazzo che ti darebbero la mano vincente. Con un progetto di colore hai 9 outs, con un progetto di scala bilaterale 8, con entrambi 15. Le carte che non hai visto sono 47 dopo il flop e 46 dopo il turn.</p>
+    <p>La regola pratica dice di moltiplicare gli outs per 4 per la probabilità di chiudere entro il river, e per 2 se manca una sola carta. La tabella confronta la regola con il calcolo esatto, e si vede che la regola del 4 esagera quando gli outs sono tanti.</p>
+    <table>
+      <thead><tr><th class="num">Outs</th><th class="num">Dal flop al river, esatto</th><th class="num">Regola del 4</th><th class="num">Solo il river, esatto</th></tr></thead>
+      <tbody>
+        <tr><td class="num">4</td><td class="num">16,5%</td><td class="num">16%</td><td class="num">8,7%</td></tr>
+        <tr><td class="num">8</td><td class="num">31,5%</td><td class="num">32%</td><td class="num">17,4%</td></tr>
+        <tr><td class="num">9</td><td class="num">35,0%</td><td class="num">36%</td><td class="num">19,6%</td></tr>
+        <tr><td class="num">12</td><td class="num">45,0%</td><td class="num">48%</td><td class="num">26,1%</td></tr>
+        <tr><td class="num">15</td><td class="num">54,1%</td><td class="num">60%</td><td class="num">32,6%</td></tr>
+      </tbody>
+    </table>
+    <p>La formula esatta dal flop è 1 − (47 − outs)/47 × (46 − outs)/46, e dal turn è outs/46. Gli outs però non dicono tutto. Nell'esempio A♥ K♥ su Q♥ 7♥ 2♣ contro una mano casuale l'equity supera il 72%, perché un asso, un re o anche la sola carta alta vincono spesso. Contro Q♦ Q♣, che ha già il tris di donne, la stessa mano scende al 25,6%. Il colore arriva sempre il 35% delle volte, ma quando il board si accoppia il tris diventa full e il colore non basta più.</p>
+
+    <h2>Equity e pot odds: quando chiamare conviene</h2>
+    <p>L'equity diventa utile quando la confronti con il prezzo della chiamata. Se nel piatto ci sono 100 e l'avversario punta 50, devi mettere 50 per vincere un piatto finale di 200, quindi ti serve un'equity di almeno 50/200, il 25%. La formula è chiamata / (piatto + puntata + chiamata).</p>
+    <p>Con 9 outs e una sola carta da vedere hai il 19,6%, meno del 25% richiesto, quindi la chiamata perde in media, a meno che tu non preveda di vincere altre fiches quando chiudi il colore. Il simulatore ti dà il numero da mettere nella formula, ma non sa quanto pagherà l'avversario dopo, né se ha davvero una mano a caso.</p>
+
+    <h2>Poker online simulator: allenarsi gratis senza rischi</h2>
+    <p>Un poker online simulator come questo non è una partita. Non ci sono avversari veri, fiches o puntate, solo il calcolo delle probabilità. È il modo più rapido per farsi un'idea di quanto valgono le mani iniziali e di quanto cambiano con un avversario in più al tavolo.</p>
+    <p>Se ti piace il poker contro la macchina, il <a href="../video-poker/">video poker Jacks or Better gratis</a> usa le stesse combinazioni ma si gioca da soli, con una tabella di pagamento fissa. Per altri giochi da casinò in prova senza soldi ci sono il <a href="../simulatore-blackjack/">simulatore di blackjack con la strategia di base</a> e il <a href="../simulatore-roulette/">simulatore di roulette con le statistiche dei giri</a>.</p>
+    <p>In Italia il poker online con soldi veri è legale solo sui siti presenti nell'<a href="https://www.adm.gov.it/portale/monopoli/giochi/gioco_distanza/gioco_dist_concessionari">elenco dei concessionari autorizzati dall'Agenzia delle Dogane e dei Monopoli</a> ed è vietato ai minori di 18 anni. Prima di usare un calcolatore di equity mentre giochi, controlla il regolamento della room. Questo simulatore è pensato per studiare tra una sessione e l'altra. Nel poker contro altri giocatori la room trattiene una commissione sui piatti (il rake) o sull'iscrizione ai tornei, quindi il tavolo nel suo insieme perde sempre denaro, e una buona equity su una mano non garantisce di chiudere in attivo.</p>
+
+    <h2>Domande frequenti</h2>
+    <h3>Cos'è un poker simulator?</h3>
+    <p>Un poker simulator distribuisce a caso le carte che non conosci migliaia di volte e conta quante volte la tua mano vince, pareggia o perde. Da questi conteggi ricava l'equity, cioè la quota media di piatto che ti spetta, con un margine d'errore che scende quando aumentano le simulazioni.</p>
+    <h3>Come si calcola l'equity nel poker?</h3>
+    <p>L'equity è la percentuale di vittorie più la tua parte dei pareggi, dove un pareggio a due conta metà e a tre un terzo. Si ottiene provando tutti i board possibili oppure, quando le combinazioni sono troppe, con una simulazione Monte Carlo come quella di questa pagina.</p>
+    <h3>Quanto è precisa la simulazione?</h3>
+    <p>Con 50.000 mani simulate il margine al 95% è al massimo di ±0,44 punti percentuali, con 200.000 mani di ±0,22. Il simulatore mostra il margine calcolato sulla tua mano, che di solito è un po' più stretto.</p>
+    <h3>Esiste un poker online simulator gratis?</h3>
+    <p>Sì, questo simulatore funziona nel browser, anche dal cellulare, gratis e senza registrazione. Non si gioca con soldi veri, il simulatore calcola solo le probabilità delle mani di Texas Hold'em.</p>
+    <h3>Che equity ha una coppia d'assi?</h3>
+    <p>Prima del flop la coppia d'assi ha circa l'85% di equity contro una mano casuale, il 64% contro tre avversari e il 49% contro cinque. Contro K♠ K♥ l'equity è dell'82,6%.</p>
+    <footer class="foot">
+      <p>Il gioco d'azzardo comporta un rischio e l'attesa del giocatore è sempre negativa. Il gioco con vincite in denaro è vietato ai minori di 18 anni. Se il gioco ti causa problemi, <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> offre informazioni e aiuto gratuiti.</p>
+      <p><a href="../">Pagine in italiano</a></p>
+    </footer>
+  </main>
+  <script>
+  (function () {
+  // Motore: valutazione delle mani da 5-7 carte e simulazione Monte Carlo dell'equity.
+/* ENGINE-START */
+// Carta = seme * 13 + rango; rango 0 = 2 ... 12 = asso; semi 0 ♠ 1 ♥ 2 ♦ 3 ♣
+function straightTop(m) {
+  // m: maschera di 13 bit dei ranghi; restituisce il rango più alto della scala o -1
+  for (var t = 12; t >= 4; t--) if (((m >> (t - 4)) & 31) === 31) return t;
+  if ((m & 0x100F) === 0x100F) return 3; // A-2-3-4-5
+  return -1;
+}
+function topBits(m, k) {
+  var out = [];
+  for (var r = 12; r >= 0 && out.length < k; r--) if (m & (1 << r)) out.push(r);
+  return out;
+}
+function score(cat, ks) {
+  var v = cat;
+  for (var i = 0; i < 5; i++) v = v * 16 + (ks[i] === undefined ? 0 : ks[i]);
+  return v;
+}
+// Valuta da 5 a 7 carte: punteggio intero, più alto = mano migliore. Categoria = Math.floor(punteggio / 16^5)
+function evalN(cards) {
+  var cnt = [0,0,0,0,0,0,0,0,0,0,0,0,0], sm = [0,0,0,0], sc = [0,0,0,0], all = 0, i, r;
+  for (i = 0; i < cards.length; i++) {
+    var c = cards[i], s = (c / 13) | 0; r = c - s * 13;
+    cnt[r]++; sm[s] |= 1 << r; sc[s]++; all |= 1 << r;
+  }
+  for (i = 0; i < 4; i++) if (sc[i] >= 5) {
+    var st = straightTop(sm[i]);
+    if (st >= 0) return score(8, [st]);
+    return score(5, topBits(sm[i], 5));
+  }
+  var quad = -1, trips = [], pairs = [];
+  for (r = 12; r >= 0; r--) {
+    if (cnt[r] === 4) quad = r; else if (cnt[r] === 3) trips.push(r); else if (cnt[r] === 2) pairs.push(r);
+  }
+  if (quad >= 0) return score(7, [quad, topBits(all & ~(1 << quad), 1)[0]]);
+  if (trips.length && (trips.length > 1 || pairs.length)) {
+    var pr = trips.length > 1 ? Math.max(trips[1], pairs.length ? pairs[0] : -1) : pairs[0];
+    return score(6, [trips[0], pr]);
+  }
+  var stt = straightTop(all);
+  if (stt >= 0) return score(4, [stt]);
+  if (trips.length) return score(3, [trips[0]].concat(topBits(all & ~(1 << trips[0]), 2)));
+  if (pairs.length >= 2) return score(2, [pairs[0], pairs[1], topBits(all & ~(1 << pairs[0]) & ~(1 << pairs[1]), 1)[0]]);
+  if (pairs.length) return score(1, [pairs[0]].concat(topBits(all & ~(1 << pairs[0]), 3)));
+  return score(0, topBits(all, 5));
+}
+var CAT_DIV = 1048576; // 16^5
+// Simulazione: hero = 2 carte, villain = [] o 2 carte (avversario 1 noto), board = 0..5 carte, opp = numero avversari (1..5)
+function simulate(hero, villain, board, opp, trials, rnd) {
+  rnd = rnd || Math.random;
+  var used = {}, i, deck = [];
+  hero.concat(villain, board).forEach(function (c) { used[c] = 1; });
+  for (i = 0; i < 52; i++) if (!used[i]) deck.push(i);
+  var need = 5 - board.length, randOpp = opp - (villain.length === 2 ? 1 : 0);
+  var draw = need + 2 * randOpp, n = deck.length;
+  var win = 0, tie = 0, eq = 0, eq2 = 0, cats = [0,0,0,0,0,0,0,0,0,0];
+  var b = board.slice(), h7 = new Array(7), o7 = new Array(7);
+  for (var t = 0; t < trials; t++) {
+    // Fisher-Yates parziale sulle prime "draw" posizioni
+    for (i = 0; i < draw; i++) {
+      var j = i + Math.floor(rnd() * (n - i)), tmp = deck[i]; deck[i] = deck[j]; deck[j] = tmp;
+    }
+    var full = b.concat(deck.slice(0, need));
+    var hs = evalN(hero.concat(full));
+    var hc = Math.floor(hs / CAT_DIV);
+    if (hc === 8 && (hs % CAT_DIV) >> 16 === 12) hc = 9;
+    cats[hc]++;
+    var best = -1, nBest = 0, k;
+    var others = [];
+    if (villain.length === 2) others.push(evalN(villain.concat(full)));
+    for (k = 0; k < randOpp; k++) others.push(evalN([deck[need + 2 * k], deck[need + 2 * k + 1]].concat(full)));
+    for (k = 0; k < others.length; k++) {
+      if (others[k] > best) { best = others[k]; nBest = 1; } else if (others[k] === best) nBest++;
+    }
+    var share = 0;
+    if (hs > best) { win++; share = 1; }
+    else if (hs === best) { tie++; share = 1 / (nBest + 1); }
+    eq += share; eq2 += share * share;
+  }
+  var m = eq / trials, sd = Math.sqrt(Math.max(eq2 / trials - m * m, 0));
+  return { trials: trials, nWin: win, nTie: tie, sumEq: eq, sumEq2: eq2, catCounts: cats.slice(), win: win / trials, tie: tie / trials, lose: 1 - (win + tie) / trials,
+           equity: m, margin: 1.96 * sd / Math.sqrt(trials), cats: cats.map(function (x) { return x / trials; }) };
+}
+/* ENGINE-END */
+var RANKS = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
+var SUITS = ['♠', '♥', '♦', '♣'];
+var CATS = ['Carta alta', 'Coppia', 'Doppia coppia', 'Tris', 'Scala', 'Colore', 'Full', 'Poker', 'Scala colore', 'Scala reale massima'];
+var LIMIT = { H: 2, V: 2, B: 5 };
+var $ = function (id) { return document.getElementById(id); };
+function label(c) { return RANKS[c % 13] + SUITS[(c / 13) | 0]; }
+function code(s) { return 'shdc'.indexOf(s[1]) * 13 + '23456789TJQKA'.indexOf(s[0]); }
+function pct(x, d) { return (100 * x).toFixed(d === undefined ? 1 : d).replace('.', ','); }
+var where = {}, busy = false, deck = $('deck');
+for (var s = 0; s < 4; s++) for (var r = 12; r >= 0; r--) {
+  var id = s * 13 + r, btn = document.createElement('button');
+  btn.type = 'button'; btn.textContent = label(id); btn.dataset.card = id;
+  btn.setAttribute('aria-pressed', 'false');
+  if (s === 1 || s === 2) btn.className = 'red';
+  deck.appendChild(btn);
+}
+function list(t) { return Object.keys(where).filter(function (k) { return where[k] === t; }).map(Number).sort(function (x, y) { return y % 13 - x % 13 || x - y; }); }
+function paint() {
+  Array.prototype.forEach.call(deck.children, function (b) {
+    var w = where[b.dataset.card];
+    b.classList.toggle('inH', w === 'H'); b.classList.toggle('inV', w === 'V'); b.classList.toggle('inB', w === 'B');
+    b.setAttribute('aria-pressed', w ? 'true' : 'false');
+  });
+  var h = list('H'), v = list('V'), bd = list('B');
+  $('showH').textContent = h.length ? h.map(label).join(' ') : 'nessuna';
+  $('showV').textContent = v.length ? v.map(label).join(' ') : 'mano casuale';
+  $('showB').textContent = bd.length ? bd.map(label).join(' ') : 'vuoto';
+}
+function say(html) { $('pkout').innerHTML = html; }
+deck.addEventListener('click', function (e) {
+  var c = e.target.dataset && e.target.dataset.card;
+  if (c === undefined || busy) return;
+  var t = $('target').value;
+  if (where[c]) delete where[c];
+  else if (list(t).length >= LIMIT[t]) { say('<p>Hai già ' + LIMIT[t] + ' carte in questo spazio: togline una cliccandola, oppure cambia spazio nel menu.</p>'); return; }
+  else {
+    where[c] = t;
+    if (t === 'H' && list('H').length === 2 && !list('B').length) $('target').value = 'B';
+  }
+  paint();
+});
+$('clear').addEventListener('click', function () { if (busy) return; where = {}; $('target').value = 'H'; paint(); say('<p>Scegli le tue due carte nel mazzo, poi premi Simula.</p>'); });
+Array.prototype.forEach.call(document.querySelectorAll('[data-ex]'), function (b) {
+  b.addEventListener('click', function () {
+    if (busy) return;
+    var p = b.dataset.ex.split('|'), keys = ['H', 'V', 'B'];
+    where = {};
+    for (var i = 0; i < 3; i++) for (var j = 0; j < p[i].length; j += 2) where[code(p[i].substr(j, 2))] = keys[i];
+    $('opp').value = p[3];
+    paint(); run();
+  });
+});
+function run() {
+  var h = list('H'), v = list('V'), bd = list('B'), opp = +$('opp').value, T = +$('trials').value;
+  if (h.length !== 2) { say('<p>Scegli le tue due carte (ora ' + h.length + ').</p>'); return; }
+  if (v.length === 1) { say('<p>Per l\'avversario 1 servono due carte, oppure nessuna per una mano casuale.</p>'); return; }
+  if (bd.length === 1 || bd.length === 2) { say('<p>Il board ha 0 carte (prima del flop), 3 (flop), 4 (turn) o 5 (river). Ora ne ha ' + bd.length + '.</p>'); return; }
+  busy = true; $('run').disabled = true;
+  var acc = { n: 0, w: 0, t: 0, e: 0, e2: 0, cats: [0,0,0,0,0,0,0,0,0,0] }, CH = 5000;
+  (function step() {
+    var k = Math.min(CH, T - acc.n), r = simulate(h, v, bd, opp, k);
+    acc.n += k; acc.w += r.nWin; acc.t += r.nTie; acc.e += r.sumEq; acc.e2 += r.sumEq2;
+    for (var i = 0; i < 10; i++) acc.cats[i] += r.catCounts[i];
+    if (acc.n < T) { say('<p>Simulazione in corso: ' + acc.n.toLocaleString('it-IT') + ' mani su ' + T.toLocaleString('it-IT') + '…</p>'); setTimeout(step, 0); return; }
+    var m = acc.e / acc.n, sd = Math.sqrt(Math.max(acc.e2 / acc.n - m * m, 0)), mg = 1.96 * sd / Math.sqrt(acc.n);
+    var who = v.length ? label(v[0]) + ' ' + label(v[1]) + (opp > 1 ? ' e ' + (opp - 1) + (opp > 2 ? ' mani casuali' : ' mano casuale') : '') : (opp === 1 ? '1 mano casuale' : opp + ' mani casuali');
+    var html = '<p class="verdict">' + label(h[0]) + ' ' + label(h[1]) + (bd.length ? ' con board ' + bd.map(label).join(' ') : ' prima del flop') + ' contro ' + who + ': equity ' + pct(m) + '% ± ' + pct(mg, 2) + '</p>';
+    html += '<table><tbody><tr><th scope="row">Vinci</th><td class="num">' + pct(acc.w / acc.n) + '%</td></tr>' +
+      '<tr><th scope="row">Pareggi</th><td class="num">' + pct(acc.t / acc.n) + '%</td></tr>' +
+      '<tr><th scope="row">Perdi</th><td class="num">' + pct(1 - (acc.w + acc.t) / acc.n) + '%</td></tr>' +
+      '<tr><th scope="row">Equity</th><td class="num">' + pct(m) + '% ± ' + pct(mg, 2) + '</td></tr></tbody></table>';
+    html += '<p>Con quale combinazione chiudi la mano (su ' + acc.n.toLocaleString('it-IT') + ' simulazioni):</p><table><tbody>';
+    for (var c = 9; c >= 0; c--) if (acc.cats[c]) html += '<tr><th scope="row">' + CATS[c] + '</th><td class="num">' + (acc.cats[c] / acc.n < 0.0001 ? 'meno dello 0,01%' : pct(acc.cats[c] / acc.n, 2) + '%') + '</td></tr>';
+    html += '</tbody></table>';
+    say(html); busy = false; $('run').disabled = false;
+  })();
+}
+$('run').addEventListener('click', function () { if (!busy) run(); });
+paint();
+  })();
+  </script>
+</body>
+</html>

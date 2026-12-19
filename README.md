@@ -209,6 +209,14 @@ The Spanish hub answers what blackjack is, including the search name 21 blackjac
 
 [Simulador de blackjack](docs/es/simulador-blackjack/index.html): entrenador gratis y simulación de millones de manos comparada con la ventaja teórica.
 
+## Contar cartas en blackjack
+
+[Contar cartas en blackjack](docs/es/contar-cartas-blackjack/index.html): Hi-Lo, conteo real, simulador para practicar y la ventaja real con su varianza.
+
+## Calculadora de blackjack
+
+[Calculadora de blackjack](docs/es/calculadora-blackjack/index.html): valor esperado de cada jugada según tus cartas, la del crupier y las reglas de la mesa.
+
 The fractions, the rule effects, and the links to the Spanish chart and simulator are on [Blackjack](docs/es/blackjack/index.html). The same script reprints the fractions. It still does not produce the −0.004304 figure.
 
 ## Tragamonedas
@@ -218,6 +226,10 @@ The fractions, the rule effects, and the links to the Spanish chart and simulato
 ## Escalera real póker
 
 [Escalera real póker](docs/es/escalera-real-poker/index.html): probabilidad exacta de la escalera real con 5 cartas (1 en 649,740), en Texas Hold'em (1 en 30,940) y en video póker 9/6 (1 en 40,391).
+
+## Simulador de póker
+
+[Simulador de póker](docs/es/simulador-poker/index.html): equity de Texas Hold'em con tus cartas y hasta 5 rivales, con margen de error.
 
 ## Ruleta casino
 
@@ -351,6 +363,14 @@ python3 scripts/baccarat_rule.py
 
 Wie stark die Grundstrategie den Hausvorteil senkt und warum das Spiel trotzdem nicht profitabel wird: Simulation von vier Spielweisen, die teuersten Fehler in Euro und ein Rechner für den erwarteten Verlust. Seite: [Blackjack Basic Strategy](docs/de/blackjack-basic-strategy/index.html).
 
+## Blackjack Kartenwerte (DE)
+
+[Blackjack Kartenwerte](docs/de/blackjack-kartenwerte/index.html): Ass, Bildkarten und Zahlen, Rechner für die Hand und Wahrscheinlichkeiten der Startsummen.
+
+## Kartenzählen beim Blackjack (DE)
+
+[Kartenzählen beim Blackjack](docs/de/kartenzaehlen-blackjack/index.html): Hi-Lo, True Count, Zähltrainer und Simulation zu Vorteil und Ruinrisiko.
+
 ## Blackjack Simulator (DE)
 
 [Blackjack Simulator](docs/de/blackjack-simulator/index.html): Millionen Hände nach deinen Tischregeln, echter Hausvorteil und ganze Spielabende.
@@ -370,6 +390,10 @@ Wie stark die Grundstrategie den Hausvorteil senkt und warum das Spiel trotzdem 
 ## Règles du blackjack (FR)
 
 [Règles du blackjack](docs/fr/regles-du-blackjack/index.html) : déroulé d'une partie selon l'arrêté du 14 mai 2007, assurance, abandon et ce que coûte chaque règle en avantage maison.
+
+## Valeur des cartes au blackjack (FR)
+
+[Valeur des cartes au blackjack](docs/fr/valeur-cartes-blackjack/index.html) : as à 1 ou 11, figures à 10 points, calculateur de main et probabilités exactes des totaux de départ.
 
 ## Simulateur de blackjack (FR)
 
@@ -419,6 +443,10 @@ Wie stark die Grundstrategie den Hausvorteil senkt und warum das Spiel trotzdem 
 
 [Roulette francese](docs/it/roulette-francese/index.html): regole, la partage, en prison e probabilità di ogni puntata.
 
+## Orfanelli roulette (IT)
+
+[Orfanelli alla roulette](docs/it/orfanelli-roulette/index.html): gli 8 numeri, la puntata da 5 fiche, quanto paga ogni numero e il vantaggio del 2,70%.
+
 ## Roulette tavolo (IT)
 
 [Roulette tavolo](docs/it/tavolo-roulette/index.html): il tappeto da cliccare con nome, pagamento e probabilità di ogni puntata.
@@ -430,6 +458,10 @@ Wie stark die Grundstrategie den Hausvorteil senkt und warum das Spiel trotzdem 
 ## Video poker gratis (IT)
 
 [Video poker gratis](docs/it/video-poker/index.html): Jacks or Better con consiglio sulle carte da tenere e ritorno 9/6 al 99,54%.
+
+## Simulatore di poker (IT)
+
+[Simulatore di poker](docs/it/simulatore-poker/index.html): equity di Texas Hold'em con simulazione Monte Carlo e margine di errore.
 
 ## Roulette casino
 

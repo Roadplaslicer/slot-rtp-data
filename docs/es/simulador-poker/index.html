@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Poker simulator: simulador de póker con equity de manos</title>
+  <meta name="description" content="Poker simulator gratis de Texas Hold'em: elige tus cartas y las de hasta 5 rivales, calcula la equity con margen de error o juega una mano completa.">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/es/simulador-poker/">
+  <link rel="alternate" hreflang="en" href="https://roadplaslicer.github.io/slot-rtp-data/poker-odds-calculator/">
+  <link rel="alternate" hreflang="x-default" href="https://roadplaslicer.github.io/slot-rtp-data/poker-odds-calculator/">
+  <link rel="alternate" hreflang="es" href="https://roadplaslicer.github.io/slot-rtp-data/es/simulador-poker/">
+  <link rel="alternate" hreflang="it" href="https://roadplaslicer.github.io/slot-rtp-data/it/simulatore-poker/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Poker simulator: simulador de póker con equity de manos">
+  <meta property="og:description" content="Poker simulator gratis de Texas Hold'em: elige tus cartas y las de hasta 5 rivales, calcula la equity con margen de error o juega una mano completa.">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/es/simulador-poker/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/es/simulador-poker/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:locale" content="es_MX">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Poker simulator: simulador de póker con equity de manos">
+  <meta name="twitter:description" content="Poker simulator gratis de Texas Hold'em: elige tus cartas y las de hasta 5 rivales, calcula la equity con margen de error o juega una mano completa.">
+  <meta name="twitter:image" content="https://roadplaslicer.github.io/slot-rtp-data/es/simulador-poker/cover.webp">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script src="../../assets/promo.js" defer></script>
+  <style>
+    .pk { font: 14px/1.4 "DejaVu Sans", "Nimbus Sans", sans-serif; }
+    .pk .top { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: end; }
+    .pk select { display: block; margin-top: 4px; padding: 7px; font: 15px/1.3 "DejaVu Sans", "Nimbus Sans", sans-serif; border: 1px solid var(--line); background: #fff; color: var(--ink); }
+    .seats { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 8px; }
+    .seat { min-width: 118px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 4px; background: #fff; cursor: pointer; text-align: left; font: 14px/1.35 "DejaVu Sans", "Nimbus Sans", sans-serif; color: var(--ink); }
+    .seat b { display: block; font-size: 12px; font-weight: 600; color: #5d574b; }
+    .seat.on { border-color: #1f6f50; box-shadow: inset 0 0 0 2px #1f6f50; }
+    .deck { display: grid; grid-template-columns: repeat(13, minmax(30px, 1fr)); gap: 3px; overflow-x: auto; min-width: 0; }
+    .deck button { min-height: 38px; padding: 2px; border: 1px solid #cfc6b2; border-radius: 4px; background: #fffdf7; color: #1b1914; cursor: pointer; font: 600 13px/1 "DejaVu Sans", sans-serif; }
+    .deck button.red, .cd.red { color: #b5452b; }
+    .deck button.used { background: #e7e0cf; color: #9a917e; }
+    .deck button.mine { background: #1f6f50; color: #f6f2e8; border-color: #17563e; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .actions button { font: 15px/1.3 "DejaVu Sans", "Nimbus Sans", sans-serif; padding: 9px 13px; cursor: pointer; background: #f6f2e8; color: #1b1914; border: 1px solid #0f5c4c; }
+    .actions button.main { background: #d9a62e; border-color: #a77c19; font-weight: 600; }
+    .actions button:disabled { opacity: .45; cursor: default; }
+    .cd { display: inline-block; min-width: 34px; margin: 0 3px 3px 0; padding: 6px 4px; border: 1px solid #cfc6b2; border-radius: 4px; background: #fffdf7; color: #1b1914; text-align: center; font: 600 15px/1 "DejaVu Sans", sans-serif; }
+    .cd.back { background: #1f6f50; border-color: #17563e; color: #1f6f50; }
+    .msg { min-height: 1.4em; }
+    table.res td, table.res th { font-size: 14px; text-transform: none; letter-spacing: 0; }
+    .bar { height: 8px; background: #e7e0cf; border-radius: 4px; overflow: hidden; min-width: 60px; }
+    .bar i { display: block; height: 100%; background: #1f6f50; }
+    .hand-row { margin: 6px 0; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Simulador de póker Texas Hold'em",
+  "headline": "Poker simulator: simulador de póker con equity de manos",
+  "description": "Poker simulator gratis de Texas Hold'em: elige tus cartas y las de hasta 5 rivales, calcula la equity con margen de error o juega una mano completa.",
+  "url": "https://roadplaslicer.github.io/slot-rtp-data/es/simulador-poker/",
+  "image": "https://roadplaslicer.github.io/slot-rtp-data/es/simulador-poker/cover.webp",
+  "inLanguage": "es-MX",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Cualquiera (funciona en el navegador)",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "MXN"
+  },
+  "datePublished": "2026-12-19",
+  "dateModified": "2026-12-19",
+  "author": {
+    "@type": "Organization",
+    "name": "Roadplaslicer"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Roadplaslicer"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Qué es un poker simulator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Es un programa que reparte manos de póker muchas veces para medir con qué frecuencia gana cada jugador. Este simula Texas Hold'em con tus cartas, las de hasta 5 rivales y el tablero que elijas, y te da la equity de cada mano con su margen de error."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿El simulador de póker online es gratis?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. Funciona en el navegador de la computadora o del celular, sin registro, sin descargas y sin dinero real. Ni las simulaciones ni las manos que juegas tienen apuestas ni premios."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuántas probabilidades tiene AA contra KK?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Antes del flop, A♠A♥ contra K♦K♣ gana el 81.06% de las veces, pierde el 18.55% y empata el 0.38%, lo que da 81.26% de equity a los ases. Si los reyes comparten los dos palos con los ases, como K♠K♥, los ases suben a 82.64%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué tan exacta es una simulación de póker?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Con 10,000 simulaciones el margen es de alrededor de un punto porcentual, y con 200,000 baja a unos 0.2 puntos. Cuando conoces todas las manos puedes usar la cuenta exacta, que revisa todos los tableros posibles y no tiene margen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Un simulador de póker sirve para ganar dinero?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Te enseña cuánto vale una mano en cada momento, pero no te asegura ganancias. En las mesas con dinero real la sala cobra comisión y el resultado depende de las apuestas y de los rivales, no solo de las probabilidades."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>El juego de apuestas implica riesgo. Juega de forma responsable.</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">Actualizado 19.12.2026</p>
+    <p><a href="../">Páginas en español</a></p>
+    <h1>Poker simulator: simula manos de Texas Hold'em y calcula tu equity</h1>
+    <p>Este poker simulator reparte en tu navegador miles de manos de Texas Hold'em con las cartas que tú elijas y te dice qué parte del bote gana cada jugador a la larga, con su margen de error. Pon tus dos cartas, las de 1 a 5 rivales si las conoces y las del flop, el turn o el river que ya salieron; lo que dejes vacío se reparte al azar en cada simulación.</p>
+    <p>Más abajo hay un segundo modo para jugar una mano completa contra rivales con cartas ocultas y ver cómo cambia tu equity en cada calle. Es gratis, sin registro y sin dinero real.</p>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="Poker simulator: mesa de Texas Hold'em con cinco cartas comunitarias y una gráfica de simulaciones que se acercan al valor exacto">
+
+    <h2>Simulador de póker: elige las cartas y calcula la equity</h2>
+    <div class="out pk" id="sim">
+      <div class="top">
+        <label>Rivales
+          <select id="s-opp">
+            <option value="1" selected>1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+          </select>
+        </label>
+        <label>Simulaciones
+          <select id="s-n">
+            <option value="10000">10,000</option>
+            <option value="50000" selected>50,000</option>
+            <option value="200000">200,000</option>
+          </select>
+        </label>
+      </div>
+      <p class="msg">Toca un lugar y luego las cartas que van ahí. Toca una carta ya puesta para quitarla.</p>
+      <div class="seats" id="s-seats"></div>
+      <div class="deck" id="s-deck"></div>
+      <div class="actions">
+        <button type="button" class="main" id="s-run">Calcular equity</button>
+        <button type="button" id="s-exact">Cuenta exacta</button>
+        <button type="button" id="s-clear">Limpiar</button>
+      </div>
+      <div id="s-out" aria-live="polite"><p class="msg"></p></div>
+    </div>
+    <p>La columna de equity es la parte del bote que se lleva cada mano en promedio, con los empates repartidos entre quienes empatan. El número que sigue al signo ± es el margen de error con 95% de confianza. Cuando todas las manos están completas, el botón de cuenta exacta revisa todos los tableros posibles y el margen desaparece; antes del flop son 1,712,304 tableros y tarda alrededor de un segundo.</p>
+
+    <div class="promo-slot" data-slot="in-article"></div>
+
+    <h2>Poker online simulador: juega una mano contra rivales al azar</h2>
+    <p>Aquí recibes dos cartas y tus rivales reciben las suyas boca abajo. En cada calle el simulador calcula tu equity contra cualquier par de cartas que puedan tener y tú decides si sigues o te retiras. Al final se voltean todas las manos, incluso si te retiraste, para que veas qué habría pasado.</p>
+    <div class="out pk" id="hand">
+      <div class="top">
+        <label>Rivales
+          <select id="h-opp">
+            <option value="1">1</option>
+            <option value="2" selected>2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+          </select>
+        </label>
+      </div>
+      <div id="h-table"></div>
+      <div class="actions">
+        <button type="button" class="main" id="h-deal">Repartir mano</button>
+        <button type="button" id="h-next" disabled>Seguir</button>
+        <button type="button" id="h-fold" disabled>Retirarme</button>
+      </div>
+      <p class="msg" id="h-msg" aria-live="polite"></p>
+      <p class="msg" id="h-tally"></p>
+    </div>
+    <p>Los rivales de este modo no apuestan ni se retiran: todos llegan al river. Por eso la cifra que ves es tu equity contra manos al azar. En una mesa real, quien sigue apostando suele tener cartas mejores que el promedio, y tu equity contra esa persona es menor que la que marca el simulador.</p>
+
+    <h2>Qué es la equity y cómo se lee el resultado</h2>
+    <p>La equity es la fracción del bote que te corresponde si todos los jugadores ven las cinco cartas comunitarias sin más apuestas. Si una mano gana el 81.06% de las veces y empata el 0.38%, su equity es 81.06% más la mitad del empate, 81.26%. Con un bote de 1,000 fichas, esa mano vale en promedio 812.6 fichas en ese momento.</p>
+    <p>El simulador separa tres números. "Gana" cuenta las veces que la mano se lleva el bote sola, "Empata" las veces que lo comparte y "Equity" junta las dos cosas. En mesas con varios rivales la diferencia importa: un 7-2 de distinto palo contra 5 rivales gana sola el 7.63% de las veces, pero su equity es 8.59% porque muchas manos se reparten cuando el mejor juego está en la mesa.</p>
+    <p>El orden de las manos, de la carta alta a la escalera real, es el de las <a href="../../poker-rules/">reglas del póker (en inglés)</a>. Si quieres ver cuántas veces sale cada jugada, la página de la <a href="../escalera-real-poker/">probabilidad de la escalera real</a> tiene la tabla completa con cinco y siete cartas.</p>
+
+    <h2>El margen de error: cuántas simulaciones hacen falta</h2>
+    <p>Una simulación de Monte Carlo no cuenta todos los tableros, sino una muestra al azar, así que el resultado se mueve un poco cada vez que la corres. El margen se calcula con la desviación estándar de lo que gana tu mano en cada reparto: 1.96 por la desviación, dividido entre la raíz del número de simulaciones. Para dividir el margen entre cuatro hay que multiplicar las simulaciones por 16.</p>
+    <table>
+      <thead>
+        <tr><th>Simulaciones</th><th>Margen con equity cercana a 50%</th><th>Margen con equity cercana a 81%</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1,000</td><td>±3.10 puntos</td><td>±2.42 puntos</td></tr>
+        <tr><td>10,000</td><td>±0.98 puntos</td><td>±0.76 puntos</td></tr>
+        <tr><td>100,000</td><td>±0.31 puntos</td><td>±0.24 puntos</td></tr>
+        <tr><td>1,000,000</td><td>±0.10 puntos</td><td>±0.08 puntos</td></tr>
+      </tbody>
+    </table>
+    <p>Para decidir si pagas una apuesta casi nunca necesitas más de un punto de precisión, y 10,000 simulaciones bastan. Cuando dos manos están muy parejas, por ejemplo 50.3% contra 49.7%, la diferencia queda dentro del margen y conviene subir a 200,000 o usar la cuenta exacta. Comprobamos el margen corriendo 300 veces la misma situación con 10,000 simulaciones: el valor exacto quedó dentro del rango en el 96.7% de las corridas, en línea con el 95% esperado.</p>
+
+    <h2>Ejemplos calculados: pares contra pares, el flop y las mesas llenas</h2>
+    <p>Los primeros casos son cuentas exactas sobre todos los tableros posibles; los de rivales al azar salen de 1,000,000 de simulaciones cada uno, con un margen de ±0.10 puntos o menos.</p>
+    <table>
+      <thead>
+        <tr><th>Situación</th><th>Mesa</th><th>Equity</th><th>Cálculo</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>A♠A♥ contra K♦K♣</td><td>antes del flop</td><td>81.26% contra 18.74%</td><td>exacto</td></tr>
+        <tr><td>A♠A♥ contra K♠K♥</td><td>antes del flop</td><td>82.64% contra 17.36%</td><td>exacto</td></tr>
+        <tr><td>A♠A♥ contra K♦K♣ contra Q♠Q♦</td><td>antes del flop</td><td>66.87%, 18.52% y 14.62%</td><td>exacto</td></tr>
+        <tr><td>A♥K♥ contra Q♠Q♣</td><td>J♥ 7♥ 2♣</td><td>54.44% contra 45.56%</td><td>exacto</td></tr>
+        <tr><td>A♥K♥ contra Q♠Q♣</td><td>J♥ 7♥ 2♣ 3♠</td><td>34.09% contra 65.91%</td><td>exacto</td></tr>
+        <tr><td>A♠A♥ contra 1, 2 y 5 rivales al azar</td><td>antes del flop</td><td>85.22%, 73.43% y 49.24%</td><td>simulación</td></tr>
+        <tr><td>7♠2♦ contra 1 y 5 rivales al azar</td><td>antes del flop</td><td>34.63% y 8.59%</td><td>simulación</td></tr>
+      </tbody>
+    </table>
+    <p>El famoso "82 contra 18" de ases contra reyes depende de los palos. Cuando los reyes no comparten palo con los ases, como K♦K♣ contra A♠A♥, tienen sus dos colores libres y suben a 18.74%. Cuando comparten los dos palos, como K♠K♥, cada color de los reyes lo bloquea un as del mismo palo y bajan a 17.36%.</p>
+    <p>El ejemplo del flop muestra un proyecto de color con dos cartas altas. En el flop A♥K♥ es ligera favorita contra las damas porque tiene dos cartas por ver; si el turn es un 3♠, le queda una sola y le sirven 15 de las 44 cartas que faltan (9 corazones, 3 ases y 3 reyes), que son el 34.09%. Perder una de las dos cartas por ver le costó a esa mano 20 puntos de equity.</p>
+    <p>La tabla de rivales al azar explica por qué los ases no son una mano segura en una mesa llena. Contra 5 rivales que llegan al river ganan menos de la mitad de las veces, aunque eso sigue siendo casi el triple de la parte justa de uno entre seis, 16.67%. Para tablas de enfrentamientos frecuentes y la regla de 2 y 4 está la <a href="../../poker-odds-calculator/">calculadora de probabilidades de póker en inglés</a>, que cuenta cada caso de forma exacta.</p>
+
+    <h2>Por qué un simulador no te da una estrategia ganadora</h2>
+    <p>La equity mide lo que vale tu mano si nadie vuelve a apostar, y en una mano real casi siempre se vuelve a apostar. El resultado de una mesa de póker depende de cuánto dinero entra en cada calle, de quién se retira y de la posición, cosas que este simulador no modela. Una mano con 30% de equity puede ser una buena decisión si el bote paga lo suficiente, y una con 60% puede ser mala si el rival solo sigue cuando te gana.</p>
+    <p>Además, en las mesas de dinero real la sala cobra una comisión por bote o por torneo, así que el conjunto de jugadores pierde dinero aunque algunos ganen. En los juegos de casino contra la banca, como el <a href="../simulador-blackjack/">simulador de blackjack</a> o el <a href="../simulador-ruleta/">simulador de ruleta</a>, la ventaja de la casa está en las reglas y ninguna forma de jugar la vuelve a tu favor. Usa este simulador para entender las probabilidades, no como promesa de ganancia.</p>
+
+    <h2>El código del simulador</h2>
+    <p>Cada simulación baraja solo las cartas que faltan, completa las manos y el tablero, y busca la mejor mano de cada jugador. El azar viene de <a href="https://developer.mozilla.org/es/docs/Web/API/Crypto/getRandomValues">crypto.getRandomValues</a>, el generador criptográfico del navegador. Esta es la parte central, un poco simplificada:</p>
+    <pre><code>for (it = 0; it &lt; iters; it++) {
+  // barajar solo las cartas que faltan (Fisher-Yates parcial)
+  for (i = 0; i &lt; m; i++) {
+    j = i + Math.floor(rand() * (D - i));
+    t = deck[i]; deck[i] = deck[j]; deck[j] = t;
+  }
+  // completar manos y tablero, comparar y repartir el bote
+  showdown(completar(hands, board, deck), st, 1);
+}
+// margen del 95%: 1.96 * raíz(varianza / n)</code></pre>
+    <p>Cada mano se convierte en un solo número que crece con su fuerza: primero la jugada, de carta alta a escalera de color, y después las cartas que desempatan. Comparamos ese evaluador con otro escrito de forma independiente en 400,000 comparaciones de manos al azar sin una sola diferencia, y la cuenta exacta de A♠A♥ contra K♦K♣ dio con los dos los mismos 1,388,072 tableros ganados por los ases, 317,694 por los reyes y 6,538 empates. Todo corre en tu dispositivo y nada se envía a ningún servidor.</p>
+
+    <div class="promo-slot" data-slot="end"></div>
+
+    <h2 class="faq">Preguntas frecuentes</h2>
+    <h3>¿Qué es un poker simulator?</h3>
+    <p>Es un programa que reparte manos de póker muchas veces para medir con qué frecuencia gana cada jugador. Este simula Texas Hold'em con tus cartas, las de hasta 5 rivales y el tablero que elijas, y te da la equity de cada mano con su margen de error.</p>
+    <h3>¿El simulador de póker online es gratis?</h3>
+    <p>Sí. Funciona en el navegador de la computadora o del celular, sin registro, sin descargas y sin dinero real. Ni las simulaciones ni las manos que juegas tienen apuestas ni premios.</p>
+    <h3>¿Cuántas probabilidades tiene AA contra KK?</h3>
+    <p>Antes del flop, A♠A♥ contra K♦K♣ gana el 81.06% de las veces, pierde el 18.55% y empata el 0.38%, lo que da 81.26% de equity a los ases. Si los reyes comparten los dos palos con los ases, como K♠K♥, los ases suben a 82.64%.</p>
+    <h3>¿Qué tan exacta es una simulación de póker?</h3>
+    <p>Con 10,000 simulaciones el margen es de alrededor de un punto porcentual, y con 200,000 baja a unos 0.2 puntos. Cuando conoces todas las manos puedes usar la cuenta exacta, que revisa todos los tableros posibles y no tiene margen.</p>
+    <h3>¿Un simulador de póker sirve para ganar dinero?</h3>
+    <p>No. Te enseña cuánto vale una mano en cada momento, pero no te asegura ganancias. En las mesas con dinero real la sala cobra comisión y el resultado depende de las apuestas y de los rivales, no solo de las probabilidades.</p>
+    <footer class="foot">
+      <p>El juego de apuestas implica riesgo. Juega de forma responsable. Si el juego causa daño, <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> ofrece información y ayuda. 18+.</p>
+    </footer>
+  </main>
+  <script>
+(function () {
+/* ENGINE-START */
+var RANKS = ['2', '3', '4', '5', '6', '7', '8', '9', 'T', 'J', 'Q', 'K', 'A'];
+var SUITS = ['♠', '♥', '♦', '♣'];
+var CATS = ['Carta alta', 'Par', 'Doble par', 'Trío', 'Escalera', 'Color', 'Full', 'Póker', 'Escalera de color', 'Escalera real'];
+function rankOf(c) { return c % 13; }
+function suitOf(c) { return (c / 13) | 0; }
+function cardLabel(c) { return (rankOf(c) === 8 ? '10' : RANKS[rankOf(c)]) + SUITS[suitOf(c)]; }
+// carta más alta de una escalera dentro de una máscara de 13 bits (-1 si no hay)
+function straightTop(m) {
+  for (var t = 12; t >= 4; t--) if (((m >> (t - 4)) & 31) === 31) return t;
+  if ((m & 0x100F) === 0x100F) return 3; // A-2-3-4-5
+  return -1;
+}
+function topBits(m, n, out) {
+  for (var r = 12; r >= 0 && n > 0; r--) if (m & (1 << r)) { out.push(r); n--; }
+  return out;
+}
+function pack(cat, ks) {
+  var v = cat;
+  for (var i = 0; i < 5; i++) v = v * 13 + (i < ks.length ? ks[i] : 0);
+  return v;
+}
+// valor de la mejor mano de 5 a 7 cartas: número más alto = mano mejor
+function score(cards) {
+  var cnt = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], sm = [0, 0, 0, 0], sc = [0, 0, 0, 0], all = 0, i, r;
+  for (i = 0; i < cards.length; i++) {
+    r = cards[i] % 13; var s = (cards[i] / 13) | 0;
+    cnt[r]++; sm[s] |= 1 << r; sc[s]++; all |= 1 << r;
+  }
+  for (s = 0; s < 4; s++) if (sc[s] >= 5) {
+    var sf = straightTop(sm[s]);
+    if (sf >= 0) return pack(8, [sf]);
+    var fl = topBits(sm[s], 5, []);
+    var quadsOrFull = false;
+    for (r = 0; r < 13; r++) if (cnt[r] >= 3) quadsOrFull = true;
+    if (!quadsOrFull) return pack(5, fl);
+    var flushScore = pack(5, fl);
+    break;
+  }
+  var q = -1, t1 = -1, t2 = -1, p1 = -1, p2 = -1;
+  for (r = 12; r >= 0; r--) {
+    if (cnt[r] === 4) q = r;
+    else if (cnt[r] === 3) { if (t1 < 0) t1 = r; else if (t2 < 0) t2 = r; }
+    else if (cnt[r] === 2) { if (p1 < 0) p1 = r; else if (p2 < 0) p2 = r; }
+  }
+  if (q >= 0) return pack(7, [q, topBits(all & ~(1 << q), 1, [])[0]]);
+  if (t1 >= 0 && (t2 >= 0 || p1 >= 0)) return pack(6, [t1, Math.max(t2, p1)]);
+  if (flushScore !== undefined) return flushScore;
+  var st = straightTop(all);
+  if (st >= 0) return pack(4, [st]);
+  if (t1 >= 0) return pack(3, topBits(all & ~(1 << t1), 2, [t1]));
+  if (p1 >= 0 && p2 >= 0) return pack(2, topBits(all & ~(1 << p1) & ~(1 << p2), 1, [p1, p2]));
+  if (p1 >= 0) return pack(1, topBits(all & ~(1 << p1), 3, [p1]));
+  return pack(0, topBits(all, 5, []));
+}
+function category(v) {
+  var cat = Math.floor(v / 371293);
+  if (cat === 8 && Math.floor(v / 28561) % 13 === 12) return 9;
+  return cat;
+}
+// generador: crypto en el navegador, o la función que se pase
+function makeRand(src) {
+  if (src) return src;
+  if (typeof crypto !== 'undefined' && crypto.getRandomValues) {
+    var buf = new Uint32Array(1024), k = 1024;
+    return function () { if (k === 1024) { crypto.getRandomValues(buf); k = 0; } return buf[k++] / 4294967296; };
+  }
+  return Math.random;
+}
+// hands: arreglo de manos (cada una 0, 1 o 2 cartas conocidas); board: 0 a 5 cartas
+function setup(hands, board) {
+  var used = {}, i, j;
+  hands.concat([board]).forEach(function (h) { h.forEach(function (c) { if (used[c]) throw new Error('carta repetida'); used[c] = 1; }); });
+  var deck = [];
+  for (i = 0; i < 52; i++) if (!used[i]) deck.push(i);
+  var missing = 5 - board.length;
+  for (j = 0; j < hands.length; j++) missing += 2 - hands[j].length;
+  return { deck: deck, missing: missing };
+}
+function newStats(n) {
+  var st = { n: 0, win: [], tie: [], eq: [], eq2: [] };
+  for (var i = 0; i < n; i++) { st.win.push(0); st.tie.push(0); st.eq.push(0); st.eq2.push(0); }
+  return st;
+}
+function showdown(full, st, w) {
+  var best = -1, k = 0, sc = [], i;
+  for (i = 0; i < full.length; i++) { sc[i] = score(full[i]); if (sc[i] > best) { best = sc[i]; k = 1; } else if (sc[i] === best) k++; }
+  for (i = 0; i < full.length; i++) {
+    var e = sc[i] === best ? 1 / k : 0;
+    if (sc[i] === best) { if (k === 1) st.win[i] += w; else st.tie[i] += w; }
+    st.eq[i] += e * w; st.eq2[i] += e * e * w;
+  }
+  st.n += w;
+}
+// Monte Carlo: reparte al azar lo que falta, iters veces
+function simulate(hands, board, iters, st, rand) {
+  rand = makeRand(rand);
+  var s = setup(hands, board), deck = s.deck, D = deck.length, m = s.missing, it, i, j;
+  st = st || newStats(hands.length);
+  for (it = 0; it < iters; it++) {
+    for (i = 0; i < m; i++) { j = i + Math.floor(rand() * (D - i)); var t = deck[i]; deck[i] = deck[j]; deck[j] = t; }
+    var p = 0, b = board.slice();
+    var full = hands.map(function (h) { var x = h.slice(); while (x.length < 2) x.push(deck[p++]); return x; });
+    while (b.length < 5) b.push(deck[p++]);
+    for (i = 0; i < full.length; i++) full[i] = full[i].concat(b);
+    showdown(full, st, 1);
+  }
+  return st;
+}
+function choose(n, k) { var r = 1; for (var i = 0; i < k; i++) r = r * (n - i) / (i + 1); return Math.round(r); }
+// cuenta exacta: solo cuando todas las manos son conocidas
+function exact(hands, board) {
+  var s = setup(hands, board), deck = s.deck, k = 5 - board.length, st = newStats(hands.length);
+  var idx = [], i;
+  for (i = 0; i < k; i++) idx.push(i);
+  while (true) {
+    var b = board.slice();
+    for (i = 0; i < k; i++) b.push(deck[idx[i]]);
+    showdown(hands.map(function (h) { return h.concat(b); }), st, 1);
+    i = k - 1;
+    while (i >= 0 && idx[i] === deck.length - k + i) i--;
+    if (i < 0) break;
+    idx[i]++;
+    for (var j = i + 1; j < k; j++) idx[j] = idx[j - 1] + 1;
+  }
+  return st;
+}
+// porcentajes y margen del 95% para cada jugador
+function summary(st, isExact) {
+  return st.eq.map(function (e, i) {
+    var mean = e / st.n, v = st.eq2[i] / st.n - mean * mean;
+    return { win: st.win[i] / st.n, tie: st.tie[i] / st.n, eq: mean, moe: isExact ? 0 : 1.96 * Math.sqrt(Math.max(v, 0) / st.n) };
+  });
+}
+/* ENGINE-END */
+var $ = function (id) { return document.getElementById(id); };
+function fmt(x) { return (x * 100).toFixed(2) + '%'; }
+function cardHtml(c) { return '<span class="cd' + (suitOf(c) === 1 || suitOf(c) === 2 ? ' red' : '') + '">' + cardLabel(c) + '</span>'; }
+function backs(n) { var s = ''; for (var i = 0; i < n; i++) s += '<span class="cd back">··</span>'; return s; }
+function handName(cards) { return CATS[category(score(cards))]; }
+
+/* ---- simulador con cartas elegidas ---- */
+var seats = { me: [], board: [] }, target = 'me', busy = false;
+function oppCount() { return +$('s-opp').value; }
+function seatIds() { var l = ['me']; for (var i = 1; i <= oppCount(); i++) l.push('o' + i); l.push('board'); return l; }
+function seatName(id) { return id === 'me' ? 'Tú' : id === 'board' ? 'Mesa' : 'Rival ' + id.slice(1); }
+function cap(id) { return id === 'board' ? 5 : 2; }
+function owner(c) { var ids = Object.keys(seats); for (var i = 0; i < ids.length; i++) if (seats[ids[i]].indexOf(c) >= 0) return ids[i]; return null; }
+for (var k = 1; k <= 5; k++) seats['o' + k] = [];
+var deckEl = $('s-deck');
+for (var s = 0; s < 4; s++) for (var r = 12; r >= 0; r--) {
+  var b = document.createElement('button'), id = s * 13 + r;
+  b.type = 'button'; b.dataset.card = id; b.textContent = cardLabel(id);
+  if (s === 1 || s === 2) b.className = 'red';
+  deckEl.appendChild(b);
+}
+function drawSeats() {
+  var html = '';
+  seatIds().forEach(function (id) {
+    var cs = seats[id];
+    html += '<button type="button" class="seat' + (id === target ? ' on' : '') + '" data-seat="' + id + '"><b>' + seatName(id) + '</b>' +
+      (cs.length ? cs.map(cardLabel).join(' ') : 'al azar') + (cs.length && cs.length < cap(id) ? ' + azar' : '') + '</button>';
+  });
+  $('s-seats').innerHTML = html;
+  Array.prototype.forEach.call(deckEl.children, function (bt) {
+    var o = owner(+bt.dataset.card), active = seatIds().indexOf(o) >= 0;
+    bt.classList.toggle('used', !!o && active && o !== target);
+    bt.classList.toggle('mine', !!o && o === target);
+  });
+  var all = seatIds().filter(function (x) { return x !== 'board'; }).every(function (x) { return seats[x].length === 2; });
+  $('s-exact').disabled = !all;
+}
+$('s-seats').addEventListener('click', function (e) {
+  var bt = e.target.closest('[data-seat]'); if (!bt) return;
+  target = bt.dataset.seat; drawSeats();
+});
+deckEl.addEventListener('click', function (e) {
+  var c = e.target.dataset && e.target.dataset.card; if (c === undefined || busy) return;
+  c = +c; var o = owner(c);
+  if (o) { seats[o].splice(seats[o].indexOf(c), 1); if (seatIds().indexOf(o) >= 0) target = o; }
+  else if (seats[target].length < cap(target)) seats[target].push(c);
+  else { msg('Ese lugar ya está completo. Elige otro lugar o quita una carta.'); return; }
+  if (seats[target].length === cap(target)) {
+    var ids = seatIds(), nx = ids.filter(function (x) { return seats[x].length < cap(x); })[0];
+    if (nx) target = nx;
+  }
+  msg(''); drawSeats();
+});
+$('s-opp').addEventListener('change', function () {
+  for (var i = oppCount() + 1; i <= 5; i++) seats['o' + i] = [];
+  if (seatIds().indexOf(target) < 0) target = 'me';
+  drawSeats();
+});
+$('s-clear').addEventListener('click', function () { if (busy) return; Object.keys(seats).forEach(function (x) { seats[x] = []; }); target = 'me'; msg(''); drawSeats(); });
+function msg(t) { $('s-out').innerHTML = '<p class="msg">' + t + '</p>'; }
+function players() { return seatIds().filter(function (x) { return x !== 'board'; }); }
+function render(st, isExact) {
+  var sm = summary(st, isExact), ps = players();
+  var html = '<table class="res"><thead><tr><th>Jugador</th><th>Cartas</th><th>Gana</th><th>Empata</th><th>Equity</th><th></th></tr></thead><tbody>';
+  sm.forEach(function (x, i) {
+    var cs = seats[ps[i]];
+    html += '<tr><td>' + seatName(ps[i]) + '</td><td>' + (cs.length ? cs.map(cardLabel).join(' ') : 'al azar') + (cs.length === 1 ? ' + azar' : '') +
+      '</td><td>' + fmt(x.win) + '</td><td>' + fmt(x.tie) + '</td><td>' + fmt(x.eq) + (isExact ? '' : ' ±' + (x.moe * 100).toFixed(2)) +
+      '</td><td><div class="bar"><i style="width:' + (x.eq * 100).toFixed(1) + '%"></i></div></td></tr>';
+  });
+  html += '</tbody></table><p class="msg">' + (isExact ? 'Cuenta exacta sobre ' + st.n.toLocaleString('en-US') + ' tableros.' :
+    st.n.toLocaleString('en-US') + ' simulaciones. Margen de error con 95% de confianza, en puntos porcentuales.') + '</p>';
+  $('s-out').innerHTML = html;
+}
+function hands() { return players().map(function (x) { return seats[x].slice(); }); }
+$('s-run').addEventListener('click', function () {
+  if (busy) return;
+  var hs = hands(), bd = seats.board.slice(), total = +$('s-n').value, st = newStats(hs.length), chunk = 5000;
+  if (bd.length > 5) return;
+  busy = true;
+  (function step() {
+    simulate(hs, bd, Math.min(chunk, total - st.n), st);
+    if (st.n < total) { msg('Simulando… ' + Math.round(st.n / total * 100) + '%'); setTimeout(step, 0); }
+    else { busy = false; render(st, false); }
+  })();
+});
+$('s-exact').addEventListener('click', function () {
+  if (busy) return;
+  busy = true; msg('Contando todos los tableros…');
+  setTimeout(function () { var st = exact(hands(), seats.board.slice()); busy = false; render(st, true); }, 20);
+});
+drawSeats();
+
+/* ---- jugar una mano ---- */
+var H = null, tally = { n: 0, w: 0, t: 0, l: 0, f: 0 };
+var STREETS = ['Antes del flop', 'Flop', 'Turn', 'River'], SHOWN = [0, 3, 4, 5];
+function dealHand() {
+  var d = [], i, j, t, n = +$('h-opp').value;
+  for (i = 0; i < 52; i++) d.push(i);
+  var rand = makeRand();
+  for (i = 0; i < 51; i++) { j = i + Math.floor(rand() * (52 - i)); t = d[i]; d[i] = d[j]; d[j] = t; }
+  H = { me: d.slice(0, 2), opp: [], board: [], street: 0, folded: false, done: false };
+  for (i = 0; i < n; i++) H.opp.push(d.slice(2 + 2 * i, 4 + 2 * i));
+  H.board = d.slice(2 + 2 * n, 7 + 2 * n);
+}
+function myEquity() {
+  var hs = [H.me]; H.opp.forEach(function () { hs.push([]); });
+  return summary(simulate(hs, H.board.slice(0, SHOWN[H.street]), 20000), false)[0];
+}
+function drawHand() {
+  var shown = SHOWN[H.street], html = '<p class="hand-row"><b>Mesa:</b> ' + H.board.slice(0, shown).map(cardHtml).join('') + backs(5 - shown) + '</p>';
+  html += '<p class="hand-row"><b>Tú:</b> ' + H.me.map(cardHtml).join('') + (shown >= 3 ? ' ' + handName(H.me.concat(H.board.slice(0, shown))) : '') + '</p>';
+  H.opp.forEach(function (o, i) {
+    html += '<p class="hand-row"><b>Rival ' + (i + 1) + ':</b> ' + (H.done ? o.map(cardHtml).join('') + ' ' + handName(o.concat(H.board)) : backs(2)) + '</p>';
+  });
+  $('h-table').innerHTML = html;
+}
+function finish() {
+  H.done = true; H.street = 3;
+  var all = [H.me].concat(H.opp).map(function (h) { return score(h.concat(H.board)); }), best = Math.max.apply(null, all);
+  var winners = all.filter(function (x) { return x === best; }).length, mine = all[0] === best;
+  var res = mine ? (winners === 1 ? 'ganas' : 'empatas') : 'pierdes';
+  tally.n++;
+  if (H.folded) { tally.f++; $('h-msg').textContent = 'Te retiraste. Si hubieras llegado al river, ' + (res === 'ganas' ? 'habrías ganado' : res === 'empatas' ? 'habrías empatado' : 'habrías perdido') + ' con ' + handName(H.me.concat(H.board)) + '.'; }
+  else {
+    if (res === 'ganas') tally.w++; else if (res === 'empatas') tally.t++; else tally.l++;
+    $('h-msg').textContent = 'Showdown: ' + res + ' con ' + handName(H.me.concat(H.board)) + (winners > 1 && mine ? ' y repartes el bote entre ' + winners + '.' : '.');
+  }
+  $('h-tally').textContent = 'Manos: ' + tally.n + ' · ganadas ' + tally.w + ' · empatadas ' + tally.t + ' · perdidas ' + tally.l + ' · retiradas ' + tally.f;
+  $('h-next').disabled = true; $('h-fold').disabled = true;
+  drawHand();
+}
+function showStreet() {
+  drawHand();
+  var e = myEquity();
+  $('h-msg').textContent = STREETS[H.street] + ': tu equity contra ' + H.opp.length + (H.opp.length === 1 ? ' rival' : ' rivales') + ' es ' + fmt(e.eq) + ' (±' + (e.moe * 100).toFixed(1) + ').';
+  $('h-next').textContent = H.street === 3 ? 'Ver showdown' : 'Seguir al ' + STREETS[H.street + 1].toLowerCase();
+}
+$('h-deal').addEventListener('click', function () {
+  dealHand(); $('h-next').disabled = false; $('h-fold').disabled = false; showStreet();
+});
+$('h-next').addEventListener('click', function () {
+  if (!H || H.done) return;
+  if (H.street === 3) finish(); else { H.street++; showStreet(); }
+});
+$('h-fold').addEventListener('click', function () { if (!H || H.done) return; H.folded = true; finish(); });
+})();
+  </script>
+</body>
+</html>
