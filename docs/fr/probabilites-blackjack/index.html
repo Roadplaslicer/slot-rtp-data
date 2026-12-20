@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Table probabilité blackjack : croupier et joueur</title>
+  <meta name="description" content="Table probabilité blackjack sur six jeux : chances du croupier de finir à 17, 18, 19, 20, 21, de faire blackjack ou de sauter selon sa carte visible.">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/fr/probabilites-blackjack/">
+  <link rel="alternate" hreflang="fr" href="https://roadplaslicer.github.io/slot-rtp-data/fr/probabilites-blackjack/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Table probabilité blackjack : croupier et joueur">
+  <meta property="og:description" content="Table probabilité blackjack sur six jeux : chances du croupier de finir à 17, 18, 19, 20, 21, de faire blackjack ou de sauter selon sa carte visible.">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/fr/probabilites-blackjack/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/fr/probabilites-blackjack/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Table probabilité blackjack : les chances du croupier et du joueur",
+  "description": "Table probabilité blackjack sur six jeux : chances du croupier de finir à 17, 18, 19, 20, 21, de faire blackjack ou de sauter selon sa carte visible.",
+  "url": "https://roadplaslicer.github.io/slot-rtp-data/fr/probabilites-blackjack/",
+  "mainEntityOfPage": "https://roadplaslicer.github.io/slot-rtp-data/fr/probabilites-blackjack/",
+  "image": "https://roadplaslicer.github.io/slot-rtp-data/fr/probabilites-blackjack/cover.webp",
+  "inLanguage": "fr",
+  "datePublished": "2026-12-20",
+  "dateModified": "2026-12-20",
+  "author": {
+    "@type": "Organization",
+    "name": "Roadplaslicer"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Roadplaslicer"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Quelle est la probabilité que le croupier saute au blackjack ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sur six jeux, avec la règle française, le croupier dépasse 21 dans 28,2 % des mains, toutes cartes visibles confondues. Le chiffre dépend surtout de sa carte visible : de 35,4 % avec un 2 à 42,3 % avec un 6, puis 26,2 % avec un 7 et 11,5 % seulement avec un as."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Avec quelle carte visible le croupier saute-t-il le plus ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Avec un 6 : 42,3 % sur six jeux quand il reste sur 17 souple, 43,9 % quand il doit tirer. Le 5 suit de près avec 41,8 %. Avec un as visible, il saute le moins souvent, d'autant qu'il fait blackjack dans 30,9 % des cas."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quelle est la probabilité d'avoir un blackjack ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "4,75 % sur six jeux, soit environ une main sur 21, pour vous comme pour le croupier tant que sa carte visible n'est pas connue. Quand il montre un as, la probabilité qu'il ait blackjack monte à 30,9 %, et elle est de 7,7 % quand il montre un 10 ou une figure."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Pourquoi les tables de probabilité du blackjack ne donnent-elles pas toutes les mêmes chiffres ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Elles ne supposent pas les mêmes règles. Le nombre de jeux, la règle du 17 souple et surtout la vérification du blackjack changent les chiffres. Avec un as visible, le croupier saute 11,5 % du temps sur une table française sans carte cachée, et 16,7 % sur une table où il a déjà vérifié qu'il n'avait pas de blackjack."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Les jeux d'argent comportent un risque. Jouez de façon responsable.</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">Mise à jour 20.12.2026</p>
+    <p><a href="../">Pages en français</a></p>
+    <h1>Table probabilité blackjack : les chances du croupier et du joueur</h1>
+    <p>Notre table probabilité blackjack donne, pour chacune des dix cartes visibles du croupier, ses chances exactes de finir à 17, 18, 19, 20 ou 21, de faire blackjack ou de dépasser 21. Avec un 6 visible, il saute dans 42,3 % des cas, avec un as dans 11,5 % seulement, sur un sabot de six jeux où il reste sur 17 souple, comme dans les casinos français.</p>
+    <p>Plutôt qu'une simulation, le programme parcourt toutes les suites de cartes que le croupier peut tirer et pèse chacune selon ce qui reste dans le sabot. Vous trouverez plus bas la même table pour un croupier qui tire sur 17 souple, la version « sachant qu'il n'a pas de blackjack » des tables américaines, le côté joueur et un calculateur pour d'autres nombres de jeux.</p>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="Table probabilité blackjack : deux cartes et une grille de probabilités colorée sur un tapis vert face à la mer">
+
+    <h2>Table des probabilités du croupier selon sa carte visible</h2>
+    <p>Chaque ligne correspond à la carte que vous voyez devant le croupier, et chaque case à la probabilité, en pourcentage, qu'il termine sur ce résultat. En France, le croupier ne prend sa deuxième carte qu'après les joueurs et ne regarde donc rien à l'avance. Son blackjack fait partie des issues possibles, d'où la colonne BJ, et chaque ligne fait 100 % à l'arrondi près.</p>
+    <table>
+      <thead>
+        <tr><th>Carte visible</th><th class="num">17</th><th class="num">18</th><th class="num">19</th><th class="num">20</th><th class="num">21</th><th class="num">BJ</th><th class="num">Saute</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>2</td><td class="num">14,0</td><td class="num">13,4</td><td class="num">13,0</td><td class="num">12,4</td><td class="num">11,8</td><td class="num">0,0</td><td class="num"><strong>35,4</strong></td></tr>
+        <tr><td>3</td><td class="num">13,4</td><td class="num">13,1</td><td class="num">12,5</td><td class="num">12,1</td><td class="num">11,5</td><td class="num">0,0</td><td class="num"><strong>37,4</strong></td></tr>
+        <tr><td>4</td><td class="num">13,1</td><td class="num">12,4</td><td class="num">12,1</td><td class="num">11,6</td><td class="num">11,2</td><td class="num">0,0</td><td class="num"><strong>39,6</strong></td></tr>
+        <tr><td>5</td><td class="num">12,2</td><td class="num">12,2</td><td class="num">11,8</td><td class="num">11,2</td><td class="num">10,8</td><td class="num">0,0</td><td class="num"><strong>41,8</strong></td></tr>
+        <tr><td>6</td><td class="num">16,6</td><td class="num">10,6</td><td class="num">10,6</td><td class="num">10,2</td><td class="num">9,7</td><td class="num">0,0</td><td class="num"><strong>42,3</strong></td></tr>
+        <tr><td>7</td><td class="num">36,9</td><td class="num">13,8</td><td class="num">7,8</td><td class="num">7,9</td><td class="num">7,4</td><td class="num">0,0</td><td class="num"><strong>26,2</strong></td></tr>
+        <tr><td>8</td><td class="num">12,9</td><td class="num">36,0</td><td class="num">12,9</td><td class="num">6,9</td><td class="num">6,9</td><td class="num">0,0</td><td class="num"><strong>24,4</strong></td></tr>
+        <tr><td>9</td><td class="num">12,0</td><td class="num">11,7</td><td class="num">35,2</td><td class="num">12,0</td><td class="num">6,1</td><td class="num">0,0</td><td class="num"><strong>22,9</strong></td></tr>
+        <tr><td>10, V, D, R</td><td class="num">11,2</td><td class="num">11,2</td><td class="num">11,2</td><td class="num">34,0</td><td class="num">3,5</td><td class="num">7,7</td><td class="num"><strong>21,2</strong></td></tr>
+        <tr><td>As</td><td class="num">13,0</td><td class="num">13,1</td><td class="num">13,1</td><td class="num">13,1</td><td class="num">5,4</td><td class="num">30,9</td><td class="num"><strong>11,5</strong></td></tr>
+      </tbody>
+    </table>
+    <p class="note">Six jeux de 52 cartes, croupier qui reste sur tous les 17 (S17), sans carte cachée. Seule la carte visible est retirée du sabot.</p>
+    <p>Regardez d'abord la colonne de droite. De 2 à 6, le croupier doit souvent tirer plusieurs cartes depuis un total faible et saute de 35 à 42 % du temps, avec un pic sur le 6. À partir du 7, la probabilité retombe sous 27 %, parce qu'une seule carte à 10 points suffit souvent à le faire rester. Une carte forte visible fixe aussi le total le plus probable : 17 avec un 7 (36,9 %), 18 avec un 8 (36,0 %), 19 avec un 9 (35,2 %), 20 avec un 10 (34,0 %). Ce pic vient de la carte à 10 points qui tombe en deuxième position près d'une fois sur trois.</p>
+    <p>Avec un 6 visible, le croupier finit sur 17 dans 16,6 % des cas, plus souvent que sur 18, 19 ou 20. Un as tiré sur ce 6 donne un 17 souple sur lequel il doit rester, alors qu'avec un 5 visible il continuerait à tirer. L'ordre de distribution et la façon de compter l'as sont détaillés dans les <a href="../regles-du-blackjack/">règles du blackjack en France</a>.</p>
+
+    <h2>Avec ou sans vérification du blackjack : deux tables différentes</h2>
+    <p>Beaucoup de tables de proba blackjack en ligne viennent du jeu américain. Là-bas, avec un as ou un 10 visible, le croupier regarde sa carte cachée tout de suite et révèle son blackjack avant que vous ne jouiez. Si la partie continue, vous savez qu'il n'en a pas, et les probabilités se calculent sous cette condition. Les lignes 2 à 9 ne changent pas, seules celles du 10 et de l'as bougent :</p>
+    <table>
+      <thead>
+        <tr><th>Carte visible</th><th class="num">17</th><th class="num">18</th><th class="num">19</th><th class="num">20</th><th class="num">21</th><th class="num">Saute</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>2</td><td class="num">14,0</td><td class="num">13,4</td><td class="num">13,0</td><td class="num">12,4</td><td class="num">11,8</td><td class="num"><strong>35,4</strong></td></tr>
+        <tr><td>3</td><td class="num">13,4</td><td class="num">13,1</td><td class="num">12,5</td><td class="num">12,1</td><td class="num">11,5</td><td class="num"><strong>37,4</strong></td></tr>
+        <tr><td>4</td><td class="num">13,1</td><td class="num">12,4</td><td class="num">12,1</td><td class="num">11,6</td><td class="num">11,2</td><td class="num"><strong>39,6</strong></td></tr>
+        <tr><td>5</td><td class="num">12,2</td><td class="num">12,2</td><td class="num">11,8</td><td class="num">11,2</td><td class="num">10,8</td><td class="num"><strong>41,8</strong></td></tr>
+        <tr><td>6</td><td class="num">16,6</td><td class="num">10,6</td><td class="num">10,6</td><td class="num">10,2</td><td class="num">9,7</td><td class="num"><strong>42,3</strong></td></tr>
+        <tr><td>7</td><td class="num">36,9</td><td class="num">13,8</td><td class="num">7,8</td><td class="num">7,9</td><td class="num">7,4</td><td class="num"><strong>26,2</strong></td></tr>
+        <tr><td>8</td><td class="num">12,9</td><td class="num">36,0</td><td class="num">12,9</td><td class="num">6,9</td><td class="num">6,9</td><td class="num"><strong>24,4</strong></td></tr>
+        <tr><td>9</td><td class="num">12,0</td><td class="num">11,7</td><td class="num">35,2</td><td class="num">12,0</td><td class="num">6,1</td><td class="num"><strong>22,9</strong></td></tr>
+        <tr><td>10, V, D, R</td><td class="num">12,1</td><td class="num">12,1</td><td class="num">12,1</td><td class="num">36,8</td><td class="num">3,8</td><td class="num"><strong>23,0</strong></td></tr>
+        <tr><td>As</td><td class="num">18,8</td><td class="num">18,9</td><td class="num">18,9</td><td class="num">18,9</td><td class="num">7,7</td><td class="num"><strong>16,7</strong></td></tr>
+      </tbody>
+    </table>
+    <p class="note">Mêmes règles, probabilités sachant que le croupier n'a pas de blackjack.</p>
+    <p>Avec un as visible, le croupier saute 16,7 % du temps une fois son blackjack écarté, contre 11,5 % dans la table française. Il n'y a pas de contradiction, car en France ces 30,9 % de blackjacks restent dans le calcul et vous ne les découvrez qu'à la fin. Face à un 10, le même effet fait passer la probabilité qu'il saute de 21,2 % à 23,0 %. Prenez donc la table qui correspond à votre jeu : la première si le croupier n'a qu'une carte devant lui pendant que vous jouez, la seconde s'il a vérifié son blackjack.</p>
+
+    <h2>Si le croupier tire sur 17 souple (H17)</h2>
+    <p>À l'étranger, certaines tables font tirer le croupier sur un 17 souple, c'est-à-dire un 17 où l'as compte 11, comme as et 6. Il remplace alors un 17 assuré par une main qui peut encore monter à 18, 19, 20 ou 21, ou redescendre et sauter. Voici la table sans vérification avec cette règle :</p>
+    <table>
+      <thead>
+        <tr><th>Carte visible</th><th class="num">17</th><th class="num">18</th><th class="num">19</th><th class="num">20</th><th class="num">21</th><th class="num">BJ</th><th class="num">Saute</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>2</td><td class="num">13,0</td><td class="num">13,6</td><td class="num">13,2</td><td class="num">12,6</td><td class="num">12,0</td><td class="num">0,0</td><td class="num"><strong>35,7</strong></td></tr>
+        <tr><td>3</td><td class="num">12,6</td><td class="num">13,2</td><td class="num">12,7</td><td class="num">12,2</td><td class="num">11,6</td><td class="num">0,0</td><td class="num"><strong>37,7</strong></td></tr>
+        <tr><td>4</td><td class="num">12,2</td><td class="num">12,5</td><td class="num">12,3</td><td class="num">11,8</td><td class="num">11,3</td><td class="num">0,0</td><td class="num"><strong>39,8</strong></td></tr>
+        <tr><td>5</td><td class="num">11,8</td><td class="num">12,3</td><td class="num">11,8</td><td class="num">11,2</td><td class="num">10,9</td><td class="num">0,0</td><td class="num"><strong>42,0</strong></td></tr>
+        <tr><td>6</td><td class="num">11,5</td><td class="num">11,5</td><td class="num">11,5</td><td class="num">11,0</td><td class="num">10,6</td><td class="num">0,0</td><td class="num"><strong>43,9</strong></td></tr>
+        <tr><td>7</td><td class="num">36,9</td><td class="num">13,8</td><td class="num">7,8</td><td class="num">7,9</td><td class="num">7,4</td><td class="num">0,0</td><td class="num"><strong>26,2</strong></td></tr>
+        <tr><td>8</td><td class="num">12,9</td><td class="num">36,0</td><td class="num">12,9</td><td class="num">6,9</td><td class="num">6,9</td><td class="num">0,0</td><td class="num"><strong>24,4</strong></td></tr>
+        <tr><td>9</td><td class="num">12,0</td><td class="num">11,7</td><td class="num">35,2</td><td class="num">12,0</td><td class="num">6,1</td><td class="num">0,0</td><td class="num"><strong>22,9</strong></td></tr>
+        <tr><td>10, V, D, R</td><td class="num">11,2</td><td class="num">11,2</td><td class="num">11,2</td><td class="num">34,0</td><td class="num">3,5</td><td class="num">7,7</td><td class="num"><strong>21,2</strong></td></tr>
+        <tr><td>As</td><td class="num">5,7</td><td class="num">14,3</td><td class="num">14,3</td><td class="num">14,3</td><td class="num">6,6</td><td class="num">30,9</td><td class="num"><strong>13,9</strong></td></tr>
+      </tbody>
+    </table>
+    <p class="note">Six jeux, croupier qui tire sur 17 souple (H17), sans carte cachée.</p>
+    <p>Les lignes 7 à 10 sont identiques à la table S17. Un 17 souple, c'est un as compté 11 plus 6 points, et avec un 7 ou plus déjà sur la table, le croupier ne peut plus former cette main. L'écart se voit surtout sur le 6, qui saute 43,9 % du temps au lieu de 42,3 %, et sur l'as, où la probabilité de finir sur 17 tombe de 13,0 % à 5,7 %. Le croupier saute plus souvent, mais il améliore aussi ses 17 souples en 18 ou plus. Au total, la règle H17 joue contre vous, et le règlement français, qui oblige le croupier à rester sur 17 souple, vous est plus favorable sur ce point.</p>
+
+    <h2>Toutes cartes visibles confondues</h2>
+    <p>Si l'on ne regarde pas la carte visible et que l'on pondère chaque ligne par sa fréquence dans le sabot (quatre fois plus de cartes à 10 points que de 2, par exemple), on obtient la distribution globale des mains finales du croupier :</p>
+    <table>
+      <thead>
+        <tr><th>Main finale du croupier</th><th class="num">S17 (France)</th><th class="num">H17</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>17</td><td class="num">14,5 %</td><td class="num">13,3 %</td></tr>
+        <tr><td>18</td><td class="num">13,9 %</td><td class="num">14,1 %</td></tr>
+        <tr><td>19</td><td class="num">13,4 %</td><td class="num">13,6 %</td></tr>
+        <tr><td>20</td><td class="num">18,0 %</td><td class="num">18,2 %</td></tr>
+        <tr><td>21 en trois cartes ou plus</td><td class="num">7,3 %</td><td class="num">7,5 %</td></tr>
+        <tr><td>Blackjack</td><td class="num">4,7 %</td><td class="num">4,7 %</td></tr>
+        <tr><td>Saute</td><td class="num">28,2 %</td><td class="num">28,6 %</td></tr>
+      </tbody>
+    </table>
+    <p>Le croupier dépasse donc 21 un peu plus d'une fois sur quatre et finit sur 20 plus souvent que sur tout autre total. Si vous restez sur 17, vous ne gagnez que lorsqu'il saute, soit 28,2 % des cas en moyenne, et vous perdez dans 57,3 %.</p>
+
+    <h2>Tableau de probabilité côté joueur</h2>
+    <p>Le même calcul donne ce que vaut une main sur laquelle vous restez. Vous gagnez si le croupier saute ou finit plus bas que vous, et vous faites égalité s'il finit sur le même total. Le tableau ci-dessous donne le gain moyen pour 100 € misés en restant sur chaque total, table française S17, blackjack du croupier compris :</p>
+    <table>
+      <thead>
+        <tr><th>Carte visible</th><th class="num">Rester sur 12 à 16</th><th class="num">17</th><th class="num">18</th><th class="num">19</th><th class="num">20</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>2</td><td class="num">−29,3</td><td class="num">−15,3</td><td class="num">+12,1</td><td class="num">+38,5</td><td class="num">+63,9</td></tr>
+        <tr><td>3</td><td class="num">−25,2</td><td class="num">−11,7</td><td class="num">+14,8</td><td class="num">+40,3</td><td class="num">+64,9</td></tr>
+        <tr><td>4</td><td class="num">−20,8</td><td class="num">−7,8</td><td class="num">+17,7</td><td class="num">+42,2</td><td class="num">+66,0</td></tr>
+        <tr><td>5</td><td class="num">−16,3</td><td class="num">−4,1</td><td class="num">+20,3</td><td class="num">+44,3</td><td class="num">+67,2</td></tr>
+        <tr><td>6</td><td class="num">−15,4</td><td class="num">+1,1</td><td class="num">+28,3</td><td class="num">+49,6</td><td class="num">+70,4</td></tr>
+        <tr><td>7</td><td class="num">−47,6</td><td class="num">−10,7</td><td class="num">+40,0</td><td class="num">+61,7</td><td class="num">+77,4</td></tr>
+        <tr><td>8</td><td class="num">−51,3</td><td class="num">−38,4</td><td class="num">+10,5</td><td class="num">+59,4</td><td class="num">+79,2</td></tr>
+        <tr><td>9</td><td class="num">−54,2</td><td class="num">−42,1</td><td class="num">−18,4</td><td class="num">+28,6</td><td class="num">+75,8</td></tr>
+        <tr><td>10, V, D, R</td><td class="num">−57,5</td><td class="num">−46,3</td><td class="num">−24,0</td><td class="num">−1,6</td><td class="num">+43,6</td></tr>
+        <tr><td>As</td><td class="num">−76,9</td><td class="num">−63,9</td><td class="num">−37,8</td><td class="num">−11,7</td><td class="num">+14,5</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Gain moyen en euros pour 100 € misés. Les cartes du joueur ne sont pas retirées du sabot, ce qui décale les chiffres de moins d'un euro.</p>
+    <p>Si vous restez entre 12 et 16, le total exact ne compte pas, puisque vous ne gagnez que si le croupier saute. Une seule colonne suffit donc pour ces mains. Rester sur 17 ne rapporte que face à un 6, et le 18, qu'on croit souvent solide, perd de l'argent face à un 9, un 10 ou un as. Savoir s'il vaut mieux tirer, doubler ou séparer dans ces cas est l'affaire de la stratégie de base, que vous trouverez dans notre <a href="../tableau-blackjack/">tableau de stratégie pour le blackjack européen</a>.</p>
+    <p>L'autre risque, côté joueur, est de sauter vous-même en tirant. Avec un sabot plein, la proportion de cartes qui vous font dépasser 21 en une carte est la suivante :</p>
+    <table>
+      <thead>
+        <tr><th>Votre total dur</th><th class="num">Probabilité de sauter avec une carte</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>11 ou moins</td><td class="num">0 %</td></tr>
+        <tr><td>12</td><td class="num">30,8 %</td></tr>
+        <tr><td>13</td><td class="num">38,5 %</td></tr>
+        <tr><td>14</td><td class="num">46,2 %</td></tr>
+        <tr><td>15</td><td class="num">53,8 %</td></tr>
+        <tr><td>16</td><td class="num">61,5 %</td></tr>
+      </tbody>
+    </table>
+    <p>Pour 16, ce sont les 6, 7, 8, 9 et les cartes à 10 points, soit 192 cartes sur 312. Une main souple, avec un as compté 11, ne peut pas sauter sur une seule carte, puisque l'as redescend à 1.</p>
+    <p>Vous recevez un blackjack d'entrée avec une probabilité de 4,75 % sur six jeux, soit environ une main sur 21. Le détail par valeur de carte est sur la page consacrée à la <a href="../valeur-cartes-blackjack/">valeur des cartes au blackjack</a>. Quand le croupier montre un as, son blackjack sort avec 96 cartes à 10 points sur les 311 restantes, soit 30,9 %. L'assurance, payée 2 pour 1, demanderait 33,3 % pour être équitable, et elle vous coûte donc en moyenne 7,4 % de la somme assurée.</p>
+
+    <h2>Calculer la table pour un autre nombre de jeux</h2>
+    <p>Choisissez le nombre de jeux, la règle du 17 souple et le type de table : le calcul exact tourne dans votre navigateur et redessine la table complète.</p>
+    <form class="calc" id="proba-form">
+      <fieldset>
+        <legend>Nombre de jeux</legend>
+        <select id="decks" aria-label="Nombre de jeux">
+          <option value="1">1 jeu</option>
+          <option value="2">2 jeux</option>
+          <option value="4">4 jeux</option>
+          <option value="6" selected>6 jeux</option>
+          <option value="8">8 jeux</option>
+        </select>
+      </fieldset>
+      <fieldset>
+        <legend>17 souple</legend>
+        <label><input type="radio" name="soft" value="S17" checked> Le croupier reste (S17)</label>
+        <label><input type="radio" name="soft" value="H17"> Le croupier tire (H17)</label>
+      </fieldset>
+      <fieldset>
+        <legend>Blackjack du croupier</legend>
+        <label><input type="radio" name="peek" value="no" checked> Sans carte cachée, comme en France</label>
+        <label><input type="radio" name="peek" value="yes"> Sachant qu'il n'a pas de blackjack</label>
+      </fieldset>
+    </form>
+    <div id="live" class="out" aria-live="polite"></div>
+    <p>À un seul jeu, le croupier qui montre un 5 saute 42,9 % du temps, contre 41,8 % sur six jeux : dans un petit paquet, chaque carte sortie modifie davantage ce qui reste. Entre six et huit jeux, aucune case ne bouge de plus d'un dixième de point.</p>
+
+    <h2>Comment les probabilités sont calculées</h2>
+    <p>Le programme part d'un sabot de six jeux, soit 24 cartes de chaque valeur de l'as au 9 et 96 cartes à 10 points, et retire la carte visible. Il tire ensuite la deuxième carte du croupier, puis chaque carte suivante, en mettant à jour le sabot à chaque tirage, jusqu'à ce que la règle impose de rester ou que la main dépasse 21. Chaque suite reçoit le produit de ses probabilités, et les suites qui aboutissent au même total sont additionnées. Le code est celui du calculateur ci-dessus, qui tourne dans votre navigateur, et vous pouvez le lire dans la source de la page.</p>
+    <p>Deux simplifications sont assumées. Les cartes des joueurs à la table ne sont pas retirées, car elles changent d'une main à l'autre. Et le sabot est supposé neuf : après plusieurs mains, sa composition réelle s'écarte de la moyenne, ce qui est exactement ce qu'exploite le comptage des cartes. Pour voir ces probabilités se réaliser sur des millions de mains, avec les variations de bankroll qui vont avec, essayez le <a href="../simulateur-blackjack/">simulateur de blackjack</a>.</p>
+    <p>Les règles retenues, six jeux de 52 cartes, deuxième carte du croupier après la distribution aux joueurs et as compté 11 dès qu'il porte la main à 17 ou plus, sont celles de l'<a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044167422">article 55-4 de l'arrêté du 14 mai 2007 sur Légifrance</a>.</p>
+
+    <h2>Ce que la table ne change pas</h2>
+    <p>Connaître ces probabilités vous aide à comprendre pourquoi on reste sur 13 face à un 6 et pourquoi on tire sur 16 face à un 10. Elles ne renversent pas l'avantage de la maison. Même en jouant chaque main au mieux, le casino garde une marge sur la durée, et aucune série de résultats passés ne modifie la probabilité du coup suivant. Toutes nos pages sur le jeu sont regroupées sur la <a href="../blackjack/">page blackjack en français</a>.</p>
+
+    <h2 class="faq">Questions fréquentes sur les probabilités au blackjack</h2>
+    <h3>Quelle est la probabilité que le croupier saute au blackjack ?</h3>
+    <p>Sur six jeux, avec la règle française, le croupier dépasse 21 dans 28,2 % des mains, toutes cartes visibles confondues. Le chiffre dépend surtout de sa carte visible : de 35,4 % avec un 2 à 42,3 % avec un 6, puis 26,2 % avec un 7 et 11,5 % seulement avec un as.</p>
+    <h3>Avec quelle carte visible le croupier saute-t-il le plus ?</h3>
+    <p>Avec un 6 : 42,3 % sur six jeux quand il reste sur 17 souple, 43,9 % quand il doit tirer. Le 5 suit de près avec 41,8 %. Avec un as visible, il saute le moins souvent, d'autant qu'il fait blackjack dans 30,9 % des cas.</p>
+    <h3>Quelle est la probabilité d'avoir un blackjack ?</h3>
+    <p>4,75 % sur six jeux, soit environ une main sur 21, pour vous comme pour le croupier tant que sa carte visible n'est pas connue. Quand il montre un as, la probabilité qu'il ait blackjack monte à 30,9 %, et elle est de 7,7 % quand il montre un 10 ou une figure.</p>
+    <h3>Pourquoi les tables de probabilité du blackjack ne donnent-elles pas toutes les mêmes chiffres ?</h3>
+    <p>Elles ne supposent pas les mêmes règles. Le nombre de jeux, la règle du 17 souple et surtout la vérification du blackjack changent les chiffres. Avec un as visible, le croupier saute 11,5 % du temps sur une table française sans carte cachée, et 16,7 % sur une table où il a déjà vérifié qu'il n'avait pas de blackjack.</p>
+
+    <script>
+    function dealerOutcomes(decks, h17, up) {
+      // up: 1 = as, 2..10 ; renvoie {17,18,19,20,21,bust,bj} sans condition
+      var c = [], i;
+      for (i = 0; i < 9; i++) c.push(4 * decks);
+      c.push(16 * decks);
+      c[up - 1]--;
+      var memo = {};
+      function play(cnt, hard, soft) {
+        var s = soft && hard + 10 <= 21, best = s ? hard + 10 : hard;
+        if (best > 21) return {bust: 1};
+        if (best >= 18 || (best === 17 && !(h17 && s))) { var o = {}; o[best] = 1; return o; }
+        var key = cnt.join(',') + '|' + hard + '|' + (soft ? 1 : 0);
+        if (memo[key]) return memo[key];
+        var n = 0, res = {}, j, k;
+        for (j = 0; j < 10; j++) n += cnt[j];
+        for (j = 0; j < 10; j++) {
+          if (!cnt[j]) continue;
+          var p = cnt[j] / n;
+          cnt[j]--;
+          var sub = play(cnt, hard + j + 1, soft || j === 0);
+          cnt[j]++;
+          for (k in sub) res[k] = (res[k] || 0) + p * sub[k];
+        }
+        memo[key] = res;
+        return res;
+      }
+      var n = 0, out = {}, j, k;
+      for (j = 0; j < 10; j++) n += c[j];
+      for (j = 0; j < 10; j++) {
+        if (!c[j]) continue;
+        var p = c[j] / n;
+        if ((up === 1 && j === 9) || (up === 10 && j === 0)) { out.bj = (out.bj || 0) + p; continue; }
+        c[j]--;
+        var sub = play(c, up + j + 1, up === 1 || j === 0);
+        c[j]++;
+        for (k in sub) out[k] = (out[k] || 0) + p * sub[k];
+      }
+      return out;
+    }
+    (function () {
+      var form = document.getElementById('proba-form'), live = document.getElementById('live');
+      function fr(x) { return (x * 100).toFixed(1).replace('.', ','); }
+      function render() {
+        var decks = +document.getElementById('decks').value;
+        var h17 = form.querySelector('input[name="soft"]:checked').value === 'H17';
+        var peek = form.querySelector('input[name="peek"]:checked').value === 'yes';
+        var ups = [2, 3, 4, 5, 6, 7, 8, 9, 10, 1], keys = ['17', '18', '19', '20', '21'];
+        var h = '<table><thead><tr><th>Carte visible</th>';
+        keys.forEach(function (k) { h += '<th class="num">' + k + '</th>'; });
+        if (!peek) h += '<th class="num">BJ</th>';
+        h += '<th class="num">Saute</th></tr></thead><tbody>';
+        ups.forEach(function (u) {
+          var o = dealerOutcomes(decks, h17, u), bj = o.bj || 0, d = peek ? 1 - bj : 1;
+          h += '<tr><td>' + (u === 1 ? 'As' : u === 10 ? '10, V, D, R' : u) + '</td>';
+          keys.forEach(function (k) { h += '<td class="num">' + fr((o[k] || 0) / d) + '</td>'; });
+          if (!peek) h += '<td class="num">' + fr(bj) + '</td>';
+          h += '<td class="num"><strong>' + fr((o.bust || 0) / d) + '</strong></td></tr>';
+        });
+        h += '</tbody></table>';
+        live.innerHTML = '<p>' + decks + (decks > 1 ? ' jeux' : ' jeu') + ', ' + (h17 ? 'H17' : 'S17') + ', ' +
+          (peek ? 'sachant que le croupier n\'a pas de blackjack' : 'sans carte cachée') + ', en % :</p>' + h;
+      }
+      form.addEventListener('change', render);
+      render();
+    })();
+    </script>
+
+    <footer class="foot">
+      <p>Les jeux d'argent comportent un risque. Jouez de façon responsable. Si le jeu cause du tort, <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> donne une information et une aide. 18+.</p>
+    </footer>
+  </main>
+</body>
+</html>

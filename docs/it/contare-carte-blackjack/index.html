@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Come contare le carte a blackjack: Hi-Lo e numeri veri</title>
+  <meta name="description" content="Come contare le carte a blackjack con l'Hi-Lo: valori, running count e true count, trainer per allenarti e il vantaggio reale su 200 milioni di mani.">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/it/contare-carte-blackjack/">
+  <link rel="alternate" hreflang="it" href="https://roadplaslicer.github.io/slot-rtp-data/it/contare-carte-blackjack/">
+  <link rel="alternate" hreflang="es" href="https://roadplaslicer.github.io/slot-rtp-data/es/contar-cartas-blackjack/">
+  <link rel="alternate" hreflang="de" href="https://roadplaslicer.github.io/slot-rtp-data/de/kartenzaehlen-blackjack/">
+  <link rel="alternate" hreflang="ja" href="https://roadplaslicer.github.io/slot-rtp-data/ja/blackjack-counting/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:title" content="Come contare le carte a blackjack: Hi-Lo e numeri veri">
+  <meta property="og:description" content="Come contare le carte a blackjack con l'Hi-Lo: valori, running count e true count, trainer per allenarti e il vantaggio reale su 200 milioni di mani.">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/it/contare-carte-blackjack/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/it/contare-carte-blackjack/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Come contare le carte a blackjack: Hi-Lo e numeri veri">
+  <meta name="twitter:description" content="Come contare le carte a blackjack con l'Hi-Lo: valori, running count e true count, trainer per allenarti e il vantaggio reale su 200 milioni di mani.">
+  <meta name="twitter:image" content="https://roadplaslicer.github.io/slot-rtp-data/it/contare-carte-blackjack/cover.webp">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <style>
+    .tr-card { display: inline-block; min-width: 96px; padding: 18px 14px; margin: 8px 0; border: 2px solid #1F6F50; border-radius: 10px; background: #fff; font-size: 40px; font-weight: 700; text-align: center; color: #1b1b1b; }
+    .tr-card.red { color: #B5452B; }
+    #tr-ask[hidden], #tr-next[hidden] { display: none; }
+    .hilo td, .hilo th { text-align: center; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Come contare le carte a blackjack: Hi-Lo e numeri veri",
+  "description": "Come contare le carte a blackjack con l'Hi-Lo: valori, running count e true count, trainer per allenarti e il vantaggio reale su 200 milioni di mani.",
+  "url": "https://roadplaslicer.github.io/slot-rtp-data/it/contare-carte-blackjack/",
+  "mainEntityOfPage": "https://roadplaslicer.github.io/slot-rtp-data/it/contare-carte-blackjack/",
+  "image": "https://roadplaslicer.github.io/slot-rtp-data/it/contare-carte-blackjack/cover.webp",
+  "inLanguage": "it",
+  "datePublished": "2026-12-20",
+  "dateModified": "2026-12-20",
+  "author": {
+    "@type": "Organization",
+    "name": "Roadplaslicer"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Roadplaslicer"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Contare le carte a blackjack è barare?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Contare a mente vuol dire ricordare le carte già scoperte, senza toccare il sabot e senza usare dispositivi. Questo però non ti assicura di poter continuare a giocare. Chi viene notato può trovarsi il mazzo rimescolato a ogni aumento di puntata, condizioni peggiori, l'invito a lasciare il tavolo o il divieto di ingresso."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Il conteggio carte a blackjack funziona davvero?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sì, ma il margine è piccolo. Con sei mazzi, banco fermo sul 17 morbido, raddoppio dopo la divisione, blackjack pagato 3 a 2 e rimescolata al 75% del sabot, puntando da 1 a 8 unità secondo il true count, la simulazione di oltre 200 milioni di mani ha dato +0,28% al giocatore. Ogni 100 mani il guadagno atteso è di 0,41 unità e la deviazione standard di 22,9 unità."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Come si calcola il true count?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Dividi il running count per i mazzi che restano da distribuire. Con running count +6 e tre mazzi nel sabot il true count è +2. Se la divisione non è esatta, arrotonda per difetto all'intero più basso. Con +5 e due mazzi viene +2, con −3 e due mazzi −2."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Si possono contare le carte nel blackjack online?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non nel blackjack online con generatore di numeri casuali che rimescola tutto il mazzo a ogni mano, perché il conteggio riparte da zero ogni volta. Con un mescolatore continuo al tavolo succede qualcosa di simile e il true count resta vicino a 0. Il conteggio ha senso solo quando le carte giocate restano fuori dal sabot fino alla rimescolata."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Il gioco d'azzardo comporta un rischio. Gioca in modo responsabile.</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">Aggiornamento 20.12.2026 · <a href="../">Pagine in italiano</a></p>
+    <h1>Come contare le carte a blackjack: il metodo Hi-Lo e quanto rende davvero</h1>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="Come contare le carte a blackjack: un sabot di legno con le carte e un pallottoliere sul tavolo davanti a un canale">
+    <p>Per contare le carte a blackjack dai a ogni carta che esce un valore di +1, 0 o −1, tieni la somma a mente e alzi la puntata quando nel sabot restano più dieci e assi del normale. Imparare come contare le carte a blackjack è la parte facile, mentre il guadagno è molto più piccolo di quanto si crede. Su oltre 200 milioni di mani simulate con l'Hi-Lo, puntando da 1 a 8 unità, il giocatore ha ottenuto un vantaggio dello 0,28%, con una deviazione standard di circa 23 unità ogni 100 mani.</p>
+    <p>Qui trovi il metodo passo per passo, un trainer per allenarti con un sabot da sei mazzi e poi i risultati della simulazione, cioè in quali momenti il conteggio ti mette davvero in vantaggio, quanto vale in euro e quanto capitale serve per non saltare prima che la matematica faccia il suo lavoro.</p>
+
+    <h2>Come si contano le carte a blackjack con l'Hi-Lo</h2>
+    <p>L'Hi-Lo è il sistema da cui partono quasi tutte le guide al conteggio carte, perché ha un solo livello di valori. Le carte basse favoriscono il banco, che deve chiedere carta fino a 17 e con un sabot pieno di 2-6 sballa meno spesso. Le carte alte favoriscono te, perché portano più blackjack (pagati 3 a 2) e raddoppi più riusciti. Quando escono le carte basse, quindi, il sabot rimasto diventa più ricco di quelle buone per il giocatore. I valori sono quelli della <a href="https://wizardofodds.com/games/blackjack/card-counting/high-low/">guida all'Hi-Lo di Wizard of Odds</a>:</p>
+    <table class="hilo">
+      <thead><tr><th>Carte</th><th>Valore</th><th>Per ogni mazzo</th></tr></thead>
+      <tbody>
+        <tr><td>2, 3, 4, 5, 6</td><td>+1</td><td>20 carte</td></tr>
+        <tr><td>7, 8, 9</td><td>0</td><td>12 carte</td></tr>
+        <tr><td>10, J, Q, K, A</td><td>−1</td><td>20 carte</td></tr>
+      </tbody>
+    </table>
+    <p>Venti carte valgono +1 e venti valgono −1, quindi un mazzo completo somma zero e anche un sabot intero, contato fino in fondo, chiude a 0. Si parte da 0 dopo ogni rimescolata e si somma ogni carta visibile, comprese quelle degli altri giocatori e del banco. Prova con questa sequenza: K, 4, 7, 2, A, 6, 10, 3, 9, 5. I valori sono −1, +1, 0, +1, −1, +1, −1, +1, 0, +1 e il conto finale è +2.</p>
+    <p>Esistono sistemi più complessi, come Hi-Opt, Zen Count o KO, che danno pesi diversi alle singole carte e chiedono più attenzione proprio quando al tavolo il tempo è poco. Tutti i numeri di questa pagina riguardano l'Hi-Lo.</p>
+
+    <h2>Dal running count al true count</h2>
+    <p>La somma che tieni a mente si chiama running count, o conteggio corrente. Da sola dice poco. Un +6 con cinque mazzi ancora da giocare è un piccolo squilibrio, mentre con un mazzo solo è uno squilibrio forte. Per questo si calcola il true count, o conteggio reale, dividendo il running count per i mazzi che restano nel sabot.</p>
+    <table>
+      <thead><tr><th>Running count</th><th>Mazzi rimasti</th><th>Divisione</th><th>True count</th></tr></thead>
+      <tbody>
+        <tr><td>+6</td><td>3</td><td>2,0</td><td>+2</td></tr>
+        <tr><td>+5</td><td>2</td><td>2,5</td><td>+2</td></tr>
+        <tr><td>+4</td><td>1,5</td><td>2,67</td><td>+2</td></tr>
+        <tr><td>−3</td><td>2</td><td>−1,5</td><td>−2</td></tr>
+      </tbody>
+    </table>
+    <p>Qui il risultato si arrotonda sempre per difetto, all'intero più basso, e con lo stesso criterio è calcolata la simulazione più sotto. Al tavolo nessuno ti dice quanti mazzi mancano, e li stimi guardando l'altezza delle carte nello scarto, di solito a mezzi mazzi. Nei numeri della simulazione questo errore di stima non c'è, quindi un giocatore reale ottiene un po' meno.</p>
+
+    <h2 id="trainer">Allenati con il trainer di conteggio carte</h2>
+    <p>Il trainer distribuisce un sabot da sei mazzi una carta alla volta. Alla fine di ogni gruppo scrivi il tuo running count e, se vuoi, anche il true count, e il controllo li verifica entrambi. Il conto prosegue dall'inizio del sabot e riparte da zero quando si arriva alla carta di taglio, al 75% (234 carte).</p>
+    <div class="calc">
+      <div class="fields">
+        <label>Carte per gruppo
+          <select id="tr-n">
+            <option value="10">10 carte</option>
+            <option value="20" selected>20 carte</option>
+            <option value="40">40 carte</option>
+          </select>
+        </label>
+        <label>Velocità
+          <select id="tr-speed">
+            <option value="1500">1 carta ogni 1,5 s</option>
+            <option value="1000" selected>1 carta al secondo</option>
+            <option value="600">1 carta ogni 0,6 s</option>
+            <option value="0">Una alla volta con il pulsante</option>
+          </select>
+        </label>
+      </div>
+      <p><button type="button" id="tr-start">Distribuisci</button> <button type="button" id="tr-next" hidden>Carta successiva</button> <button type="button" id="tr-reset">Nuovo sabot</button></p>
+      <div class="tr-card" id="tr-card" aria-live="polite">—</div>
+      <p id="tr-info"></p>
+      <form id="tr-ask" hidden>
+        <p id="tr-left"></p>
+        <div class="fields">
+          <label>Running count <input type="text" id="tr-rc" inputmode="numeric" autocomplete="off"></label>
+          <label>True count (facoltativo) <input type="text" id="tr-tc" inputmode="numeric" autocomplete="off"></label>
+        </div>
+        <p><button type="submit">Controlla</button></p>
+      </form>
+      <div class="out"><p id="tr-res" aria-live="polite"></p></div>
+    </div>
+    <p>All'inizio scegli "Una alla volta con il pulsante" e punta sulla precisione; passa alla velocità successiva quando per diversi gruppi da 20 carte non sbagli più. Al tavolo vero le carte non arrivano una per volta, perché vedi insieme le mani di tutti e quella del banco. Aiuta molto abituarsi ad annullare le coppie, perché un 4 e una Q insieme fanno zero e puoi saltarli.</p>
+
+    <h2>Quando il conteggio ti mette in vantaggio</h2>
+    <p>Il true count serve a capire quando conviene puntare di più. La tabella mostra il risultato medio di una mano giocata con la sola strategia di base, raggruppato per il true count all'inizio della mano, con rimescolata al 75% del sabot.</p>
+    <table>
+      <thead><tr><th>True count</th><th>Quota delle mani</th><th>Risultato medio per unità puntata</th></tr></thead>
+      <tbody>
+        <tr><td>−2 o meno</td><td>27,86%</td><td>−1,82%</td></tr>
+        <tr><td>−1</td><td>18,94%</td><td>−0,64%</td></tr>
+        <tr><td>0</td><td>26,60%</td><td>−0,18%</td></tr>
+        <tr><td>+1</td><td>11,79%</td><td>+0,40%</td></tr>
+        <tr><td>+2</td><td>6,48%</td><td>+0,86%</td></tr>
+        <tr><td>+3</td><td>3,67%</td><td>+1,29%</td></tr>
+        <tr><td>+4</td><td>2,09%</td><td>+1,71%</td></tr>
+        <tr><td>+5 o più</td><td>2,56%</td><td>+2,53%</td></tr>
+      </tbody>
+    </table>
+    <p>Il risultato passa in positivo da +1 in su, e quelle mani sono circa una su quattro (26,6%). Ogni punto di true count sposta il risultato di 0,4-0,6 punti percentuali. Nelle altre tre mani su quattro il banco resta avanti, e per questo il contatore punta il minimo per gran parte del sabot e alza solo quando il conto sale. Il rapporto tra la puntata minima e la massima si chiama spread; nella simulazione ne abbiamo provati due.</p>
+    <table>
+      <thead><tr><th>True count</th><th>Spread da 1 a 8</th><th>Spread da 1 a 12</th></tr></thead>
+      <tbody>
+        <tr><td>+1 o meno</td><td>1 unità</td><td>1 unità</td></tr>
+        <tr><td>+2</td><td>2</td><td>2</td></tr>
+        <tr><td>+3</td><td>4</td><td>4</td></tr>
+        <tr><td>+4</td><td>6</td><td>8</td></tr>
+        <tr><td>+5 o più</td><td>8</td><td>12</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Quanto guadagna chi conta le carte</h2>
+    <p>Il vantaggio dipende soprattutto da quanto fai salire la puntata e da quando il croupier rimescola il sabot. Più carte si giocano prima della carta di taglio, più spesso il true count arriva in alto.</p>
+    <table>
+      <thead><tr><th>Puntata</th><th>Rimescolata al 75%</th><th>Rimescolata all'83%</th></tr></thead>
+      <tbody>
+        <tr><td>Sempre 1 unità, senza contare</td><td>−0,42%</td><td>−0,42%</td></tr>
+        <tr><td>Spread da 1 a 8</td><td>+0,28%</td><td>+0,47%</td></tr>
+        <tr><td>Spread da 1 a 12</td><td>+0,46%</td><td>+0,71%</td></tr>
+      </tbody>
+    </table>
+    <p>Il vantaggio è calcolato sul totale puntato. Facciamo un esempio con un'unità da 10 € e lo spread da 1 a 8 con rimescolata al 75%. La puntata media è di 14,59 €, e in 100 mani il guadagno atteso è di 4,07 €. La deviazione standard sulle stesse 100 mani è di 229 €, oltre cinquanta volte il guadagno atteso. Anche dopo 10.000 mani, cioè un centinaio di ore a 100 mani l'ora, il risultato atteso è +407 € con una deviazione standard di 2.292 €, e la probabilità di essere comunque in perdita resta del 43%.</p>
+    <p>Il blackjack pagato 6 a 5 cancella tutto. Con lo stesso spread da 1 a 8 e le altre regole uguali, su 51,7 milioni di mani simulate il giocatore ha chiuso a −1,19%. Contare a un tavolo che paga il blackjack 6 a 5 vuol dire solo perdere un po' meno di chi non conta.</p>
+
+    <h2>Perdere contando bene: varianza e rischio di rovina</h2>
+    <p>Con un vantaggio così piccolo la fortuna decide per migliaia di mani. Un modo per misurarlo è N0, il numero di mani dopo cui il guadagno atteso eguaglia una deviazione standard. Con lo spread da 1 a 8 al 75% sono 317.797 mani, circa 3.180 ore a 100 mani l'ora. Prima di allora il risultato dipende più dal caso che dal conteggio.</p>
+    <p>Il rischio di rovina è la probabilità di perdere tutto il capitale destinato al gioco, misurato in unità di puntata minima. Con un'unità da 10 €, 200 unità sono 2.000 €, 500 unità 5.000 € e 1.000 unità 10.000 €.</p>
+    <table>
+      <thead><tr><th>Capitale</th><th>Spread 1-8, prima o poi</th><th>Spread 1-8, entro 10.000 mani</th><th>Spread 1-12, prima o poi</th></tr></thead>
+      <tbody>
+        <tr><td>200 unità</td><td>73,4%</td><td>32,5%</td><td>70,9%</td></tr>
+        <tr><td>500 unità</td><td>46,1%</td><td>2,0%</td><td>42,3%</td></tr>
+        <tr><td>1.000 unità</td><td>21,3%</td><td>meno dello 0,1%</td><td>17,9%</td></tr>
+      </tbody>
+    </table>
+    <p>Con la rimescolata al 75% e 500 unità di capitale, chi gioca senza mai smettere perde tutto in quasi metà dei casi, anche contando senza errori. Lo spread da 1 a 12 rende di più ma oscilla anche di più, e il rischio scende di poco. Per abbassarlo serve più capitale o una puntata minima più bassa, non un sistema di conteggio diverso.</p>
+
+    <h2>Contare le carte nei casinò italiani e online</h2>
+    <p>Nei casinò italiani si gioca il blackjack europeo, in cui il banco riceve la seconda carta solo dopo che tutti hanno finito e, se fa blackjack, si prende anche le puntate aggiunte con raddoppi e divisioni. Il regolamento cambia da casinò a casinò, come spieghiamo nella pagina sulle <a href="../regole-blackjack/">regole del blackjack nei casinò di Venezia e Campione</a>. La simulazione usa invece il controllo della carta coperta e il raddoppio su qualsiasi coppia di carte iniziali. Sono condizioni più favorevoli al giocatore, quindi con le regole europee il vantaggio del contatore sarebbe più basso di quello in tabella.</p>
+    <p>Contare a mente non significa toccare le carte né usare apparecchi. La <a href="https://wizardofodds.com/games/blackjack/card-counting/introduction/">guida introduttiva al conteggio di Wizard of Odds</a> racconta però che i casinò, con chi scoprono a contare, rimescolano a ogni aumento di puntata, peggiorano le condizioni, chiedono di lasciare il tavolo o vietano l'ingresso. Più è ampio lo spread, più cresce il vantaggio e più è facile farsi notare.</p>
+    <p>C'è poi la difesa meccanica. Il conteggio funziona perché le carte giocate non tornano nel sabot fino alla rimescolata. Un mescolatore continuo le rimette subito nella macchina, e lo stesso <a href="https://patents.google.com/patent/US6254096B1/en">brevetto US6254096B1</a> lo presenta come una protezione per il casinò contro chi conta le carte. Se le carte rientrano a ogni mano, il true count resta vicino a 0 e la tabella del vantaggio non vale più. Nel blackjack online con generatore di numeri casuali ogni mano parte dal mazzo completo e non resta niente da contare. Per vedere quanto si muove il saldo con la sola strategia di base puoi giocare migliaia di mani senza soldi nel <a href="../simulatore-blackjack/">simulatore di blackjack</a>.</p>
+
+    <h2>Card counting blackjack: le ipotesi della simulazione</h2>
+    <p>Gran parte del materiale sul conteggio è in inglese, e chi cerca card counting blackjack o counting cards blackjack trova gli stessi termini usati qui. Running count e true count restano spesso in inglese anche nei testi italiani, e bet spread è lo spread di cui sopra. Le cifre di questa pagina vengono dal <a href="https://github.com/Roadplaslicer/blackjack-simulator">simulatore di blackjack su GitHub</a>, con la stessa distribuzione delle carte e la stessa risoluzione delle mani, più uno strato che tiene il conto. Le ipotesi sono queste:</p>
+    <ul>
+      <li>6 mazzi, banco fermo sul 17 morbido, raddoppio dopo la divisione ammesso, niente resa, blackjack pagato 3 a 2, il banco controlla la carta coperta quando mostra un asso o un 10.</li>
+      <li>Raddoppio su qualsiasi coppia di carte iniziali, divisione fino a 4 mani, assi divisi una sola volta con una carta ciascuno.</li>
+      <li>Solo la strategia di base della <a href="../tabella-blackjack/">tabella blackjack</a> per queste regole, senza assicurazione, giocando tutte le mani.</li>
+      <li>True count uguale al running count a inizio mano diviso per i mazzi rimasti esatti, arrotondato per difetto.</li>
+      <li>202,67 milioni di mani con rimescolata al 75% e 204,25 milioni all'83%.</li>
+    </ul>
+    <pre><code>dealt = shoe.full - shoe.counts[active]                  # carte distribuite (A, 2..9, 10)
+rc = dealt[:, 1:6].sum(1) - dealt[:, 0] - dealt[:, 9]    # da 2 a 6 +1, A e 10 −1
+tc = floor(rc / (shoe.counts[active].sum(1) / 52))       # diviso per i mazzi rimasti
+net = play_rounds(shoe, active, rules)                   # risultato per true count</code></pre>
+    <p>Il rischio di rovina senza limite di mani è exp(−2μB/σ²), dove μ è il risultato atteso per mano, σ² la sua varianza e B il capitale. Per 10.000 mani si usa la formula a orizzonte finito dello stesso modello continuo, con gli stessi μ e σ². Anche con 200 milioni di mani resta un errore statistico, e per il vantaggio con spread da 1 a 8 l'intervallo di confidenza al 95% è di circa ±0,02 punti.</p>
+
+    <h2>Domande frequenti</h2>
+    <h3>Contare le carte a blackjack è barare?</h3>
+    <p>Contare a mente vuol dire ricordare le carte già scoperte, senza toccare il sabot e senza usare dispositivi. Questo però non ti assicura di poter continuare a giocare. Chi viene notato può trovarsi il mazzo rimescolato a ogni aumento di puntata, condizioni peggiori, l'invito a lasciare il tavolo o il divieto di ingresso.</p>
+    <h3>Il conteggio carte a blackjack funziona davvero?</h3>
+    <p>Sì, ma il margine è piccolo. Con sei mazzi, banco fermo sul 17 morbido, raddoppio dopo la divisione, blackjack pagato 3 a 2 e rimescolata al 75% del sabot, puntando da 1 a 8 unità secondo il true count, la simulazione di oltre 200 milioni di mani ha dato +0,28% al giocatore. Ogni 100 mani il guadagno atteso è di 0,41 unità e la deviazione standard di 22,9 unità.</p>
+    <h3>Come si calcola il true count?</h3>
+    <p>Dividi il running count per i mazzi che restano da distribuire. Con running count +6 e tre mazzi nel sabot il true count è +2. Se la divisione non è esatta, arrotonda per difetto all'intero più basso. Con +5 e due mazzi viene +2, con −3 e due mazzi −2.</p>
+    <h3>Si possono contare le carte nel blackjack online?</h3>
+    <p>Non nel blackjack online con generatore di numeri casuali che rimescola tutto il mazzo a ogni mano, perché il conteggio riparte da zero ogni volta. Con un mescolatore continuo al tavolo succede qualcosa di simile e il true count resta vicino a 0. Il conteggio ha senso solo quando le carte giocate restano fuori dal sabot fino alla rimescolata.</p>
+    <footer class="foot">
+      <p>Il gioco d'azzardo comporta un rischio. Gioca in modo responsabile. Se il gioco causa danno, <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> offre informazioni e aiuto. 18+.</p>
+    </footer>
+  </main>
+  <script>
+(function () {
+  var RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+  var SUITS = ['♠', '♥', '♦', '♣'];
+  var DECKS = 6, CUT = 234;
+  function hiLo(rank) {
+    if (['2', '3', '4', '5', '6'].indexOf(rank) >= 0) return 1;
+    if (['7', '8', '9'].indexOf(rank) >= 0) return 0;
+    return -1;
+  }
+  function num(v) { return v.trim().replace(/[\u2212\u2013]/g, '-'); }
+  function trueCount(rc, left) { return Math.floor(rc / (left / 52)); }
+  function fmt(x, d) { return x.toFixed(d).replace('.', ','); }
+  function newShoe() {
+    var s = [], d, r, k, i, j, t;
+    for (d = 0; d < DECKS; d++) for (k = 0; k < 4; k++) for (r = 0; r < 13; r++) s.push({ r: RANKS[r], s: SUITS[k] });
+    for (i = s.length - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); t = s[i]; s[i] = s[j]; s[j] = t; }
+    return s;
+  }
+  if (typeof module !== 'undefined') { module.exports = { num: num, hiLo: hiLo, trueCount: trueCount, newShoe: newShoe, fmt: fmt }; return; }
+
+  var $ = function (id) { return document.getElementById(id); };
+  var shoe, pos, rc, timer, left_in_group;
+  function reset() {
+    clearInterval(timer); shoe = newShoe(); pos = 0; rc = 0;
+    $('tr-card').textContent = '—'; $('tr-card').className = 'tr-card';
+    $('tr-ask').hidden = true; $('tr-res').textContent = '';
+    $('tr-info').textContent = 'Nuovo sabot: 6 mazzi, 312 carte. Inizia a contare da 0.';
+    $('tr-next').hidden = true; $('tr-start').disabled = false;
+  }
+  function show(c) {
+    var el = $('tr-card');
+    el.textContent = c.s + c.r;
+    el.className = 'tr-card' + (c.s === '♥' || c.s === '♦' ? ' red' : '');
+  }
+  function dealOne() {
+    var c = shoe[pos++]; rc += hiLo(c.r); show(c); left_in_group--;
+    $('tr-info').textContent = 'Carte distribuite: ' + pos;
+    if (left_in_group <= 0) { clearInterval(timer); setTimeout(ask, 700); }
+  }
+  function ask() {
+    $('tr-card').textContent = '?'; $('tr-card').className = 'tr-card';
+    $('tr-next').hidden = true;
+    $('tr-ask').hidden = false; $('tr-rc').value = ''; $('tr-tc').value = ''; $('tr-rc').focus();
+    var left = shoe.length - pos;
+    $('tr-left').textContent = 'Restano ' + left + ' carte, circa ' + fmt(left / 52, 1) + ' mazzi.';
+  }
+  function start() {
+    $('tr-start').disabled = true; $('tr-ask').hidden = true; $('tr-res').textContent = '';
+    if (pos >= CUT) { reset(); $('tr-start').disabled = true; }
+    left_in_group = Math.min(parseInt($('tr-n').value, 10), CUT - pos);
+    var ms = parseInt($('tr-speed').value, 10);
+    if (ms === 0) { $('tr-next').hidden = false; dealOne(); }
+    else { dealOne(); if (left_in_group > 0) timer = setInterval(dealOne, ms); }
+  }
+  function check(e) {
+    e.preventDefault();
+    var left = shoe.length - pos, tc = trueCount(rc, left);
+    var a = parseInt(num($('tr-rc').value), 10), b = num($('tr-tc').value);
+    var msg = (a === rc ? 'Giusto. ' : 'Non è giusto. ') + 'Il running count è ' + (rc > 0 ? '+' : '') + rc + '. ';
+    msg += 'Diviso per ' + fmt(left / 52, 2) + ' mazzi rimasti fa ' + fmt(rc / (left / 52), 2) + ', e arrotondato per difetto il true count è ' + (tc > 0 ? '+' : '') + tc + '.';
+    if (b !== '') msg += parseInt(b, 10) === tc ? ' Anche il tuo true count è giusto.' : ' Il tuo true count non corrisponde.';
+    if (pos >= CUT) msg += ' Sei arrivato alla carta di taglio: il prossimo gruppo parte con un nuovo sabot.';
+    $('tr-res').textContent = msg;
+    $('tr-ask').hidden = true; $('tr-start').disabled = false;
+  }
+  $('tr-start').addEventListener('click', start);
+  $('tr-next').addEventListener('click', function () { if (left_in_group > 0) dealOne(); });
+  $('tr-reset').addEventListener('click', reset);
+  $('tr-ask').addEventListener('submit', check);
+  reset();
+})();
+  </script>
+</body>
+</html>

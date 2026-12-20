@@ -41,6 +41,10 @@ A casino can load another certified RTP for the same title. The in-game rules ar
 
 Gates of Olympus slot RTP is 96.50% on the Pragmatic Play game page, and the launch announcement calls the game highly volatile. Pragmatic Play does not state a max win for the original. Gates of Olympus 1000 has the same 96.50% and a 15,000x max win, Gates of Olympus 2500 is listed at 96.51% on the game page and 96.52% on the launch page with a 25,000x max win, and Super Scatter has a 50,000x max win and no published RTP.
 
+## Buffalo King Megaways RTP
+
+[Buffalo King Megaways slot: RTP, ways and volatility](docs/buffalo-king-megaways-rtp/index.html): 96.52% from Pragmatic Play, the 200,704 ways and a ways calculator.
+
 Version table, session cost calculator and sources: [Gates of Olympus slot RTP](docs/gates-of-olympus-rtp/index.html).
 
 ## What is RTP in slots
@@ -363,6 +367,10 @@ python3 scripts/baccarat_rule.py
 
 Wie stark die Grundstrategie den Hausvorteil senkt und warum das Spiel trotzdem nicht profitabel wird: Simulation von vier Spielweisen, die teuersten Fehler in Euro und ein Rechner für den erwarteten Verlust. Seite: [Blackjack Basic Strategy](docs/de/blackjack-basic-strategy/index.html).
 
+## Blackjack Split (DE)
+
+[Blackjack Split: wann teilen](docs/de/blackjack-split/index.html): Split-Tabelle mit und ohne DAS und Erwartungswert jedes Splits.
+
 ## Blackjack Kartenwerte (DE)
 
 [Blackjack Kartenwerte](docs/de/blackjack-kartenwerte/index.html): Ass, Bildkarten und Zahlen, Rechner für die Hand und Wahrscheinlichkeiten der Startsummen.
@@ -394,6 +402,14 @@ Wie stark die Grundstrategie den Hausvorteil senkt und warum das Spiel trotzdem 
 ## Valeur des cartes au blackjack (FR)
 
 [Valeur des cartes au blackjack](docs/fr/valeur-cartes-blackjack/index.html) : as à 1 ou 11, figures à 10 points, calculateur de main et probabilités exactes des totaux de départ.
+
+## Table probabilité blackjack (FR)
+
+[Table probabilité blackjack](docs/fr/probabilites-blackjack/index.html) : chances exactes du croupier selon sa carte visible, S17 et H17, et calculateur.
+
+## Side bet blackjack (FR)
+
+[Side bet blackjack](docs/fr/side-bet-blackjack/index.html) : 21+3 et paires parfaites, avantage du casino selon la table de gains.
 
 ## Simulateur de blackjack (FR)
 
@@ -427,13 +443,25 @@ Wie stark die Grundstrategie den Hausvorteil senkt und warum das Spiel trotzdem 
 
 [Starburst slot machine](docs/it/starburst/index.html): RTP ufficiale NetEnt, volatilità e perché le vincite sono frequenti.
 
+## Mega Moolah (IT)
+
+[Mega Moolah slot machine](docs/it/mega-moolah/index.html): quanta parte dell’RTP finisce nel jackpot progressivo, con calcolatore.
+
 ## Regole blackjack (IT)
 
 [Regole blackjack](docs/it/regole-blackjack/index.html): come si gioca una mano passo per passo, le mosse, il pagamento 3 a 2 e le regole dei casinò di Venezia e Campione
 
+## Valore carte blackjack (IT)
+
+[Valore carte blackjack](docs/it/valore-carte-blackjack/index.html): quanto valgono asso, figure e numeri e probabilità delle prime due carte.
+
 ## Simulatore blackjack (IT)
 
 [Simulatore blackjack](docs/it/simulatore-blackjack/index.html): allenatore con consiglio di strategia e simulazione di milioni di mani.
+
+## Contare le carte a blackjack (IT)
+
+[Come contare le carte a blackjack](docs/it/contare-carte-blackjack/index.html): Hi-Lo, running count e true count, trainer e vantaggio reale con la sua varianza.
 
 ## Simulatore di roulette (IT)
 
@@ -454,6 +482,10 @@ Wie stark die Grundstrategie den Hausvorteil senkt und warum das Spiel trotzdem 
 ## Permanenze roulette (IT)
 
 [Permanenze roulette](docs/it/permanenze-roulette/index.html): 10 milioni di giri simulati, CSV e test statistici su numeri caldi e ritardi.
+
+## Sistema roulette (IT)
+
+[Sistema roulette matematicamente infallibile?](docs/it/sistema-roulette/index.html): i sistemi di progressione alla prova di simulatore e calcoli esatti.
 
 ## Video poker gratis (IT)
 
