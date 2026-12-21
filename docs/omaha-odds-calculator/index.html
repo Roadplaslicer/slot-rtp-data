@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Omaha Odds Calculator for PLO and PLO5</title>
+  <meta name="description" content="Omaha odds calculator for PLO and PLO5: win, tie and equity for 2 to 6 hands, exact on every board, with the two-plus-three card rule built in.">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/omaha-odds-calculator/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Omaha Odds Calculator for PLO and PLO5">
+  <meta property="og:description" content="Omaha odds calculator for PLO and PLO5: win, tie and equity for 2 to 6 hands, exact on every board, with the two-plus-three card rule built in.">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/omaha-odds-calculator/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/omaha-odds-calculator/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
+  <style>
+    .calc .fields.hands { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .calc .go { background: var(--green); color: #fff; font-weight: 600; }
+    .out table { margin-top: 8px; }
+    .out .big { font-size: 1.1em; }
+    @media (max-width: 700px) { .calc .fields.hands { grid-template-columns: 1fr 1fr; } }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Omaha odds calculator for PLO and PLO5",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Web",
+  "url": "https://roadplaslicer.github.io/slot-rtp-data/omaha-odds-calculator/",
+  "image": "https://roadplaslicer.github.io/slot-rtp-data/omaha-odds-calculator/cover.webp",
+  "description": "Omaha odds calculator for PLO and PLO5: win, tie and equity for 2 to 6 hands, exact on every board, with the two-plus-three card rule built in.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-21",
+  "dateModified": "2026-12-21",
+  "author": {"@type": "Organization", "name": "Roadplaslicer"},
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do you calculate Omaha poker odds?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Deal out every card still to come, build each player's best hand from exactly two hole cards and three board cards, and count how often each hand wins or splits. Heads-up on the flop there are 820 turn and river pairs; before the flop there are 1,086,008 boards in PLO and 850,668 in PLO5."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a free PLO5 odds calculator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Switch the calculator on this page to PLO5 and enter five cards per hand. It counts every board exactly when all hands are known and samples random boards when one of the hands is left random."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why can't you play the board in Omaha?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every Omaha hand must use exactly two hole cards and exactly three board cards. A straight or four suited cards on the board are not your hand until two of your own cards fit with three of them, and four of a kind on the board plays as three of a kind at most."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How accurate is a Monte Carlo PLO odds calculator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The error shrinks with the square root of the number of samples. For AsKsJhTh against AcAdKcKd, 10,000 random boards give 30.32% with a standard error of 0.46 points, and 1,000,000 boards give 29.57% with 0.05, against an exact 29.53%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use an Omaha odds calculator during a hand?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "That depends on the room. Each poker site and card room sets its own rules on software used during play, so read the terms first. Reviewing hands after a session is the usual way to use one."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">Updated 21 December 2026 · <a href="../">All pages on Slot RTP data</a></p>
+    <h1>Omaha Odds Calculator for PLO and PLO5</h1>
+    <p>This Omaha odds calculator shows how often each hand wins, ties and what share of the pot it is worth in four-card PLO and five-card PLO5, for two to six players, before the flop or on any flop, turn or river. It builds every hand from exactly two hole cards and three board cards, so a straight on the board or one suited card in your hand is never counted as a made hand.</p>
+    <p>When every hand is known, the calculator plays out all remaining boards and gives the exact answer. Leave a hand empty and it becomes a random hand, and the result switches to a simulation with its margin of error shown. Everything runs in your browser.</p>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="Omaha odds calculator: stacks of red, green and mustard poker chips and two cards on green felt with maple leaves">
+
+    <h2>PLO and PLO5 odds calculator</h2>
+    <p>Type each hand as a run of cards, rank first and suit second: <code>As Ad Ks Kd</code> or <code>JhTh9c8c</code>. Ranks are 2 to 9, T, J, Q, K and A, suits are c, d, h and s. Pick PLO for four-card hands or PLO5 for five. The board takes three, four or five cards; dead cards are folded cards you saw, and they leave the deck.</p>
+    <form class="calc" id="om-form" onsubmit="return false">
+      <div class="fields">
+        <label>Game
+          <select id="game">
+            <option value="4" selected>PLO (4 cards)</option>
+            <option value="5">PLO5 (5 cards)</option>
+          </select>
+        </label>
+        <label>Method
+          <select id="method">
+            <option value="auto" selected>Exact when possible</option>
+            <option value="mc">Monte Carlo, 200,000 boards</option>
+          </select>
+        </label>
+      </div>
+      <div class="fields hands">
+        <label>Hand 1 <input id="h1" type="text" value="As Ks Jh Th" autocomplete="off" spellcheck="false"></label>
+        <label>Hand 2 <input id="h2" type="text" value="Ac Ad Kc Kd" autocomplete="off" spellcheck="false"></label>
+        <label>Hand 3 <input id="h3" type="text" value="" placeholder="not playing" autocomplete="off" spellcheck="false"></label>
+        <label>Hand 4 <input id="h4" type="text" value="" placeholder="not playing" autocomplete="off" spellcheck="false"></label>
+        <label>Hand 5 <input id="h5" type="text" value="" placeholder="not playing" autocomplete="off" spellcheck="false"></label>
+        <label>Hand 6 <input id="h6" type="text" value="" placeholder="not playing" autocomplete="off" spellcheck="false"></label>
+      </div>
+      <fieldset>
+        <legend>Players in the hand</legend>
+        <label><input type="radio" name="np" value="2" checked> 2</label>
+        <label><input type="radio" name="np" value="3"> 3</label>
+        <label><input type="radio" name="np" value="4"> 4</label>
+        <label><input type="radio" name="np" value="5"> 5</label>
+        <label><input type="radio" name="np" value="6"> 6</label>
+      </fieldset>
+      <div class="fields">
+        <label>Board (flop, turn or river) <input id="board" type="text" value="" placeholder="e.g. 8h 7h 2d" autocomplete="off" spellcheck="false"></label>
+        <label>Dead cards <input id="dead" type="text" value="" placeholder="optional" autocomplete="off" spellcheck="false"></label>
+        <label>&nbsp;<button type="button" class="go" id="go">Calculate odds</button></label>
+      </div>
+      <div class="presets">
+        <button type="button" data-g="4" data-h="As Ks Jh Th|Ac Ad Kc Kd" data-b="">AKJT vs AAKK</button>
+        <button type="button" data-g="4" data-h="As Ad Ks Kd|Qh Jh Tc 9c" data-b="8h 7h 2d">Overpair vs wrap and flush draw</button>
+        <button type="button" data-g="4" data-h="As Ad Ks Kd|" data-b="">AAKK double-suited vs a random hand</button>
+        <button type="button" data-g="5" data-h="As Ad Ks Kd 5c|Jh Th 9c 8c 7s" data-b="">PLO5 aces vs a rundown</button>
+        <button type="button" data-g="4" data-h="As Ks Jh Th|Ac Ad Kc Kd|9h 9d 8c 8d" data-b="">Three-way before the flop</button>
+      </div>
+      <p class="note">An empty box inside the chosen number of players is a random hand.</p>
+    </form>
+    <noscript><p>The calculator needs JavaScript. The tables below were made with the same code.</p></noscript>
+    <div id="om-out" class="out" aria-live="polite"></div>
+
+    <div class="promo-slot" data-slot="in-article"></div>
+
+    <h2>Two cards from your hand, three from the board</h2>
+    <p>Omaha deals four hole cards in PLO and five in PLO5, and the showdown follows one rule: your hand is exactly two of your hole cards plus exactly three of the five board cards (<a href="https://en.wikipedia.org/wiki/Omaha_hold_%27em">Omaha hold 'em rules</a>). That is what makes an Omaha poker odds calculator different from a Hold'em one with extra cards. A four-card hand has 6 two-card pairs, a five-card hand has 10, and a full board has 10 three-card groups, so the calculator checks 60 or 100 five-card hands per player on every board and keeps the best.</p>
+    <p>These spots catch out players who come to Omaha from Hold'em:</p>
+    <table>
+      <thead><tr><th>Hole cards</th><th>Board</th><th>Best Omaha hand</th></tr></thead>
+      <tbody>
+        <tr><td><code>As 2d 3c 4h</code></td><td><code>6s 7s 8s 9s Kd</code></td><td>High card: one spade in hand is no flush</td></tr>
+        <tr><td><code>As Ks 2d 3c</code></td><td><code>6s 7s 9s Kd Qd</code></td><td>Flush: two spades in hand, three on board</td></tr>
+        <tr><td><code>Ac Ad Kh Kd</code></td><td><code>5s 6d 7h 8c 9s</code></td><td>Pair of aces: the board straight cannot be used</td></tr>
+        <tr><td><code>Ah Kd 2c 3c</code></td><td><code>9s 9d 9h 9c Qs</code></td><td>Three nines: only three board cards play</td></tr>
+      </tbody>
+    </table>
+    <p>Each of these rows comes out of the same scoring code the calculator uses. Try them on the river with any second hand to see the rule in action.</p>
+
+    <h2>Why preflop Omaha equities run so close</h2>
+    <p>With four or five cards each, almost every hand has some way to improve, so lopsided preflop matchups are much rarer than in Hold'em. These matchups were counted exactly over every board, 1,086,008 of them in heads-up PLO and 850,668 in PLO5.</p>
+    <table>
+      <thead><tr><th>Hand 1</th><th>Hand 2</th><th>Game</th><th class="num">Equity</th></tr></thead>
+      <tbody>
+        <tr><td><code>As Ad Ks Kd</code></td><td><code>Jh Th 9c 8c</code></td><td>PLO</td><td class="num">61.48% vs 38.52%</td></tr>
+        <tr><td><code>As Ad 7c 2h</code></td><td><code>Ks Kd Qs Qd</code></td><td>PLO</td><td class="num">54.50% vs 45.50%</td></tr>
+        <tr><td><code>As Ks Qd Jd</code></td><td><code>Ac Ah 7s 2c</code></td><td>PLO</td><td class="num">38.11% vs 61.89%</td></tr>
+        <tr><td><code>As Ks Jh Th</code></td><td><code>Ac Ad Kc Kd</code></td><td>PLO</td><td class="num">29.53% vs 70.47%</td></tr>
+        <tr><td><code>As Ad Ks Kd 5c</code></td><td><code>Jh Th 9c 8c 7s</code></td><td>PLO5</td><td class="num">54.78% vs 45.22%</td></tr>
+        <tr><td><code>As Ks Jh Th 2c</code></td><td><code>Ac Ad Kc Kd 9h</code></td><td>PLO5</td><td class="num">37.55% vs 62.45%</td></tr>
+      </tbody>
+    </table>
+    <p>Aces and kings double-suited, one of the strongest PLO starting hands, wins only about 61.5% against a connected double-suited rundown. Give each of the same two hands a fifth card and the gap shrinks to about 55 to 45. In PLO5 every hand has 10 pairs to choose from, so draws come in from more directions and edges get thinner. When two hands hold the same pair of aces, splits take over: <code>As Ad Ks Kd</code> against <code>Ac Ah 7c 2d</code> ties on 46.3% of boards and comes out at 58.9% equity.</p>
+    <p>Against one random hand, a million simulated deals put <code>As Ad Ks Kd</code> at about 70.6%, <code>As Ad 7c 2h</code> at 61.2% and <code>Jh Th 9c 8c</code> at 55.8%, each within ±0.1 point at 95% confidence. In PLO5, <code>As Ad Ks Kd 5c</code> against a random five-card hand comes to about 64.2%.</p>
+
+    <h2>Outs and wraps after the flop</h2>
+    <p>Omaha draws get bigger than anything in Hold'em because four hole cards can surround a flop. A wrap is a straight draw that uses three or four of your cards around the board's connected cards. On <code>8h 7d 2s</code>, <code>Jc Td 9s 3c</code> has 13 straight outs, <code>Jc Td 9s 6c</code> has 16, and <code>Tc 9d 6s 5c</code> has 20, every four, five, six, nine, ten and jack that is still live.</p>
+    <p>From your side of the table on the flop, 45 cards are unseen: 52 minus your four and the three on the board. The chance of hitting by the river is one minus the chance of missing twice, <code>1 − (45 − n)(44 − n) / (45 × 44)</code>. The rule of 4 that works fine for small Hold'em draws runs high for Omaha-sized ones:</p>
+    <table>
+      <thead><tr><th class="num">Outs</th><th>Typical draw</th><th class="num">Exact, flop to river</th><th class="num">Rule of 4</th></tr></thead>
+      <tbody>
+        <tr><td class="num">9</td><td>Flush draw</td><td class="num">36.4%</td><td class="num">36%</td></tr>
+        <tr><td class="num">13</td><td>Wrap with J-T-9</td><td class="num">49.9%</td><td class="num">52%</td></tr>
+        <tr><td class="num">16</td><td>Wrap with J-T-9-6</td><td class="num">59.0%</td><td class="num">64%</td></tr>
+        <tr><td class="num">20</td><td>Wrap with T-9-6-5</td><td class="num">69.7%</td><td class="num">80%</td></tr>
+      </tbody>
+    </table>
+    <p>Raw out counts flatter you in Omaha. A card that completes your draw can pair the board and give an opponent a full house, or make a higher flush for someone else, and with four cards in every opponent's hand those collisions come up far more often than in Hold'em. Counting real boards sidesteps all of that. Preset two shows it: on <code>8h 7h 2d</code>, aces and kings double-suited have 34.39% equity against <code>Qh Jh Tc 9c</code>, and the wrap with a heart flush draw has 65.61%, counted over all 820 turn and river pairs.</p>
+
+    <h2>Exact count or simulation</h2>
+    <p>The exact mode lists every way the board can finish. On the flop heads-up in PLO that is C(41, 2) = 820 boards, on the turn 40, and before the flop C(44, 5) = 1,086,008. With five-card hands fewer cards are left, so PLO5 heads-up has 741 boards on the flop and 850,668 preflop. The page counts them in batches so your browser stays responsive.</p>
+    <p>A random hand changes the job, since it would multiply the count by every possible holding. There the calculator deals random boards and random hands instead, 200,000 times by default, and shows a margin of error. The error falls with the square root of the number of deals, so one more correct digit costs a hundred times the work. The same seed always gives the same answer:</p>
+    <table>
+      <thead><tr><th class="num">Random boards</th><th class="num"><code>AsKsJhTh</code> vs <code>AcAdKcKd</code></th><th class="num">Standard error</th></tr></thead>
+      <tbody>
+        <tr><td class="num">10,000</td><td class="num">30.32%</td><td class="num">0.46 points</td></tr>
+        <tr><td class="num">100,000</td><td class="num">29.65%</td><td class="num">0.14 points</td></tr>
+        <tr><td class="num">1,000,000</td><td class="num">29.57%</td><td class="num">0.05 points</td></tr>
+        <tr><td class="num">Exact, 1,086,008</td><td class="num">29.53%</td><td class="num">none</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Turning equity into a pot-limit call</h2>
+    <p>Equity tells you whether a call pays when the money goes in to the end. To call C into a pot that already holds P, including the bet you face, you need equity of at least C ÷ (P + C). Facing a pot-sized bet, the most pot-limit allows, your call is one third of the final pot, so you need 33.3%. Against a half-pot bet you need 25%. Money still to come on later streets changes the picture, and the <a href="../implied-odds-calculator/">implied odds calculator</a> covers that part.</p>
+    <p>The aces against the wrap above show why PLO players get all-in on the flop with a draw. At 65.6% the draw is the favourite, and the aces at 34.4% have only just enough equity to call a pot-sized bet. The expected value of a bet works the same way in every game, and tournaments add a payout layer that our poker ICM calculator handles.</p>
+
+    <h2>The code behind the numbers</h2>
+    <p>The engine is a single file, <a href="omaha.js">omaha.js</a>, with no libraries. Each card is a number from 0 to 51. At load it fills two tables, one with a score for every mix of two hole ranks and three board ranks, and one for every five-rank flush. Scoring an Omaha hand then takes one table lookup per pair and three-card group, plus a flush check when the pair is suited and the three board cards share that suit.</p>
+    <pre><code>const E = require("./omaha.js");
+const hands = [E.parseCards("AsKsJhTh"), E.parseCards("AcAdKcKd")];
+const r = E.runSync(E.exactJob(hands, [], []));
+console.log(r.boards);                                // 1086008
+console.log(r.players.map(p =&gt; p.equity.toFixed(5))); // [ '0.29532', '0.70468' ]</code></pre>
+    <p>The full command-line tool and a local JSON API, with tests against a slow reference implementation, are in the <a href="https://github.com/Roadplaslicer/omaha-odds-calculator">Omaha odds calculator repository on GitHub</a>. This page's engine was written separately and matches that repository's exact preflop counts board for board: 29.532% against 70.468% in PLO, 37.545% against 62.455% in PLO5, and 23.602%, 47.825% and 28.573% three-way. For two-card hands, use the <a href="../poker-odds-calculator/">Texas Hold'em poker odds calculator</a>, and the <a href="../poker-rules/">poker rules and hand rankings</a> cover the order of hands both games share.</p>
+
+    <h2>What equity does not tell you</h2>
+    <p>An odds calculator answers one question: who wins if these exact hands see all five board cards. In a real hand you face a range of holdings and bets on every street, and many pots end before the river. Use the tool to test your read one likely hand at a time. Poker rooms take a rake from pots or tournament fees, and no calculation changes the cards or guarantees a win over any number of sessions.</p>
+
+    <div class="promo-slot" data-slot="end"></div>
+
+    <h2 class="faq">Omaha odds calculator questions</h2>
+    <h3>How do you calculate Omaha poker odds?</h3>
+    <p>Deal out every card still to come, build each player's best hand from exactly two hole cards and three board cards, and count how often each hand wins or splits. Heads-up on the flop there are 820 turn and river pairs; before the flop there are 1,086,008 boards in PLO and 850,668 in PLO5.</p>
+    <h3>Is there a free PLO5 odds calculator?</h3>
+    <p>Yes. Switch the calculator on this page to PLO5 and enter five cards per hand. It counts every board exactly when all hands are known and samples random boards when one of the hands is left random.</p>
+    <h3>Why can't you play the board in Omaha?</h3>
+    <p>Every Omaha hand must use exactly two hole cards and exactly three board cards. A straight or four suited cards on the board are not your hand until two of your own cards fit with three of them, and four of a kind on the board plays as three of a kind at most.</p>
+    <h3>How accurate is a Monte Carlo PLO odds calculator?</h3>
+    <p>The error shrinks with the square root of the number of samples. For AsKsJhTh against AcAdKcKd, 10,000 random boards give 30.32% with a standard error of 0.46 points, and 1,000,000 boards give 29.57% with 0.05, against an exact 29.53%.</p>
+    <h3>Can I use an Omaha odds calculator during a hand?</h3>
+    <p>That depends on the room. Each poker site and card room sets its own rules on software used during play, so read the terms first. Reviewing hands after a session is the usual way to use one.</p>
+
+    <footer class="foot">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+    </footer>
+  </main>
+  <script src="omaha.js"></script>
+  <script>
+    (function () {
+      var E = window.OmahaEquity;
+      function el(id) { return document.getElementById(id); }
+      function p(text, cls) { var x = document.createElement("p"); x.textContent = text; if (cls) x.className = cls; return x; }
+      function table(head, rows) {
+        var t = document.createElement("table"), thead = document.createElement("thead"), tr = document.createElement("tr");
+        head.forEach(function (h, i) { var th = document.createElement("th"); th.textContent = h; if (i) th.className = "num"; tr.appendChild(th); });
+        thead.appendChild(tr); t.appendChild(thead);
+        var tb = document.createElement("tbody");
+        rows.forEach(function (r) {
+          var row = document.createElement("tr");
+          r.forEach(function (c, i) { var td = document.createElement("td"); td.textContent = c; if (i) td.className = "num"; row.appendChild(td); });
+          tb.appendChild(row);
+        });
+        t.appendChild(tb);
+        return t;
+      }
+      function pct(x) { return (100 * x).toFixed(2) + "%"; }
+      function nPlayers() { return +document.querySelector("input[name=np]:checked").value; }
+      var running = 0, EXACT_LIMIT = 6000000, SAMPLES = 200000;
+
+      function calc() {
+        var out = el("om-out"), token = ++running, size = +el("game").value, job, exact;
+        out.replaceChildren();
+        var hands = [];
+        try {
+          for (var i = 1; i <= nPlayers(); i++) {
+            var c = E.parseCards(el("h" + i).value);
+            hands.push(c.length ? c : null);
+          }
+          if (!hands.some(Boolean)) throw new Error("Enter at least one hand.");
+          var board = E.parseCards(el("board").value), dead = E.parseCards(el("dead").value);
+          var known = hands.every(Boolean);
+          var left = 52 - board.length - dead.length - hands.length * size;
+          var work = E.choose(left, 5 - board.length) * hands.length;
+          exact = known && el("method").value === "auto" && work <= EXACT_LIMIT;
+          job = exact ? E.exactJob(hands, board, dead, size) : E.monteCarloJob(hands, board, dead, size, SAMPLES, 20261221);
+        } catch (err) {
+          out.appendChild(p(err.message));
+          return;
+        }
+        var status = p(exact ? "Counting every board…" : "Dealing random boards…");
+        out.appendChild(status);
+        var labels = hands.map(function (h, i) { return "Hand " + (i + 1) + (h ? " (" + h.map(E.cardName).join(" ") + ")" : " (random)"); });
+        (function tick() {
+          if (token !== running) return;
+          if (!job.step(20000)) {
+            status.textContent = (exact ? "Counting every board… " : "Dealing random boards… ") + Math.round(100 * job.progress()) + "%";
+            setTimeout(tick, 0);
+            return;
+          }
+          var r = job.result(), best = 0;
+          r.players.forEach(function (x, i) { if (x.equity > r.players[best].equity) best = i; });
+          out.replaceChildren();
+          out.appendChild(p(labels[best] + " is ahead with " + pct(r.players[best].equity) + " equity.", "big"));
+          var head = ["Hand", "Win", "Tie", "Equity"];
+          if (!exact) head.push("± (95%)");
+          out.appendChild(table(head, r.players.map(function (x, i) {
+            var row = [labels[i], pct(x.win), pct(x.tie), pct(x.equity)];
+            if (!exact) row.push((196 * x.se).toFixed(2) + " pts");
+            return row;
+          })));
+          out.appendChild(p(exact
+            ? "Exact: " + r.boards.toLocaleString("en-CA") + " boards counted."
+            : "Simulation: " + r.boards.toLocaleString("en-CA") + " random deals. The exact equity lies inside the ± range in about 95% of runs.", "note"));
+        })();
+      }
+      el("go").addEventListener("click", calc);
+      Array.prototype.forEach.call(document.querySelectorAll(".presets button"), function (b) {
+        b.addEventListener("click", function () {
+          el("game").value = b.getAttribute("data-g");
+          var hs = b.getAttribute("data-h").split("|");
+          for (var i = 1; i <= 6; i++) el("h" + i).value = hs[i - 1] || "";
+          document.querySelector("input[name=np][value='" + hs.length + "']").checked = true;
+          el("board").value = b.getAttribute("data-b");
+          el("dead").value = "";
+          calc();
+        });
+      });
+      calc();
+    })();
+  </script>
+</body>
+</html>

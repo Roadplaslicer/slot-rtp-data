@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Implied Odds Calculator and Pot Odds Formula</title>
+  <meta name="description" content="Implied odds calculator for Texas Hold'em: pot odds, your chance to hit and how much you must win later to call a draw, with the formulas and worked examples.">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/implied-odds-calculator/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Implied Odds Calculator and Pot Odds Formula">
+  <meta property="og:description" content="Implied odds calculator for Texas Hold'em: pot odds, your chance to hit and how much you must win later to call a draw, with the formulas and worked examples.">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/implied-odds-calculator/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/implied-odds-calculator/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
+  <style>
+    .calc .presets { margin-top: 12px; }
+    .calc .go { background: var(--green); color: #fff; font-weight: 600; }
+    .out table { margin-top: 8px; }
+    .out .verdict { font-size: 1.1em; font-weight: 600; }
+    pre.formula { overflow-x: auto; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Implied odds and pot odds calculator for Texas Hold'em",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Web",
+  "url": "https://roadplaslicer.github.io/slot-rtp-data/implied-odds-calculator/",
+  "image": "https://roadplaslicer.github.io/slot-rtp-data/implied-odds-calculator/cover.webp",
+  "description": "Implied odds calculator for Texas Hold'em: pot odds, your chance to hit and how much you must win later to call a draw, with the formulas and worked examples.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-21",
+  "dateModified": "2026-12-21",
+  "author": {"@type": "Organization", "name": "Roadplaslicer"},
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do you calculate implied odds?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide your call by the pot, plus the call, plus the money you expect to win on later streets when you hit: C / (P + C + X). If your chance to hit is higher than that figure, the call pays on average. To find the break-even future winnings, use X = C × (1 − p) / p − P."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the pot odds formula?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Required equity equals the call divided by the pot after the call: C / (P + C), where P already includes the bet you face. Calling $40 into a $100 pot needs 40 / 140 = 28.6% equity. As a ratio the same price is 100 to 40, or 2.5 to 1."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between pot odds and implied odds?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pot odds count only the chips already in the middle. Implied odds add your estimate of the chips you will win after your draw comes in. Pot odds are a fact of the hand, implied odds are a guess about your opponent, so they deserve a cautious number."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are reverse implied odds?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They are the money you can lose after you make your hand, when the hand you make is still second best. A low flush against a higher flush or a straight that a higher straight beats are the usual cases. When that risk is real, enter smaller future winnings or fold."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do implied odds apply when the opponent is all-in?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. If your opponent has no chips left, there is nothing to win later, so future winnings are zero and the decision rests on pot odds alone. The same cap applies to a short stack, since you can never win more than the effective stack left after your call."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">Updated 21 December 2026 · <a href="../">All pages on Slot RTP data</a></p>
+    <h1>Implied Odds Calculator and Pot Odds Formula</h1>
+    <p>This implied odds calculator tells you whether a drawing hand in Texas Hold'em is worth a call. It turns the bet you face into the equity you need, counts your chance to hit from your outs and shows how much more you must win on later streets to break even. Pay $40 to call into a $100 pot with a flush draw and one card to come, and the draw hits 19.1% of the time against the 28.6% the price demands, so the call only works if you expect to win at least $68.89 more after you hit.</p>
+    <p>Pot odds use the chips already in the middle. Implied odds add the chips that are not there yet, which is why the last input below is the one to think hardest about.</p>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="Implied odds calculator: a paper pie chart in green, red and mustard with small bar charts on a wooden table by a snowy window">
+
+    <h2>Pot odds and implied odds calculator</h2>
+    <p>Enter the pot including the bet you face, the amount you have to call and your outs. Pick how many cards are still to come, then type the extra winnings you realistically expect if you hit. The effective stack is optional; when you fill it in, the calculator never counts more future money than is left behind.</p>
+    <form class="calc" id="io-form" onsubmit="return false">
+      <div class="fields">
+        <label>Pot, including the bet you face ($) <input id="pot" type="text" inputmode="decimal" value="100" autocomplete="off"></label>
+        <label>Amount to call ($) <input id="call" type="text" inputmode="decimal" value="40" autocomplete="off"></label>
+        <label>Outs <input id="outs" type="text" inputmode="numeric" value="9" autocomplete="off"></label>
+      </div>
+      <div class="fields">
+        <label>Cards to come
+          <select id="street">
+            <option value="next" selected>Next card from the flop (47 unseen)</option>
+            <option value="river">River from the turn (46 unseen)</option>
+            <option value="both">Turn and river for one call (all-in)</option>
+          </select>
+        </label>
+        <label>Extra winnings if you hit ($) <input id="future" type="text" inputmode="decimal" value="100" autocomplete="off"></label>
+        <label>Effective stack after the call ($) <input id="stack" type="text" inputmode="decimal" value="" placeholder="optional" autocomplete="off"></label>
+      </div>
+      <div class="presets">
+        <button type="button" data-p="100,40,9,next,100,">Flush draw, $40 into $100</button>
+        <button type="button" data-p="10,1,4,next,1,">Gutshot, $1 into $10</button>
+        <button type="button" data-p="150,50,8,river,100,40">Open-ender on the turn, short stack</button>
+      </div>
+      <p class="note">The calculator counts outs as clean, so every out is assumed to win and every miss to lose.</p>
+    </form>
+    <div id="io-out" class="out" aria-live="polite"></div>
+
+    <div class="promo-slot" data-slot="in-article"></div>
+
+    <h2>Pot odds formula</h2>
+    <p>Pot odds compare what you pay with what you can win right now. Write P for the pot including your opponent's bet and C for the call. The share of the final pot you pay is the equity you need to break even:</p>
+    <pre class="formula"><code>required equity = C / (P + C)</code></pre>
+    <p>In the flush draw spot that is 40 / (100 + 40) = 28.6%. Players at the table often say the same thing as a ratio. The pot offers 100 to 40, or 2.5 to 1, while a 9-out draw with one card to come is 38 misses against 9 hits, about 4.2 to 1 against. When the odds against your draw are longer than the odds the pot lays you, the call loses money on its own.</p>
+    <p>A useful habit is to learn the price of common bet sizes once. A half-pot bet needs 25% equity, a two-thirds bet 28.6% and a pot-size bet 33.3%, whatever the stakes. Where the 19.1% for a flush draw comes from, and how the rule of 2 and 4 approximates it, is covered on the <a href="../poker-odds-calculator/">Texas Hold'em poker odds calculator</a> page together with full hand-against-hand equity.</p>
+
+    <h2>Implied odds formula</h2>
+    <p>Implied odds put the money you expect to win after a hit into the same sum. With X for those future winnings:</p>
+    <pre class="formula"><code>required equity with implied odds = C / (P + C + X)
+future winnings needed           X = C × (1 − p) / p − P</code></pre>
+    <p>The second line is the useful one. It comes from setting the expected value of the call to zero, p × (P + X) − (1 − p) × C = 0, where p is your chance to hit, and it answers the question you actually ask at the table, which is how much you need to get paid. For the flush draw, 40 × 0.809 / 0.191 − 100 = $68.89. If you expect your opponent to put in $100 more on the turn when the flush lands, your required equity drops to 40 / 240 = 16.7% and the call is worth about +$5.96 on average. Count only the pot and it is worth −$13.19.</p>
+    <p>Some guides teach the same calculation with ratios. Take the odds against hitting, subtract the pot odds and multiply by the call: (4.22 − 2.5) × $40 = $68.89. Both methods give the same number because they are the same equation.</p>
+    <p>The classic example from the <a href="https://en.wikipedia.org/wiki/Pot_odds" rel="noopener">Wikipedia article on pot odds</a> runs the other way. A player with four outs among 47 unseen cards faces a $1 call into a $10 pot. The pot lays 10 to 1 and the draw is 10.75 to 1 against, so the call is a small loser. One extra $1 bet from the opponent after a hit turns the price into 11 to 1 and the call becomes slightly profitable. The formula says the break-even extra is $0.75.</p>
+
+    <h2>How much you must win later with common draws</h2>
+    <p>The table shows the future winnings that make a flop call break even when one card is to come, for a $100 pot facing a half-pot bet and a pot-size bet. Scale the dollar amounts with the stakes. At $0.50 and $1 blinds a $100 pot is the same decision as a $1,000 pot at $5 and $10.</p>
+    <table>
+      <thead><tr><th>Draw (outs)</th><th class="num">Hit on the next card</th><th class="num">Extra needed, $50 bet into $100</th><th class="num">Extra needed, $100 bet into $100</th></tr></thead>
+      <tbody>
+        <tr><td>Gutshot straight (4)</td><td class="num">8.5%</td><td class="num">$387.50</td><td class="num">$875.00</td></tr>
+        <tr><td>Open-ended straight (8)</td><td class="num">17.0%</td><td class="num">$93.75</td><td class="num">$287.50</td></tr>
+        <tr><td>Flush draw (9)</td><td class="num">19.1%</td><td class="num">$61.11</td><td class="num">$222.22</td></tr>
+        <tr><td>Flush draw and gutshot (12)</td><td class="num">25.5%</td><td class="num">none, pot odds pay</td><td class="num">$91.67</td></tr>
+        <tr><td>Flush and straight draw (15)</td><td class="num">31.9%</td><td class="num">none, pot odds pay</td><td class="num">$13.33</td></tr>
+      </tbody>
+    </table>
+    <p>A gutshot almost never has the implied odds to call a real bet, since against a half-pot bet you would need to win nearly four times the pot as it stood before the bet. A bigger bet also hurts more than it looks. Against a pot-size bet even a flush draw needs more than twice the pot afterwards, which few opponents will pay once three cards of a suit are on the board.</p>
+
+    <h2>Effective stacks put a ceiling on implied odds</h2>
+    <p>You can only win what your opponent still has. The effective stack is the smaller of the two stacks, and once you subtract your call it is the most X can ever be. If the opponent is all-in, X is zero and the hand is a pure pot odds decision. The third preset above shows the cap at work. An open-ender on the turn facing $50 into $150 needs $87.50 more after a hit, and you might hope for $100, but with $40 behind the calculator stops at $40 and the call no longer pays.</p>
+    <p>Being able to win the stack is not the same as expecting to. A sensible X weighs how often you get paid and how much. Hands that hit in disguise, like a straight that fills with a low card on a dry board, tend to get paid more than a third heart on a two-heart board. Position helps too, because acting last lets you choose the size of the bet that collects the extra money.</p>
+    <p>Calls on the flop have a second catch. The two-card chance from the flop, 35.0% for a flush draw, assumes you see the turn and the river for one price, which is only true when someone is all-in. If your opponent bets again on the turn, treat the turn and the river as two separate decisions and run each one through the calculator.</p>
+
+    <h2>Set mining and the 20x rule</h2>
+    <p>Calling a preflop raise with a small pocket pair to hit a set is the purest implied odds play in Hold'em. The pair flops a set or better 11.8% of the time, worked out as 1 − C(48, 3) / C(50, 3), which is about 7.5 to 1 against. Facing a $6 raise with $9 in the pot, the break-even future winnings are 6 × 7.5 − 9, about $36, or six times the call.</p>
+    <p>The common shortcut is to call only when both stacks hold at least 20 times the raise. The gap between 6 and 20 is not a mistake in the shortcut. A set does not always win, the opponent does not always have a hand that pays, and sometimes you lose a big pot to a bigger set. The shortcut is a rough allowance for all of that, so treat it as a minimum rather than a guarantee.</p>
+
+    <h2>Reverse implied odds</h2>
+    <p>Implied odds have a mirror image. When the hand you make can still be beaten, hitting costs you money later instead of winning it. The usual examples are the low end of a straight, a flush made with a small card when a higher flush is possible, and a top pair with a weak kicker against a player who only continues with better. In those spots a realistic X is lower than the stack and can even be negative, since you pay off the bigger hand.</p>
+    <p>The calculator treats every out as a winner. If some of your outs also complete a better hand for your opponent, take them out of the count and shrink the future winnings. When both corrections leave the call short, folding a draw that looks pretty is the right play.</p>
+
+    <h2>The code behind the calculator</h2>
+    <p>The calculator runs on your device with a few lines of JavaScript and no outside library. The same functions are published with tests in the <a href="https://github.com/Roadplaslicer/implied-odds-calculator" rel="noopener">implied-odds-calculator repository on GitHub</a>, so you can run them in Node or read the derivation in full. The hit chances are exact, n / 47 for the next card after the flop, n / 46 for the river and 1 − C(47 − n, 2) / C(47, 2) for both cards.</p>
+    <pre class="formula"><code>function analyse(p, pot, call, future) {
+  return {
+    need: call / (pot + call),
+    needImplied: call / (pot + call + future),
+    futureNeeded: call * (1 - p) / p - pot,
+    ev: p * (pot + future) - (1 - p) * call
+  };
+}
+analyse(9 / 47, 100, 40, 100);
+// need 0.286, needImplied 0.167, futureNeeded 68.89, ev 5.96</code></pre>
+    <p>None of this turns poker into a sure thing. The math tells you which calls lose less or gain on average over many hands, while any single hand can go either way, and in a cash game the room takes rake from most pots you win. If you play for money, set a limit you can afford to lose before you sit down. For the basics of betting rounds and hand rankings, see <a href="../poker-rules/">the rules of Texas Hold'em</a>, and for how a chance and a payoff combine into dollars in any game, the guide to expected value in gambling. If you came here for bookmaker prices rather than poker draws, the <a href="../odds-calculator/">betting odds calculator</a> converts odds into payouts and implied probability.</p>
+
+    <div class="promo-slot" data-slot="end"></div>
+
+    <h2 class="faq">Implied odds calculator questions</h2>
+    <h3>How do you calculate implied odds?</h3>
+    <p>Divide your call by the pot, plus the call, plus the money you expect to win on later streets when you hit: C / (P + C + X). If your chance to hit is higher than that figure, the call pays on average. To find the break-even future winnings, use X = C × (1 − p) / p − P.</p>
+    <h3>What is the pot odds formula?</h3>
+    <p>Required equity equals the call divided by the pot after the call: C / (P + C), where P already includes the bet you face. Calling $40 into a $100 pot needs 40 / 140 = 28.6% equity. As a ratio the same price is 100 to 40, or 2.5 to 1.</p>
+    <h3>What is the difference between pot odds and implied odds?</h3>
+    <p>Pot odds count only the chips already in the middle. Implied odds add your estimate of the chips you will win after your draw comes in. Pot odds are a fact of the hand, implied odds are a guess about your opponent, so they deserve a cautious number.</p>
+    <h3>What are reverse implied odds?</h3>
+    <p>They are the money you can lose after you make your hand, when the hand you make is still second best. A low flush against a higher flush or a straight that a higher straight beats are the usual cases. When that risk is real, enter smaller future winnings or fold.</p>
+    <h3>Do implied odds apply when the opponent is all-in?</h3>
+    <p>No. If your opponent has no chips left, there is nothing to win later, so future winnings are zero and the decision rests on pot odds alone. The same cap applies to a short stack, since you can never win more than the effective stack left after your call.</p>
+
+    <footer class="foot">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+    </footer>
+  </main>
+  <script>
+    (function () {
+      function C2(n) { return n * (n - 1) / 2; }
+      function hitChance(outs, street) {
+        if (street === 'river') return outs / 46;
+        if (street === 'both') return 1 - C2(47 - outs) / C2(47);
+        return outs / 47;
+      }
+      function analyse(p, pot, call, future) {
+        return {
+          need: call / (pot + call),
+          needImplied: call / (pot + call + future),
+          futureNeeded: call * (1 - p) / p - pot,
+          ev0: p * pot - (1 - p) * call,
+          ev: p * (pot + future) - (1 - p) * call
+        };
+      }
+      window.ImpliedOdds = { hitChance: hitChance, analyse: analyse };
+      if (typeof document === 'undefined') return;
+      function el(id) { return document.getElementById(id); }
+      function num(id) { var v = el(id).value.replace(/[$,\s]/g, ''); return v === '' ? NaN : Number(v); }
+      function pct(x) { return (x * 100).toFixed(1) + '%'; }
+      function money(x) { return (x < 0 ? '−$' : '$') + Math.abs(x).toFixed(2); }
+      function run() {
+        var out = el('io-out');
+        var pot = num('pot'), call = num('call'), outs = num('outs'), future = num('future'), stack = num('stack');
+        var street = el('street').value;
+        if (!(pot > 0) || !(call > 0)) { out.innerHTML = '<p>Enter a pot and a call above zero.</p>'; return; }
+        if (!(outs >= 1 && outs <= 20 && Math.round(outs) === outs)) { out.innerHTML = '<p>Outs must be a whole number from 1 to 20.</p>'; return; }
+        if (isNaN(future) || future < 0) future = 0;
+        var capped = false;
+        if (stack >= 0 && future > stack) { future = stack; capped = true; }
+        if (street === 'both' && future > 0) { future = 0; capped = true; }
+        var p = hitChance(outs, street), a = analyse(p, pot, call, future);
+        var verdict = a.ev >= 0 ? 'Call: the draw pays on average with these numbers.' : 'Fold: the draw loses money on average with these numbers.';
+        var rows = [
+          ['Chance to hit', pct(p) + ' (' + ((1 - p) / p).toFixed(2) + ' to 1 against)'],
+          ['Pot odds', (pot / call).toFixed(2) + ' to 1, need ' + pct(a.need) + ' equity'],
+          ['Need with ' + money(future) + ' future winnings', pct(a.needImplied)],
+          ['Future winnings to break even', a.futureNeeded <= 0 ? 'none, pot odds already pay' : money(a.futureNeeded)],
+          ['EV of the call, pot only', money(a.ev0)],
+          ['EV of the call with future winnings', money(a.ev)]
+        ];
+        var html = '<p class="verdict">' + verdict + '</p><table><tbody>';
+        rows.forEach(function (r) { html += '<tr><td>' + r[0] + '</td><td class="num">' + r[1] + '</td></tr>'; });
+        html += '</tbody></table>';
+        if (capped) html += '<p class="note">' + (street === 'both' ? 'With both cards dealt for one call nobody has chips left, so future winnings count as $0.' : 'Future winnings are capped at the effective stack of ' + money(stack) + '.') + '</p>';
+        if (stack >= 0 && a.futureNeeded > stack) html += '<p class="note">The break-even amount is more than the stack behind, so no realistic payoff saves this call.</p>';
+        out.innerHTML = html;
+      }
+      ['pot', 'call', 'outs', 'future', 'stack'].forEach(function (id) { el(id).addEventListener('input', run); });
+      el('street').addEventListener('change', run);
+      Array.prototype.forEach.call(document.querySelectorAll('.presets button'), function (b) {
+        b.addEventListener('click', function () {
+          var v = b.getAttribute('data-p').split(',');
+          el('pot').value = v[0]; el('call').value = v[1]; el('outs').value = v[2];
+          el('street').value = v[3]; el('future').value = v[4]; el('stack').value = v[5];
+          run();
+        });
+      });
+      run();
+    })();
+  </script>
+</body>
+</html>

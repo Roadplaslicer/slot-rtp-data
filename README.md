@@ -45,6 +45,34 @@ Gates of Olympus slot RTP is 96.50% on the Pragmatic Play game page, and the lau
 
 [Buffalo King Megaways slot: RTP, ways and volatility](docs/buffalo-king-megaways-rtp/index.html): 96.52% from Pragmatic Play, the 200,704 ways and a ways calculator.
 
+## Megaways slots
+
+[Megaways slots explained](docs/megaways/index.html): how up to 117,649 ways are counted, an exact model of how often big counts land and a calculator.
+
+## 5 Lions Megaways RTP
+
+[5 Lions Megaways: official RTP, volatility and max win](docs/5-lions-megaways-rtp/index.html): 96.50% from Pragmatic Play and seven free spin modes.
+
+## Great Rhino Megaways RTP
+
+[Great Rhino Megaways: official RTP, max win and bonus](docs/great-rhino-megaways-rtp/index.html): 96.50%, a 20,000x max win and the free spins menu.
+
+## Madame Destiny Megaways RTP
+
+[Madame Destiny Megaways: official RTP and the bonus wheel](docs/madame-destiny-megaways-rtp/index.html): 96.56% from Pragmatic Play and how the wheel shapes the bonus.
+
+## Pirots RTP
+
+[Pirots: official RTP, volatility and max win](docs/pirots-rtp/index.html): ELK Studios data for Pirots, Pirots 2 and Pirots 3 and a session calculator.
+
+## Bonus buy slots
+
+[Bonus buy slots: price, RTP and variance](docs/bonus-buy-slots/index.html): how the buy price ties to RTP, a simulator of bonus buys and the UK and Ontario rules.
+
+## Progressive jackpot slots
+
+[Progressive jackpot slots](docs/progressive-jackpot-slots/index.html): how a jackpot splits the RTP, the break-even jackpot and a calculator.
+
 Version table, session cost calculator and sources: [Gates of Olympus slot RTP](docs/gates-of-olympus-rtp/index.html).
 
 ## What is RTP in slots
@@ -144,6 +172,14 @@ Texas Hold'em rules with a diagram of the betting rounds, hand rankings, kickers
 ## Poker odds calculator
 
 [Poker odds calculator](docs/poker-odds-calculator/index.html): exact Texas Hold'em equity for 2 to 6 hands, with dead cards and open JS code.
+
+## Implied odds calculator
+
+[Implied odds calculator](docs/implied-odds-calculator/index.html): pot odds and implied odds for Hold'em draws and the break-even future winnings.
+
+## Omaha odds calculator
+
+[Omaha odds calculator](docs/omaha-odds-calculator/index.html): exact PLO and PLO5 equity in the browser, with Monte Carlo for random hands.
 
 ## Baccarat game
 

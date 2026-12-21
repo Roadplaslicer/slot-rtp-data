@@ -218,7 +218,7 @@
     <p>Up to about 9 outs the shortcut is within a point. Past that it runs high, by 3 points at 12 outs and 6 at 15. The rule of 2 is always a little low, because the turn card leaves 46 unseen cards, not 50. Both versions assume every out wins and that you see both cards, which is only true when someone is all-in. Outs can also be dirty, since a card that completes your flush may pair the board and give an opponent a full house. The calculator counts that automatically, which is why its number for a draw is usually below the outs estimate.</p>
 
     <h2>From equity to a call</h2>
-    <p>Equity on its own does not tell you whether to call. You compare it with the price. If the pot holds $80 and you must call $20, you put in 20 of a final $100, so you need at least 20% equity for the call to break even when no more betting follows. With a flush draw on the turn, 19.6%, that is almost exactly even. The pot odds and implied odds calculator works this out and adds the chips you might win on later streets.</p>
+    <p>Equity on its own does not tell you whether to call. You compare it with the price. If the pot holds $80 and you must call $20, you put in 20 of a final $100, so you need at least 20% equity for the call to break even when no more betting follows. With a flush draw on the turn, 19.6%, that is almost exactly even. The <a href="../implied-odds-calculator/">pot odds and implied odds calculator</a> works this out and adds the chips you might win on later streets.</p>
     <p>Equity is also not the same thing as expected value in dollars. EV depends on what you risk and what you can win, and equity is one input to it. The guide to expected value in gambling shows the full sum.</p>
 
     <h2>How the code works and how it was checked</h2>
@@ -234,7 +234,7 @@ console.log(r.result.tie.map(t =&gt; t / n));      // [0.0038..., 0.0038...]</co
 
     <h2>What the numbers leave out</h2>
     <p>An odds calculator answers one question, who wins if the cards are dealt to the end with these hands. Real hands are played against a range of holdings, with betting on every street and folds before the river, so a good decision also depends on what the other player is likely to hold and how they bet. Use the calculator to test those guesses, one likely hand at a time.</p>
-    <p>In a cash game or tournament you play against other players, and the room takes its cut from pots or entry fees. Casino poker games played against the dealer have a built-in house edge, which you can compare game by game in the table of house edge in Ultimate Texas Hold'em and other casino poker. No calculator changes the cards or turns a game with a house edge into a winning one. For Omaha, where each player holds four or five cards, the odds are different again; use the Omaha odds calculator for PLO and PLO5.</p>
+    <p>In a cash game or tournament you play against other players, and the room takes its cut from pots or entry fees. Casino poker games played against the dealer have a built-in house edge, which you can compare game by game in the table of house edge in Ultimate Texas Hold'em and other casino poker. No calculator changes the cards or turns a game with a house edge into a winning one. For Omaha, where each player holds four or five cards, the odds are different again; use the <a href="../omaha-odds-calculator/">Omaha odds calculator for PLO and PLO5</a>.</p>
 
     <div class="promo-slot" data-slot="end"></div>
 
