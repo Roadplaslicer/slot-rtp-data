@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expected Value in Gambling: Formula and Examples</title>
+  <meta name="description" content="Expected value in gambling explained: the EV formula, a calculator for any bet or odds, and worked examples for roulette, blackjack, slots and betting.">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/expected-value-gambling/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Expected Value in Gambling: Formula and Examples">
+  <meta property="og:description" content="Expected value in gambling explained: the EV formula, a calculator for any bet or odds, and worked examples for roulette, blackjack, slots and betting.">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/expected-value-gambling/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/expected-value-gambling/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
+  <style>
+    #ev-rows input { width: 100%; padding: 6px; font: inherit; border: 1px solid var(--line); box-sizing: border-box; }
+    #ev-rows button { padding: 4px 10px; }
+    .out .big { font-size: 1.15em; }
+    .out .err { color: #B5452B; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Expected Value in Gambling: Formula and Examples",
+  "description": "Expected value in gambling explained: the EV formula, a calculator for any bet or odds, and worked examples for roulette, blackjack, slots and betting.",
+  "url": "https://roadplaslicer.github.io/slot-rtp-data/expected-value-gambling/",
+  "image": "https://roadplaslicer.github.io/slot-rtp-data/expected-value-gambling/cover.webp",
+  "inLanguage": "en",
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "author": {
+    "@type": "Organization",
+    "name": "Roadplaslicer"
+  },
+  "mainEntityOfPage": "https://roadplaslicer.github.io/slot-rtp-data/expected-value-gambling/"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Expected value calculator",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web",
+  "url": "https://roadplaslicer.github.io/slot-rtp-data/expected-value-gambling/",
+  "image": "https://roadplaslicer.github.io/slot-rtp-data/expected-value-gambling/cover.webp",
+  "inLanguage": "en",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CAD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do you calculate expected value in gambling?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "List every outcome of the bet with its probability and the net amount you win or lose on a one-unit stake, multiply each pair and add the products. For a bet that pays b to 1 and wins with probability p, that is p × b − (1 − p). A European roulette straight-up bet gives 35/37 − 36/37 = −1/37, a loss of 2.7 cents per dollar."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is expected value betting?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Expected value betting means only placing bets where your estimated win probability is higher than the probability implied by the odds. With decimal odds d the EV per dollar is p × d − 1, so at 2.10 you need a true chance above 47.6% for the bet to be +EV. The result is only as reliable as your estimate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you have a positive expected value in a casino?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not on standard casino bets at their usual payouts, because every one of them is priced with a house edge. Exceptions exist only when the rules or the information change, for example a skilled poker player against weaker opponents. If a bet looks generous, write its outcome table and check the sign of the EV first."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do I win sometimes if the EV is negative?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "EV is an average over a very large number of bets, while a short session is dominated by variance. After 100 straight-up roulette spins you are ahead 50.94% of the time, because rare 35-to-1 wins carry the session. Over 1,000 spins that share falls to 45.11%, and the average result keeps drifting down by n × EV."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a betting system change the expected value?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The EV of each bet is fixed by its probabilities and payout, and the EV of a series is the sum of the EVs of its bets. A system such as Martingale only changes how much money goes through the game, and every dollar wagered on a European wheel still loses 1/37 on average."
+      }
+    }
+  ]
+}
+  </script>
+<script data-goatcounter="https://gh-sites-stats.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">Updated 22 December 2026 · <a href="../">All pages on Slot RTP data</a></p>
+    <h1>Expected Value in Gambling: Formula, Calculator and Examples</h1>
+    <p>Expected value in gambling is the average amount a bet wins or loses per dollar staked if you could repeat it forever. You get it by multiplying each possible result by its probability and adding the products. For every standard casino bet the answer is negative. A straight-up number on a European roulette wheel loses 2.7 cents per dollar on average, and a Perfect Pairs side bet on an 8-deck shoe loses about 4.1 cents.</p>
+    <p>The calculator below does the sum for any bet you can describe as probabilities and payouts, including a sports bet at the odds you are offered. Further down you will find the same formula worked through roulette, blackjack, a slot and a bookmaker price, the difference between EV and variance, and why no staking system moves the number.</p>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="Open blank notebook, a pencil and small groups of plain chips in a library">
+
+    <h2>Expected value calculator for any bet</h2>
+    <p>Each row is one outcome. Type its probability as a fraction (1/37), a decimal (0.45) or a percent (45%), and its net result for one unit staked. A win that pays 35 to 1 is 35, a lost stake is −1 and a push is 0. The probabilities must add up to 100%. For a simple sports bet, fill in your win probability and the decimal odds and press "Use these odds".</p>
+    <form class="calc" id="ev-form" onsubmit="return false">
+      <table id="ev-rows">
+        <thead><tr><th>Outcome</th><th>Probability</th><th>Net per unit</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="presets">
+        <button type="button" id="add-row">Add outcome</button>
+      </div>
+      <div class="fields">
+        <label>Stake per bet, $
+          <input id="stake" type="text" value="10" inputmode="decimal" autocomplete="off">
+        </label>
+        <label>Number of bets
+          <input id="nbets" type="text" value="100" inputmode="numeric" autocomplete="off">
+        </label>
+        <label>Win probability for an odds bet, %
+          <input id="oprob" type="text" value="45" inputmode="decimal" autocomplete="off">
+        </label>
+        <label>Decimal odds
+          <input id="odec" type="text" value="2.10" inputmode="decimal" autocomplete="off">
+        </label>
+      </div>
+      <div class="presets">
+        <button type="button" id="use-odds">Use these odds</button>
+        <button type="button" data-preset="straight">Roulette straight-up</button>
+        <button type="button" data-preset="even">Roulette red/black</button>
+        <button type="button" data-preset="pp">Perfect Pairs, 8 decks</button>
+        <button type="button" data-preset="slot">Toy slot paytable</button>
+      </div>
+    </form>
+    <noscript><p>The calculator needs JavaScript. The formula and the worked examples below give the same results by hand.</p></noscript>
+    <div id="ev-out" class="out" aria-live="polite"></div>
+    <p class="note">The 45% in the odds fields is an example estimate, not the real chance of any event. The toy slot is a made-up machine used to show the method.</p>
+
+    <div class="promo-slot" data-slot="in-article"></div>
+
+    <h2>The expected value formula</h2>
+    <p>Write down every way the bet can end. For each outcome you need two numbers, its probability p and the net amount x you are left with on a one-unit stake. Then</p>
+    <pre>EV = p₁·x₁ + p₂·x₂ + … + pₙ·xₙ</pre>
+    <p>Most bets have only two outcomes. If a bet pays b to 1 and wins with probability p, the formula shrinks to EV = p·b − (1 − p). With decimal odds d the net win is d − 1, so EV = p·(d − 1) − (1 − p) = p·d − 1. Multiply the result by your stake to get dollars.</p>
+    <p>Take a straight-up bet on a single-zero wheel. It wins 35 units with probability 1/37 and loses 1 unit with probability 36/37, so EV = 35/37 − 36/37 = −1/37 = −0.027027. On a $10 chip you lose 27 cents on average per spin. A negative EV means the bet costs you money over time, a positive one means it pays you, and zero is a fair bet with no edge either way.</p>
+    <p>The house edge is the same number with the sign flipped, expressed per dollar risked, and the RTP is 100% minus the edge. How a slot's RTP is measured and why it only shows over millions of spins is covered in <a href="../what-is-rtp/">what RTP means on a slot</a>, so here the focus stays on the calculation itself.</p>
+
+    <h2>Worked examples with real payouts</h2>
+    <h3>Roulette</h3>
+    <p>On the standard layout a bet covering n of the pockets pays (36 − n)/n to 1. With 37 pockets that makes every bet on a European wheel lose exactly 1/37 per unit, whether you play one number or a dozen. The double-zero wheel keeps the same payouts with 38 pockets, which is why its edge is almost twice as large.</p>
+    <table>
+      <thead><tr><th>Wheel and bet</th><th class="num">EV per $1</th><th class="num">House edge</th></tr></thead>
+      <tbody>
+        <tr><td>European, any standard bet</td><td class="num">−1/37</td><td class="num">2.7027%</td></tr>
+        <tr><td>European, even money with la partage (half back on zero)</td><td class="num">−1/74</td><td class="num">1.3514%</td></tr>
+        <tr><td>American, any bet except the five-number</td><td class="num">−1/19</td><td class="num">5.2632%</td></tr>
+        <tr><td>American, five-number bet (0, 00, 1, 2, 3)</td><td class="num">−3/38</td><td class="num">7.8947%</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Blackjack: Perfect Pairs and insurance</h3>
+    <p>The main game of blackjack depends on too many decisions for a one-line table, but its side bets are ideal EV exercises. Perfect Pairs pays if your first two cards are a pair. Once the first card is out, an 8-deck shoe has 415 cards left. Of those, 7 make a perfect pair (same suit), 8 a coloured pair (same colour, other suit) and 16 a mixed pair. With the common 25/12/6 paytable:</p>
+    <pre>EV = (7·25 + 8·12 + 16·6 − 384) / 415 = −17/415 = −0.0410</pre>
+    <p>So the bet keeps 4.10% of everything wagered on it. Paytables vary from table to table, and the edge moves with them. The figures below agree with the <a href="https://wizardofodds.com/games/blackjack/side-bets/perfect-pairs/" rel="noopener">Perfect Pairs analysis on Wizard of Odds</a>.</p>
+    <table>
+      <thead><tr><th>Pays (perfect / coloured / mixed)</th><th class="num">6 decks</th><th class="num">8 decks</th></tr></thead>
+      <tbody>
+        <tr><td>25 / 12 / 6</td><td class="num">6.11%</td><td class="num">4.10%</td></tr>
+        <tr><td>30 / 10 / 5</td><td class="num">5.79%</td><td class="num">3.37%</td></tr>
+        <tr><td>25 / 12 / 5</td><td class="num">9.97%</td><td class="num">7.95%</td></tr>
+        <tr><td>25 / 15 / 5</td><td class="num">4.18%</td><td class="num">2.17%</td></tr>
+      </tbody>
+    </table>
+    <p>Insurance works the same way. It pays 2 to 1 when the dealer's ace turns into a blackjack. Ignoring the two cards in your own hand, 128 of the remaining 415 cards in an 8-deck shoe are tens, so EV = (128·2 − 287)/415 = −31/415, a loss of 7.47 cents per dollar insured.</p>
+
+    <h3>A slot with a known paytable</h3>
+    <p>Real slots do not publish their reel strips, so you cannot rebuild their EV from the outside. A simple three-reel machine shows the method anyway. Give each reel 20 stops (1 seven, 3 bars, 4 bells, 5 cherries, 7 blanks), pay 300 for three sevens, 75 for three bars, 20 for three bells, 10 for three cherries, 2 for cherries on the first two reels and 1 for a cherry on the first reel. Counting all 8,000 stop combinations gives this table for a one-credit bet:</p>
+    <table>
+      <thead><tr><th class="num">Pays</th><th class="num">Probability</th><th class="num">Net per credit</th></tr></thead>
+      <tbody>
+        <tr><td class="num">300</td><td class="num">1/8000</td><td class="num">+299</td></tr>
+        <tr><td class="num">75</td><td class="num">27/8000</td><td class="num">+74</td></tr>
+        <tr><td class="num">20</td><td class="num">1/125</td><td class="num">+19</td></tr>
+        <tr><td class="num">10</td><td class="num">1/64</td><td class="num">+9</td></tr>
+        <tr><td class="num">2</td><td class="num">3/64</td><td class="num">+1</td></tr>
+        <tr><td class="num">1</td><td class="num">3/16</td><td class="num">0</td></tr>
+        <tr><td class="num">0</td><td class="num">1477/2000</td><td class="num">−1</td></tr>
+      </tbody>
+    </table>
+    <p>The machine returns 7,105 credits per 8,000 spins, an EV of −0.111875 per credit and an RTP of 88.8125%. For a real game, the RTP on its information screen is the number to use, and EV per spin = bet × (RTP − 1).</p>
+
+    <h3>Craps pass line</h3>
+    <p>The pass line wins with probability 244/495 and loses with 251/495, so EV = −7/495, an edge of 1.41%. Free odds behind the line pay at true odds and add nothing to the expected loss in dollars. They only raise the amount at risk, so the edge quoted on the total wager falls.</p>
+
+    <h2>Expected value betting with odds</h2>
+    <p>Expected value betting means placing a wager only when your own estimate of the probability is higher than the one built into the price. The price tells you the bookmaker's implied probability, 1/d for decimal odds. At 2.10 that is 47.6%. If you believe the true chance is 45%, the bet loses 5.5 cents per dollar:</p>
+    <pre>EV = 0.45 × 2.10 − 1 = −0.055   ($100 stake: −$5.50)</pre>
+    <p>At a 50% estimate the same price gives +0.05, or +$5 on $100, and that is what bettors call a +EV bet. American odds work the same way once you convert them: +150 pays $150 profit on $100, so at a 45% estimate EV = 0.45 × 150 − 0.55 × 100 = +$12.50. To switch between formats and read the implied probability from any price, use the <a href="../odds-calculator/">odds and payout calculator</a>.</p>
+    <p>The catch is the estimate. On a standard −110 line both sides imply 52.38%, so a bettor who thinks the game is a coin flip loses 4.55 cents per dollar on either side. Turning a small positive edge into a stake size is a separate question, answered by the <a href="../kelly-criterion-calculator/">Kelly criterion calculator</a>, which returns a stake of zero whenever the EV is not positive.</p>
+
+    <h2>Expected value vs variance</h2>
+    <p>EV says where the average ends up. Variance says how far a single result usually lands from it. Variance is the probability-weighted average of the squared distance from EV, and its square root, the standard deviation, is measured in stakes. After n independent bets the expected total is n × EV and the standard deviation grows only with √n.</p>
+    <table>
+      <thead><tr><th>Bet</th><th class="num">House edge</th><th class="num">SD per bet</th><th class="num">100 bets: mean / SD</th></tr></thead>
+      <tbody>
+        <tr><td>European roulette, straight-up</td><td class="num">2.7027%</td><td class="num">5.8378</td><td class="num">−2.70 / 58.4</td></tr>
+        <tr><td>European roulette, red or black</td><td class="num">2.7027%</td><td class="num">0.9996</td><td class="num">−2.70 / 10.0</td></tr>
+        <tr><td>Craps pass line</td><td class="num">1.4141%</td><td class="num">0.9999</td><td class="num">−1.41 / 10.0</td></tr>
+        <tr><td>Toy slot above</td><td class="num">11.1875%</td><td class="num">5.8807</td><td class="num">−11.19 / 58.8</td></tr>
+      </tbody>
+    </table>
+    <p>The two roulette bets cost exactly the same, yet the straight-up bet swings almost six times wider. That has a strange effect over a short session. After 100 straight-up spins you finish ahead 50.94% of the time, because three hits already put you in profit. After 100 even-money spins you are ahead only 35.53% of the time, level 7.67% and behind 56.79%. Stretch both to 1,000 spins and the share of winning sessions falls to 45.11% and 18.76%. The edge stays where it was, and the longer session simply leaves the spread less room to hide it. On slots the same idea goes by the name volatility, explained with simulations in <a href="../slot-volatility/">how slot volatility shapes your sessions</a>.</p>
+
+    <h2>Why betting systems do not change EV</h2>
+    <p>The EV of a series of bets is the sum of the EVs of each bet. Every spin of a European wheel costs 1/37 of whatever is on it, so any system that only changes stake sizes changes how much you bet, never the sign of the result.</p>
+    <p>Martingale is the clearest case. Double after each loss on red, starting at $1 and stopping after five losses in a row (1, 2, 4, 8, 16, total $31 at risk). A cycle wins $1 unless all five spins lose, which happens with probability (19/37)⁵ = 3.57%:</p>
+    <pre>EV per cycle = 0.9642925 × 1 − 0.0357075 × 31 = −0.14264
+expected amount staked per cycle = 1 + 2·(19/37) + 4·(19/37)² + 8·(19/37)³ + 16·(19/37)⁴ = 5.27767
+5.27767 × (−1/37) = −0.14264</pre>
+    <p>The two routes give the same answer. Martingale wins most cycles and loses the rare one big enough to cover them all, and the total cost is just the 2.7% edge on all the money pushed through the wheel.</p>
+
+    <h2>Check the numbers in Python</h2>
+    <p>The roulette, Perfect Pairs, slot, craps and variance figures on this page come out of the open-source <a href="https://github.com/Roadplaslicer/expected-value-gambling" rel="noopener">expected-value-gambling repository</a>. It keeps every probability as an exact fraction, so −1/37 stays −1/37, and it computes EV, variance, house edge and full session distributions for roulette, craps, Perfect Pairs, a slot defined by its reel strips or any outcome table you write in a CSV.</p>
+    <pre>python -m evcalc roulette --bet straight
+python -m evcalc perfect-pairs --decks 8 --pays 25,12,6
+python -m evcalc roulette --bet straight --exact 100</pre>
+    <p>It runs on the Python standard library alone, so cloning the repository is the whole setup.</p>
+
+    <div class="promo-slot" data-slot="end"></div>
+
+    <h2 class="faq">Expected value questions</h2>
+    <h3>How do you calculate expected value in gambling?</h3>
+    <p>List every outcome of the bet with its probability and the net amount you win or lose on a one-unit stake, multiply each pair and add the products. For a bet that pays b to 1 and wins with probability p, that is p × b − (1 − p). A European roulette straight-up bet gives 35/37 − 36/37 = −1/37, a loss of 2.7 cents per dollar.</p>
+    <h3>What is expected value betting?</h3>
+    <p>Expected value betting means only placing bets where your estimated win probability is higher than the probability implied by the odds. With decimal odds d the EV per dollar is p × d − 1, so at 2.10 you need a true chance above 47.6% for the bet to be +EV. The result is only as reliable as your estimate.</p>
+    <h3>Can you have a positive expected value in a casino?</h3>
+    <p>Not on standard casino bets at their usual payouts, because every one of them is priced with a house edge. Exceptions exist only when the rules or the information change, for example a skilled poker player against weaker opponents. If a bet looks generous, write its outcome table and check the sign of the EV first.</p>
+    <h3>Why do I win sometimes if the EV is negative?</h3>
+    <p>EV is an average over a very large number of bets, while a short session is dominated by variance. After 100 straight-up roulette spins you are ahead 50.94% of the time, because rare 35-to-1 wins carry the session. Over 1,000 spins that share falls to 45.11%, and the average result keeps drifting down by n × EV.</p>
+    <h3>Does a betting system change the expected value?</h3>
+    <p>No. The EV of each bet is fixed by its probabilities and payout, and the EV of a series is the sum of the EVs of its bets. A system such as Martingale only changes how much money goes through the game, and every dollar wagered on a European wheel still loses 1/37 on average.</p>
+    <footer class="foot">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+    </footer>
+  </main>
+  <script src="ev.js"></script>
+  <script>
+    (function () {
+      var E = window.EVCalc;
+      var tbody = document.querySelector("#ev-rows tbody");
+      var out = document.getElementById("ev-out");
+      var presets = {
+        straight: [["Win", "1/37", "35"], ["Lose", "36/37", "-1"]],
+        even: [["Win", "18/37", "1"], ["Lose", "19/37", "-1"]],
+        pp: [["Perfect pair", "7/415", "25"], ["Coloured pair", "8/415", "12"], ["Mixed pair", "16/415", "6"], ["No pair", "384/415", "-1"]],
+        slot: [["Three sevens", "1/8000", "299"], ["Three bars", "27/8000", "74"], ["Three bells", "1/125", "19"], ["Three cherries", "1/64", "9"], ["Two cherries", "3/64", "1"], ["One cherry", "3/16", "0"], ["Nothing", "1477/2000", "-1"]]
+      };
+      function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;"); }
+      function addRow(r) {
+        r = r || ["", "", ""];
+        var tr = document.createElement("tr");
+        tr.innerHTML = '<td><input type="text" value="' + esc(r[0]) + '" aria-label="Outcome name"></td>' +
+          '<td><input type="text" value="' + esc(r[1]) + '" inputmode="decimal" aria-label="Probability"></td>' +
+          '<td><input type="text" value="' + esc(r[2]) + '" inputmode="decimal" aria-label="Net result per unit"></td>' +
+          '<td><button type="button" aria-label="Remove outcome">×</button></td>';
+        tr.querySelector("button").addEventListener("click", function () { tr.remove(); run(); });
+        tbody.appendChild(tr);
+      }
+      function load(rows) { tbody.innerHTML = ""; rows.forEach(addRow); run(); }
+      function money(x) { return (x < 0 ? "−$" : (x > 0.004 ? "+$" : "$")) + Math.abs(x).toFixed(2); }
+      function signed(x, d) { return (x < 0 ? "−" : "+") + Math.abs(x).toFixed(d); }
+      function run() {
+        var rows = [];
+        tbody.querySelectorAll("tr").forEach(function (tr) {
+          var i = tr.querySelectorAll("input");
+          if (i[1].value.trim() === "" && i[2].value.trim() === "") return;
+          rows.push({ p: E.parseProb(i[1].value), net: E.parseNum(i[2].value.replace("−", "-")) });
+        });
+        if (!rows.length) { out.innerHTML = '<p class="err">Add at least one outcome.</p>'; return; }
+        var res = E.evaluate(rows);
+        if (res.error) { out.innerHTML = '<p class="err">' + res.error + '</p>'; return; }
+        var stake = E.parseNum(document.getElementById("stake").value), n = Math.round(E.parseNum(document.getElementById("nbets").value));
+        if (!(stake > 0) || !(n > 0)) { out.innerHTML = '<p class="err">Enter a stake and a number of bets above zero.</p>'; return; }
+        var s = E.session(res, stake, n);
+        var verdict = res.ev < -1e-12 ? "The bet loses money on average." : (res.ev > 1e-12 ? "The bet is +EV at these numbers." : "The bet is fair: zero EV.");
+        out.innerHTML =
+          '<p class="big">EV per unit: <strong>' + signed(res.ev, 6) + '</strong> · per $' + stake + ' bet: <strong>' + money(res.ev * stake) + '</strong></p>' +
+          '<p>' + verdict + (res.edge >= 0 ? ' Edge against you: ' : ' Your edge: ') + (Math.abs(res.edge) * 100).toFixed(4) + '% · return: ' + (res.rtp * 100).toFixed(4) + '%</p>' +
+          '<p>Standard deviation per unit: ' + res.sd.toFixed(4) + '</p>' +
+          '<p>After ' + n + ' bets of $' + stake + ': expected total ' + money(s.mean) + ', standard deviation ' + '$' + s.sd.toFixed(2) + '</p>';
+      }
+      document.getElementById("ev-form").addEventListener("input", run);
+      document.getElementById("add-row").addEventListener("click", function () { addRow(); });
+      document.getElementById("use-odds").addEventListener("click", function () {
+        var p = E.parseProb(document.getElementById("oprob").value + "%"), d = E.parseNum(document.getElementById("odec").value);
+        if (!(p >= 0 && p <= 1) || !(d > 1)) { out.innerHTML = '<p class="err">Enter a win probability from 0 to 100 and decimal odds above 1.</p>'; return; }
+        var r = E.oddsRows(p, d);
+        load([["Win", String(+(p * 100).toFixed(4)) + "%", String(+r[0].net.toFixed(4))], ["Lose", String(+(r[1].p * 100).toFixed(4)) + "%", "-1"]]);
+      });
+      document.querySelectorAll("[data-preset]").forEach(function (b) {
+        b.addEventListener("click", function () { load(presets[b.getAttribute("data-preset")]); });
+      });
+      load(presets.straight);
+    })();
+  </script>
+</body>
+</html>

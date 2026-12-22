@@ -220,7 +220,7 @@
 
     <h2>From equity to a call</h2>
     <p>Equity on its own does not tell you whether to call. You compare it with the price. If the pot holds $80 and you must call $20, you put in 20 of a final $100, so you need at least 20% equity for the call to break even when no more betting follows. With a flush draw on the turn, 19.6%, that is almost exactly even. The <a href="../implied-odds-calculator/">pot odds and implied odds calculator</a> works this out and adds the chips you might win on later streets.</p>
-    <p>Equity is also not the same thing as expected value in dollars. EV depends on what you risk and what you can win, and equity is one input to it. The guide to expected value in gambling shows the full sum.</p>
+    <p>Equity is also not the same thing as expected value in dollars. EV depends on what you risk and what you can win, and equity is one input to it. The guide to <a href="../expected-value-gambling/">expected value in gambling</a> shows the full sum.</p>
 
     <h2>How the code works and how it was checked</h2>
     <p>The calculator is one file, <a href="equity.js">equity.js</a>, with no libraries. Each card is a number from 0 to 51. For every player on every board the script finds the best five of seven cards and packs it into one integer: the hand category in the high bits, then the ranks that break ties. A higher number always beats a lower one, so the showdown is a comparison of integers. The same file runs in Node.js:</p>

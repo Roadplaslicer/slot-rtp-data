@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live RTP Slot Trackers: What the Numbers Mean</title>
+  <meta name="description" content="A live RTP slot figure is the return a tracker saw over recent spins. Our simulation shows how far a 96% slot drifts and why a hot reading predicts nothing.">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/live-rtp-myth/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Live RTP Slot Trackers: What the Numbers Mean">
+  <meta property="og:description" content="A live RTP slot figure is the return a tracker saw over recent spins. Our simulation shows how far a 96% slot drifts and why a hot reading predicts nothing.">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/live-rtp-myth/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/live-rtp-myth/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Live RTP Slot Trackers: What the Numbers Mean",
+    "description": "A live RTP slot figure is the return a tracker saw over recent spins. Our simulation shows how far a 96% slot drifts and why a hot reading predicts nothing.",
+    "url": "https://roadplaslicer.github.io/slot-rtp-data/live-rtp-myth/",
+    "mainEntityOfPage": "https://roadplaslicer.github.io/slot-rtp-data/live-rtp-myth/",
+    "image": "https://roadplaslicer.github.io/slot-rtp-data/live-rtp-myth/cover.webp",
+    "inLanguage": "en",
+    "datePublished": "2026-12-22",
+    "dateModified": "2026-12-22",
+    "author": {"@type": "Organization", "name": "Roadplaslicer"},
+    "publisher": {"@type": "Organization", "name": "Roadplaslicer"}
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is live RTP on a slot?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It is the return a slot actually paid over a recent stretch of spins: total wins divided by total stakes. The game's official RTP comes from its math and does not change. The live figure is a sample of results, and on a medium or high volatility game it needs hundreds of thousands of spins before it says much."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are slot RTP trackers accurate?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The arithmetic can be correct and still mislead. In our simulation a high volatility slot with a 96% RTP showed 100% or more in 26.58% of samples even after 100,000 tracked spins. A tracker reading describes spins that already happened, not the ones you are about to play."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is a slot with a high live RTP more likely to pay?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. In our test the hottest 10% of high volatility slots had tracked 135.39% over 10,000 spins and then returned 95.77% over the next 10,000, the same as any other slot of that kind. Ontario's standards require each outcome to be independent of game history."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is RTP live for Pragmatic Play slots real?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The RTP of a Pragmatic Play slot is fixed by the certified version a casino runs and is shown in the game's rules. Pages that list a changing live percentage for each title, often with the best hours to play, show either a short sample of results or numbers with no stated source."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    .sim td:first-child, .sim th:first-child { white-space: nowrap; }
+  </style>
+<script data-goatcounter="https://gh-sites-stats.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">Updated 22 December 2026 · <a href="../">All pages on Slot RTP data</a></p>
+    <h1>Live RTP Slot Trackers: What the Numbers Mean</h1>
+    <p>A live RTP slot figure is the share of stakes a game actually paid back over the spins someone recorded recently. It describes the past, and it tells you nothing about the next spin, because a certified slot draws every result independently of what came before.</p>
+    <p>The figure can still look persuasive when one game shows 112% and the next 81%, updated as new spins come in. To see how much of that is noise, we simulated three slots with the same 96% RTP and different volatility, tracked them over 1,000, 10,000 and 100,000 spins, and then checked whether the "hot" ones kept paying.</p>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="Paper strip with a wavy pencil line beside a small wooden slot cabinet">
+
+    <h2>What a slot RTP tracker measures</h2>
+    <p>A typical slot RTP tracker is a browser extension that records each spin its users make, with the stake, the win and the game. The site adds everything up per title and shows total wins divided by total stakes, usually next to the official RTP and a count of spins tracked. Some add colour labels such as hot and cold, a split between base game and bonus wins, or an alert when a game drifts from its usual range.</p>
+    <p>The arithmetic is usually right, and that is what makes the number convincing. It is the actual return of a particular pile of spins, the same quantity a regulator calls actual RTP, and our explainer on <a href="../what-is-rtp/">what RTP means in slot games</a> covers how it differs from the theoretical figure. Three things about the pile matter more than the percentage on top of it.</p>
+    <p>First, it is weighted by money, so a single $50 spin counts as much as fifty spins at $1. Second, the spins may come from different casinos running different certified RTP settings of the same game, and on some titles the bonus-buy option is listed with its own RTP in the game rules. Third, and most important, the pile is small compared with what a slot needs before its average settles.</p>
+
+    <div class="promo-slot" data-slot="in-article"></div>
+
+    <h2>RTP live for Pragmatic Play and other "live" lists</h2>
+    <p>Search for rtp live pragmatic and you will find long tables that give each Pragmatic Play title a percentage for the day, sometimes with "best hours" to play and spin patterns to follow. The figures change by the hour while the games underneath do not. The RTP of a slot is fixed by the certified version the casino installed, and you can read it in the game's rules or info screen; our guide on <a href="../find-slot-rtp/">how to find the RTP on a slot machine</a> shows where. A percentage with no spin count and no stated source is not a measurement, and the timing tips have nothing to work on, because the random number generator has no schedule.</p>
+
+    <h2>Three 96% slots, tracked over 1,000 to 100,000 spins</h2>
+    <p>To keep the math checkable, each slot below costs 1 credit a spin, pays a handful of fixed prizes, and returns exactly 96% in the long run. Only the shape of the paytable changes, and with it the standard deviation of one spin, the usual measure of volatility.</p>
+    <table class="sim">
+      <tr><th>Slot</th><th>Prizes (credits, chance per spin)</th><th class="num">Hit rate</th><th class="num">SD of one spin</th></tr>
+      <tr><td>Low</td><td>1 at 30%, 2 at 22.5%, 5 at 3%, 20 at 0.3%</td><td class="num">55.80%</td><td class="num">1.49</td></tr>
+      <tr><td>Medium</td><td>1 at 20%, 3 at 10%, 10 at 2%, 100 at 0.26%</td><td class="num">32.26%</td><td class="num">5.31</td></tr>
+      <tr><td>High</td><td>1 at 15%, 5 at 4%, 50 at 0.4%, 1,000 at 0.041%</td><td class="num">19.44%</td><td class="num">20.50</td></tr>
+    </table>
+    <p>Check the high one by hand: 0.15 × 1 + 0.04 × 5 + 0.004 × 50 + 0.00041 × 1,000 = 0.15 + 0.20 + 0.20 + 0.41 = 0.96. For each slot and each window length we drew 10,000 tracker readings with a fixed seed. The table gives the middle 90% of readings and how often a tracker would have shown 100% or more, a slot that looks like it pays more than it takes.</p>
+    <table class="sim">
+      <tr><th>Slot, spins tracked</th><th class="num">Middle 90% of readings</th><th class="num">Median</th><th class="num">Reading 100%+</th></tr>
+      <tr><td>Low, 1,000</td><td class="num">88.50% to 104.00%</td><td class="num">95.80%</td><td class="num">20.02%</td></tr>
+      <tr><td>Low, 10,000</td><td class="num">93.57% to 98.46%</td><td class="num">95.95%</td><td class="num">0.51%</td></tr>
+      <tr><td>Low, 100,000</td><td class="num">95.25% to 96.79%</td><td class="num">96.01%</td><td class="num">0.00%</td></tr>
+      <tr><td>Medium, 1,000</td><td class="num">70.40% to 126.60%</td><td class="num">94.80%</td><td class="num">37.66%</td></tr>
+      <tr><td>Medium, 10,000</td><td class="num">87.58% to 104.85%</td><td class="num">95.84%</td><td class="num">22.23%</td></tr>
+      <tr><td>Medium, 100,000</td><td class="num">93.24% to 98.80%</td><td class="num">96.00%</td><td class="num">0.86%</td></tr>
+      <tr><td>High, 1,000</td><td class="num">40.80% to 246.30%</td><td class="num">61.30%</td><td class="num">33.31%</td></tr>
+      <tr><td>High, 10,000</td><td class="num">64.66% to 133.07%</td><td class="num">94.53%</td><td class="num">39.47%</td></tr>
+      <tr><td>High, 100,000</td><td class="num">85.38% to 107.05%</td><td class="num">95.88%</td><td class="num">26.58%</td></tr>
+    </table>
+    <p>The low volatility slot behaves the way people expect a tracker to work: after 10,000 spins nearly every reading sits within a few points of 96%. The high one does not. Even after 100,000 spins, about one reading in four shows the game paying back more than it takes, and the middle 90% still spans more than 20 points. Every one of those readings comes from the same unchanged 96% game.</p>
+
+    <h2>Why high volatility readings stay wrong so long</h2>
+    <p>Look at the high slot after 1,000 spins. Its median reading is 61.30%, far below 96%, while a third of readings are above 100%. The 1,000-credit prize does that. It carries 41 of the 96 points of RTP and comes up once in about 2,439 spins, so in 1,000 spins the chance of seeing it at least once is 1 − 0.99959<sup>1,000</sup>, about 33.64%. Most short windows miss it and look cold, and the windows that catch it look scorching. Neither group says anything about the game.</p>
+    <p>For a rough idea of how long a tracker has to run, take the half-width of the 90% range, about 164.5 × SD ÷ √spins in percentage points, and solve for the number of spins. Real slots with large top prizes can sit above our high example, so treat these as floors.</p>
+    <table class="sim">
+      <tr><th>Slot</th><th class="num">Spins for ±2 points</th><th class="num">Spins for ±1 point</th></tr>
+      <tr><td>Low (SD 1.49)</td><td class="num">about 15,000</td><td class="num">about 60,000</td></tr>
+      <tr><td>Medium (SD 5.31)</td><td class="num">about 191,000</td><td class="num">about 762,000</td></tr>
+      <tr><td>High (SD 20.50)</td><td class="num">about 2.8 million</td><td class="num">about 11.4 million</td></tr>
+    </table>
+    <p>A tracker showing a high volatility game at 103% over 40,000 spins is therefore well inside normal luck. Our page on <a href="../slot-volatility/">slot volatility</a> goes deeper into why games with the same RTP swing so differently within a single session.</p>
+
+    <h2>Does a hot slot keep paying?</h2>
+    <p>This is the question most live RTP lists are really selling an answer to. We tracked 20,000 simulated copies of the medium and the high slot for 10,000 spins each, picked the hottest and coldest 10% by their reading, and then played every copy for another 10,000 spins.</p>
+    <table class="sim">
+      <tr><th>Group</th><th class="num">Tracked reading</th><th class="num">Next 10,000 spins</th></tr>
+      <tr><td>Medium, coldest 10%</td><td class="num">87.09%</td><td class="num">96.01%</td></tr>
+      <tr><td>Medium, all copies</td><td class="num">95.96%</td><td class="num">95.93%</td></tr>
+      <tr><td>Medium, hottest 10%</td><td class="num">105.59%</td><td class="num">96.00%</td></tr>
+      <tr><td>High, coldest 10%</td><td class="num">64.24%</td><td class="num">95.89%</td></tr>
+      <tr><td>High, all copies</td><td class="num">95.88%</td><td class="num">95.79%</td></tr>
+      <tr><td>High, hottest 10%</td><td class="num">135.39%</td><td class="num">95.77%</td></tr>
+    </table>
+    <p>The hot copies went straight back to 96%, and so did the cold ones. A cold slot is not "due" either. In a simulation that result is built in, since each spin is drawn on its own. In licensed games it is a rule: Ontario's <a href="https://www.agco.ca/en/lottery-and-gaming/responsibilities-and-resources/10-game-play-and-management-igaming">Registrar's Standards for Internet Gaming</a> require the probability of any game outcome to be constant and independent of game history, player or any other factor. The standards for land-based machines go further and forbid a device from changing any function based on its <a href="https://www.agco.ca/en/lottery-and-gaming/responsibilities-and-resources/9-gaming-device-control-programs">actual hold percentage</a>, so a machine cannot loosen up because it has been paying little.</p>
+
+    <h2>Slot RTP checker: is a tracker reading unusual?</h2>
+    <p>Enter what a tracker shows and pick the volatility closest to the game. The checker works out the range that 90% of honest readings would fall into and tells you whether the one you see is unusual. It uses the normal approximation, which is rough for high volatility games over short windows, as the 1,000-spin row above shows.</p>
+    <form class="calc" id="chk" onsubmit="return false">
+      <div class="fields">
+        <label>Official RTP, %
+          <input type="text" id="rtp" value="96" inputmode="decimal">
+        </label>
+        <label>Tracker reading, %
+          <input type="text" id="seen" value="103" inputmode="decimal">
+        </label>
+        <label>Spins tracked
+          <input type="text" id="spins" value="40000" inputmode="numeric">
+        </label>
+        <label>Volatility
+          <select id="vol">
+            <option value="1.49">Low (SD 1.49)</option>
+            <option value="5.31">Medium (SD 5.31)</option>
+            <option value="20.5" selected>High (SD 20.50)</option>
+            <option value="40">Very high (SD 40)</option>
+          </select>
+        </label>
+      </div>
+      <div class="presets">
+        <button type="button" id="go">Check the reading</button>
+      </div>
+    </form>
+    <div class="out" id="res" aria-live="polite">
+      <p>Press "Check the reading" to see the range.</p>
+    </div>
+
+    <h2>What a tracker reading is good for</h2>
+    <p>Over millions of spins a large, persistent gap between the tracked figure and the official one is worth a closer look, and one plain explanation is that the casino runs a lower certified RTP setting of the game. You can check that yourself in the game's info screen, and the <a href="../slot-rtp-database/">slot RTP database</a> lists the official figures studios publish. For choosing which slot to play in the next hour, or when to stop, a tracker reading carries no information.</p>
+    <p>None of this changes the cost of playing. A 96% slot costs about $4 per $100 staked over the long run, whichever game is hot on a tracker today. Set a budget before you start and treat whatever you spend as the price of entertainment.</p>
+
+    <div class="promo-slot" data-slot="end"></div>
+
+    <h2>Questions</h2>
+    <h3>What is live RTP on a slot?</h3>
+    <p>It is the return a slot actually paid over a recent stretch of spins: total wins divided by total stakes. The game's official RTP comes from its math and does not change. The live figure is a sample of results, and on a medium or high volatility game it needs hundreds of thousands of spins before it says much.</p>
+    <h3>Are slot RTP trackers accurate?</h3>
+    <p>The arithmetic can be correct and still mislead. In our simulation a high volatility slot with a 96% RTP showed 100% or more in 26.58% of samples even after 100,000 tracked spins. A tracker reading describes spins that already happened, not the ones you are about to play.</p>
+    <h3>Is a slot with a high live RTP more likely to pay?</h3>
+    <p>No. In our test the hottest 10% of high volatility slots had tracked 135.39% over 10,000 spins and then returned 95.77% over the next 10,000, the same as any other slot of that kind. Ontario's standards require each outcome to be independent of game history.</p>
+    <h3>Is RTP live for Pragmatic Play slots real?</h3>
+    <p>The RTP of a Pragmatic Play slot is fixed by the certified version a casino runs and is shown in the game's rules. Pages that list a changing live percentage for each title, often with the best hours to play, show either a short sample of results or numbers with no stated source.</p>
+
+    <footer class="foot">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+    </footer>
+  </main>
+  <script>
+  (function () {
+    function num(id) { return parseFloat(String(document.getElementById(id).value).replace(/,/g, "")); }
+    function f2(x) { return x.toFixed(2); }
+
+    function checkReading(rtp, seen, spins, sd) {
+      var half = 164.5 * sd / Math.sqrt(spins);
+      var z = (seen - rtp) / (100 * sd / Math.sqrt(spins));
+      return { low: rtp - half, high: rtp + half, z: z, inside: Math.abs(z) <= 1.645 };
+    }
+    window.checkReading = checkReading;
+
+    document.getElementById("go").addEventListener("click", function () {
+      var rtp = num("rtp"), seen = num("seen"), spins = num("spins"), sd = num("vol");
+      var out = document.getElementById("res");
+      if (!(rtp > 0 && rtp < 200) || !(seen >= 0) || !(spins >= 100)) {
+        out.innerHTML = "<p>Enter an RTP, a reading and at least 100 spins.</p>";
+        return;
+      }
+      var r = checkReading(rtp, seen, spins, sd);
+      var verdict = r.inside
+        ? "This reading is inside the normal range. It is what a " + f2(rtp) + "% game produces by luck alone, and it says nothing about the next spins."
+        : "This reading is outside the 90% range. One honest reading in ten lands out here by chance; a lasting gap over far more spins more often points to a different RTP version than to a hot or cold game.";
+      out.innerHTML = "<p>90% of readings over " + Math.round(spins).toLocaleString("en-CA") + " spins fall between <b>" +
+        f2(Math.max(0, r.low)) + "%</b> and <b>" + f2(r.high) + "%</b>.</p><p>Your reading is " + f2(Math.abs(r.z)) +
+        " standard errors from the official RTP. " + verdict + "</p>";
+    });
+  })();
+  </script>
+</body>
+</html>

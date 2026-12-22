@@ -85,6 +85,14 @@ Gates of Olympus slot RTP is 96.50% on the Pragmatic Play game page, and the lau
 
 [The Dog House Megaways: official RTP, max win and the two bonus modes](docs/dog-house-megaways-rtp/index.html): 96.55%, 12,305x and Sticky or Raining Wilds.
 
+## The Dog House RTP
+
+[The Dog House slot RTP, max win and volatility](docs/dog-house-rtp/index.html): 96.51%, the 6,750x max win and the sticky multiplier wilds.
+
+## Big Bass Bonanza RTP
+
+[Big Bass Bonanza slot RTP, max win and volatility](docs/big-bass-bonanza-rtp/index.html): 96.71%, the 2,100x cap and the fisherman bonus ladder.
+
 ## Sugar Rush RTP
 
 [Sugar Rush slot demo, RTP and max win](docs/sugar-rush-rtp/index.html): 96.50%, cluster pays on a 7x7 grid and a multiplier calculator.
@@ -99,6 +107,14 @@ Version table, session cost calculator and sources: [Gates of Olympus slot RTP](
 
 RTP in slots is the share of stakes the math is built to pay back over a very long run. It is not what 100 spins return. House edge on a printed figure is 100 minus that figure. A stake pattern does not move the percentage, and the expectation stays a loss while the figure is under 100%.
 
+## How to find the RTP on a slot machine
+
+[How to find the RTP on a slot machine](docs/find-slot-rtp/index.html): where six studios put the RTP in the game rules and what several RTP versions mean.
+
+## Live RTP slot trackers
+
+[Live RTP slot trackers: what the numbers mean](docs/live-rtp-myth/index.html): simulated tracker readings for three 96% slots and a checker for any reading.
+
 `scripts/rtp_100_spins.py` is a toy, not a commercial slot: a 1-in-5 hit pays 4.8 credits, theoretical RTP 96.00%. With seed 20261207, 997 of 10,000 sessions of 100 spins printed that 96.00%. Session 0 printed 110.40%.
 
 The formula, the seeded runs and the spin simulator are on [What is RTP in slot games](docs/what-is-rtp/index.html).
@@ -106,6 +122,10 @@ The formula, the seeded runs and the spin simulator are on [What is RTP in slot 
 ## Slot volatility
 
 Slot volatility is the spread of results around the long-run RTP, most commonly a standard deviation. It is not the hit frequency, and it is not a higher RTP. Three toys on the page are all built at 96.00%, so the house edge is 4.00 points on each. The low toy pays 2 credits on 48% of spins. The high toy pays 24 credits on 4% of spins. The dense toy hits on 84% of spins, and 80% of spins pay less than the stake.
+
+## High volatility slot games
+
+[High volatility slot games](docs/high-volatility-slots/index.html): studio volatility ratings with RTP and max win, and a $100 session simulator.
 
 ## Penny slots
 
@@ -122,6 +142,10 @@ The tables, the seeds and the session simulator are on [Slot volatility explaine
 ## Kelly criterion calculator
 
 A Kelly criterion calculator sizes one win-or-lose bet. The fraction of the bankroll is (b·p − q) / b, where b is the net odds, p is the win probability and q = 1 − p. The page takes decimal, American or fractional odds, shows full, half and quarter Kelly in dollars, and returns a stake of 0 whenever the edge is not positive. Changing the stake does not move a slot's RTP.
+
+## Expected value in gambling
+
+[Expected value in gambling: formula, calculator and examples](docs/expected-value-gambling/index.html): EV for any bet, variance and why staking systems don't change EV.
 
 On a typed 55% at even money the full fraction is 1/10. On a defined wheel with 37 pockets and 18 winners at even money, the edge is −1/37 and the stake is 0. The form and both tables are on [Kelly criterion calculator](docs/kelly-criterion-calculator/index.html).
 
@@ -140,6 +164,10 @@ Basic strategy charts for 1, 2 and 4 to 8 decks with switches for S17/H17, doubl
 ## Blackjack bet spread
 
 [Blackjack bet spread calculator and risk of ruin](docs/blackjack-bet-spread/index.html): Hi-Lo ramps from flat to 1-16 with edge, EV, SD and risk of ruin.
+
+## Blackjack payout calculator
+
+[Blackjack payout calculator](docs/blackjack-payout-calculator/index.html): payouts for every hand and what 6:5 costs per hand and per hour.
 
 ```
 python3 scripts/blackjack_chart.py 6 S17
@@ -212,6 +240,10 @@ Texas Hold'em rules with a diagram of the betting rounds, hand rankings, kickers
 ## Casino poker house edge
 
 [Ultimate Texas Hold'em house edge vs other casino poker games](docs/casino-poker-house-edge/index.html): house edge per base bet and element of risk, with our own counts for Three Card Poker and Let It Ride.
+
+## Casino games by house edge
+
+[What casino game has the lowest house edge?](docs/casino-games-house-edge/index.html): 36 bets across 14 games ranked by house edge, with the cost per hour.
 
 ## Baccarat game
 

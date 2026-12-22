@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blackjack Payout Calculator: 3:2 vs 6:5 per Hour</title>
+  <meta name="description" content="Blackjack payout calculator: what 3:2, 6:5, 7:5 and 1:1 pay on your bet, how doubles, splits, insurance and surrender pay, and what 6:5 costs per hour.">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/blackjack-payout-calculator/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Blackjack Payout Calculator: 3:2 vs 6:5 per Hour">
+  <meta property="og:description" content="Blackjack payout calculator: what 3:2, 6:5, 7:5 and 1:1 pay on your bet, how doubles, splits, insurance and surrender pay, and what 6:5 costs per hour.">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/blackjack-payout-calculator/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/blackjack-payout-calculator/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
+  <style>
+    .calc { border-top: 4px solid #1F6F50; }
+    .calc select, .calc input[type="number"] { display: block; width: 100%; max-width: 100%; margin-top: 4px; padding: 8px; font: 16px/1.3 "DejaVu Sans Mono", "Nimbus Mono PS", ui-monospace, monospace; border: 1px solid var(--line); background: #fff; color: var(--ink); }
+    .out table { margin: 0.4em 0 0.8em; }
+    .out .big { font-size: 1.15em; }
+    .out .warn { color: #B5452B; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Blackjack payout calculator",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web",
+  "url": "https://roadplaslicer.github.io/slot-rtp-data/blackjack-payout-calculator/",
+  "image": "https://roadplaslicer.github.io/slot-rtp-data/blackjack-payout-calculator/cover.webp",
+  "description": "Blackjack payout calculator: what 3:2, 6:5, 7:5 and 1:1 pay on your bet, how doubles, splits, insurance and surrender pay, and what 6:5 costs per hour.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CAD" }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Blackjack Payout Calculator: What Every Hand Pays and What 6:5 Costs",
+  "description": "Blackjack payout calculator: what 3:2, 6:5, 7:5 and 1:1 pay on your bet, how doubles, splits, insurance and surrender pay, and what 6:5 costs per hour.",
+  "url": "https://roadplaslicer.github.io/slot-rtp-data/blackjack-payout-calculator/",
+  "mainEntityOfPage": "https://roadplaslicer.github.io/slot-rtp-data/blackjack-payout-calculator/",
+  "image": "https://roadplaslicer.github.io/slot-rtp-data/blackjack-payout-calculator/cover.webp",
+  "inLanguage": "en",
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "author": { "@type": "Organization", "name": "Roadplaslicer" },
+  "publisher": { "@type": "Organization", "name": "Roadplaslicer" }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does blackjack pay?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A normal winning hand pays 1 to 1, so a $10 bet wins $10. A natural blackjack, an ace and a ten-value card as your first two cards, pays 3 to 2 at a standard table, which is $15 on a $10 bet. Some tables pay only 6 to 5 on a natural, which is $12 on the same bet. Insurance pays 2 to 1 and a surrender gives you half your bet back."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you calculate a 3:2 blackjack payout?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multiply your bet by 1.5 for the winnings, then add the original bet for the total you pick up. A $20 bet wins $30 and you collect $50. For 6:5 the multiplier is 1.2, so the same $20 bet wins $24."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does 6:5 blackjack cost per hour?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In a six-deck game 6:5 adds 1.36 percentage points to the house edge, so the extra cost per hour is 0.0136 times your bet times the hands you play. At $10 a hand and 60 hands an hour that is about $8.16 an hour; at $25 it is about $20.40, on top of what the same table would cost at 3:2."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a 21 after splitting pay 3:2?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not in most versions. An ace and a ten-value card on a split hand count as 21, not as a blackjack, and pay 1 to 1. The 3 to 2 or 6 to 5 bonus applies only to the first two cards of a hand you have not split."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does insurance pay in blackjack?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Insurance costs up to half your bet and pays 2 to 1 if the dealer has blackjack. On a $10 hand you put up $5 and win $10 if the dealer has it, which covers the $10 you lose on the main bet. In a six-deck shoe the dealer has a ten under the ace only 30.87% of the time, so insurance loses about 7.4% of what you put on it."
+      }
+    }
+  ]
+}
+  </script>
+<script data-goatcounter="https://gh-sites-stats.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">Updated 22 December 2026 · <a href="../">All pages on Slot RTP data</a></p>
+    <h1>Blackjack Payout Calculator: What Every Hand Pays and What 6:5 Costs</h1>
+    <p>A blackjack payout calculator turns the payout line on the felt into dollars. At 3:2 a $10 blackjack wins $15, at 6:5 it wins $12, and every other winning hand, doubles and splits included, pays 1 to 1 on the money you have out. Put your bet in below to see each payout and what a 6:5 table takes from you per hand, per hour and per session.</p>
+    <p>For 6:5 the short version is this. You give up 0.3 of a bet on every natural the dealer doesn't push, a natural comes about once in 21 hands, and in a six-deck shoe that adds 1.36 percentage points to the house edge. At $25 a hand and 60 hands an hour, that is about $20 an hour more than the same table would cost you at 3:2.</p>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="Two face-down cards and two stacks of plain chips on a blackjack table">
+
+    <h2>Work out the payout on your bet</h2>
+    <section class="calc" aria-label="Blackjack payout calculator">
+      <div class="fields">
+        <label>Bet per hand ($)
+          <input type="number" id="bet" min="1" step="1" value="25" inputmode="decimal">
+        </label>
+        <label>Blackjack pays
+          <select id="pay">
+            <option value="1.5" selected>3:2</option>
+            <option value="1.2">6:5</option>
+            <option value="1.4">7:5</option>
+            <option value="1">1:1 (even money)</option>
+            <option value="2">2:1</option>
+          </select>
+        </label>
+        <label>Decks in the shoe
+          <select id="decks">
+            <option>1</option><option>2</option><option>4</option><option selected>6</option><option>8</option>
+          </select>
+        </label>
+        <label>Hands per hour
+          <input type="number" id="hph" min="1" max="300" step="1" value="60">
+        </label>
+        <label>Hours in your session
+          <input type="number" id="hours" min="0.5" max="24" step="0.5" value="2">
+        </label>
+        <label>House edge of this table at 3:2 (%)
+          <input type="number" id="base" min="0" max="5" step="0.01" value="0.40">
+        </label>
+      </div>
+    </section>
+    <div id="payout-out" class="out" aria-live="polite"></div>
+    <p class="note">The 0.40% default is a six-deck game where the dealer stands on soft 17 and peeks for blackjack, you can double any two cards and after a split, and there is no surrender, played with perfect basic strategy. Change it if your table's rules differ; the <a href="../blackjack-rules/">table rules guide</a> shows what each rule adds or takes away.</p>
+    <div class="promo-slot" data-slot="in-article"></div>
+
+    <h2>Blackjack odds 3-2: what the payout means</h2>
+    <p>3:2, also written 3-2 or 3 to 2, is the same notation a bookmaker uses for odds. You win 3 for every 2 you bet, so the winnings are your bet times 1.5, and the dealer hands your original bet back as well. A $20 bet wins $30 and you pick up $50. At 6:5 you win 6 for every 5, a multiplier of 1.2, so the same $20 wins $24.</p>
+    <p>The fractions also decide which bets pay in round numbers. At 3:2 any even-dollar bet pays whole dollars, while a $15 bet wins $22.50. At 6:5 only multiples of $5 come out even: $5 wins $6, $25 wins $30. A $10 bet at 6:5 wins $12, which looks close to $15 until you add it up over an evening.</p>
+    <table>
+      <thead>
+        <tr><th>Blackjack pays</th><th class="num">Win on $10</th><th class="num">Win on $25</th><th class="num">House edge change, 6 decks</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>2 to 1</td><td class="num">$20</td><td class="num">$50</td><td class="num">−2.27 points</td></tr>
+        <tr><td>3 to 2</td><td class="num">$15</td><td class="num">$37.50</td><td class="num">0 (the standard)</td></tr>
+        <tr><td>7 to 5</td><td class="num">$14</td><td class="num">$35</td><td class="num">+0.45 points</td></tr>
+        <tr><td>6 to 5</td><td class="num">$12</td><td class="num">$30</td><td class="num">+1.36 points</td></tr>
+        <tr><td>1 to 1</td><td class="num">$10</td><td class="num">$25</td><td class="num">+2.27 points</td></tr>
+      </tbody>
+    </table>
+    <p>The last column comes from one line of arithmetic, the change in the bonus multiplied by how often you hold a natural that the dealer does not tie. The <a href="https://wizardofodds.com/games/blackjack/rule-variations/">rule variations table at Wizard of Odds</a> gives the same 0.45 for 7:5 and 2.27 for both 1:1 and 2:1, and puts 6:5 at 1.39 points.</p>
+
+    <h2>What doubles, splits, insurance and surrender pay</h2>
+    <p>Only the natural gets a bonus. Everything else pays even money on whatever you have on the table, and a few moves change how much that is.</p>
+    <table>
+      <thead>
+        <tr><th>Move</th><th>Money at risk</th><th>Pays</th><th class="num">Result on a $10 bet</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Ordinary win</td><td>Your bet</td><td>1 to 1</td><td class="num">+$10</td></tr>
+        <tr><td>Double down, win</td><td>Twice your bet</td><td>1 to 1</td><td class="num">+$20</td></tr>
+        <tr><td>Split, both hands win</td><td>One bet per hand</td><td>1 to 1 each</td><td class="num">+$20</td></tr>
+        <tr><td>Split, one wins, one loses</td><td>One bet per hand</td><td>1 to 1 each</td><td class="num">$0</td></tr>
+        <tr><td>Insurance, dealer has blackjack</td><td>Half your bet</td><td>2 to 1</td><td class="num">$0 overall</td></tr>
+        <tr><td>Even money on your natural</td><td>Nothing extra</td><td>1 to 1</td><td class="num">+$10</td></tr>
+        <tr><td>Surrender</td><td>Your bet</td><td>Half back</td><td class="num">−$5</td></tr>
+        <tr><td>Push</td><td>Your bet</td><td>Bet returned</td><td class="num">$0</td></tr>
+      </tbody>
+    </table>
+    <p>A double or a split puts more money out, but a win still pays 1 to 1 on it, so doubling a $10 bet into a winning 20 wins $20 and a losing double costs $20. In most versions an ace and a ten on a split hand count as 21 and pay 1 to 1 too, because the blackjack bonus belongs only to the first two cards of a hand you have not split. Whether a given double or split is the right call is a separate question, and the <a href="../blackjack-calculator/">blackjack calculator for each decision</a> answers it in EV.</p>
+    <p>Insurance is a side bet of up to half your stake that pays 2 to 1 when the dealer turns over a ten under an ace. On a $10 hand you put up $5, win $10 if the dealer has blackjack, and lose the $10 main bet, which is why the table above shows $0. In a six-deck shoe the card under the ace is a ten 96 times out of 311, or 30.87%, so the bet loses 7.4% of what you put on it. With one deck it is 5.9%, still a losing bet.</p>
+    <p>Even money is insurance taken while you hold a natural. You get paid 1 to 1 on the spot instead of waiting to see the dealer's hole card. At a 3:2 table, turning it down is worth 1.039 bets on average against the flat 1.000, so the usual advice to skip it holds. At 6:5 the sums flip. Waiting is worth only 0.831 bets, so if the dealer offers even money at 1 to 1 on a 6:5 table, taking it is the better deal, while buying insurance with chips (0.792 bets) is still worse than doing nothing.</p>
+
+    <h2>How much 6:5 costs per hand and per hour</h2>
+    <p>The cost of 6:5 is easy to follow hand by hand. Every time you get a natural and the dealer doesn't have one too, you are paid 1.2 bets instead of 1.5, so you lose 0.3 of a bet. At $25 that is $7.50 per natural. How often it happens depends a little on the number of decks:</p>
+    <table>
+      <thead>
+        <tr><th class="num">Decks</th><th class="num">You get a natural</th><th class="num">Natural the dealer doesn't tie</th><th class="num">Added edge at 6:5</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="num">4.83%</td><td class="num">4.65%</td><td class="num">1.39 points</td></tr>
+        <tr><td class="num">2</td><td class="num">4.78%</td><td class="num">4.58%</td><td class="num">1.37 points</td></tr>
+        <tr><td class="num">6</td><td class="num">4.75%</td><td class="num">4.53%</td><td class="num">1.36 points</td></tr>
+        <tr><td class="num">8</td><td class="num">4.75%</td><td class="num">4.53%</td><td class="num">1.36 points</td></tr>
+      </tbody>
+    </table>
+    <p>Multiply the added edge by your bet and by the hands you play, and you have the extra cost in dollars. Hands per hour vary a lot with the number of players and the speed of the dealer, so the table shows two paces. Use your own figure in the calculator.</p>
+    <table>
+      <thead>
+        <tr><th class="num">Bet per hand</th><th class="num">Extra cost per hand</th><th class="num">At 60 hands an hour</th><th class="num">At 100 hands an hour</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">$5</td><td class="num">$0.07</td><td class="num">$4.08</td><td class="num">$6.80</td></tr>
+        <tr><td class="num">$10</td><td class="num">$0.14</td><td class="num">$8.16</td><td class="num">$13.60</td></tr>
+        <tr><td class="num">$25</td><td class="num">$0.34</td><td class="num">$20.40</td><td class="num">$33.99</td></tr>
+        <tr><td class="num">$100</td><td class="num">$1.36</td><td class="num">$81.58</td><td class="num">$135.97</td></tr>
+      </tbody>
+    </table>
+    <p>Six decks, perfect basic strategy. Over a four-hour session at $25 and 60 hands an hour, 6:5 takes about $82 more than 3:2 would have.</p>
+    <p>Card counting doesn't rescue it either. With a 1-8 ramp in a six-deck shoe cut at 75%, a counter at a 3:2 table gets a small edge of about +0.28%, but the <a href="../blackjack-bet-spread/">bet spread calculator</a> shows the same ramp at 6:5 ends at about −1.2%, so counting there only means losing a little more slowly than a player who doesn't count.</p>
+
+    <h2>A bigger bet at 3:2 or a smaller one at 6:5?</h2>
+    <p>When the 6:5 table has the lower minimum, it can look like the cheaper night out. The hourly numbers say otherwise. Take the six-deck game from the calculator, 0.40% at 3:2 and 1.76% at 6:5, and 60 hands an hour:</p>
+    <table>
+      <thead>
+        <tr><th>Table</th><th class="num">House edge</th><th class="num">Bet</th><th class="num">Average loss per hour</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>3:2</td><td class="num">0.40%</td><td class="num">$25</td><td class="num">$6.00</td></tr>
+        <tr><td>6:5</td><td class="num">1.76%</td><td class="num">$10</td><td class="num">$10.56</td></tr>
+        <tr><td>6:5</td><td class="num">1.76%</td><td class="num">$25</td><td class="num">$26.40</td></tr>
+      </tbody>
+    </table>
+    <p>A $25 bet at a good 3:2 table costs less per hour on average than a $10 bet at 6:5. The bigger bet means bigger swings, so this only helps if your bankroll can take them. If it can't, a smaller bet at a 3:2 table, online or at another casino, beats both. Your <a href="../blackjack-odds/">odds of winning a single hand</a> barely change between the two tables, because the payout changes what you collect on a natural, not how often you win.</p>
+
+    <h2>How the calculator works</h2>
+    <p>The calculator reads your bet and multiplies it by each payout: the blackjack ratio for a natural, 1 for an ordinary win, 2 for a won double, half the bet for an insurance stake that wins twice its size, and half the bet back for a surrender. For the cost of the payout it works out how often you hold a natural the dealer doesn't tie, from the number of decks:</p>
+    <pre><code>n = 52 × decks, aces = 4 × decks, tens = 16 × decks
+P(natural)      = 2 × aces/n × tens/(n − 1)
+P(dealer ties)  = 2 × (aces − 1)/(n − 2) × (tens − 1)/(n − 3)
+P(paid natural) = P(natural) × (1 − P(dealer ties))
+extra edge      = (1.5 − payout) × P(paid natural)
+cost per hour   = extra edge × bet × hands per hour</code></pre>
+    <p>For six decks the paid natural comes to 4.53% of hands, and 0.3 × 4.53% gives the 1.36 points used above. The formula assumes your strategy stays the same when the payout changes, which is very close to true, since basic strategy hardly moves between 3:2 and 6:5. The house edge you enter for 3:2 is added to the payout effect to give the total, and that total times your bet and your hands gives the average loss per hour. The insurance figures use the chance that the dealer's hole card is a ten when you don't know which cards are already gone.</p>
+
+    <h2>What no payout can change</h2>
+    <p>Even at 3:2 with good rules, blackjack has a house edge, and every hour you play costs you money on average. The calculator shows that average, not what will happen tonight. Over a few hours, swings of many bets either way are normal and say nothing about the game being hot or cold. No betting system and no payout trick turns the edge around. If you are going to play, what actually helps is a 3:2 table, <a href="../blackjack-chart/">basic strategy from the chart</a>, no insurance, and a budget you set before you sit down.</p>
+
+    <div class="promo-slot" data-slot="end"></div>
+
+    <h2 class="faq">Blackjack payout questions</h2>
+    <h3>How much does blackjack pay?</h3>
+    <p>A normal winning hand pays 1 to 1, so a $10 bet wins $10. A natural blackjack, an ace and a ten-value card as your first two cards, pays 3 to 2 at a standard table, which is $15 on a $10 bet. Some tables pay only 6 to 5 on a natural, which is $12 on the same bet. Insurance pays 2 to 1 and a surrender gives you half your bet back.</p>
+    <h3>How do you calculate a 3:2 blackjack payout?</h3>
+    <p>Multiply your bet by 1.5 for the winnings, then add the original bet for the total you pick up. A $20 bet wins $30 and you collect $50. For 6:5 the multiplier is 1.2, so the same $20 bet wins $24.</p>
+    <h3>How much does 6:5 blackjack cost per hour?</h3>
+    <p>In a six-deck game 6:5 adds 1.36 percentage points to the house edge, so the extra cost per hour is 0.0136 times your bet times the hands you play. At $10 a hand and 60 hands an hour that is about $8.16 an hour; at $25 it is about $20.40, on top of what the same table would cost at 3:2.</p>
+    <h3>Does a 21 after splitting pay 3:2?</h3>
+    <p>Not in most versions. An ace and a ten-value card on a split hand count as 21, not as a blackjack, and pay 1 to 1. The 3 to 2 or 6 to 5 bonus applies only to the first two cards of a hand you have not split.</p>
+    <h3>What does insurance pay in blackjack?</h3>
+    <p>Insurance costs up to half your bet and pays 2 to 1 if the dealer has blackjack. On a $10 hand you put up $5 and win $10 if the dealer has it, which covers the $10 you lose on the main bet. In a six-deck shoe the dealer has a ten under the ace only 30.87% of the time, so insurance loses about 7.4% of what you put on it.</p>
+
+    <footer class="foot">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+    </footer>
+  </main>
+  <script>
+  (function () {
+    function paidNatural(decks) {
+      var n = 52 * decks, a = 4 * decks, t = 16 * decks;
+      var p = 2 * (a / n) * (t / (n - 1));
+      var q = 2 * ((a - 1) / (n - 2)) * ((t - 1) / (n - 3));
+      return { any: p, paid: p * (1 - q) };
+    }
+    function insuranceTen(decks) {
+      var n = 52 * decks;
+      return (16 * decks) / (n - 1);
+    }
+    function money(x) {
+      var s = x < 0 ? '−$' : '$';
+      var v = Math.abs(x);
+      var r = Math.round(v * 100) / 100;
+      return s + (r % 1 === 0 ? r.toFixed(0) : r.toFixed(2));
+    }
+    function signed(x) { return (x > 0 ? '+' : '') + money(x); }
+    function payoutTable(bet, pay) {
+      var rows = [
+        ['Blackjack (natural)', bet * pay, bet + bet * pay],
+        ['Ordinary win', bet, 2 * bet],
+        ['Double down, win', 2 * bet, 4 * bet],
+        ['Double down, loss', -2 * bet, 0],
+        ['Split into two hands, both win', 2 * bet, 4 * bet],
+        ['Insurance bet (half your stake), dealer has blackjack', bet, 1.5 * bet],
+        ['Even money on your natural', bet, 2 * bet],
+        ['Surrender', -bet / 2, bet / 2],
+        ['Push', 0, bet]
+      ];
+      var h = '<table><thead><tr><th>Hand</th><th class="num">Win or loss</th><th class="num">Chips you get back</th></tr></thead><tbody>';
+      rows.forEach(function (r) {
+        h += '<tr><td>' + r[0] + '</td><td class="num">' + signed(r[1]) + '</td><td class="num">' + money(r[2]) + '</td></tr>';
+      });
+      return h + '</tbody></table>';
+    }
+    function calc(o) {
+      var nat = paidNatural(o.decks);
+      var extra = (1.5 - o.pay) * nat.paid;
+      var edge = o.base / 100 + extra;
+      return {
+        nat: nat,
+        extraEdge: extra,
+        edge: edge,
+        perNatural: (1.5 - o.pay) * o.bet,
+        perHand: extra * o.bet,
+        perHour: extra * o.bet * o.hph,
+        perSession: extra * o.bet * o.hph * o.hours,
+        lossHour32: (o.base / 100) * o.bet * o.hph,
+        lossHour: edge * o.bet * o.hph,
+        naturalsHour: nat.any * o.hph,
+        insEdge: 1 - 3 * insuranceTen(o.decks)
+      };
+    }
+    window.bjPayout = calc;
+    var el = function (id) { return document.getElementById(id); };
+    var out = el('payout-out');
+    function render() {
+      var o = {
+        bet: parseFloat(el('bet').value),
+        pay: parseFloat(el('pay').value),
+        decks: parseInt(el('decks').value, 10),
+        hph: parseFloat(el('hph').value),
+        hours: parseFloat(el('hours').value),
+        base: parseFloat(el('base').value)
+      };
+      if (!(o.bet > 0) || !(o.hph > 0) || !(o.hours > 0) || !(o.base >= 0)) {
+        out.innerHTML = '<p class="warn">Enter a bet, hands per hour and hours above zero.</p>';
+        return;
+      }
+      var r = calc(o);
+      var label = el('pay').options[el('pay').selectedIndex].text;
+      var h = '<p class="big">At ' + label + ' a ' + money(o.bet) + ' blackjack wins <strong>' + money(o.bet * o.pay) + '</strong> and you pick up ' + money(o.bet + o.bet * o.pay) + '.</p>';
+      h += payoutTable(o.bet, o.pay);
+      if (o.pay === 1.5) {
+        h += '<p>This is the standard 3:2 payout. At 6:5 the same natural would win ' + money(o.bet * 1.2) + ', costing you about ' + money(0.3 * r.nat.paid * o.bet * o.hph) + ' an hour at this pace.</p>';
+      } else if (o.pay < 1.5) {
+        h += '<p>Each natural pays ' + money(r.perNatural) + ' less than at 3:2. With ' + o.decks + (o.decks === 1 ? ' deck' : ' decks') + ' you get about ' + r.naturalsHour.toFixed(1) + ' naturals an hour, so ' + label + ' adds <strong>' + (r.extraEdge * 100).toFixed(2) + ' points</strong> to the house edge: ' + money(r.perHand) + ' a hand, <strong>' + money(r.perHour) + ' an hour</strong> and ' + money(r.perSession) + ' over ' + o.hours + (o.hours === 1 ? ' hour' : ' hours') + '.</p>';
+      } else {
+        h += '<p>This pays ' + money(-r.perNatural) + ' more per natural than 3:2 and takes ' + (-r.extraEdge * 100).toFixed(2) + ' points off the house edge, worth about ' + money(-r.perHour) + ' an hour at this pace.</p>';
+      }
+      if (r.edge > 0) {
+        h += '<p>Total house edge about ' + (r.edge * 100).toFixed(2) + '%. Average loss per hour: ' + money(r.lossHour) + (o.pay === 1.5 ? '' : ' (at 3:2 it would be ' + money(r.lossHour32) + ')') + '.</p>';
+      } else {
+        h += '<p>With these numbers the payout more than covers the house edge of ' + o.base.toFixed(2) + '%, for an average gain of about ' + money(-r.lossHour) + ' an hour while the offer lasts.</p>';
+      }
+      h += '<p>Insurance in this shoe loses ' + (r.insEdge * 100).toFixed(1) + '% of what you put on it.</p>';
+      out.innerHTML = h;
+    }
+    ['bet', 'pay', 'decks', 'hph', 'hours', 'base'].forEach(function (id) {
+      el(id).addEventListener('input', render);
+      el(id).addEventListener('change', render);
+    });
+    render();
+  })();
+  </script>
+</body>
+</html>
