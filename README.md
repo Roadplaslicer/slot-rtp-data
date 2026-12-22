@@ -73,6 +73,26 @@ Gates of Olympus slot RTP is 96.50% on the Pragmatic Play game page, and the lau
 
 [Progressive jackpot slots](docs/progressive-jackpot-slots/index.html): how a jackpot splits the RTP, the break-even jackpot and a calculator.
 
+## Best Megaways slots
+
+[Best Megaways slots by official RTP](docs/best-megaways-slots/index.html): 11 Megaways games compared on studio RTP, ways, max win and volatility.
+
+## Big Bass Bonanza Megaways RTP
+
+[Big Bass Bonanza Megaways: RTP, max win and the fisherman bonus](docs/big-bass-bonanza-megaways-rtp/index.html): 96.70% from Pragmatic Play and the 4,000x money fish.
+
+## The Dog House Megaways RTP
+
+[The Dog House Megaways: official RTP, max win and the two bonus modes](docs/dog-house-megaways-rtp/index.html): 96.55%, 12,305x and Sticky or Raining Wilds.
+
+## Sugar Rush RTP
+
+[Sugar Rush slot demo, RTP and max win](docs/sugar-rush-rtp/index.html): 96.50%, cluster pays on a 7x7 grid and a multiplier calculator.
+
+## Wanted Dead or a Wild RTP
+
+[Wanted Dead or a Wild slot demo, RTP and max win](docs/wanted-dead-or-a-wild-rtp/index.html): four RTP versions from Hacksaw Gaming and a session cost calculator.
+
 Version table, session cost calculator and sources: [Gates of Olympus slot RTP](docs/gates-of-olympus-rtp/index.html).
 
 ## What is RTP in slots
@@ -116,6 +136,10 @@ The script checks the fractions. It does not download odds and it does not place
 ## Blackjack chart
 
 Basic strategy charts for 1, 2 and 4 to 8 decks with switches for S17/H17, double after split and late surrender. `scripts/blackjack_chart.py` computes stand, hit, double, surrender and split values for every two-card hand from a finite shoe and builds the charts. Page: [Blackjack chart](docs/blackjack-chart/index.html).
+
+## Blackjack bet spread
+
+[Blackjack bet spread calculator and risk of ruin](docs/blackjack-bet-spread/index.html): Hi-Lo ramps from flat to 1-16 with edge, EV, SD and risk of ruin.
 
 ```
 python3 scripts/blackjack_chart.py 6 S17
@@ -180,6 +204,14 @@ Texas Hold'em rules with a diagram of the betting rounds, hand rankings, kickers
 ## Omaha odds calculator
 
 [Omaha odds calculator](docs/omaha-odds-calculator/index.html): exact PLO and PLO5 equity in the browser, with Monte Carlo for random hands.
+
+## Poker ICM calculator
+
+[Poker ICM calculator for tournament payouts](docs/icm-calculator/index.html): Malmuth-Harville equity, finishing chances and the bubble factor in the browser.
+
+## Casino poker house edge
+
+[Ultimate Texas Hold'em house edge vs other casino poker games](docs/casino-poker-house-edge/index.html): house edge per base bet and element of risk, with our own counts for Three Card Poker and Let It Ride.
 
 ## Baccarat game
 

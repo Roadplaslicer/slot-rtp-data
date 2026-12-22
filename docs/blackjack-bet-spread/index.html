@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blackjack Bet Spread Calculator and Risk of Ruin</title>
+  <meta name="description" content="Blackjack bet spread calculator for Hi-Lo: set your ramp and get edge, EV and SD per 100 hands and risk of ruin from over 400 million simulated hands.">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/blackjack-bet-spread/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Blackjack Bet Spread Calculator and Risk of Ruin">
+  <meta property="og:description" content="Blackjack bet spread calculator for Hi-Lo: set your ramp and get edge, EV and SD per 100 hands and risk of ruin from over 400 million simulated hands.">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/blackjack-bet-spread/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/blackjack-bet-spread/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
+  <style>
+    .calc select {
+      display: block;
+      width: 100%;
+      margin-top: 4px;
+      padding: 8px;
+      font: 16px/1.3 "DejaVu Sans", "Nimbus Sans", sans-serif;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+    }
+    .calc .ramp { grid-template-columns: repeat(6, 1fr); }
+    .calc .presets { margin-top: 12px; }
+    .out .big { font-size: 1.15em; }
+    @media (max-width: 640px) { .calc .ramp { grid-template-columns: repeat(3, 1fr); } }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Blackjack bet spread calculator",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web",
+  "url": "https://roadplaslicer.github.io/slot-rtp-data/blackjack-bet-spread/",
+  "image": "https://roadplaslicer.github.io/slot-rtp-data/blackjack-bet-spread/cover.webp",
+  "description": "Blackjack bet spread calculator for Hi-Lo: set your ramp and get edge, EV and SD per 100 hands and risk of ruin from over 400 million simulated hands.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CAD" }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Blackjack Bet Spread Calculator and Risk of Ruin",
+  "image": "https://roadplaslicer.github.io/slot-rtp-data/blackjack-bet-spread/cover.webp",
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "inLanguage": "en",
+  "mainEntityOfPage": "https://roadplaslicer.github.io/slot-rtp-data/blackjack-bet-spread/",
+  "author": { "@type": "Organization", "name": "Slot RTP data" }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a good bet spread for blackjack?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In a six-deck shoe cut at 75%, a 1-8 Hi-Lo spread gives about +0.28% and a 1-12 spread about +0.46% with perfect basic strategy. A 1-4 spread is close to break-even. The deeper the cut card, the more each spread earns, so the same 1-8 ramp reaches +0.47% when 83% of the shoe is dealt."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much bankroll do you need for a 1-8 bet spread?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "With 1-8 at 75% penetration, 500 units carry a 46% lifetime risk of ruin and 1,000 units about 21%. With a $10 unit that is $5,000 and $10,000. Bringing the risk down to 5% takes about 1,940 units, or a unit that shrinks along with the bankroll."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a bet spread work in online blackjack?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not in RNG blackjack that reshuffles before every hand. Every hand then starts from a full shoe at a count of zero, so your ramp never leaves the minimum bet. In our 200 million hands of that game the house kept 0.40%, whatever spread was set."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can a bet spread beat the house edge in blackjack?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only with accurate counting, a shoe dealt deep enough and a table that pays 3:2, and even then the edge in our simulation stays under 1% and takes tens or hundreds of thousands of hands to show. A spread without counting, or at an RNG or 6:5 table, leaves you with a negative expectation."
+      }
+    }
+  ]
+}
+  </script>
+<script data-goatcounter="https://gh-sites-stats.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">Updated 22 December 2026 · <a href="../">All pages on Slot RTP data</a></p>
+    <h1>Blackjack Bet Spread Calculator and Risk of Ruin</h1>
+    <p>This blackjack bet spread calculator takes the bets you plan to make at each Hi-Lo true count and returns your average bet, your edge, the expected result and standard deviation per 100 hands, and the chance of losing your whole bankroll. With a 1-8 spread in a six-deck shoe cut at 75%, the edge is +0.28% of the money you bet, which is +0.41 units per 100 hands against a swing of 22.9 units.</p>
+    <p>Every number comes from our own simulation of more than 400 million hands of Hi-Lo with basic strategy. The same tool also shows what happens in online RNG blackjack, where the shoe is reshuffled before every hand and no spread ever gets to fire.</p>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="Chip stacks rising from left to right next to a wooden card shoe">
+
+    <h2>Set your ramp and see the result</h2>
+    <form class="calc" id="spread-form" onsubmit="return false">
+      <div class="fields">
+        <label>Game
+          <select id="game">
+            <option value="0.75">Six-deck shoe, cut at 75%</option>
+            <option value="0.83">Six-deck shoe, cut at 83%</option>
+            <option value="rng">Online RNG, reshuffled every hand</option>
+          </select>
+        </label>
+        <label>Unit (minimum bet), $
+          <input id="unit" type="text" value="10" inputmode="decimal" autocomplete="off">
+        </label>
+        <label>Bankroll, units
+          <input id="bank" type="text" value="500" inputmode="decimal" autocomplete="off">
+        </label>
+        <label>Hands per hour
+          <input id="hph" type="text" value="100" inputmode="numeric" autocomplete="off">
+        </label>
+      </div>
+      <p class="note">Bet in units at each true count</p>
+      <div class="fields ramp">
+        <label>TC +1 or less <input id="r0" type="text" value="1" inputmode="decimal" autocomplete="off"></label>
+        <label>TC +2 <input id="r1" type="text" value="2" inputmode="decimal" autocomplete="off"></label>
+        <label>TC +3 <input id="r2" type="text" value="4" inputmode="decimal" autocomplete="off"></label>
+        <label>TC +4 <input id="r3" type="text" value="6" inputmode="decimal" autocomplete="off"></label>
+        <label>TC +5 <input id="r4" type="text" value="8" inputmode="decimal" autocomplete="off"></label>
+        <label>TC +6 or more <input id="r5" type="text" value="8" inputmode="decimal" autocomplete="off"></label>
+      </div>
+      <div class="presets">
+        <button type="button" data-ramp="1,1,1,1,1,1">Flat</button>
+        <button type="button" data-ramp="1,2,3,4,4,4">1-4</button>
+        <button type="button" data-ramp="1,2,4,6,8,8">1-8</button>
+        <button type="button" data-ramp="1,2,4,8,12,12">1-12</button>
+        <button type="button" data-ramp="1,2,4,8,12,16">1-16</button>
+      </div>
+    </form>
+    <div id="spread-out" class="out" aria-live="polite"></div>
+    <p class="note">Simulated rules: six decks, dealer stands on soft 17, double after split allowed, no surrender, blackjack pays 3:2, dealer peeks for blackjack. Basic strategy only, no insurance, no strategy deviations, every hand played from the first card of the shoe to the cut card. The true count is the running count divided by the decks still to be dealt, rounded down.</p>
+    <div class="promo-slot" data-slot="in-article"></div>
+
+    <h2>What a bet spread means in Hi-Lo</h2>
+    <p>A bet spread is the ratio between your largest and smallest bet. If your minimum is $10 and you never go above $80, you are spreading 1-8. The ramp is the schedule that says which bet goes with which count, and it matters as much as the ratio itself, because two players with the same 1-8 spread can reach the top bet at very different counts.</p>
+    <p>Hi-Lo counts 2 to 6 as +1, 7 to 9 as zero and tens and aces as -1. The running count tells you whether the cards already dealt were mostly small, which leaves the rest of the shoe rich in tens and aces. Dividing by the decks left gives the true count, and <a href="https://wizardofodds.com/games/blackjack/card-counting/high-low/">Wizard of Odds' Hi-Lo guide</a> gives the same tags and the same division.</p>
+
+    <h2>Where the ramp puts its money</h2>
+    <p>The count only matters because the expected result of a hand rises with it. In the 75% shoe, about three hands in four start at a true count of zero or below, and those lose almost a full percent on average. The 1-8 ramp keeps them at one unit and saves the big bets for the few hands that start at +3 or higher.</p>
+    <table>
+      <thead><tr><th>True count</th><th>Share of hands</th><th>EV per hand</th><th>1-8 bet</th></tr></thead>
+      <tbody>
+        <tr><td>0 or below</td><td>73.40%</td><td>−0.92%</td><td>1</td></tr>
+        <tr><td>+1</td><td>11.79%</td><td>+0.40%</td><td>1</td></tr>
+        <tr><td>+2</td><td>6.48%</td><td>+0.86%</td><td>2</td></tr>
+        <tr><td>+3</td><td>3.67%</td><td>+1.29%</td><td>4</td></tr>
+        <tr><td>+4</td><td>2.09%</td><td>+1.71%</td><td>6</td></tr>
+        <tr><td>+5 or more</td><td>2.56%</td><td>+2.53%</td><td>8</td></tr>
+      </tbody>
+    </table>
+    <p class="note">EV per hand is the average net result per unit bet with basic strategy, six decks cut at 75%, 202.7 million hands.</p>
+
+    <h2>From true count edge to EV per 100 hands</h2>
+    <p>The calculator weights every count by how often it comes up. Your average bet is the sum of bet × share over all counts, your EV per hand is the sum of bet × share × EV, and the edge is EV divided by the average bet. Run that over 100 hands and you get the numbers below for the 75% shoe.</p>
+    <table>
+      <thead><tr><th>Spread</th><th>Average bet</th><th>EV per 100 hands</th><th>SD per 100 hands</th></tr></thead>
+      <tbody>
+        <tr><td>Flat</td><td>1.00 unit</td><td>−0.42 units</td><td>11.5 units</td></tr>
+        <tr><td>1-4</td><td>1.28 units</td><td>+0.03 units</td><td>16.9 units</td></tr>
+        <tr><td>1-8</td><td>1.46 units</td><td>+0.41 units</td><td>22.9 units</td></tr>
+        <tr><td>1-12</td><td>1.60 units</td><td>+0.74 units</td><td>29.3 units</td></tr>
+        <tr><td>1-16</td><td>1.66 units</td><td>+0.90 units</td><td>32.4 units</td></tr>
+      </tbody>
+    </table>
+    <p>A 1-4 spread barely gets past break-even in a six-deck shoe, so a counter who keeps bets small to stay unnoticed is mostly paying for practice. And going from 1-12 to 1-16 adds little, because counts of +6 and higher turn up in only 1.4% of hands.</p>
+    <p>Where the dealer puts the cut card changes the picture as much as the spread does. Dealing deeper means more hands at high counts.</p>
+    <table>
+      <thead><tr><th>Spread</th><th>Edge, cut at 75%</th><th>Edge, cut at 83%</th></tr></thead>
+      <tbody>
+        <tr><td>Flat</td><td>−0.42%</td><td>−0.42%</td></tr>
+        <tr><td>1-4</td><td>+0.02%</td><td>+0.14%</td></tr>
+        <tr><td>1-8</td><td>+0.28%</td><td>+0.47%</td></tr>
+        <tr><td>1-12</td><td>+0.46%</td><td>+0.71%</td></tr>
+        <tr><td>1-16</td><td>+0.54%</td><td>+0.83%</td></tr>
+      </tbody>
+    </table>
+    <p>These edges assume perfect counting and perfect <a href="../blackjack-chart/">basic strategy from the blackjack chart</a> on every hand. If the table pays 6:5 on a blackjack, the same 1-8 ramp ends at about −1.2%, so counting there only means losing a little more slowly.</p>
+
+    <h2>Standard deviation and the long run</h2>
+    <p>The spread that makes you money also makes your results swing. With 1-8 at 75%, one standard deviation over 100 hands is 22.9 units while the expected gain is 0.41 units, about 56 times smaller. After 10,000 hands, roughly 100 hours at a busy table, you are still behind 43% of the time.</p>
+    <p>A handy yardstick is N0, the number of hands after which the expected gain equals one standard deviation (variance divided by EV squared). For 1-8 at 75% it is 317,797 hands, close to 3,180 hours at 100 hands an hour. A 1-12 spread brings that down to 157,702 hands, and a deeper cut at 83% with 1-8 to 116,122. Before that point luck decides more of your result than the count does.</p>
+
+    <h2>Risk of ruin for your bankroll</h2>
+    <p>Risk of ruin is the chance of losing the whole bankroll you set aside for counting. For a game with EV μ and variance σ² per hand and a bankroll of B units, the lifetime figure is exp(−2μB/σ²). The calculator also shows the chance of going broke within 10,000 hands, using the same drift-and-variance model over a fixed horizon.</p>
+    <table>
+      <thead><tr><th>Bankroll</th><th>1-8, ever</th><th>1-8, within 10,000 hands</th><th>1-12, ever</th></tr></thead>
+      <tbody>
+        <tr><td>200 units</td><td>73.4%</td><td>32.5%</td><td>70.9%</td></tr>
+        <tr><td>500 units</td><td>46.1%</td><td>2.0%</td><td>42.3%</td></tr>
+        <tr><td>1,000 units</td><td>21.3%</td><td>0.0%</td><td>17.9%</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Six decks cut at 75%. Hands are treated as independent of each other, the usual simplification in these formulas.</p>
+    <p>With a $10 unit, 500 units is $5,000 and 1,000 units is $10,000. Even with $10,000 behind a $10 to $80 spread, one bankroll in five is lost before the edge shows up. Resizing the unit as the bankroll grows or shrinks lowers that risk, which is the idea behind the <a href="../kelly-criterion-calculator/">Kelly criterion calculator</a>, and Kelly sizing only makes sense when the edge is positive in the first place.</p>
+
+    <h2>Why counting fails in online RNG blackjack</h2>
+    <p>In many RNG blackjack games online, the virtual shoe is shuffled again before each hand. Wizard of Odds notes that shuffling after every hand has the same effect as a continuous shuffling machine, and that this is common on the internet with any number of decks. Every hand then starts from a full shoe, so the running count at the start of every hand is zero and every ramp bets its minimum.</p>
+    <p>We checked this with the same engine and rules over 200 million hands, each from a freshly shuffled six-deck shoe. The running count at the start of every hand was zero, and the house kept 0.40% (±0.02%). The gap of about 0.02% to the flat bettor's 0.42% in a cut-card shoe matches the 0.020% that <a href="https://wizardofodds.com/games/blackjack/cut-card-effect/">Wizard of Odds' cut card study</a> gives for six decks. Pick the RNG game in the calculator and any spread returns the flat result, because the ramp never gets past its first step.</p>
+    <p>Live-dealer tables deal from a real shoe and are a different case, but the math above still applies. What decides there is where the cut card goes and whether the cards go into a continuous shuffler. If you want to see a shoe play out hand by hand, the <a href="../blackjack-simulator/">blackjack simulator</a> runs millions of rounds in your browser.</p>
+
+    <h2>What the numbers leave out</h2>
+    <p>The simulation plays every hand of the shoe with basic strategy only. Real counters add strategy changes at certain counts, such as taking insurance at +3, and some leave the table when the count drops, both of which can push the edge higher. Big spreads also attract attention, which is why the Hi-Lo guide linked above advises keeping the ratio limited and puts about 1-15 as the most aggressive spread in a six-deck game. Nothing here changes the house edge of the game for anyone who is not counting perfectly, and for most players the honest expectation remains a loss.</p>
+
+    <div class="promo-slot" data-slot="end"></div>
+    <h2 class="faq">Bet spread questions</h2>
+    <h3>What is a good bet spread for blackjack?</h3>
+    <p>In a six-deck shoe cut at 75%, a 1-8 Hi-Lo spread gives about +0.28% and a 1-12 spread about +0.46% with perfect basic strategy. A 1-4 spread is close to break-even. The deeper the cut card, the more each spread earns, so the same 1-8 ramp reaches +0.47% when 83% of the shoe is dealt.</p>
+    <h3>How much bankroll do you need for a 1-8 bet spread?</h3>
+    <p>With 1-8 at 75% penetration, 500 units carry a 46% lifetime risk of ruin and 1,000 units about 21%. With a $10 unit that is $5,000 and $10,000. Bringing the risk down to 5% takes about 1,940 units, or a unit that shrinks along with the bankroll.</p>
+    <h3>Does a bet spread work in online blackjack?</h3>
+    <p>Not in RNG blackjack that reshuffles before every hand. Every hand then starts from a full shoe at a count of zero, so your ramp never leaves the minimum bet. In our 200 million hands of that game the house kept 0.40%, whatever spread was set.</p>
+    <h3>Can a bet spread beat the house edge in blackjack?</h3>
+    <p>Only with accurate counting, a shoe dealt deep enough and a table that pays 3:2, and even then the edge in our simulation stays under 1% and takes tens or hundreds of thousands of hands to show. A spread without counting, or at an RNG or 6:5 table, leaves you with a negative expectation.</p>
+    <footer class="foot">
+      <p>Simulation code: <a href="https://github.com/Roadplaslicer/blackjack-simulator">blackjack-simulator on GitHub</a>.</p>
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+    </footer>
+  </main>
+  <script src="spread.js"></script>
+  <script>
+    (function () {
+      var S = window.SpreadCalc;
+      var form = document.getElementById("spread-form");
+      var out = document.getElementById("spread-out");
+      function num(id) {
+        var v = parseFloat(String(document.getElementById(id).value).replace(/[$,\s]/g, ""));
+        return isFinite(v) ? v : NaN;
+      }
+      function pct(x, d) { return (x >= 0 ? "+" : "−") + Math.abs(100 * x).toFixed(d) + "%"; }
+      function sgn(x, d) { return (x >= 0 ? "+" : "−") + Math.abs(x).toFixed(d); }
+      function money(x) { var d = Math.abs(x) < 100 ? 2 : 0; return (x < 0 ? "−$" : "$") + Math.abs(x).toLocaleString("en-CA", { minimumFractionDigits: d, maximumFractionDigits: d }); }
+      function run() {
+        var ramp = [], i;
+        for (i = 0; i < 6; i++) ramp.push(num("r" + i));
+        var unit = num("unit"), bank = num("bank"), hph = num("hph"), game = document.getElementById("game").value;
+        var bad = ramp.some(function (x) { return !(x > 0); }) || !(unit > 0) || !(bank > 0) || !(hph > 0);
+        if (bad) { out.innerHTML = "<p>Enter positive numbers in every field.</p>"; return; }
+        var s = S.stats(ramp, game);
+        var ev100 = 100 * s.mu, sd100 = 10 * s.sd;
+        var h = [];
+        h.push("<p class=\"big\">Edge on money bet: <strong>" + pct(s.edge, 2) + "</strong></p>");
+        h.push("<p>" + (s.spread === 1 ? "Flat betting" : "Spread 1-" + +s.spread.toFixed(2)) + ", average bet " + s.avgBet.toFixed(2) + " units (" + money(s.avgBet * unit) + ")</p>");
+        h.push("<p>EV per 100 hands: " + sgn(ev100, 2) + " units (" + money(ev100 * unit) + "), per hour " + money(s.mu * hph * unit) + "</p>");
+        h.push("<p>SD per 100 hands: " + sd100.toFixed(1) + " units (" + money(sd100 * unit) + ")</p>");
+        if (s.mu > 0) {
+          var n0 = s.sd * s.sd / (s.mu * s.mu);
+          h.push("<p>N0: " + Math.round(n0).toLocaleString("en-CA") + " hands, about " + Math.round(n0 / hph).toLocaleString("en-CA") + " hours</p>");
+          h.push("<p>Risk of ruin with " + bank.toLocaleString("en-CA") + " units (" + money(bank * unit) + "): " + (100 * S.ruin(s, bank)).toFixed(1) + "% ever, " + (100 * S.ruin(s, bank, 10000)).toFixed(1) + "% within 10,000 hands</p>");
+        } else {
+          h.push("<p>The expected result is negative, so a bankroll of any size is lost eventually. Chance of going broke within 10,000 hands: " + (100 * S.ruin(s, bank, 10000)).toFixed(1) + "%</p>");
+        }
+        h.push("<p>Chance of being behind after 10,000 hands: " + (100 * S.behind(s, 10000)).toFixed(1) + "%</p>");
+        if (game === "rng") h.push("<p>Every hand starts from a freshly shuffled shoe at a count of zero, so only your first bet is ever used.</p>");
+        out.innerHTML = h.join("");
+      }
+      form.addEventListener("input", run);
+      form.addEventListener("change", run);
+      Array.prototype.forEach.call(form.querySelectorAll("button[data-ramp]"), function (b) {
+        b.addEventListener("click", function () {
+          b.getAttribute("data-ramp").split(",").forEach(function (v, i) { document.getElementById("r" + i).value = v; });
+          run();
+        });
+      });
+      run();
+    })();
+  </script>
+</body>
+</html>

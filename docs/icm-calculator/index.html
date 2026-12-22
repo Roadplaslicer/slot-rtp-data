@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Poker ICM Calculator for Tournament Payouts</title>
+  <meta name="description" content="Poker ICM calculator that turns chip stacks and tournament payouts into each player's prize equity, finishing odds and bubble factor, with a worked example.">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/icm-calculator/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Poker ICM Calculator for Tournament Payouts">
+  <meta property="og:description" content="Poker ICM calculator that turns chip stacks and tournament payouts into each player's prize equity, finishing odds and bubble factor, with a worked example.">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/icm-calculator/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/icm-calculator/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
+  <style>
+    .calc textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 8px; border: 1px solid #cfc7b4; border-radius: 6px; min-height: 3.2em; }
+    .calc .go { background: var(--green); color: #fff; font-weight: 600; }
+    .out table { margin-top: 8px; }
+    .out .bad { color: #B5452B; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Poker ICM calculator for tournament payouts",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Web",
+  "url": "https://roadplaslicer.github.io/slot-rtp-data/icm-calculator/",
+  "image": "https://roadplaslicer.github.io/slot-rtp-data/icm-calculator/cover.webp",
+  "description": "Poker ICM calculator that turns chip stacks and tournament payouts into each player's prize equity, finishing odds and bubble factor, with a worked example.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "author": {"@type": "Organization", "name": "Roadplaslicer"},
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is ICM in poker?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ICM, the Independent Chip Model, converts tournament chip stacks into a share of the prize money. It assumes every player is equally skilled, so the chance of finishing first equals your share of the chips in play, and the lower places follow from the same rule applied to the players who are left."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you calculate ICM?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Give each player a chance of first place equal to their chip share. For second place, remove each possible winner in turn and share out the chances again among the remaining stacks, then do the same for third and lower places. Multiply each finishing chance by the prize for that place and add them up. A calculator does this for every finishing order."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is ICM accurate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is a good first estimate of what a stack is worth, and with two players left it is exact under its own assumptions. It ignores skill, blinds, position and the order in which players are forced all-in, and with three or more players its chances for each place can be well off, so treat the dollar figures as a baseline rather than a verdict."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a bubble factor in poker?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The bubble factor is the prize money you lose by losing an all-in divided by the prize money you gain by winning it. Above 1, losing hurts more than winning helps, so you need more than 50% equity to call even when the chips are evenly split. The calculator works it out for any pair of players."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should you use an ICM chop at a final table?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An ICM chop is usually fairer to short stacks than a chip chop, which favours the chip leader. Both are only starting points. A player with an edge in skill or position can reasonably ask for more, and every room sets its own rules on deals."
+      }
+    }
+  ]
+}
+  </script>
+<script data-goatcounter="https://gh-sites-stats.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">Updated 22 December 2026 · <a href="../">All pages on Slot RTP data</a></p>
+    <h1>Poker ICM Calculator for Tournament Payouts</h1>
+    <p>This poker ICM calculator turns chip stacks and a tournament payout table into the prize money each player's stack is worth right now. Enter the stacks and the prizes, and you get every player's ICM equity in dollars, their chance of finishing in each paid place and the bubble factor for any all-in between two players.</p>
+    <p>It uses the Malmuth-Harville model and works through every possible finishing order exactly, with no simulation, for up to 10 players. It runs in your browser, and the code is on the page.</p>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="Stacks of plain poker chips of different heights on a tournament table">
+
+    <h2>ICM calculator</h2>
+    <p>Type the chip stacks in seat order, separated by spaces, commas or new lines, without thousands separators: <code>45000 30000 15000</code> or <code>45k 30k 15k</code>. Then type the prizes from first place down. Unpaid places can be left out. Prizes can be dollar amounts or percentages of a prize pool.</p>
+    <form class="calc" id="icm-form" onsubmit="return false">
+      <div class="fields">
+        <label>Chip stacks (2 to 10 players) <textarea id="stacks" spellcheck="false">45000 30000 15000 7000 3000</textarea></label>
+        <label>Prizes, 1st place first <textarea id="prizes" spellcheck="false">5000 3000 2000</textarea></label>
+      </div>
+      <div class="fields">
+        <label>Prizes are
+          <select id="mode">
+            <option value="amount" selected>amounts</option>
+            <option value="pct">percent of the pool</option>
+          </select>
+        </label>
+        <label>Prize pool (for percentages) <input id="pool" type="text" value="10000" autocomplete="off"></label>
+        <label>&nbsp;<button type="button" class="go" id="go">Calculate ICM</button></label>
+      </div>
+      <div class="presets">
+        <button type="button" data-s="45000 30000 15000 7000 3000" data-p="5000 3000 2000" data-m="amount">Five left, three paid</button>
+        <button type="button" data-s="50000 35000 15000" data-p="5000 3000 2000" data-m="amount">Three left, deal talk</button>
+        <button type="button" data-s="40 30 20 10" data-p="100 100 100" data-m="amount">Satellite, 3 equal seats</button>
+        <button type="button" data-s="30000 25000 20000 12000 8000 5000" data-p="40 25 15 10 6 4" data-m="pct">Final six, percent payouts</button>
+      </div>
+    </form>
+    <noscript><p>The calculator needs JavaScript. The worked example below was made with the same code.</p></noscript>
+    <div id="icm-out" class="out" aria-live="polite"></div>
+
+    <form class="calc" id="bf-form" onsubmit="return false">
+      <div class="fields">
+        <label>Player who calls <select id="bf-a"></select></label>
+        <label>Player who is all-in <select id="bf-b"></select></label>
+        <label>&nbsp;<button type="button" class="go" id="bf-go">Check the all-in</button></label>
+      </div>
+      <p class="note">The effective stack, the smaller of the two, changes hands. Blinds, antes and the other players' chips stay where they are.</p>
+    </form>
+    <div id="bf-out" class="out" aria-live="polite"></div>
+
+    <div class="promo-slot" data-slot="in-article"></div>
+
+    <h2>How the Malmuth-Harville model turns chips into money</h2>
+    <p>The statistician David Harville published the method in 1973 for <a href="https://doi.org/10.1080/01621459.1973.10482425" rel="noopener">finishing orders in horse races</a>. Mason Malmuth later applied the same idea to poker tournaments, which is why you see both names. The model assumes that everyone at the table is equally good, so the chance that you win the tournament equals your share of the chips in play.</p>
+    <p>Second place comes from the same rule. Suppose player A wins. Among the players left, your chance of second is your stack divided by the chips that are not A's. The calculator does this for every possible winner, weights each case by that winner's chance, and repeats it for third place and below. Your ICM equity is the sum of each finishing chance times the prize for that place:</p>
+    <pre><code>P(you 1st)        = your chips / all chips
+P(you 2nd)        = sum over each other player k of
+                    P(k 1st) × your chips / (all chips − k's chips)
+ICM equity        = P(1st) × prize 1 + P(2nd) × prize 2 + ...</code></pre>
+    <p>With five players there are 120 finishing orders, with ten there are 3,628,800. The script never lists them one by one. It stores the result for each group of players still in, so ten players means 1,024 groups and a few milliseconds of work.</p>
+
+    <h2>Worked example: five players, three paid</h2>
+    <p>Five players are left in a tournament that pays $5,000, $3,000 and $2,000, so the next player out leaves with nothing. That is the money bubble. There are 100,000 chips in play.</p>
+    <table>
+      <thead><tr><th>Player</th><th>Chips</th><th>Share of chips</th><th>ICM equity</th></tr></thead>
+      <tbody>
+        <tr><td>A</td><td>45,000</td><td>45.0%</td><td>$3,549.45 (35.5%)</td></tr>
+        <tr><td>B</td><td>30,000</td><td>30.0%</td><td>$2,980.69 (29.8%)</td></tr>
+        <tr><td>C</td><td>15,000</td><td>15.0%</td><td>$2,000.38 (20.0%)</td></tr>
+        <tr><td>D</td><td>7,000</td><td>7.0%</td><td>$1,018.09 (10.2%)</td></tr>
+        <tr><td>E</td><td>3,000</td><td>3.0%</td><td>$451.39 (4.5%)</td></tr>
+      </tbody>
+    </table>
+    <p>The five figures add up to exactly $10,000, which is the first check on any ICM calculation. Behind them are the finishing chances in the paid places:</p>
+    <table>
+      <thead><tr><th>Player</th><th>1st</th><th>2nd</th><th>3rd</th></tr></thead>
+      <tbody>
+        <tr><td>A</td><td>45.00%</td><td>32.01%</td><td>16.96%</td></tr>
+        <tr><td>B</td><td>30.00%</td><td>33.03%</td><td>24.50%</td></tr>
+        <tr><td>C</td><td>15.00%</td><td>20.29%</td><td>32.08%</td></tr>
+        <tr><td>D</td><td>7.00%</td><td>10.18%</td><td>18.14%</td></tr>
+        <tr><td>E</td><td>3.00%</td><td>4.50%</td><td>8.33%</td></tr>
+      </tbody>
+    </table>
+    <p>You can check player A by hand. A's equity is 0.45 × 5,000 + 0.3201 × 3,000 + 0.1696 × 2,000 = $3,549 after rounding. The same figures came out of an independent script that walks all 120 finishing orders, so the shortcut and the brute force agree to the cent.</p>
+
+    <h2>Why the chip leader owns less than their chips</h2>
+    <p>Player A holds 45% of the chips but only 35.5% of the money, while player E turns 3% of the chips into 4.5%. Doubling your chips does not double your money, because first prize is the most any stack can collect, while every player who survives the bubble collects something. Each extra chip is worth a little less than the one before, and players often call the gap between chip share and money share the ICM tax on big stacks.</p>
+    <p>That is also why chip EV and dollar EV split apart late in a tournament. A play that wins chips on average, the kind of edge that expected value in gambling measures, can still lose prize money under ICM when the chips at risk are worth more to you than the chips you could win.</p>
+
+    <h2>Bubble factor: how much equity you need to call</h2>
+    <p>The bubble factor puts a number on that. It is the money you lose by losing an all-in divided by the money you gain by winning it. At 1.0 a coin flip is break-even. At 1.5 you need 60% equity to call, because a loss costs one and a half times what a win pays. Here are a few all-ins from the same five-handed bubble, with no blinds or antes in the pot:</p>
+    <table>
+      <thead><tr><th>Caller vs all-in</th><th>Chips at risk</th><th>Bubble factor</th><th>Equity needed</th></tr></thead>
+      <tbody>
+        <tr><td>A calls E</td><td>3,000</td><td>1.03</td><td>50.7%</td></tr>
+        <tr><td>C calls D</td><td>7,000</td><td>1.12</td><td>52.8%</td></tr>
+        <tr><td>A calls B</td><td>30,000</td><td>1.54</td><td>60.6%</td></tr>
+        <tr><td>B calls A</td><td>30,000</td><td>2.85</td><td>74.1%</td></tr>
+      </tbody>
+    </table>
+    <p>The last line shows what the bubble does to a medium stack. If B calls A and loses, B finishes fifth with nothing, giving up $2,981 to gain $1,044. So B needs about three wins in four to call, which few hands have against a wide shove. The big stack covering everyone can apply pressure, while the two big stacks have good reason to stay out of each other's way. To see what equity your hand actually has against an opponent's range, run it through the <a href="../poker-odds-calculator/">Texas Hold'em odds calculator</a> and compare that number with the last column. When stacks are deep and the money you might win on later streets matters, the <a href="../implied-odds-calculator/">implied odds calculator</a> is the better tool. ICM matters most when the decision is an all-in before the flop.</p>
+
+    <h2>Using ICM for a final table deal</h2>
+    <p>Three players left with 50,000, 35,000 and 15,000 chips and $5,000, $3,000 and $2,000 still to pay often talk about a deal. A chip chop gives everyone the third-place $2,000 and splits the other $4,000 by chips. An ICM chop pays each player their ICM equity.</p>
+    <table>
+      <thead><tr><th>Player</th><th>Chips</th><th>Chip chop</th><th>ICM chop</th></tr></thead>
+      <tbody>
+        <tr><td>Leader</td><td>50,000</td><td>$4,000.00</td><td>$3,857.47</td></tr>
+        <tr><td>Middle</td><td>35,000</td><td>$3,400.00</td><td>$3,461.76</td></tr>
+        <tr><td>Short</td><td>15,000</td><td>$2,600.00</td><td>$2,680.77</td></tr>
+      </tbody>
+    </table>
+    <p>The chip chop moves about $142 from the two smaller stacks to the leader. Neither method knows who plays better or how high the blinds are, so players often start from the ICM figures and adjust from there. Some players also leave part of the pool, say $1,000, to play for and run the calculator on the rest.</p>
+
+    <h2>Where ICM gets it wrong</h2>
+    <p>ICM is a model, and four of its simplifications are worth knowing before you lean on the numbers.</p>
+    <ul>
+      <li><strong>Equal skill.</strong> A strong player's stack is worth more than ICM says and a weak player's less, at any stage of the tournament. The model only knows chip counts.</li>
+      <li><strong>No blinds or position.</strong> A short stack about to post the big blind is worth less than the same stack on the button. Methods that look ahead a few hands, often called future game simulation, try to fix this and are far slower.</li>
+      <li><strong>Finishing odds.</strong> With three or more players left, Harville's chances for individual places can be well off compared with models that play the chips out hand by hand, even though the dollar totals stay close.</li>
+      <li><strong>Satellites.</strong> When every seat pays the same, extra chips beyond safety are close to worthless. Try the satellite preset. The player with 40% of the chips already has $92.22 of a $100 seat. Calling the 10% stack all-in can add only $7.78 but risks $10.08, a bubble factor of 1.30.</li>
+    </ul>
+    <p>Use the output to see which spots are expensive, not as a rule that settles every hand. Whatever the model says, most buy-ins include an entry fee for the house, so the field as a whole gets back less than it paid in, and no ICM play changes that.</p>
+
+    <h2>The code behind the calculator</h2>
+    <p>The whole model is the short function below, from the file <code>icm.js</code> next to this page. A separate script checked it by listing every finishing order for the examples on this page. A standalone version of the calculator is also available in the open-source <code>poker-icm-calculator</code> repository on GitHub. If you are new to tournament play, the <a href="../poker-rules/">poker rules and hand rankings</a> page covers the betting rounds, all-ins and side pots.</p>
+    <pre><code>function placeProbs(stacks) {
+  // P[i][t]: chance that player i finishes in place t+1
+  // memo key: bitmask of the players still in
+  ...
+  ids.forEach(function (k) {
+    var pk = stacks[k] / total;          // k takes the next place
+    P[k][0] += pk;
+    var sub = go(mask &amp; ~(1 &lt;&lt; k));     // the rest play on without k
+    ids.forEach(function (j) {
+      if (j !== k) for (var t = 0; t &lt; m - 1; t++) P[j][t + 1] += pk * sub[j][t];
+    });
+  });
+}</code></pre>
+
+    <div class="promo-slot" data-slot="end"></div>
+
+    <h2 class="faq">Poker ICM calculator questions</h2>
+    <h3>What is ICM in poker?</h3>
+    <p>ICM, the Independent Chip Model, converts tournament chip stacks into a share of the prize money. It assumes every player is equally skilled, so the chance of finishing first equals your share of the chips in play, and the lower places follow from the same rule applied to the players who are left.</p>
+    <h3>How do you calculate ICM?</h3>
+    <p>Give each player a chance of first place equal to their chip share. For second place, remove each possible winner in turn and share out the chances again among the remaining stacks, then do the same for third and lower places. Multiply each finishing chance by the prize for that place and add them up. A calculator does this for every finishing order.</p>
+    <h3>Is ICM accurate?</h3>
+    <p>It is a good first estimate of what a stack is worth, and with two players left it is exact under its own assumptions. It ignores skill, blinds, position and the order in which players are forced all-in, and with three or more players its chances for each place can be well off, so treat the dollar figures as a baseline rather than a verdict.</p>
+    <h3>What is a bubble factor in poker?</h3>
+    <p>The bubble factor is the prize money you lose by losing an all-in divided by the prize money you gain by winning it. Above 1, losing hurts more than winning helps, so you need more than 50% equity to call even when the chips are evenly split. The calculator works it out for any pair of players.</p>
+    <h3>Should you use an ICM chop at a final table?</h3>
+    <p>An ICM chop is usually fairer to short stacks than a chip chop, which favours the chip leader. Both are only starting points. A player with an edge in skill or position can reasonably ask for more, and every room sets its own rules on deals.</p>
+
+    <footer class="foot">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+    </footer>
+  </main>
+  <script src="icm.js"></script>
+  <script>
+    (function () {
+      var ICM = window.ICM, names = 'ABCDEFGHIJ';
+      function el(id) { return document.getElementById(id); }
+      function nums(str) {
+        return str.split(/[\s,;]+/).filter(Boolean).map(function (t) {
+          var m = /^(\d+(?:\.\d+)?)(k|m)?%?$/i.exec(t);
+          if (!m) return NaN;
+          var v = parseFloat(m[1]);
+          if (m[2]) v *= m[2].toLowerCase() === 'k' ? 1e3 : 1e6;
+          return v;
+        });
+      }
+      function money(x) { return '$' + x.toLocaleString('en-CA', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+      function pct(x) { return (x * 100).toFixed(2) + '%'; }
+      var state = null;
+      function fail(msg) { el('icm-out').innerHTML = '<p class="bad">' + msg + '</p>'; el('bf-out').innerHTML = ''; state = null; }
+      function run() {
+        var stacks = nums(el('stacks').value), prizes = nums(el('prizes').value);
+        if (stacks.length < 2 || stacks.length > 10) return fail('Enter between 2 and 10 chip stacks.');
+        if (stacks.some(function (s) { return !(s > 0); })) return fail('Each stack must be a positive number, like 12000 or 12k.');
+        if (!prizes.length || prizes.some(function (p) { return !(p >= 0); })) return fail('Enter the prizes as numbers, first place first.');
+        if (el('mode').value === 'pct') {
+          var pool = nums(el('pool').value)[0];
+          if (!(pool > 0)) return fail('Enter the prize pool to use percentages.');
+          prizes = prizes.map(function (p) { return pool * p / 100; });
+        }
+        prizes = prizes.slice(0, stacks.length);
+        var total = stacks.reduce(function (a, b) { return a + b; }, 0);
+        var paid = prizes.reduce(function (a, b) { return a + b; }, 0);
+        var eq = ICM.equity(stacks, prizes), P = ICM.placeProbs(stacks);
+        var h = '<table><thead><tr><th>Player</th><th>Share of chips</th><th>ICM equity</th><th>Share of prizes</th></tr></thead><tbody>';
+        stacks.forEach(function (s, i) {
+          h += '<tr><td>' + names[i] + '</td><td>' + pct(s / total) + '</td><td>' + money(eq[i]) + '</td><td>' + (paid ? pct(eq[i] / paid) : '-') + '</td></tr>';
+        });
+        h += '</tbody></table>';
+        var places = Math.min(prizes.length, 3);
+        h += '<table><thead><tr><th>Player</th>';
+        for (var t = 0; t < places; t++) h += '<th>' + ['1st', '2nd', '3rd'][t] + '</th>';
+        h += '</tr></thead><tbody>';
+        stacks.forEach(function (s, i) {
+          h += '<tr><td>' + names[i] + '</td>';
+          for (var t = 0; t < places; t++) h += '<td>' + pct(P[i][t]) + '</td>';
+          h += '</tr>';
+        });
+        h += '</tbody></table><p>Prizes paid out: ' + money(paid) + '. Finishing chances shown for the top ' + places + ' places.</p>';
+        el('icm-out').innerHTML = h;
+        state = { stacks: stacks, prizes: prizes };
+        ['bf-a', 'bf-b'].forEach(function (id, k) {
+          var sel = el(id), keep = sel.value;
+          sel.innerHTML = stacks.map(function (s, i) { return '<option value="' + i + '">' + names[i] + ' (' + s.toLocaleString('en-CA') + ')</option>'; }).join('');
+          sel.value = keep && +keep < stacks.length ? keep : String(k === 0 ? 0 : stacks.length - 1);
+        });
+        el('bf-out').innerHTML = '';
+      }
+      function check() {
+        if (!state) run();
+        if (!state) return;
+        var a = +el('bf-a').value, b = +el('bf-b').value;
+        if (a === b) { el('bf-out').innerHTML = '<p class="bad">Pick two different players.</p>'; return; }
+        var r = ICM.bubbleFactor(state.stacks, state.prizes, a, b);
+        if (!(r.gain > 0)) { el('bf-out').innerHTML = '<p>Winning this all-in adds no prize money for ' + names[a] + ', so ICM gives no reason to call.</p>'; return; }
+        el('bf-out').innerHTML = '<p>' + names[a] + ' is worth ' + money(r.now) + ' now, ' + money(r.ifWin) + ' after winning and ' + money(r.ifLose) + ' after losing.</p>' +
+          '<p class="big">Bubble factor ' + r.bf.toFixed(2) + ' · equity needed to call ' + (r.breakEven * 100).toFixed(1) + '%</p>';
+      }
+      el('go').addEventListener('click', run);
+      el('bf-go').addEventListener('click', check);
+      Array.prototype.forEach.call(document.querySelectorAll('.presets button'), function (b) {
+        b.addEventListener('click', function () {
+          el('stacks').value = b.getAttribute('data-s');
+          el('prizes').value = b.getAttribute('data-p');
+          el('mode').value = b.getAttribute('data-m');
+          run();
+        });
+      });
+      run();
+    })();
+  </script>
+</body>
+</html>
