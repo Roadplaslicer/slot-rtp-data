@@ -41,6 +41,22 @@ A casino can load another certified RTP for the same title. The in-game rules ar
 
 Gates of Olympus slot RTP is 96.50% on the Pragmatic Play game page, and the launch announcement calls the game highly volatile. Pragmatic Play does not state a max win for the original. Gates of Olympus 1000 has the same 96.50% and a 15,000x max win, Gates of Olympus 2500 is listed at 96.51% on the game page and 96.52% on the launch page with a 25,000x max win, and Super Scatter has a 50,000x max win and no published RTP.
 
+## Sweet Bonanza RTP
+
+[Sweet Bonanza slot RTP, max win and volatility](docs/sweet-bonanza-rtp/index.html): 96.48%, the 21,175x max win, the four versions of the series and a session simulator.
+
+## Starburst RTP
+
+[Starburst slot RTP, max win and volatility](docs/starburst-rtp/index.html): 96.08%, low volatility, a 23% hit frequency and the 800x cap.
+
+## Book of Dead RTP
+
+[Book of Dead slot RTP, max win and volatility](docs/book-of-dead-rtp/index.html): 96.21% from the game rules, the 5,000x max win and the expanding symbol.
+
+## Wolf Gold RTP
+
+[Wolf Gold slot RTP, max win and volatility](docs/wolf-gold-rtp/index.html): 96.01%, the Money Respin and the three fixed jackpots.
+
 ## Buffalo King Megaways RTP
 
 [Buffalo King Megaways slot: RTP, ways and volatility](docs/buffalo-king-megaways-rtp/index.html): 96.52% from Pragmatic Play, the 200,704 ways and a ways calculator.
@@ -193,6 +209,10 @@ python3 scripts/blackjack_chart.py 6 S17
 
 [Free Bet Blackjack: rules and true house edge](docs/free-bet-blackjack/index.html): free doubles on hard 9 to 11, free splits, the push on a dealer 22, and a house edge of 1.01% on the standard 6-deck H17 table, checked by exact calculation and simulation.
 
+## Blackjack side bets
+
+[Blackjack side bet odds and house edge](docs/blackjack-side-bets/index.html): exact house edge of 21+3, Perfect Pairs, Lucky Ladies, Royal Match, Match the Dealer and insurance for 6 and 8 decks, with the Python code and a paytable calculator.
+
 ## How to play craps
 
 [How to play craps](docs/how-to-play-craps/index.html): table diagram, come-out roll and point, every bet, and the exact house edge of each one including free odds.
@@ -212,6 +232,10 @@ Payout, profit and implied probability for decimal, fractional and American odds
 ## Roulette odds chart
 
 [Roulette odds chart](docs/roulette-odds-chart/index.html): every bet on the European and American wheel in one printable table, with payouts, chances, true odds, house edge and a CSV download.
+
+## Lightning Roulette odds
+
+[Lightning Roulette odds and official RTP](docs/lightning-roulette-odds/index.html): the 97.10% and 97.30% RTP and how the multipliers make up for the 29:1 straight-up pay, with a calculator.
 
 ## Blackjack basic strategy
 
