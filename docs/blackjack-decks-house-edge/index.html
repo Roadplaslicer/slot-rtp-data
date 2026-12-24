@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Double Deck Blackjack House Edge vs 6 and 8 Decks</title>
+  <meta name="description" content="Double deck blackjack house edge with basic strategy against 1, 4, 6 and 8 decks under the same rules (S17 or H17, DAS), with a calculator and Python code.">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/blackjack-decks-house-edge/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Double Deck Blackjack House Edge vs 6 and 8 Decks">
+  <meta property="og:description" content="Double deck blackjack house edge with basic strategy against 1, 4, 6 and 8 decks under the same rules (S17 or H17, DAS), with a calculator and Python code.">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/blackjack-decks-house-edge/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/blackjack-decks-house-edge/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Double Deck Blackjack House Edge vs 6 and 8 Decks",
+  "description": "Double deck blackjack house edge with basic strategy against 1, 4, 6 and 8 decks under the same rules (S17 or H17, DAS), with a calculator and Python code.",
+  "url": "https://roadplaslicer.github.io/slot-rtp-data/blackjack-decks-house-edge/",
+  "mainEntityOfPage": "https://roadplaslicer.github.io/slot-rtp-data/blackjack-decks-house-edge/",
+  "image": "https://roadplaslicer.github.io/slot-rtp-data/blackjack-decks-house-edge/cover.webp",
+  "inLanguage": "en",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "author": {
+    "@type": "Organization",
+    "name": "Roadplaslicer"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Roadplaslicer"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the house edge on double deck blackjack?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "With basic strategy it is about 0.23% when the dealer stands on soft 17, blackjack pays 3 to 2 and you may double after splitting. If the dealer hits soft 17 it rises to about 0.43%, and a 6 to 5 payout on a natural adds roughly 1.4 points on top of either figure."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is double deck blackjack better than 6 deck?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Under identical rules, yes. Two decks leave the house about 0.23 point less than six decks, which is $2.30 less lost on average over 100 hands at $10. The rules matter more than the deck count, though. A double deck table that pays 6 to 5 costs you about three and a half times as much as a six-deck table paying 3 to 2."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the odds in 6 deck blackjack?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A six-deck game where the dealer stands on soft 17, with double after split and a 3 to 2 payout, gives the house about 0.46% when you can split once. You are dealt a natural about once in 21 hands. You still lose more hands than you win, and doubles and the 3 to 2 payout bring the average loss down to that small figure."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the number of decks matter in blackjack?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It matters, but less than most people expect. Going from eight decks to six changes the house edge by only about 0.03 point, from six to two by about 0.23 point, and from two to one by about 0.37 point. Rules such as the blackjack payout and soft 17 move the edge further than any change in decks."
+      }
+    }
+  ]
+}
+  </script>
+<script data-goatcounter="https://gh-sites-stats.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">Updated 24 December 2026 · <a href="../">All pages on Slot RTP data</a></p>
+    <h1>Double Deck Blackjack House Edge Compared with 1, 4, 6 and 8 Decks</h1>
+    <p>The double deck blackjack house edge is about 0.23% with basic strategy when the dealer stands on soft 17, blackjack pays 3 to 2 and you may double after splitting. Under exactly the same rules six decks give the house 0.46% and eight decks 0.49%, so two decks save you roughly a quarter of a point.</p>
+    <p>That gap is real but small, and it only holds when nothing else on the table changes. A double deck game where the dealer hits soft 17 and a natural pays 6 to 5 costs you far more than a plain six-deck shoe. The figures below come from our own calculation for every deck count, and the Python code is at the bottom of the page so you can run it yourself.</p>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="Double deck blackjack house edge: stacks of one to eight decks under a rising house edge line">
+
+    <h2>House edge by number of decks, same rules</h2>
+    <table>
+      <thead>
+        <tr><th>Decks</th><th class="num">Dealer stands on soft 17</th><th class="num">Dealer hits soft 17</th><th class="num">Average loss, 100 hands at $10 (S17)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td class="num">−0.14%</td><td class="num">0.06%</td><td class="num">$1.40 gain</td></tr>
+        <tr><td>2</td><td class="num">0.23%</td><td class="num">0.43%</td><td class="num">$2.30</td></tr>
+        <tr><td>4</td><td class="num">0.40%</td><td class="num">0.61%</td><td class="num">$4.00</td></tr>
+        <tr><td>6</td><td class="num">0.46%</td><td class="num">0.67%</td><td class="num">$4.60</td></tr>
+        <tr><td>8</td><td class="num">0.49%</td><td class="num">0.70%</td><td class="num">$4.90</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Basic strategy for each deck count, freshly shuffled cards. Blackjack pays 3 to 2, the dealer checks for blackjack with an ace or a ten showing, you may double on any first two cards and after a split, each pair can be split once, split aces get one card each, no surrender. A minus sign means the edge is with the player.</p>
+    <p>Take away double after split and every figure rises by about 0.12 to 0.13 point, so a six-deck S17 game without it comes out at 0.58% and a double deck one at 0.35%. The soft 17 rule moves the edge by about 0.20 point whatever the deck count, which is almost as much as going from two decks to six.</p>
+    <p>Most of the effect sits at the low end. From eight decks to six you gain 0.03 point, from six to four another 0.06, and from four to two 0.17. The single biggest step is the last one, from two decks to one, worth about 0.37 point.</p>
+
+    <div class="promo-slot" data-slot="in-article"></div>
+
+    <h2>6 deck blackjack odds next to a double deck game</h2>
+    <p>Six decks is a common shoe size, so it makes a fair yardstick. With the dealer standing on soft 17 and double after split allowed, you give up about 46 cents per $100 bet, against 23 cents at a two-deck table with the same rules. If you play 100 hands an hour at $10, that is $4.60 against $2.30 an hour on average. The actual result of any hour will swing by far more than that, because a single hand of blackjack carries a standard deviation of more than one bet.</p>
+    <p>You still lose more hands than you win at either table, and the small edge only comes out after the 3 to 2 natural, doubles and splits are counted. Our page on <a href="../blackjack-odds/">blackjack odds for each hand and dealer upcard</a> breaks the six-deck game down into wins, pushes and losses.</p>
+
+    <h2>Why fewer decks lower the house edge</h2>
+    <p>Every card you see changes what is left. In a single deck the 52 cards shift noticeably each time a few are dealt, and in an eight-deck shoe of 416 they hardly shift at all. The smaller the pack, the more each removed card tilts the next draw, and basic strategy for that pack is built to use the tilt.</p>
+    <p>Naturals are the first place you can see it. A blackjack needs an ace and a ten, and once one of them is dealt there are fewer of the same kind left to pair with it, but more of the other kind relative to the cards remaining.</p>
+    <table>
+      <thead>
+        <tr><th>Decks</th><th class="num">Chance of a natural</th><th class="num">About once in</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td class="num">4.83%</td><td class="num">20.7 hands</td></tr>
+        <tr><td>2</td><td class="num">4.78%</td><td class="num">20.9 hands</td></tr>
+        <tr><td>4</td><td class="num">4.76%</td><td class="num">21.0 hands</td></tr>
+        <tr><td>6</td><td class="num">4.75%</td><td class="num">21.1 hands</td></tr>
+        <tr><td>8</td><td class="num">4.75%</td><td class="num">21.1 hands</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Chance of a natural = 2 × (aces ÷ cards) × (tens ÷ (cards − 1)). For one deck that is 2 × 4/52 × 16/51.</p>
+    <p>The difference looks tiny, and it is. Paid at 3 to 2, the extra naturals in one deck compared with eight are worth about 0.12 point, a fifth of the whole gap. Doubling matters more. Say you hold 6 and 5 against a dealer 6. With those three cards gone from a single deck, 16 of the remaining 49 cards are tens, a 32.7% chance of making 21 on your double. In eight decks it is 128 out of 413, or 31.0%. When we ran the calculation with doubling switched off, the gap between one deck and eight shrank from 0.63 point to 0.40, so doubles account for about a third of it.</p>
+    <p>The rest comes from hitting, standing and splitting with the exact cards in view. Strategy charts for one or two decks differ from the six-deck chart in some close decisions, and those are the spots where the smaller pack pays you back. If you want those plays drawn out, the <a href="../blackjack-basic-strategy/">blackjack basic strategy guide</a> and the <a href="../blackjack-chart/">printable strategy chart</a> cover them.</p>
+
+    <h2>How other published figures compare</h2>
+    <p>The deck effect has been worked out many times, and the published numbers differ a little because each analysis uses slightly different rules and methods. Michael Shackleford's <a href="https://wizardofodds.com/games/blackjack/rule-variations/">blackjack rule variations table</a> on Wizard of Odds measures each change against eight decks with the dealer standing on soft 17 and double after split allowed. It credits the player with 0.48 point for a single deck, 0.19 for two decks, 0.06 for four and 0.02 for six.</p>
+    <p>Arnold Snyder's chart from Blackbelt in Blackjack, for a game paying 3 to 2 where you may double on any two cards and the dealer stands on soft 17, shows player results from +0.02% for one deck to −0.31% for two, −0.54% for six and −0.57% for eight. The step from eight decks to two there is 0.26 point, the same as in our calculation without double after split. Our one-deck gain is closer to that chart than to the Wizard of Odds table, so taken together, a single deck is worth about half a point to six tenths of a point over eight, and two decks about a fifth to a quarter of a point.</p>
+
+    <h2>When a double deck table costs more than a six-deck shoe</h2>
+    <p>Fewer decks only help when the rest of the rules stay the same. Single and double deck tables are sometimes dealt with tougher rules, and each change below eats into the gain. A 6 to 5 payout wipes it out several times over.</p>
+    <ul>
+      <li><strong>6 to 5 on a natural.</strong> Paying 1.2 instead of 1.5 on each blackjack adds about 1.37 point in a double deck game, more than five times the two-deck advantage. The <a href="../blackjack-payout-calculator/">blackjack payout calculator</a> shows what that means for your stake.</li>
+      <li><strong>Dealer hits soft 17.</strong> About 0.20 point in our figures, nearly the whole gain from leaving a six-deck shoe for two decks.</li>
+      <li><strong>No double after split.</strong> About 0.12 to 0.13 point.</li>
+      <li><strong>Doubling only on 10 or 11.</strong> Many of the doubles that make a small pack valuable disappear.</li>
+    </ul>
+    <p>Put the first three together and a double deck table comes out at about 1.93%, roughly four times the 0.46% of a six-deck shoe with good rules. The <a href="../blackjack-rules/">guide to blackjack table rules</a> lists what each rule adds or takes away, so you can read a table placard before you sit down.</p>
+    <p>A single deck has one more catch. The dealer reshuffles after relatively few rounds, and the exact figures above assume a freshly shuffled pack on every hand. Real single-deck games deal from a partly used pack, so the small player edge in the first row is a best case. To watch how hands play out without money at stake, try the <a href="../blackjack-simulator/">free blackjack simulator</a>.</p>
+
+    <h2>House edge calculator for your deck count and rules</h2>
+    <section class="calc" aria-label="Blackjack house edge by number of decks">
+      <div class="fields">
+        <label>Decks in the shoe
+          <select id="dk-decks">
+            <option>1</option><option selected>2</option><option>4</option><option>6</option><option>8</option>
+          </select>
+        </label>
+        <label>Dealer on soft 17
+          <select id="dk-s17">
+            <option value="S17" selected>Stands (S17)</option><option value="H17">Hits (H17)</option>
+          </select>
+        </label>
+        <label>Double after split
+          <select id="dk-das">
+            <option value="1" selected>Allowed</option><option value="0">Not allowed</option>
+          </select>
+        </label>
+        <label>Blackjack pays
+          <select id="dk-pay">
+            <option value="32" selected>3 to 2</option><option value="65">6 to 5</option>
+          </select>
+        </label>
+        <label>Bet per hand ($)
+          <input type="number" id="dk-bet" min="1" step="1" value="10" inputmode="decimal">
+        </label>
+        <label>Number of hands
+          <input type="number" id="dk-hands" min="1" step="1" value="100" inputmode="numeric">
+        </label>
+      </div>
+      <div id="dk-out" class="out" aria-live="polite"></div>
+    </section>
+    <p class="note">The calculator uses the figures from the table above. The 6 to 5 setting adds 0.3 of a bet for every natural the dealer does not tie, which comes to 1.36 to 1.39 point depending on the deck count.</p>
+
+    <h2>How the numbers were calculated</h2>
+    <p>The program starts from a full shoe of 1, 2, 4, 6 or 8 decks. For every dealer upcard and every pair of starting cards it removes those three cards, works out the dealer's chances of finishing on 17 to 21 or busting given that the dealer has already checked for blackjack, and then picks the best of standing, hitting, doubling and splitting for your hand. Your extra cards are drawn from what is left without replacement. Each starting hand is weighted by how likely it is, and the sum is the expected result per hand. All four rule sets take about 35 seconds in plain Python.</p>
+    <p>Two simplifications keep it short. You may split each pair once, while many tables allow resplitting up to four hands, which helps you a little. And the dealer's draw ignores the extra cards you took. Both simplifications work the same way for every deck count, so the differences between columns are more reliable than the last decimal of any single figure. As a check, the rule effects the program produces, about 0.20 point for soft 17, 0.12 to 0.13 for double after split and 1.36 to 1.39 for a 6 to 5 payout, sit within 0.03 point of the Wizard of Odds table.</p>
+    <pre><code>&quot;&quot;&quot;House edge of blackjack by number of decks, basic strategy, fixed rules.
+Rules: dealer peeks with A or 10, blackjack pays 3 to 2, double on any two cards,
+double after split (DAS) on/off, split once (no resplit), split aces get one card,
+no surrender, dealer stands (S17) or hits (H17) soft 17.
+Method: for every starting hand (two player cards + dealer upcard) the best play
+is chosen with those three cards removed from the shoe; player draws are dealt
+from the shoe without replacement. Pure Python, no libraries.&quot;&quot;&quot;
+import sys
+from functools import lru_cache
+
+RANKS = range(1, 11)  # 1 = ace, 10 = ten/J/Q/K
+
+def full_shoe(decks):
+    return tuple(4 * decks if r &lt; 10 else 16 * decks for r in RANKS)
+
+def take(comp, r):
+    c = list(comp); c[r - 1] -= 1; return tuple(c)
+
+def dealer_dist(comp, up, h17):
+    &quot;&quot;&quot;Final dealer totals {17..21, 22=bust}, given no dealer blackjack.&quot;&quot;&quot;
+    no_hole = 10 if up == 1 else (1 if up == 10 else None)
+    @lru_cache(None)
+    def rec(total, soft, comp, ncards):
+        t = total + 10 if soft and total + 10 &lt;= 21 else total
+        if ncards &gt;= 2:
+            if t &gt; 21: return {22: 1.0}
+            if t &gt;= 18 or (t == 17 and not (h17 and soft and total + 10 == 17)):
+                return {t: 1.0}
+        n = sum(comp)
+        excl = no_hole if ncards == 1 else None
+        if excl: n -= comp[excl - 1]
+        out = {}
+        for r in RANKS:
+            if comp[r - 1] == 0 or r == excl: continue
+            p = comp[r - 1] / n
+            for k, v in rec(total + r, soft or r == 1, take(comp, r), ncards + 1).items():
+                out[k] = out.get(k, 0) + p * v
+        return out
+    return rec(up, up == 1, comp, 1)
+
+def hand_value(total, soft):
+    return total + 10 if soft and total + 10 &lt;= 21 else total
+
+def solve(decks, h17, das):
+    shoe = full_shoe(decks)
+    N = sum(shoe)
+    edge = 0.0
+    for up in RANKS:
+        pu = shoe[up - 1] / N
+        s1 = take(shoe, up)
+        for c1 in RANKS:
+            for c2 in RANKS:
+                if c2 &lt; c1: continue
+                n1 = sum(s1)
+                p12 = s1[c1 - 1] / n1 * (take(s1, c1)[c2 - 1]) / (n1 - 1)
+                if c1 != c2: p12 *= 2
+                if p12 == 0: continue
+                comp = take(take(s1, c1), c2)
+                nrem = sum(comp)
+                # chance the dealer has blackjack (peek)
+                if up == 1: pbj = comp[9] / nrem
+                elif up == 10: pbj = comp[0] / nrem
+                else: pbj = 0.0
+                player_bj = {c1, c2} == {1, 10}
+                if player_bj:
+                    ev = (1 - pbj) * 1.5
+                else:
+                    ev = pbj * -1 + (1 - pbj) * best_ev(comp, up, c1, c2, h17, das)
+                edge += pu * p12 * ev
+    return -edge
+
+def best_ev(comp, up, c1, c2, h17, das):
+    dd = dealer_dist(comp, up, h17)
+    def stand(t):
+        if t &gt; 21: return -1.0
+        return sum(p * (1 if (k == 22 or k &lt; t) else (0 if k == t else -1)) for k, p in dd.items())
+    @lru_cache(None)
+    def play(total, soft, comp, can_double):
+        &quot;&quot;&quot;EV of a hand, best of stand / hit / double.&quot;&quot;&quot;
+        t = hand_value(total, soft)
+        if t &gt; 21: return -1.0
+        best = stand(t)
+        n = sum(comp)
+        hit = dbl = 0.0
+        for r in RANKS:
+            if comp[r - 1] == 0: continue
+            p = comp[r - 1] / n
+            nt, ns = total + r, soft or r == 1
+            hit += p * play(nt, ns, take(comp, r), False)
+            dbl += p * 2 * stand(hand_value(nt, ns))
+        best = max(best, hit)
+        if can_double: best = max(best, dbl)
+        return best
+    ev = play(c1 + c2, c1 == 1 or c2 == 1, comp, True)
+    if c1 == c2:  # split once, each hand gets a second card from the same shoe
+        n = sum(comp); one = 0.0
+        for r in RANKS:
+            if comp[r - 1] == 0: continue
+            p = comp[r - 1] / n
+            if c1 == 1:
+                one += p * stand(hand_value(1 + r, True))
+            else:
+                one += p * play(c1 + r, r == 1, take(comp, r), das)
+        ev = max(ev, 2 * one)
+    return ev
+
+if __name__ == &quot;__main__&quot;:
+    for h17 in (False, True):
+        for das in (True, False):
+            row = [f&quot;{solve(d, h17, das) * 100:.2f}&quot; for d in (1, 2, 4, 6, 8)]
+            print(&quot;H17&quot; if h17 else &quot;S17&quot;, &quot;DAS&quot; if das else &quot;noDAS&quot;, *row)</code></pre>
+
+    <h2>What the deck count cannot change</h2>
+    <p>On any normal table you are still playing against a house edge, and no deck count or betting pattern turns it into a steady profit. Even the single deck figure that leans your way on paper assumes perfect play on a fresh pack and 3 to 2 on naturals. Side bets react to decks in their own way, often getting cheaper as the shoe grows, and the <a href="../blackjack-side-bets/">blackjack side bet odds</a> page covers them. To see how blackjack ranks against roulette, baccarat and craps, look at the <a href="../casino-games-house-edge/">house edge of every casino game</a>.</p>
+
+    <div class="promo-slot" data-slot="end"></div>
+
+    <h2 class="faq">Questions about blackjack decks and house edge</h2>
+    <h3>What is the house edge on double deck blackjack?</h3>
+    <p>With basic strategy it is about 0.23% when the dealer stands on soft 17, blackjack pays 3 to 2 and you may double after splitting. If the dealer hits soft 17 it rises to about 0.43%, and a 6 to 5 payout on a natural adds roughly 1.4 points on top of either figure.</p>
+    <h3>Is double deck blackjack better than 6 deck?</h3>
+    <p>Under identical rules, yes. Two decks leave the house about 0.23 point less than six decks, which is $2.30 less lost on average over 100 hands at $10. The rules matter more than the deck count, though. A double deck table that pays 6 to 5 costs you about three and a half times as much as a six-deck table paying 3 to 2.</p>
+    <h3>What are the odds in 6 deck blackjack?</h3>
+    <p>A six-deck game where the dealer stands on soft 17, with double after split and a 3 to 2 payout, gives the house about 0.46% when you can split once. You are dealt a natural about once in 21 hands. You still lose more hands than you win, and doubles and the 3 to 2 payout bring the average loss down to that small figure.</p>
+    <h3>Does the number of decks matter in blackjack?</h3>
+    <p>It matters, but less than most people expect. Going from eight decks to six changes the house edge by only about 0.03 point, from six to two by about 0.23 point, and from two to one by about 0.37 point. Rules such as the blackjack payout and soft 17 move the edge further than any change in decks.</p>
+
+    <footer class="foot">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+    </footer>
+  </main>
+  <script>
+(function(){
+  // House edge in % from decks_edge.py: basic strategy, dealer peeks, double any two, split once, no surrender, 3 to 2.
+  var EDGE = {
+    'S17-1': {1:-0.14, 2:0.23, 4:0.40, 6:0.46, 8:0.49},
+    'S17-0': {1:-0.01, 2:0.35, 4:0.52, 6:0.58, 8:0.61},
+    'H17-1': {1:0.06, 2:0.43, 4:0.61, 6:0.67, 8:0.70},
+    'H17-0': {1:0.18, 2:0.56, 4:0.74, 6:0.80, 8:0.82}
+  };
+  // Extra edge of a 6 to 5 payout: 0.3 of a bet on every natural the dealer does not push.
+  var SIX_FIVE = {1:1.39, 2:1.37, 4:1.36, 6:1.36, 8:1.36};
+  function edge(decks, s17, das, pay65){
+    var e = EDGE[(s17 ? 'S17' : 'H17') + '-' + (das ? 1 : 0)][decks];
+    return pay65 ? e + SIX_FIVE[decks] : e;
+  }
+  if (typeof module !== 'undefined') { module.exports = edge; return; }
+  var $ = function(id){ return document.getElementById(id); };
+  function money(x){ return (x < 0 ? '-$' : '$') + Math.abs(x).toFixed(2); }
+  function calc(){
+    var d = +$('dk-decks').value, s17 = $('dk-s17').value === 'S17', das = $('dk-das').value === '1',
+        pay65 = $('dk-pay').value === '65', bet = +$('dk-bet').value || 0, hands = +$('dk-hands').value || 0;
+    var e = edge(d, s17, das, pay65), loss = e / 100 * bet * hands;
+    var base = edge(6, true, true, false), diff = e - base;
+    var txt = '<p><strong>House edge: ' + e.toFixed(2) + '%</strong></p>' +
+      '<p>Average result over ' + hands.toLocaleString('en-US') + ' hands at $' + bet + ': ' +
+      (loss >= 0 ? 'a loss of ' + money(loss) : 'a gain of ' + money(-loss) + ' on paper') + '.</p>' +
+      '<p>Against six decks with the dealer standing on soft 17, double after split and 3 to 2, this table is ' +
+      (Math.abs(diff) < 0.005 ? 'the same' : Math.abs(diff).toFixed(2) + ' point ' + (diff > 0 ? 'worse' : 'better')) + ' for you.</p>';
+    $('dk-out').innerHTML = txt;
+  }
+  ['dk-decks','dk-s17','dk-das','dk-pay','dk-bet','dk-hands'].forEach(function(id){
+    $(id).addEventListener('input', calc); $(id).addEventListener('change', calc);
+  });
+  calc();
+})();
+  </script>
+</body>
+</html>

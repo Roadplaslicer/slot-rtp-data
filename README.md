@@ -57,6 +57,22 @@ Gates of Olympus slot RTP is 96.50% on the Pragmatic Play game page, and the lau
 
 [Wolf Gold slot RTP, max win and volatility](docs/wolf-gold-rtp/index.html): 96.01%, the Money Respin and the three fixed jackpots.
 
+## Reactoonz RTP
+
+[Reactoonz slot RTP, max win and volatility](docs/reactoonz-rtp/index.html): 96.51% from the game rules and the cluster paytable.
+
+## Moon Princess RTP
+
+[Moon Princess slot RTP, max win and volatility](docs/moon-princess-rtp/index.html): 96.50% from the game rules, the x20 multiplier and the 100x grid prize.
+
+## Legacy of Dead RTP
+
+[Legacy of Dead slot RTP, max win and volatility](docs/legacy-of-dead-rtp/index.html): 96.58%, the 5,000x max win and how it compares with Book of Dead.
+
+## Mega Moolah RTP
+
+[Mega Moolah slot RTP: base game vs jackpot share](docs/mega-moolah-rtp/index.html): the two-part RTP, the Mega seed and a session cost calculator.
+
 ## Buffalo King Megaways RTP
 
 [Buffalo King Megaways slot: RTP, ways and volatility](docs/buffalo-king-megaways-rtp/index.html): 96.52% from Pragmatic Play, the 200,704 ways and a ways calculator.
@@ -185,6 +201,10 @@ Basic strategy charts for 1, 2 and 4 to 8 decks with switches for S17/H17, doubl
 
 [Blackjack payout calculator](docs/blackjack-payout-calculator/index.html): payouts for every hand and what 6:5 costs per hand and per hour.
 
+## Blackjack decks and house edge
+
+[Double deck blackjack house edge vs 6 and 8 decks](docs/blackjack-decks-house-edge/index.html): the house edge for 1 to 8 decks under the same rules, with the Python code.
+
 ```
 python3 scripts/blackjack_chart.py 6 S17
 ```
@@ -236,6 +256,10 @@ Payout, profit and implied probability for decimal, fractional and American odds
 ## Lightning Roulette odds
 
 [Lightning Roulette odds and official RTP](docs/lightning-roulette-odds/index.html): the 97.10% and 97.30% RTP and how the multipliers make up for the 29:1 straight-up pay, with a calculator.
+
+## Roulette streak odds
+
+[Odds of losing roulette 5 times in a row](docs/roulette-streak-odds/index.html): exact streak odds for any bet on both wheels, with a calculator.
 
 ## Blackjack basic strategy
 
