@@ -253,6 +253,10 @@ python3 scripts/blackjack_chart.py 6 S17
 
 [How to play craps](docs/how-to-play-craps/index.html): table diagram, come-out roll and point, every bet, and the exact house edge of each one including free odds.
 
+## Craps house edge
+
+[Craps house edge chart](docs/craps-house-edge/index.html): every bet per bet and per roll, with free odds from 1x to 100x.
+
 ## Sic bo house edge
 
 [Sic bo house edge](docs/sic-bo-house-edge/index.html): every bet over all 216 dice outcomes, two pay tables and a calculator.
@@ -272,6 +276,10 @@ Payout, profit and implied probability for decimal, fractional and American odds
 ## Roulette odds chart
 
 [Roulette odds chart](docs/roulette-odds-chart/index.html): every bet on the European and American wheel in one printable table, with payouts, chances, true odds, house edge and a CSV download.
+
+## American roulette odds
+
+[00 roulette odds](docs/american-roulette-odds/index.html): every bet on the double-zero wheel and the 7.89% basket.
 
 ## Lightning Roulette odds
 
@@ -324,6 +332,10 @@ Texas Hold'em rules with a diagram of the betting rounds, hand rankings, kickers
 ## Baccarat game
 
 [Baccarat game](docs/baccarat-game/index.html): free baccarat game, card values, the full third-card table, and exact 8-deck odds and house edge counted by script.
+
+## Baccarat house edge
+
+[Baccarat house edge](docs/baccarat-house-edge/index.html): Banker, Player, Tie, Super 6, EZ Baccarat and side bets by deck count.
 
 ## Blackjack Tabelle
 
@@ -543,6 +555,10 @@ python3 scripts/baccarat_rule.py
 
 [Slot Machine Simulator](docs/de/slot-machine-simulator/index.html): Walzen und Auszahlungstabelle einstellen, RTP und Volatilität berechnen und simulieren.
 
+## Spielautomaten Auszahlungsquote (DE)
+
+[Spielautomaten Auszahlungsquote](docs/de/spielautomaten-auszahlungsquote/index.html): was das Gesetz verlangt und wie die Steuer den RTP senkt.
+
 ## Roulette Kessel (DE)
 
 [Roulette Kessel](docs/de/roulette-kessel/index.html): Zahlenfolge des Kessels, Nachbarn und Kesselsätze mit Trefferchance.
@@ -650,6 +666,10 @@ Wie stark die Grundstrategie den Hausvorteil senkt und warum das Spiel trotzdem 
 ## Simulatore di roulette (IT)
 
 [Simulatore di roulette](docs/it/simulatore-roulette/index.html): ruota europea, francese e americana con statistiche accumulate contro la teoria.
+
+## Come si gioca alla roulette (IT)
+
+[Come si gioca alla roulette](docs/it/come-si-gioca-roulette/index.html): un giro passo per passo e un tappeto di prova.
 
 ## Roulette francese (IT)
 
