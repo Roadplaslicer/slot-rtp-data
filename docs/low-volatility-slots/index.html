@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Low Volatility Slots: Official Ratings and Math</title>
+  <meta name="description" content="Low volatility slots as rated by NetEnt, ELK and Hacksaw, with official RTP and max win, and how long a $100 budget lasts on a calm game.">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/low-volatility-slots/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Low Volatility Slots: Official Ratings and Math">
+  <meta property="og:description" content="Low volatility slots as rated by NetEnt, ELK and Hacksaw, with official RTP and max win, and how long a $100 budget lasts on a calm game.">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/low-volatility-slots/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/low-volatility-slots/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
+  <style>
+    .calc input[type="number"] { font: 16px/1.3 "DejaVu Sans", "Nimbus Sans", sans-serif; padding: 6px 8px; width: 100%;
+      border: 1px solid var(--line); background: #fff; margin-top: 4px; }
+    .calc .fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    @media (max-width: 600px) { .calc .fields { grid-template-columns: 1fr; } }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Low volatility slots, rated by the studios that make them",
+  "description": "Low volatility slots as rated by NetEnt, ELK and Hacksaw, with official RTP and max win, and how long a $100 budget lasts on a calm game.",
+  "url": "https://roadplaslicer.github.io/slot-rtp-data/low-volatility-slots/",
+  "mainEntityOfPage": "https://roadplaslicer.github.io/slot-rtp-data/low-volatility-slots/",
+  "image": "https://roadplaslicer.github.io/slot-rtp-data/low-volatility-slots/cover.webp",
+  "inLanguage": "en",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "author": { "@type": "Organization", "name": "Slot RTP data" },
+  "publisher": { "@type": "Organization", "name": "Slot RTP data" }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which slot machines are low volatility?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Go by the studio's own rating. Evolution's game site rates the NetEnt slots Blood Suckers, Blood Suckers 2, Jack Hammer 2, Coins of Egypt and Butterfly Staxx as Low and Starburst as Low / Mid. ELK Studios rates Electric Sam at 2 of 10 and Taco Brothers at 3 of 10, and Hacksaw Gaming rates Ronin Stackways at 2 of 5."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does low volatility mean in slots?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It means the results of a session stay close to what the RTP predicts. Wins come often and are mostly small, the max win is modest, and no single feature holds a big share of the return. It does not mean the game pays back more, because a low volatility slot at 96% costs the same $4 per $100 wagered on average as a high volatility one at 96%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the best low volatility slot machines?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If best means the lowest expected cost, Blood Suckers leads the rated games with a 98.00% RTP, about $20 per 1,000 spins at $1, followed by Jack Hammer 2 at 97.07%. If you want a calm game that still has a larger ceiling, ELK's Sam on the Beach (4 of 10) goes up to 2,275x and Hacksaw's Ronin Stackways (2 of 5) to 5,000x."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does $100 last on a low volatility slot?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In our model of a 96% game at $1 a spin, the typical player who keeps going until the money is gone gets about 1,450 spins out of $100 on the calm game and about 340 on a volatile one with the same RTP. A smaller house edge or a smaller bet stretches it further, but the money still runs out in the end."
+      }
+    }
+  ]
+}
+  </script>
+<script data-goatcounter="https://gh-sites-stats.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">Updated 25 December 2026 · <a href="../">All pages on Slot RTP data</a></p>
+    <h1>Low volatility slots, rated by the studios that make them</h1>
+    <p>Low volatility slots pay small wins often and rarely swing far from their RTP, so a budget lasts longer even though it costs the same on average. The studios themselves name them: Evolution's game site rates NetEnt's Blood Suckers as Low, ELK Studios puts Electric Sam at 2 of 10, and Hacksaw Gaming puts Ronin Stackways at 2 of 5.</p>
+    <p>The table below lists only games with a published rating, next to the official RTP and max win. Further down you will find what the different scales mean, a top 10 ranked by what the games cost you, and a worked example of how far $100 goes on a calm game compared with a volatile one.</p>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="Low volatility slots shown as a narrow bell of results around the average and a calm wave line">
+
+    <h2>Slot machines with low volatility, by studio rating</h2>
+    <p>Each rating comes from the studio or its parent company. For the NetEnt games the word label is Evolution's and the number is the volatility score in NetEnt's own game data, where lower means calmer. RTP and max win come from the NetEnt game pages, the ELK data sheets and the Hacksaw game page.</p>
+    <table>
+      <thead>
+        <tr><th>Game (studio)</th><th>Studio rating</th><th>RTP</th><th>Max win</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Blood Suckers (NetEnt)</td><td>Low · 2.7</td><td>98.00%</td><td>900x</td></tr>
+        <tr><td>Blood Suckers 2 (NetEnt)</td><td>Low · 3.1</td><td>96.94%</td><td>1,200x</td></tr>
+        <tr><td><a href="../starburst-rtp/">Starburst</a> (NetEnt)</td><td>Low / Mid · 3.1</td><td>96.08%</td><td>800x</td></tr>
+        <tr><td>Butterfly Staxx (NetEnt)</td><td>Low · 3.5</td><td>96.80%</td><td>300x</td></tr>
+        <tr><td>Coins of Egypt (NetEnt)</td><td>Low · 3.7</td><td>96.97%</td><td>200x</td></tr>
+        <tr><td>Jimi Hendrix (NetEnt)</td><td>Low · 3.7</td><td>96.90%</td><td>400x</td></tr>
+        <tr><td>Dazzle Me (NetEnt)</td><td>Low · 3.8</td><td>96.91%</td><td>700x</td></tr>
+        <tr><td>Hook's Heroes (NetEnt)</td><td>Low · 3.8</td><td>96.82%</td><td>500x</td></tr>
+        <tr><td>King of Slots (NetEnt)</td><td>Low · 3.8</td><td>96.96%</td><td>700x</td></tr>
+        <tr><td>Jack Hammer 2 (NetEnt)</td><td>Low · 3.9</td><td>97.07%</td><td>800x</td></tr>
+        <tr><td>Aloha! Cluster Pays (NetEnt)</td><td>Low · 3.9</td><td>96.42%</td><td>700x</td></tr>
+        <tr><td>Mythic Maiden (NetEnt)</td><td>Low · 4.0</td><td>96.58%</td><td>2,100x</td></tr>
+        <tr><td>Neon Staxx (NetEnt)</td><td>Low · 4.1</td><td>96.90%</td><td>600x</td></tr>
+        <tr><td>Electric Sam (ELK Studios)</td><td>2 of 10</td><td>96.0%</td><td>2,000x</td></tr>
+        <tr><td>Taco Brothers (ELK Studios)</td><td>3 of 10</td><td>96.3%</td><td>1,500x</td></tr>
+        <tr><td>Taco Brothers Saving Christmas (ELK Studios)</td><td>4 of 10</td><td>96.4%</td><td>1,500x</td></tr>
+        <tr><td>Sam on the Beach (ELK Studios)</td><td>4 of 10</td><td>96.3%</td><td>2,275x</td></tr>
+        <tr><td>Bloopers (ELK Studios)</td><td>4 of 10</td><td>96.1%</td><td>1,850x</td></tr>
+        <tr><td>Ronin Stackways (Hacksaw Gaming)</td><td>2 of 5</td><td>96.35%</td><td>5,000x</td></tr>
+      </tbody>
+    </table>
+    <p>You can check any NetEnt row on the game's page, for example the <a href="https://netent.com/games/blood-suckers" rel="noopener">Blood Suckers page at NetEnt</a>, which shows the RTP, a 45% hit frequency and the 900x max payout, while the same game's page on Evolution's site carries the Low label. ELK prints its rating, RTP and maximum exposure in times the bet on a data sheet for each game, such as the <a href="https://elkpromo.s3-eu-west-1.amazonaws.com/Electric+Sam/Electric+Sam+Game+Data.pdf" rel="noopener">Electric Sam game data sheet</a>, and the max win column uses that exposure. Hacksaw lists the rating, max win and every RTP version in the game data block of the Ronin Stackways page.</p>
+
+    <div class="promo-slot" data-slot="in-article"></div>
+
+    <h2>What low volatility means in slots</h2>
+    <p>Volatility describes how far your results spread around the RTP. On a low volatility slot most of the return is paid out in frequent small wins, so after a few hundred spins your balance tends to sit near where the house edge puts it. On a high volatility slot a big part of the return waits in a rare feature, so the same number of spins can end anywhere from broke to well up. Low variance and low volatility mean the same thing.</p>
+    <p>The RTP does not change with volatility. Blood Suckers at 98% is cheap to play because of its RTP, not its rating, and a calm game at 96% costs exactly as much per dollar wagered as a wild one at 96%. The guide to <a href="../slot-volatility/">slot volatility and hit frequency</a> shows the mechanics on three paytables with the same return.</p>
+    <p>The three studios in the table each use their own scale, so compare games only within one studio:</p>
+    <ul>
+      <li><strong>NetEnt</strong> keeps a numeric score in its game data. Blood Suckers sits at 2.7 and Starburst at 3.1, while Starburst XXXtreme reaches 9.9. The word badge on NetEnt's own game pages is coarser and shows Medium for every NetEnt game in this table. Evolution's game site splits the same games more finely and calls them Low.</li>
+      <li><strong>ELK Studios</strong> rates from 1 to 10. Electric Sam at 2 and Taco Brothers at 3 sit at the calm end, a long way from the 8 of 10 of Nitropolis 4 or Cygnus.</li>
+      <li><strong>Hacksaw Gaming</strong> rates from 1 to 5. Ronin Stackways is a 2, and no game in Hacksaw's catalogue is rated lower. Beam Boys goes a different way and gives you a switch to flip between an Extreme mode and a Low one.</li>
+    </ul>
+    <p>The volatile end of the same scales, with Chaos Crew, Nitropolis 4 and San Quentin, is covered on the page about <a href="../high-volatility-slots/">high volatility slot games</a>.</p>
+
+    <h2>Top 10 low volatility slot machines by RTP</h2>
+    <p>Among calm games, the RTP decides what an evening costs you. Here are the ten rated games above with the highest RTP, with the expected cost of 1,000 spins at $1, which is 1,000 × (100% − RTP).</p>
+    <table>
+      <thead>
+        <tr><th>Rank and game</th><th>RTP</th><th>Expected cost of 1,000 spins at $1</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1. Blood Suckers</td><td>98.00%</td><td>$20.00</td></tr>
+        <tr><td>2. Jack Hammer 2</td><td>97.07%</td><td>$29.30</td></tr>
+        <tr><td>3. Coins of Egypt</td><td>96.97%</td><td>$30.30</td></tr>
+        <tr><td>4. King of Slots</td><td>96.96%</td><td>$30.40</td></tr>
+        <tr><td>5. Blood Suckers 2</td><td>96.94%</td><td>$30.60</td></tr>
+        <tr><td>6. Dazzle Me</td><td>96.91%</td><td>$30.90</td></tr>
+        <tr><td>7. Jimi Hendrix</td><td>96.90%</td><td>$31.00</td></tr>
+        <tr><td>8. Neon Staxx</td><td>96.90%</td><td>$31.00</td></tr>
+        <tr><td>9. Hook's Heroes</td><td>96.82%</td><td>$31.80</td></tr>
+        <tr><td>10. Butterfly Staxx</td><td>96.80%</td><td>$32.00</td></tr>
+      </tbody>
+    </table>
+    <p>All ten happen to be NetEnt titles, while the ELK and Hacksaw games in the table sit between 96.0% and 96.4%. Blood Suckers stands apart, costing about a third less than the rest of the list. One caution applies to every row. A studio may ship a game in several RTP versions and the casino picks one. Hacksaw lists four for Ronin Stackways, from 96.35% down to 88.23%, so $200 of spins costs $7.30 on average at the top version and $23.54 at the bottom one. Check the RTP in the rules inside the game, as the guide on <a href="../what-is-rtp/">what RTP means</a> explains.</p>
+
+    <h2>Which slot machines are low volatility when there is no rating</h2>
+    <p>Many games publish no rating at all. A few signs point toward a calm game, though each can mislead on its own.</p>
+    <p>A modest max win is the strongest sign. Coins of Egypt caps at 200x and Butterfly Staxx at 300x, and when the ceiling is that low the return has to come from ordinary wins. A game that caps at 50,000x has to save most of its money for rare moments, which is the opposite pattern.</p>
+    <p>A high hit frequency helps too. Blood Suckers pays something on 45% of spins, about one in 2.2. But hit frequency counts every win, including those smaller than the stake, and some calm games hit rarely. Dazzle Me and Fortune Rangers, both rated Low, list a hit frequency of 19%. The chance of ten spins in a row without any win is 0.55<sup>10</sup>, about 0.25%, on Blood Suckers and 0.81<sup>10</sup>, about 12.2%, on Dazzle Me, so a dry spell on a low volatility game is not a sign that something is wrong.</p>
+    <p>Finally, look at the features. Starburst has no free spins round at all, only expanding wilds with respins, so nothing soaks up a big share of the return. Games built around a bonus round that lands once in a few hundred spins rarely sit at the calm end.</p>
+
+    <h2>How long $100 lasts on a low volatility slot</h2>
+    <p>To show the effect in dollars, take two made-up games with the same 96% RTP. The calm one hits on 30% of spins, like Jimi Hendrix and Hook's Heroes, and its bonus lands once in 100 spins and carries 10% of the return, so an average bonus pays about 10x the bet. The volatile one is the model from the high volatility page, with a 34% hit rate and a bonus once in 230 spins that carries 40% of the return. Each player brings $100 and bets $1 a spin. We ran 200,000 sessions of each with the same code as the calculator further down.</p>
+    <table>
+      <thead>
+        <tr><th>Result after up to 200 spins</th><th>Calm game</th><th>Volatile game</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Finished below $100</td><td>61.4%</td><td>68.8%</td></tr>
+        <tr><td>Ran out of money before spin 200</td><td>0.1%</td><td>11.4%</td></tr>
+        <tr><td>Finished with $200 or more</td><td>0.4%</td><td>14.6%</td></tr>
+        <tr><td>Middle 80% of final balances</td><td>$49 to $138</td><td>under $1 to $248</td></tr>
+        <tr><td>Median balance at the end</td><td>$90</td><td>$43</td></tr>
+        <tr><td>Average balance at the end</td><td>$92</td><td>$92</td></tr>
+      </tbody>
+    </table>
+    <p>Both games cost about $8 on average, because 200 spins at $1 with a 4% house edge come to $8 whichever game you pick. The calm game shares that cost out evenly. Almost nobody goes broke and the typical player ends about $10 down, but doubling the money is close to impossible, at 4 sessions in 1,000. That is the trade you make with a low volatility slot.</p>
+    <p>The difference grows when you play until the money is gone. If $1 spins cost exactly 4 cents each, $100 would last 2,500 spins. Real sessions swing, so in our run the median player on the calm game got 1,451 spins out of the budget, against 340 on the volatile game. After 1,000 spins, 35.4% of calm sessions had run dry, against 74.8% of volatile ones.</p>
+    <p>A longer session is not a cheaper one per spin. It simply spreads the same house edge over more play, and 1,000 spins at $1 carry an expected cost of $40 on either game. If you are comparing small stakes, the page on <a href="../penny-slots/">penny slots and their real cost per spin</a> works through the same arithmetic at a few cents a line.</p>
+
+    <h2>Run the numbers with your own budget</h2>
+    <p>Set your budget, bet, number of spins, RTP, hit rate and how rare the bonus is. The model is the one described above, with win sizes drawn at random around the averages, and it runs 20,000 sessions in your browser, so the figures can differ from the table by a few tenths of a percent. Set the spins high, for example 5,000, to see how long the budget lasts.</p>
+    <form class="calc" id="lv-form" onsubmit="return false">
+      <div class="fields">
+        <label>Budget ($)
+          <input type="number" id="lv-budget" min="1" max="100000" step="1" value="100">
+        </label>
+        <label>Bet per spin ($)
+          <input type="number" id="lv-bet" min="0.1" max="1000" step="0.1" value="1">
+        </label>
+        <label>Spins at most
+          <input type="number" id="lv-spins" min="1" max="5000" step="1" value="200">
+        </label>
+        <label>RTP (%)
+          <input type="number" id="lv-rtp" min="80" max="99.9" step="0.01" value="96">
+        </label>
+        <label>Hit rate (%)
+          <input type="number" id="lv-hit" min="5" max="80" step="1" value="30">
+        </label>
+        <label>Bonus once in … spins
+          <input type="number" id="lv-every" min="2" max="5000" step="1" value="100">
+        </label>
+        <label>Share of RTP in the bonus (%)
+          <input type="number" id="lv-share" min="0" max="95" step="1" value="10">
+        </label>
+      </div>
+    </form>
+    <div class="out" aria-live="polite" id="lv-out"></div>
+    <p class="note">Average bonus = RTP × share × bonus interval, in bets. Average base win per hit = RTP × (1 − share) / hit rate. Each session stops when the balance is below one bet. A model of the shape of results, not of any real game.</p>
+
+    <h2>Are low volatility slots better?</h2>
+    <p>They are better for one thing, a long and steady session on a fixed budget, and worse for another, any real chance of a large win. If you want the cheapest play, look at the RTP first and the rating second, which makes Blood Suckers at 98% the standout among the rated games. If you want a calm game with a higher ceiling, ELK's Sam on the Beach goes up to 2,275x and Hacksaw's Ronin Stackways to 5,000x while both stay at the low end of their studio's scale.</p>
+    <p>No rating, bet size or stop rule turns a 96% game into a winning one. A low volatility slot loses your money more slowly and more predictably, which is worth knowing before you set the budget, not a reason to raise it.</p>
+
+    <div class="promo-slot" data-slot="end"></div>
+
+    <h2>Low volatility slots questions</h2>
+    <h3>Which slot machines are low volatility?</h3>
+    <p>Go by the studio's own rating. Evolution's game site rates the NetEnt slots Blood Suckers, Blood Suckers 2, Jack Hammer 2, Coins of Egypt and Butterfly Staxx as Low and Starburst as Low / Mid. ELK Studios rates Electric Sam at 2 of 10 and Taco Brothers at 3 of 10, and Hacksaw Gaming rates Ronin Stackways at 2 of 5.</p>
+    <h3>What does low volatility mean in slots?</h3>
+    <p>It means the results of a session stay close to what the RTP predicts. Wins come often and are mostly small, the max win is modest, and no single feature holds a big share of the return. It does not mean the game pays back more, because a low volatility slot at 96% costs the same $4 per $100 wagered on average as a high volatility one at 96%.</p>
+    <h3>What are the best low volatility slot machines?</h3>
+    <p>If best means the lowest expected cost, Blood Suckers leads the rated games with a 98.00% RTP, about $20 per 1,000 spins at $1, followed by Jack Hammer 2 at 97.07%. If you want a calm game that still has a larger ceiling, ELK's Sam on the Beach (4 of 10) goes up to 2,275x and Hacksaw's Ronin Stackways (2 of 5) to 5,000x.</p>
+    <h3>How long does $100 last on a low volatility slot?</h3>
+    <p>In our model of a 96% game at $1 a spin, the typical player who keeps going until the money is gone gets about 1,450 spins out of $100 on the calm game and about 340 on a volatile one with the same RTP. A smaller house edge or a smaller bet stretches it further, but the money still runs out in the end.</p>
+
+    <footer class="foot">
+      <p>Gambling involves risk and the expected result for the player is always negative. If gambling is causing harm, <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+    </footer>
+
+  </main>
+  <script>
+(function () {
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function simulate(p) {
+    var rnd = mulberry32(p.seed || 7);
+    var baseMean = p.rtp * (1 - p.bonusShare) / p.hitRate;
+    var bonusMean = p.rtp * p.bonusShare * p.bonusEvery;
+    var down = 0, bust = 0, doubled = 0, ends = [], played = [];
+    for (var r = 0; r < p.runs; r++) {
+      var bal = p.budget, s = 0;
+      for (; s < p.spins; s++) {
+        if (bal < p.bet) { bust++; break; }
+        bal -= p.bet;
+        if (rnd() < p.hitRate) bal += p.bet * baseMean * (-Math.log(1 - rnd()));
+        if (rnd() < 1 / p.bonusEvery) bal += p.bet * bonusMean * (-Math.log(1 - rnd()));
+      }
+      if (bal < p.budget) down++;
+      if (bal >= 2 * p.budget) doubled++;
+      ends.push(bal); played.push(s);
+    }
+    ends.sort(function (a, b) { return a - b; });
+    played.sort(function (a, b) { return a - b; });
+    var mid = Math.floor(p.runs / 2);
+    return { down: down / p.runs, bust: bust / p.runs, doubled: doubled / p.runs, median: ends[mid],
+      p10: ends[Math.floor(p.runs * 0.1)], p90: ends[Math.floor(p.runs * 0.9)], medPlayed: played[mid], bonusMean: bonusMean };
+  }
+  function pct(x) { return (x * 100).toFixed(1) + '%'; }
+  function money(x) { return '$' + x.toLocaleString('en-CA', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function val(id) { return parseFloat(document.getElementById(id).value); }
+  function update() {
+    var p = { budget: val('lv-budget'), bet: val('lv-bet'), spins: Math.round(val('lv-spins')), rtp: val('lv-rtp') / 100,
+      hitRate: val('lv-hit') / 100, bonusEvery: val('lv-every'), bonusShare: val('lv-share') / 100, runs: 20000, seed: 7 };
+    var out = document.getElementById('lv-out');
+    if (!(p.budget > 0) || !(p.bet > 0) || !(p.spins >= 1) || p.spins > 5000 || !(p.rtp > 0) || p.rtp >= 1 ||
+        !(p.hitRate >= 0.05) || p.hitRate > 0.8 || !(p.bonusEvery >= 2) || !(p.bonusShare >= 0) || p.bonusShare > 0.95 || p.bet > p.budget) {
+      out.textContent = 'Use a bet no larger than the budget, 1 to 5,000 spins, an RTP below 100%, a hit rate from 5% to 80% and a bonus share up to 95%.';
+      return;
+    }
+    var r = simulate(p);
+    out.innerHTML = '<p>Finished below the starting ' + money(p.budget) + ': <strong>' + pct(r.down) + '</strong>. Ran out of money early: <strong>' + pct(r.bust) +
+      '</strong>. Doubled the budget: <strong>' + pct(r.doubled) + '</strong>.</p><p>Median balance at the end: <strong>' + money(r.median) +
+      '</strong>, with the middle 80% of sessions between <strong>' + money(r.p10) + '</strong> and <strong>' + money(r.p90) +
+      '</strong>. Median number of spins played: <strong>' + r.medPlayed.toLocaleString('en-CA') + '</strong>. Expected cost if every spin is played: <strong>' +
+      money(p.bet * p.spins * (1 - p.rtp)) + '</strong>. Average bonus: <strong>' + Math.round(r.bonusMean) + 'x</strong> the bet.</p>';
+  }
+  ['lv-budget', 'lv-bet', 'lv-spins', 'lv-rtp', 'lv-hit', 'lv-every', 'lv-share'].forEach(function (id) {
+    document.getElementById(id).addEventListener('change', update);
+  });
+  update();
+})();
+  </script>
+</body>
+</html>

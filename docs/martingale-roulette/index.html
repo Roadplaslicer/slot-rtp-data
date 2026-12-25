@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Martingale Roulette Odds: Why the System Fails</title>
+  <meta name="description" content="Martingale roulette odds with a table limit: the chance to finish a doubling cycle, the expected loss per session, and a simulator checked against exact math.">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/martingale-roulette/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Martingale Roulette Odds: Why the System Fails">
+  <meta property="og:description" content="Martingale roulette odds with a table limit: the chance to finish a doubling cycle, the expected loss per session, and a simulator checked against exact math.">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/martingale-roulette/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/martingale-roulette/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Martingale Roulette Odds with a Table Limit and a Real Bankroll",
+  "description": "Martingale roulette odds with a table limit: the chance to finish a doubling cycle, the expected loss per session, and a simulator checked against exact math.",
+  "url": "https://roadplaslicer.github.io/slot-rtp-data/martingale-roulette/",
+  "mainEntityOfPage": "https://roadplaslicer.github.io/slot-rtp-data/martingale-roulette/",
+  "image": "https://roadplaslicer.github.io/slot-rtp-data/martingale-roulette/cover.webp",
+  "inLanguage": "en",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "author": {"@type": "Organization", "name": "Roadplaslicer"},
+  "publisher": {"@type": "Organization", "name": "Roadplaslicer"}
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Martingale roulette calculator and simulator",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (runs in the browser)",
+  "url": "https://roadplaslicer.github.io/slot-rtp-data/martingale-roulette/",
+  "description": "Exact chance of finishing a Martingale cycle on red or black under a table limit and bankroll, the expected result of a whole session, and a spin-by-spin simulator to compare against.",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does the Martingale system work in roulette?",
+      "acceptedAnswer": {"@type": "Answer", "text": "It wins small amounts often and loses a large amount rarely, and the rare loss outweighs the small wins. With a $10 base bet and a $1,000 table maximum on red, a European wheel finishes a cycle 99.06% of the time for +$10 and fails 0.94% of the time for −$1,270. The average is −$2.05 per cycle, which is exactly 2.70% of the money you put on the table."}
+    },
+    {
+      "@type": "Question",
+      "name": "What are the odds of winning with the Martingale strategy?",
+      "acceptedAnswer": {"@type": "Answer", "text": "A single cycle succeeds with probability 1 − q^n, where q is the chance of losing one spin (19/37 on a European wheel, 20/38 on an American one) and n is how many doublings the table limit and your bankroll allow. Over a session the odds fall fast. Playing 100 cycles of $10 with a $1,000 limit and a $2,000 bankroll, you finish ahead 38.8% of the time on a European wheel and 32.5% on an American one."}
+    },
+    {
+      "@type": "Question",
+      "name": "How many times can you double in roulette before hitting the table limit?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Divide the table maximum by your base bet and count the powers of two that fit, starting with 1. A ratio of 100 allows 7 bets (1, 2, 4, 8, 16, 32, 64 units), a ratio of 500 allows 9, and a ratio of 1,000 allows 10. Your bankroll must also cover the total, which is 127 units for 7 bets and 1,023 units for 10."}
+    },
+    {
+      "@type": "Question",
+      "name": "Is Martingale better on European or American roulette?",
+      "acceptedAnswer": {"@type": "Answer", "text": "It loses on both, but about twice as fast on the American wheel. Every dollar staked loses 2.70% on average with one zero and 5.26% with two. With a $10 base, a $1,000 limit and a $2,000 bankroll, 100 cycles cost $188 on average on a European wheel and $383 on an American one."}
+    }
+  ]
+}
+  </script>
+<script data-goatcounter="https://gh-sites-stats.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">Updated 25 December 2026 · <a href="../">All pages on Slot RTP data</a></p>
+    <h1>Martingale Roulette Odds with a Table Limit and a Real Bankroll</h1>
+    <p>Martingale roulette odds look excellent one cycle at a time and poor over an evening. With a $10 base bet on red and a $1,000 table maximum you get seven bets before the limit stops you, and a European wheel beats all seven 99.06% of the time, so you usually walk away $10 up. The other 0.94%, about 1 in 106 cycles, costs $1,270, and that rare loss makes the average cycle worth −$2.05.</p>
+    <p>The −$2.05 is exactly 2.70% of the $75.94 you stake in an average cycle, the same house edge as any single bet on the wheel. Below you will find the exact formulas, a calculator that works out a whole session from your own base bet, limit and bankroll, and a simulator that plays the session spin by spin so you can see the two agree.</p>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="Martingale roulette odds: a doubling ladder of bets rising toward a table limit beside a roulette wheel">
+
+    <h2>The doubling ladder and where the table limit cuts it</h2>
+    <p>The Martingale is played on even-money bets: red, black, odd, even, 1 to 18 or 19 to 36. You bet one unit, and after every loss you double. The first win recovers everything lost in the cycle plus one unit, and you start again from the base. A cycle ends in one of two ways. Either a bet wins, or the next doubled bet would exceed the table maximum or your remaining bankroll, and you have to take the loss.</p>
+    <table>
+      <thead><tr><th>Bet in the cycle</th><th class="num">Stake</th><th class="num">Lost so far if it loses</th><th class="num">Result if it wins</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td class="num">$10</td><td class="num">−$10</td><td class="num">+$10</td></tr>
+        <tr><td>2</td><td class="num">$20</td><td class="num">−$30</td><td class="num">+$10</td></tr>
+        <tr><td>3</td><td class="num">$40</td><td class="num">−$70</td><td class="num">+$10</td></tr>
+        <tr><td>4</td><td class="num">$80</td><td class="num">−$150</td><td class="num">+$10</td></tr>
+        <tr><td>5</td><td class="num">$160</td><td class="num">−$310</td><td class="num">+$10</td></tr>
+        <tr><td>6</td><td class="num">$320</td><td class="num">−$630</td><td class="num">+$10</td></tr>
+        <tr class="mark"><td>7</td><td class="num">$640</td><td class="num">−$1,270</td><td class="num">+$10</td></tr>
+        <tr><td>8</td><td class="num">$1,280, over the limit</td><td class="num">not allowed</td><td class="num">not allowed</td></tr>
+      </tbody>
+    </table>
+    <p>What matters is the ratio of the table maximum to your base bet, not the dollar amounts. A ratio of 100 always gives seven bets, whether that is $10 to $1,000 or $1 to $100. Your bankroll is the second ceiling. Seven bets need 127 units in reserve, so $1,270 at a $10 base, and with less than that the ladder ends earlier no matter what the table allows.</p>
+
+    <div class="promo-slot" data-slot="in-article"></div>
+
+    <h2>The chance of finishing a Martingale cycle</h2>
+    <p>On a single-zero wheel an even-money bet loses on 19 of the 37 pockets, so the chance of losing one spin is q = 19/37. On a double-zero wheel it is 20/38. Spins are independent, so a cycle of n bets fails with probability q<sup>n</sup> and succeeds with probability 1 − q<sup>n</sup>. The table shows how much a wider limit actually buys.</p>
+    <table>
+      <thead><tr><th>Max ÷ base bet (bets per cycle)</th><th class="num">European: cycle fails</th><th class="num">American: cycle fails</th><th class="num">Average cycle, units (Eur / Am)</th></tr></thead>
+      <tbody>
+        <tr><td>50 (6 bets)</td><td class="num">1.83% (1 in 55)</td><td class="num">2.13% (1 in 47)</td><td class="num">−0.17 / −0.36</td></tr>
+        <tr class="mark"><td>100 (7 bets)</td><td class="num">0.94% (1 in 106)</td><td class="num">1.12% (1 in 89)</td><td class="num">−0.21 / −0.43</td></tr>
+        <tr><td>200 (8 bets)</td><td class="num">0.48% (1 in 207)</td><td class="num">0.59% (1 in 170)</td><td class="num">−0.24 / −0.51</td></tr>
+        <tr><td>500 (9 bets)</td><td class="num">0.25% (1 in 403)</td><td class="num">0.31% (1 in 323)</td><td class="num">−0.27 / −0.59</td></tr>
+        <tr><td>1,000 (10 bets)</td><td class="num">0.13% (1 in 784)</td><td class="num">0.16% (1 in 613)</td><td class="num">−0.31 / −0.67</td></tr>
+      </tbody>
+    </table>
+    <p>A higher limit makes failure rarer, but each failure gets bigger at a faster rate, so the average cycle gets worse, not better. Ten bets fail only once in 784 cycles on a European wheel, yet the failure costs 1,023 units against a one-unit win.</p>
+
+    <h2>Expected value: why each cycle still loses the house edge</h2>
+    <p>A cycle wins 1 unit with probability 1 − q<sup>n</sup> and loses 2<sup>n</sup> − 1 units with probability q<sup>n</sup>. Multiply out and the expected result per cycle collapses to a short formula:</p>
+    <p class="formula">E = 1 − (2q)<sup>n</sup> units</p>
+    <p>On any real wheel q is above one half, so 2q is above 1 and E is negative for every n. For seven bets on a European wheel, (38/37)<sup>7</sup> = 1.205, which gives E = −0.205 units, or −$2.05 at a $10 base. The same result appears with the <a href="https://en.wikipedia.org/wiki/Martingale_(betting_system)">standard analysis of the Martingale betting system</a>, which works through a six-bet example on an American wheel.</p>
+    <p>There is a quicker way to see it. Each bet in the ladder loses 1/37 of its stake on average, and the cycle is only a collection of bets, so the cycle loses 1/37 of whatever it staked. An average seven-bet cycle stakes 7.594 units because the large late bets are rarely reached, and 7.594 × 2.70% = 0.205. Doubling changes the size and timing of your bets, while the 2.70% edge on single-zero and 5.26% on double-zero applies to every dollar either way. If you want to compare that edge with other games, the <a href="../casino-games-house-edge/">house edge table for casino games</a> lists them side by side, and the <a href="../expected-value-gambling/">guide to expected value in gambling</a> shows how the same arithmetic works for any bet.</p>
+
+    <h2>Martingale calculator and session simulator</h2>
+    <p>Enter your own numbers. The exact part treats a session as a chain of cycles. After each one, your bankroll decides how many doublings the next cycle can afford, and the session ends when you reach your profit goal, run out of cycles, or have less than one base bet left. The simulator plays the same rules spin by spin with a random wheel, so its figures should land close to the exact ones and move closer as you add sessions.</p>
+    <form class="calc" id="mg-form" onsubmit="return false">
+      <div class="fields">
+        <label>Wheel
+          <select id="mg-wheel">
+            <option value="37">European, single zero</option>
+            <option value="38">American, double zero</option>
+          </select>
+        </label>
+        <label>Base bet, $
+          <input id="mg-base" type="text" value="10" inputmode="decimal" autocomplete="off">
+        </label>
+        <label>Table maximum, $
+          <input id="mg-max" type="text" value="1000" inputmode="decimal" autocomplete="off">
+        </label>
+        <label>Bankroll, $
+          <input id="mg-bank" type="text" value="2000" inputmode="decimal" autocomplete="off">
+        </label>
+        <label>Stop at a profit of, $ (0 = no goal)
+          <input id="mg-goal" type="text" value="500" inputmode="decimal" autocomplete="off">
+        </label>
+        <label>Most cycles in the session
+          <input id="mg-cycles" type="text" value="5000" inputmode="numeric" autocomplete="off">
+        </label>
+      </div>
+      <p><button type="button" id="mg-run">Simulate 20,000 sessions</button></p>
+    </form>
+    <noscript><p>The calculator needs JavaScript. The tables on this page give the same numbers for the most common settings.</p></noscript>
+    <div id="mg-out" class="out" aria-live="polite"></div>
+    <div id="mg-sim" class="out" aria-live="polite"></div>
+
+    <h2>What a session looks like: $2,000, a $10 base and a $500 goal</h2>
+    <p>Say you bring $2,000, bet $10 on red at a table with a $1,000 maximum, and plan to quit once you are $500 up. That takes 50 successful cycles in a row without a failure, or more if one fails first. The calculator gives the exact split.</p>
+    <table>
+      <thead><tr><th>Outcome</th><th class="num">European wheel</th><th class="num">American wheel</th></tr></thead>
+      <tbody>
+        <tr><td>Reach the $500 goal</td><td class="num">72.67%</td><td class="num">65.16%</td></tr>
+        <tr><td>Lose the bankroll to under $10</td><td class="num">27.33%</td><td class="num">34.84%</td></tr>
+        <tr><td>Average result</td><td class="num">−$183.27</td><td class="num">−$371.06</td></tr>
+        <tr><td>Average total staked</td><td class="num">$6,780.90</td><td class="num">$7,050.07</td></tr>
+      </tbody>
+    </table>
+    <p>Most players who try this go home happy, which is why the system keeps its reputation. The rest lose close to the whole $2,000, four times what each winner takes home. On a European wheel the goal is worth 0.7267 × $500, about $363, the wipeouts cost 0.2733 × about $2,000, roughly $547, and the gap equals 2.70% of the $6,781 staked over the session, spread across about 198 spins.</p>
+    <p>Dropping the goal and simply playing 100 cycles gives a sharper picture. On a European wheel you finish exactly $1,000 ahead 38.83% of the time, because a session with even one failed cycle can't recover in the cycles left. You finish behind 61.17% of the time and end with less than $10 in 12.06% of sessions. The average is −$188.05. On an American wheel those numbers become 32.46% ahead, 67.54% behind, 17.12% wiped out and −$383.27 on average.</p>
+
+    <h2>How often a losing streak ends the run</h2>
+    <p>A failed seven-bet cycle is just seven losses in a row, so the question becomes how long you can play before that streak arrives. The chance of at least one failure in K cycles is 1 − (1 − q<sup>7</sup>)<sup>K</sup>, counted while your bankroll still covers all seven bets. An average cycle lasts 2.04 spins on a European wheel, which puts 100 cycles at around 200 spins.</p>
+    <table>
+      <thead><tr><th>Cycles played</th><th class="num">European: at least one failure</th><th class="num">American: at least one failure</th></tr></thead>
+      <tbody>
+        <tr><td>50</td><td class="num">37.69%</td><td class="num">43.02%</td></tr>
+        <tr class="mark"><td>100</td><td class="num">61.17%</td><td class="num">67.54%</td></tr>
+        <tr><td>500</td><td class="num">99.12%</td><td class="num">99.64%</td></tr>
+        <tr><td>1,000</td><td class="num">99.99%</td><td class="num">over 99.99%</td></tr>
+      </tbody>
+    </table>
+    <p>The run lengths behind these numbers, and the shorter $5 ladder that breaks after five losses, are worked through in <a href="../roulette-streak-odds/">the odds of losing roulette 5 times in a row</a>. A long losing run also doesn't make the next spin more likely to win. The wheel has no memory, and red after ten blacks is still 18/37.</p>
+
+    <h2>Grand Martingale, Reverse Martingale and other bets</h2>
+    <p>The Grand Martingale adds one unit to every doubled bet (1, 3, 7, 15, 31 units), so a win nets one extra unit for every step of the ladder it took to get there. The bets also climb faster and hit the table limit a step sooner. The Reverse Martingale doubles after wins instead of losses and keeps the small losses and the rare large wins. Both are still collections of single bets, so both lose 2.70% or 5.26% of everything staked.</p>
+    <p>Running the system on a dozen or a single number needs a different stake progression, because those bets pay 2 to 1 and 35 to 1, and they lose more spins in a row. The pocket counts and payouts for every bet are in the <a href="../roulette-odds-chart/">roulette odds chart</a>. If you would rather watch a ladder play out without staking anything, the <a href="../free-roulette-simulator/">free roulette simulator</a> spins a wheel with no money and no sign-up.</p>
+
+    <h2>The code behind the calculator</h2>
+    <p>The exact part keeps a probability for every possible bankroll, in base-bet units, and moves it forward one cycle at a time. Paste this into Node.js or a browser console to check the numbers on this page.</p>
+<pre><code>// bankroll and table max in base-bet units; q = chance one spin loses
+function levels(bank, max) {               // bets the next cycle can afford
+  let n = 0;
+  while (2 ** n &lt;= max &amp;&amp; 2 ** (n + 1) - 1 &lt;= bank) n++;
+  return n;
+}
+function session(q, bank, max, goal, cycles) {
+  const top = bank + goal;
+  let p = new Float64Array(top + 1); p[bank] = 1;
+  for (let c = 0; c &lt; cycles; c++) {
+    const next = new Float64Array(top + 1);
+    for (let i = 0; i &lt;= top; i++) {
+      if (!p[i]) continue;
+      const n = levels(i, max);
+      if (n === 0 || i &gt;= top) { next[i] += p[i]; continue; }  // session over
+      const fail = q ** n;
+      next[i + 1] += p[i] * (1 - fail);              // cycle wins 1 unit
+      next[i - 2 ** n + 1] += p[i] * fail;           // cycle loses 2^n - 1
+    }
+    p = next;
+  }
+  let ev = 0;
+  p.forEach((x, i) =&gt; { ev += x * (i - bank); });
+  return { goal: p[top], ev };
+}
+
+session(19 / 37, 200, 100, 50, 100000);  // { goal: 0.7267, ev: -18.33 } -&gt; -$183.27 at $10
+session(20 / 38, 200, 100, 50, 100000);  // { goal: 0.6516, ev: -37.11 }</code></pre>
+    <p>The same function with a goal larger than the number of cycles gives the 100-cycle figures above. The simulator on this page reuses <code>levels</code> and plays each bet with a random pocket. Across 200,000 test sessions of the $2,000 example it reached the goal 72.42% of the time on a European wheel against the exact 72.67%. The <a href="../kelly-criterion-calculator/">Kelly criterion calculator</a> shows the same thing from the staking side: on a bet with negative expectation the best stake is zero, whatever progression you use.</p>
+
+    <div class="promo-slot" data-slot="end"></div>
+
+    <h2 class="faq">Martingale roulette questions</h2>
+    <h3>Does the Martingale system work in roulette?</h3>
+    <p>It wins small amounts often and loses a large amount rarely, and the rare loss outweighs the small wins. With a $10 base bet and a $1,000 table maximum on red, a European wheel finishes a cycle 99.06% of the time for +$10 and fails 0.94% of the time for −$1,270. The average is −$2.05 per cycle, which is exactly 2.70% of the money you put on the table.</p>
+    <h3>What are the odds of winning with the Martingale strategy?</h3>
+    <p>A single cycle succeeds with probability 1 − q^n, where q is the chance of losing one spin (19/37 on a European wheel, 20/38 on an American one) and n is how many doublings the table limit and your bankroll allow. Over a session the odds fall fast. Playing 100 cycles of $10 with a $1,000 limit and a $2,000 bankroll, you finish ahead 38.8% of the time on a European wheel and 32.5% on an American one.</p>
+    <h3>How many times can you double in roulette before hitting the table limit?</h3>
+    <p>Divide the table maximum by your base bet and count the powers of two that fit, starting with 1. A ratio of 100 allows 7 bets (1, 2, 4, 8, 16, 32, 64 units), a ratio of 500 allows 9, and a ratio of 1,000 allows 10. Your bankroll must also cover the total, which is 127 units for 7 bets and 1,023 units for 10.</p>
+    <h3>Is Martingale better on European or American roulette?</h3>
+    <p>It loses on both, but about twice as fast on the American wheel. Every dollar staked loses 2.70% on average with one zero and 5.26% with two. With a $10 base, a $1,000 limit and a $2,000 bankroll, 100 cycles cost $188 on average on a European wheel and $383 on an American one.</p>
+
+    <footer class="foot">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+    </footer>
+  </main>
+  <script>
+  (function () {
+    function levels(r, m) {
+      var n = 0;
+      while (Math.pow(2, n) <= m && Math.pow(2, n + 1) - 1 <= r) n++;
+      return n;
+    }
+    function exact(q, r0, m, g, K) {
+      var top = r0 + g, p = new Float64Array(top + 1), staked = 0, spins = 0, c, i, k;
+      var N = new Int32Array(top + 1), PF = new Float64Array(top + 1), ST = new Float64Array(top + 1), SP = new Float64Array(top + 1);
+      for (i = 0; i <= top; i++) {
+        N[i] = i >= top ? 0 : levels(i, m);
+        PF[i] = Math.pow(q, N[i]);
+        for (k = 0; k < N[i]; k++) { ST[i] += Math.pow(2 * q, k); SP[i] += Math.pow(q, k); }
+      }
+      var lo = r0, hi = r0;
+      p[r0] = 1;
+      for (c = 0; c < K; c++) {
+        var nx = new Float64Array(top + 1), nlo = top, nhi = 0;
+        for (i = lo; i <= hi; i++) {
+          var f = p[i];
+          if (!f) continue;
+          var n = N[i], to = i;
+          if (n === 0) { nx[i] += f; } else {
+            staked += f * ST[i]; spins += f * SP[i];
+            nx[i + 1] += f * (1 - PF[i]);
+            to = i - Math.pow(2, n) + 1;
+            nx[to] += f * PF[i];
+            if (i + 1 > nhi) nhi = i + 1;
+          }
+          if (to < nlo) nlo = to;
+          if (i > nhi) nhi = i;
+        }
+        p = nx; lo = nlo; hi = nhi;
+      }
+      var r = { goal: 0, bust: 0, open: 0, down: 0, up: 0, ev: 0, staked: staked, spins: spins };
+      for (i = 0; i <= top; i++) if (p[i]) {
+        if (i >= top) r.goal += p[i]; else if (levels(i, m) === 0) r.bust += p[i]; else r.open += p[i];
+        if (i < r0) r.down += p[i]; else if (i > r0) r.up += p[i];
+        r.ev += p[i] * (i - r0);
+      }
+      return r;
+    }
+    function simulate(pockets, r0, m, g, K, N) {
+      var lose = pockets === 38 ? 20 : 19, s = { goal: 0, bust: 0, open: 0, down: 0, up: 0, ev: 0, staked: 0, spins: 0 }, t, key;
+      for (t = 0; t < N; t++) {
+        var bank = r0, c = 0;
+        while (c < K && bank < r0 + g && levels(bank, m) > 0) {
+          var n = levels(bank, m), bet = 1, j;
+          for (j = 0; j < n; j++) {
+            s.staked += bet; s.spins++;
+            if (Math.floor(Math.random() * pockets) < lose) { bank -= bet; bet *= 2; } else { bank += bet; break; }
+          }
+          c++;
+        }
+        if (bank >= r0 + g) s.goal++; else if (levels(bank, m) === 0) s.bust++; else s.open++;
+        if (bank < r0) s.down++; else if (bank > r0) s.up++;
+        s.ev += bank - r0;
+      }
+      for (key in s) s[key] /= N;
+      return s;
+    }
+    function pct(x) {
+      if (x > 0 && x < 0.0001) return "under 0.01%";
+      if (x < 1 && x > 0.9999) return "over 99.99%";
+      return (x * 100).toFixed(2) + "%";
+    }
+    function usd(x) {
+      var s = Math.abs(x).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      return (x < -0.005 ? "−$" : "$") + s;
+    }
+    function num(id) { return parseFloat(String(document.getElementById(id).value).replace(/[$,\s]/g, "")); }
+    var out = document.getElementById("mg-out"), simOut = document.getElementById("mg-sim");
+    function read() {
+      var pockets = +document.getElementById("mg-wheel").value;
+      var b = num("mg-base"), mx = num("mg-max"), bank = num("mg-bank"), goal = num("mg-goal"), K = Math.floor(num("mg-cycles"));
+      if (!(b > 0) || !(mx >= b) || !(bank >= b) || !(goal >= 0) || !(K >= 1)) {
+        return { err: "Enter a base bet above zero, a table maximum and bankroll of at least one base bet, a goal of 0 or more and at least 1 cycle." };
+      }
+      var r0 = Math.floor(bank / b), m = Math.floor(mx / b), g = Math.floor(goal / b);
+      if (g === 0) g = K + 1;
+      if ((r0 + g) * K > 30000000 || K > 100000) {
+        return { err: "That session is too large to calculate exactly in the browser. Raise the base bet, lower the bankroll or goal, or play fewer cycles." };
+      }
+      return { pockets: pockets, q: (pockets === 38 ? 20 : 19) / pockets, b: b, r0: r0, m: m, g: g, K: K, hasGoal: goal >= b };
+    }
+    function draw() {
+      simOut.innerHTML = "";
+      var v = read();
+      if (v.err) { out.innerHTML = "<p>" + v.err + "</p>"; return; }
+      var n = levels(v.r0, v.m), html = "";
+      if (n === 0) { out.innerHTML = "<p>The bankroll does not cover one base bet.</p>"; return; }
+      var pf = Math.pow(v.q, n), loss = (Math.pow(2, n) - 1) * v.b, ev1 = (1 - Math.pow(2 * v.q, n)) * v.b;
+      var ladder = [], k;
+      for (k = 0; k < n; k++) ladder.push("$" + (Math.pow(2, k) * v.b).toLocaleString("en-US"));
+      html += "<p><b>First cycle:</b> " + n + " bets (" + ladder.join(", ") + ")</p>";
+      html += "<p><b>Cycle fails:</b> " + pct(pf) + ", about 1 in " + Math.round(1 / pf).toLocaleString("en-US") + ", costing " + usd(-loss) + "</p>";
+      html += "<p><b>Average result per cycle:</b> " + usd(ev1) + "</p>";
+      var e = exact(v.q, v.r0, v.m, v.g, v.K);
+      html += "<p><b>Whole session, exact:</b></p>";
+      if (v.hasGoal) html += "<p>Reach the profit goal: " + pct(e.goal) + "</p>";
+      html += "<p>Finish ahead: " + pct(e.up) + " · finish behind: " + pct(e.down) + "</p>";
+      html += "<p>Left with less than one base bet: " + pct(e.bust) + "</p>";
+      html += "<p>Average result: " + usd(e.ev * v.b) + " · average total staked: " + usd(e.staked * v.b) + " · average spins: " + e.spins.toFixed(1) + "</p>";
+      html += "<p class=\"note\">Average result ÷ total staked = " + (e.staked > 0 ? (100 * e.ev / e.staked).toFixed(2).replace("-", "−") + "%" : "n/a") + ", the house edge of the wheel.</p>";
+      out.innerHTML = html;
+    }
+    function runSim() {
+      var v = read();
+      if (v.err) return;
+      if (levels(v.r0, v.m) === 0) return;
+      var N = 20000, s = simulate(v.pockets, v.r0, v.m, v.g, v.K, N), html = "<p><b>Simulated, " + N.toLocaleString("en-US") + " sessions:</b></p>";
+      if (v.hasGoal) html += "<p>Reached the profit goal: " + pct(s.goal) + "</p>";
+      html += "<p>Finished ahead: " + pct(s.up) + " · finished behind: " + pct(s.down) + "</p>";
+      html += "<p>Left with less than one base bet: " + pct(s.bust) + "</p>";
+      html += "<p>Average result: " + usd(s.ev * v.b) + " · average total staked: " + usd(s.staked * v.b) + " · average spins: " + s.spins.toFixed(1) + "</p>";
+      simOut.innerHTML = html;
+    }
+    var form = document.getElementById("mg-form");
+    form.addEventListener("input", draw);
+    form.addEventListener("change", draw);
+    document.getElementById("mg-run").addEventListener("click", function () {
+      simOut.innerHTML = "<p>Running…</p>";
+      setTimeout(runSim, 20);
+    });
+    draw();
+  }());
+  </script>
+</body>
+</html>

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slot RTP Calculator: Expected Loss per Session</title>
+  <meta name="description" content="Slot RTP calculator: enter your bet, spins and RTP to get the expected loss per session, compare RTP versions and see how far volatility can swing it.">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/slot-rtp-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Slot RTP Calculator: Expected Loss per Session">
+  <meta property="og:description" content="Slot RTP calculator: enter your bet, spins and RTP to get the expected loss per session, compare RTP versions and see how far volatility can swing it.">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/slot-rtp-calculator/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/slot-rtp-calculator/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Slot RTP Calculator",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any (runs in the browser)",
+    "description": "Slot RTP calculator: enter your bet, spins and RTP to get the expected loss per session, compare RTP versions and see how far volatility can swing it.",
+    "url": "https://roadplaslicer.github.io/slot-rtp-data/slot-rtp-calculator/",
+    "image": "https://roadplaslicer.github.io/slot-rtp-data/slot-rtp-calculator/cover.webp",
+    "inLanguage": "en",
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+    "author": {"@type": "Organization", "name": "Roadplaslicer"},
+    "publisher": {"@type": "Organization", "name": "Roadplaslicer"}
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do you calculate the expected loss on a slot from its RTP?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Multiply the bet by the number of spins to get the total wagered, then multiply that by (100 − RTP) / 100. At $1 a spin for 500 spins on a 96% slot, you wager $500 and the expected loss is $20."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much does one point of RTP cost?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "One percentage point of RTP is worth 1% of everything you wager, so $10 for every $1,000 of spins. Between the highest and lowest of the four versions Hacksaw Gaming lists for Wanted Dead or a Wild, 96.38% and 88.42%, the gap is $79.60 per $1,000."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I work out the RTP of my own slot session?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Divide the total you won by the total you wagered, counting re-staked winnings as wagers, and multiply by 100. Winning $598 back from $640 of spins is an actual return of 93.44%. A few hundred spins say almost nothing about whether the game's RTP is what the rules state."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can a slot RTP calculator tell me if I will win?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. It shows the average cost and a rough range of outcomes. Every slot with an RTP under 100% has a negative expected result, and no bet size, timing or pattern of play changes that."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    #calc-out td:first-child, #cmp-out td:first-child { white-space: nowrap; }
+    .calc .presets { margin-top: 8px; }
+  </style>
+<script data-goatcounter="https://gh-sites-stats.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">Updated 25 December 2026 · <a href="../">All pages on Slot RTP data</a></p>
+    <h1>Slot RTP Calculator: What a Session Costs at Any RTP</h1>
+    <p>This slot RTP calculator turns a game's return to player into what a session costs you. Enter your bet, the number of spins and the RTP, and it shows the total wagered, the amount you can expect back and the expected loss, which is bet × spins × (100 − RTP) / 100. At $1 a spin, 500 spins on a 96% slot cost $20 on average.</p>
+    <p>Averages hide the ride, so the calculator also compares several RTP versions of one game side by side, estimates how long a budget lasts, and draws a rough range for the session based on the game's volatility. If the term itself is new to you, start with <a href="../what-is-rtp/">what RTP means in slot games</a> and come back with a number.</p>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="Slot RTP calculator: expected session cost bars for several RTP versions with a volatility range">
+
+    <h2>Slot machine RTP calculator</h2>
+    <p>Bet and budget are in dollars, but any currency works the same way. Spins can be typed in or filled from an hour of play at the three speeds the Responsible Gambling Council uses in its cost-of-play tool.</p>
+    <form class="calc" id="calc" onsubmit="return false">
+      <div class="fields">
+        <label>Bet per spin
+          <input type="text" id="c-bet" inputmode="decimal" value="1">
+        </label>
+        <label>Number of spins
+          <input type="text" id="c-spins" inputmode="numeric" value="500">
+        </label>
+        <label>RTP, %
+          <input type="text" id="c-rtp" inputmode="decimal" value="96">
+        </label>
+        <label>Volatility (model)
+          <select id="c-vol">
+            <option value="2">Low (SD 2 per spin)</option>
+            <option value="5" selected>Medium (SD 5 per spin)</option>
+            <option value="10">High (SD 10 per spin)</option>
+            <option value="15">Very high (SD 15 per spin)</option>
+            <option value="custom">My own SD</option>
+          </select>
+        </label>
+        <label>Custom SD per spin, in stakes
+          <input type="text" id="c-sd" inputmode="decimal" placeholder="only for My own SD">
+        </label>
+        <label>Budget for the session
+          <input type="text" id="c-budget" inputmode="decimal" value="100">
+        </label>
+      </div>
+      <div class="presets">
+        <button type="button" data-spins="240">1 hour, slow (240 spins)</button>
+        <button type="button" data-spins="420">1 hour, medium (420 spins)</button>
+        <button type="button" data-spins="600">1 hour, fast (600 spins)</button>
+      </div>
+      <p class="note" id="c-msg"></p>
+    </form>
+    <div class="out" id="calc-out" aria-live="polite">
+      <table>
+        <tbody>
+          <tr><td>Total wagered</td><td class="num" id="o-wag">–</td></tr>
+          <tr><td>Expected return</td><td class="num" id="o-ret">–</td></tr>
+          <tr><td>Expected loss (house edge × wagered)</td><td class="num" id="o-loss">–</td></tr>
+          <tr><td>Typical swing, one standard deviation</td><td class="num" id="o-sd">–</td></tr>
+          <tr><td>Rough 90% range of the net result</td><td class="num" id="o-band">–</td></tr>
+          <tr><td>Average spins the budget buys if played to zero</td><td class="num" id="o-turn">–</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Compare RTP versions of one game</h3>
+    <p>Type the versions separated by commas. The defaults are the four settings Hacksaw Gaming lists on its <a href="https://www.hacksawgaming.com/games/wanted-dead-or-a-wild" rel="noopener">Wanted Dead or a Wild game page</a>. The bet and spins come from the form above.</p>
+    <form class="calc" id="cmp" onsubmit="return false">
+      <label>RTP versions, %
+        <input type="text" id="v-list" inputmode="decimal" value="96.38, 94.55, 92.33, 88.42">
+      </label>
+    </form>
+    <div class="out" id="cmp-out" aria-live="polite">
+      <table>
+        <thead><tr><th>RTP</th><th class="num">House edge</th><th class="num">Expected loss</th><th class="num">Extra vs best</th></tr></thead>
+        <tbody id="v-body"><tr><td colspan="4">–</td></tr></tbody>
+      </table>
+    </div>
+
+    <div class="promo-slot" data-slot="in-article"></div>
+
+    <h2>The formula behind every row</h2>
+    <p>Everything in the first table comes from three lines of arithmetic. The total wagered is bet × spins. The expected return is that total × RTP / 100, and the expected loss is the rest, total × (100 − RTP) / 100. The house edge is simply 100 minus the RTP, so a 96% game keeps 4% of what goes through it.</p>
+    <table>
+      <thead><tr><th>Bet × spins</th><th class="num">Wagered</th><th class="num">RTP</th><th class="num">Expected loss</th></tr></thead>
+      <tbody>
+        <tr><td>$0.20 × 1,000</td><td class="num">$200</td><td class="num">96.50%</td><td class="num">$7.00</td></tr>
+        <tr><td>$1 × 500</td><td class="num">$500</td><td class="num">96.00%</td><td class="num">$20.00</td></tr>
+        <tr><td>$2 × 420</td><td class="num">$840</td><td class="num">94.00%</td><td class="num">$50.40</td></tr>
+        <tr><td>$5 × 600</td><td class="num">$3,000</td><td class="num">92.00%</td><td class="num">$240.00</td></tr>
+      </tbody>
+    </table>
+    <p>Notice what drives the bill. RTP sets the rate, but bet and spins set the base it is charged on, and the base usually moves more. Dropping from a 96% game to a 92% one doubles the cost per dollar wagered, and doubling your speed of play at the same RTP does exactly the same.</p>
+
+    <h2>What a gap between RTP versions costs</h2>
+    <p>Many studios certify one slot at several return settings, and the casino picks which one you get. The game looks identical either way, which is why it pays to <a href="../find-slot-rtp/">find the RTP on the slot you actually open</a> before using any figure here. Each percentage point is worth 1% of your total wagered, or $10 for every $1,000.</p>
+    <p>Take an hour of medium-speed play, 420 spins, at $0.50 a spin. That is $210 wagered, and the four versions of Wanted Dead or a Wild price it very differently.</p>
+    <table>
+      <thead><tr><th>RTP version</th><th class="num">House edge</th><th class="num">Expected loss per hour</th><th class="num">Over 100 such hours</th></tr></thead>
+      <tbody>
+        <tr><td>96.38%</td><td class="num">3.62%</td><td class="num">$7.60</td><td class="num">$760.20</td></tr>
+        <tr><td>94.55%</td><td class="num">5.45%</td><td class="num">$11.45</td><td class="num">$1,144.50</td></tr>
+        <tr><td>92.33%</td><td class="num">7.67%</td><td class="num">$16.11</td><td class="num">$1,610.70</td></tr>
+        <tr><td>88.42%</td><td class="num">11.58%</td><td class="num">$24.32</td><td class="num">$2,431.80</td></tr>
+      </tbody>
+    </table>
+    <p>The lowest setting costs a little more than three times as much as the highest for the same reels, features and max win. Over one evening the difference is a few dollars and easy to miss. Over 100 such hours the gap between the top and bottom rows grows to $1,671.60.</p>
+
+    <h2>Spins per hour: the input most people underestimate</h2>
+    <p>The Responsible Gambling Council in Toronto publishes a <a href="https://responsiblegambling.org/cost2play/slots/" rel="noopener">Cost2Play calculator for slots</a>. Its rate of play slider runs at 4, 7 and 10 spins a minute for slow, medium and fast, which is 240, 420 and 600 spins an hour, and the council notes that its default slow speed is slower than most people play. The tool also assumes a house advantage of 8.50%.</p>
+    <p>Run those speeds through a 96% game at $1 a spin and the hourly cost is $9.60, $16.80 and $24.00. At the council's 8.50% the same three speeds cost $20.40, $35.70 and $51.00 an hour. Autoplay and turbo modes push spins higher still, so if you want an honest number, count your real spins for ten minutes and multiply by six.</p>
+
+    <h2>How long a budget lasts at a given RTP</h2>
+    <p>Your budget is not the amount you wager. Wins go back into the machine, so $100 usually turns over many times before it is gone. The average follows a neat rule. If you keep playing until the balance cannot cover another bet, the expected total wagered equals the amount lost divided by the house edge. With a $1 bet, $100 at a 4% edge therefore lasts between $2,475 and $2,500 of wagers on average, about 2,500 spins. At 94% it drops to roughly 1,650 to 1,667 spins, and at 96.5% it rises to about 2,830 to 2,857.</p>
+    <p>A quick check in code agrees. A simple 96% game that pays 2 credits with probability 0.48 was played from 100 credits down to zero 20,000 times with seed 20261225, and the sessions lasted 2,487 spins on average.</p>
+    <p>That is an average across many sessions, not a forecast for yours. On a high volatility game many budgets run out far sooner than the average while a few last much longer, and the mean sits between them.</p>
+
+    <h2>The volatility range is a model, so read it as one</h2>
+    <p>Studios publish RTP as an exact figure, while their game pages usually describe volatility with a word or a scale rather than the standard deviation per spin, the number that measures how far results scatter around the RTP. The calculator therefore uses four round model values, 2, 5, 10 and 15 stakes per spin, labelled low to very high. They are our assumptions, chosen to span the ratings you see on game pages, and if you know a game's real figure you can enter it as your own SD. Our page on <a href="../slot-volatility/">slot volatility</a> shows how that number comes out of a paytable.</p>
+    <p>The session swing grows with the square root of the spins: SD per spin × bet × √spins. The expected loss grows in a straight line with spins, which is why the loss slowly takes over in long sessions. For 500 spins at $1 on a 96% game the model gives these figures.</p>
+    <table>
+      <thead><tr><th>Model volatility</th><th class="num">SD per spin</th><th class="num">One SD, $</th><th class="num">Rough 90% range of net result</th></tr></thead>
+      <tbody>
+        <tr><td>Low</td><td class="num">2</td><td class="num">44.72</td><td class="num">−$93.57 to +$53.57</td></tr>
+        <tr><td>Medium</td><td class="num">5</td><td class="num">111.80</td><td class="num">−$203.92 to +$163.92</td></tr>
+        <tr><td>High</td><td class="num">10</td><td class="num">223.61</td><td class="num">−$387.83 to +$347.83</td></tr>
+        <tr><td>Very high</td><td class="num">15</td><td class="num">335.41</td><td class="num">−$500.00 to +$531.75</td></tr>
+      </tbody>
+    </table>
+    <p>The range uses a normal curve, expected result ± 1.645 standard deviations, and the bottom is capped at the total wagered because a session of fixed spins cannot lose more than that. Real slot results are lopsided. Most high volatility sessions finish below the expected line and a few rare ones finish far above it, so treat the upper end as something that happens to a small minority of players, not as a target. For short sessions on games with a huge max win the normal curve is a crude fit, and the range is better read as a sense of scale than as odds. The <a href="../high-volatility-slots/">high volatility slots</a> guide follows a $100 budget through that kind of game.</p>
+
+    <h2>Checking a session you already played</h2>
+    <p>The calculator also works backwards. Actual RTP for your session is total won ÷ total wagered × 100, with re-staked wins counted as wagers. If you put $640 through a slot and won $598 back, your session returned 93.44%.</p>
+    <form class="calc" id="act" onsubmit="return false">
+      <div class="fields">
+        <label>Total wagered
+          <input type="text" id="a-wag" inputmode="decimal" value="640">
+        </label>
+        <label>Total won
+          <input type="text" id="a-won" inputmode="decimal" value="598">
+        </label>
+        <label>Stated RTP, %
+          <input type="text" id="a-rtp" inputmode="decimal" value="96">
+        </label>
+      </div>
+      <p class="note">Uses the bet and volatility from the main calculator to judge how unusual the result is.</p>
+    </form>
+    <div class="out" id="act-out" aria-live="polite"><p id="a-res">–</p></div>
+    <p>Do not expect this to catch a game running below its stated figure. With $1 spins and the medium model, 640 spins leave a 90% band of about ±32.5 points around 96%, so anything from roughly 63% to 129% is ordinary. That is also why short "live RTP" readings mean so little, as our page on <a href="../live-rtp-myth/">live RTP slot trackers</a> shows with longer runs.</p>
+
+    <h2>What no slot calculator can change</h2>
+    <p>Every input here moves the size of the expected loss, and none of them flips its sign. At any RTP under 100% the average result is negative, whatever the bet size, the time of day or the pattern of stakes. The moves that help are dull ones. Pick the highest version of a game when you have the choice, play slower, and set the spend before you start. For the same arithmetic applied to other casino bets, see <a href="../expected-value-gambling/">expected value in gambling</a>, and for official figures by game, the <a href="../slot-rtp-database/">slot RTP database</a>.</p>
+
+    <div class="promo-slot" data-slot="end"></div>
+
+    <h2>Questions</h2>
+    <h3>How do you calculate the expected loss on a slot from its RTP?</h3>
+    <p>Multiply the bet by the number of spins to get the total wagered, then multiply that by (100 − RTP) / 100. At $1 a spin for 500 spins on a 96% slot, you wager $500 and the expected loss is $20.</p>
+    <h3>How much does one point of RTP cost?</h3>
+    <p>One percentage point of RTP is worth 1% of everything you wager, so $10 for every $1,000 of spins. Between the highest and lowest of the four versions Hacksaw Gaming lists for Wanted Dead or a Wild, 96.38% and 88.42%, the gap is $79.60 per $1,000.</p>
+    <h3>How do I work out the RTP of my own slot session?</h3>
+    <p>Divide the total you won by the total you wagered, counting re-staked winnings as wagers, and multiply by 100. Winning $598 back from $640 of spins is an actual return of 93.44%. A few hundred spins say almost nothing about whether the game's RTP is what the rules state.</p>
+    <h3>Can a slot RTP calculator tell me if I will win?</h3>
+    <p>No. It shows the average cost and a rough range of outcomes. Every slot with an RTP under 100% has a negative expected result, and no bet size, timing or pattern of play changes that.</p>
+
+    <footer class="foot">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+    </footer>
+  </main>
+  <script>
+  var RTPCalc = (function () {
+    var Z90 = 1.645;
+    function session(bet, spins, rtp, sdSpin) {
+      var wagered = bet * spins;
+      var ret = wagered * rtp / 100;
+      var loss = wagered - ret;
+      var sd = sdSpin * bet * Math.sqrt(spins);
+      var lo = Math.max(-loss - Z90 * sd, -wagered);
+      var hi = -loss + Z90 * sd;
+      return { wagered: wagered, ret: ret, loss: loss, sd: sd, lo: lo, hi: hi };
+    }
+    function turnover(budget, bet, rtp) {
+      var edge = (100 - rtp) / 100;
+      if (edge <= 0) return null;
+      return { minSpins: Math.max(budget - bet, 0) / edge / bet, maxSpins: budget / edge / bet };
+    }
+    function versions(list, wagered) {
+      var best = Math.max.apply(null, list);
+      return list.map(function (r) {
+        var loss = wagered * (100 - r) / 100;
+        return { rtp: r, edge: 100 - r, loss: loss, extra: wagered * (best - r) / 100 };
+      });
+    }
+    function actual(wagered, won, rtp, sdSpin, bet) {
+      var pct = won / wagered * 100;
+      var spins = wagered / bet;
+      var band = Z90 * sdSpin / Math.sqrt(spins) * 100;
+      return { pct: pct, band: band, inside: Math.abs(pct - rtp) <= band };
+    }
+    return { session: session, turnover: turnover, versions: versions, actual: actual };
+  })();
+  if (typeof module !== 'undefined') module.exports = RTPCalc;
+
+  if (typeof document !== 'undefined') (function () {
+    function $(id) { return document.getElementById(id); }
+    function num(id) { return parseFloat(String($(id).value).replace(/,/g, '').replace(/\s/g, '')); }
+    function money(x) {
+      var s = Math.abs(x).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      return (x < 0 ? '−$' : '$') + s;
+    }
+    function signed(x) { return (x > 0 ? '+' : '') + money(x); }
+    function sdSpin() {
+      var v = $('c-vol').value;
+      return v === 'custom' ? num('c-sd') : parseFloat(v);
+    }
+    function run() {
+      var bet = num('c-bet'), spins = Math.round(num('c-spins')), rtp = num('c-rtp'), sd = sdSpin(), budget = num('c-budget');
+      var ok = bet > 0 && spins > 0 && rtp > 0 && rtp < 200 && sd >= 0;
+      $('c-msg').textContent = ok ? '' : 'Enter a bet above 0, a whole number of spins, an RTP in % and an SD of 0 or more.';
+      if (!ok) return;
+      var s = RTPCalc.session(bet, spins, rtp, sd);
+      $('o-wag').textContent = money(s.wagered);
+      $('o-ret').textContent = money(s.ret);
+      $('o-loss').textContent = money(s.loss);
+      $('o-sd').textContent = '±' + money(s.sd);
+      $('o-band').textContent = signed(s.lo) + ' to ' + signed(s.hi);
+      var t = budget > 0 ? RTPCalc.turnover(budget, bet, rtp) : null;
+      $('o-turn').textContent = t ? Math.round(t.minSpins).toLocaleString('en-US') + ' to ' + Math.round(t.maxSpins).toLocaleString('en-US') + ' spins' : 'no limit at RTP of 100% or more';
+      var list = String($('v-list').value).split(/[,;]+/).map(function (x) { return parseFloat(x); }).filter(function (x) { return x > 0 && x < 200; });
+      var rows = RTPCalc.versions(list, s.wagered).sort(function (a, b) { return b.rtp - a.rtp; });
+      $('v-body').innerHTML = rows.length ? rows.map(function (r) {
+        return '<tr><td>' + r.rtp.toFixed(2) + '%</td><td class="num">' + r.edge.toFixed(2) + '%</td><td class="num">' + money(r.loss) + '</td><td class="num">' + (r.extra > 0 ? money(r.extra) : '–') + '</td></tr>';
+      }).join('') : '<tr><td colspan="4">Enter at least one RTP</td></tr>';
+      var aw = num('a-wag'), an = num('a-won'), ar = num('a-rtp');
+      if (aw > 0 && an >= 0 && ar > 0) {
+        var a = RTPCalc.actual(aw, an, ar, sd, bet);
+        $('a-res').textContent = 'Your session returned ' + a.pct.toFixed(2) + '%. At this bet and volatility, about ' + Math.round(aw / bet).toLocaleString('en-US') + ' spins leave a rough 90% band of ±' + a.band.toFixed(1) + ' points around ' + ar + '%, so this result is ' + (a.inside ? 'ordinary for the game.' : 'outside that band, unusual but still possible, and more spins would be needed to say more.');
+      } else {
+        $('a-res').textContent = 'Enter the amounts wagered and won.';
+      }
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('#calc input, #calc select, #cmp input, #act input'), function (el) {
+      el.addEventListener('input', run);
+      el.addEventListener('change', run);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#calc .presets button'), function (b) {
+      b.addEventListener('click', function () { $('c-spins').value = b.getAttribute('data-spins'); run(); });
+    });
+    run();
+  })();
+  </script>
+</body>
+</html>

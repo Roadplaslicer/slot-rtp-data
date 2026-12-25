@@ -159,6 +159,14 @@ Slot volatility is the spread of results around the long-run RTP, most commonly 
 
 [High volatility slot games](docs/high-volatility-slots/index.html): studio volatility ratings with RTP and max win, and a $100 session simulator.
 
+## Low volatility slots
+
+[Low volatility slots](docs/low-volatility-slots/index.html): studio ratings, RTP, max win and how long a budget lasts.
+
+## Slot RTP calculator
+
+[Slot RTP calculator](docs/slot-rtp-calculator/index.html): expected loss per session, RTP versions and a volatility range for any bet.
+
 ## Penny slots
 
 Penny slots take one cent per line, but the cheapest spin on NetEnt's Starburst is €0.10 and on Blood Suckers €0.25. Nevada's 1-cent machines kept 8.77% of the money played over the 12 months to September 2026, against 6.23% on $1 machines. Minimum spins, the denomination table and the cost calculator are on [Penny slots: real cost per spin and RTP](docs/penny-slots/index.html).
@@ -237,6 +245,10 @@ python3 scripts/blackjack_chart.py 6 S17
 
 [How to play craps](docs/how-to-play-craps/index.html): table diagram, come-out roll and point, every bet, and the exact house edge of each one including free odds.
 
+## Sic bo house edge
+
+[Sic bo house edge](docs/sic-bo-house-edge/index.html): every bet over all 216 dice outcomes, two pay tables and a calculator.
+
 ## Odds calculator
 
 Payout, profit and implied probability for decimal, fractional and American odds, plus the overround, the hold and the no-margin price of a two- or three-way line, with every formula shown. Page: [Odds calculator](docs/odds-calculator/index.html).
@@ -260,6 +272,14 @@ Payout, profit and implied probability for decimal, fractional and American odds
 ## Roulette streak odds
 
 [Odds of losing roulette 5 times in a row](docs/roulette-streak-odds/index.html): exact streak odds for any bet on both wheels, with a calculator.
+
+## Martingale roulette
+
+[Martingale roulette odds](docs/martingale-roulette/index.html): cycle odds under a table limit, the expected loss per session and a simulator.
+
+## Green roulette odds
+
+[Green roulette odds: betting on zero](docs/roulette-zero-odds/index.html): zero on single, double and triple zero wheels, la partage and en prison.
 
 ## Blackjack basic strategy
 
