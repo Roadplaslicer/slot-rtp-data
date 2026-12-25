@@ -109,6 +109,10 @@ Gates of Olympus slot RTP is 96.50% on the Pragmatic Play game page, and the lau
 
 [Best Megaways slots by official RTP](docs/best-megaways-slots/index.html): 11 Megaways games compared on studio RTP, ways, max win and volatility.
 
+## Bonanza Megaways RTP
+
+[Bonanza slot RTP: Megaways max win and volatility](docs/bonanza-megaways-rtp/index.html): 96.00%, the 26,000x max win and the reactions in free spins.
+
 ## Big Bass Bonanza Megaways RTP
 
 [Big Bass Bonanza Megaways: RTP, max win and the fisherman bonus](docs/big-bass-bonanza-megaways-rtp/index.html): 96.70% from Pragmatic Play and the 4,000x money fish.
@@ -166,6 +170,10 @@ Slot volatility is the spread of results around the long-run RTP, most commonly 
 ## Slot RTP calculator
 
 [Slot RTP calculator](docs/slot-rtp-calculator/index.html): expected loss per session, RTP versions and a volatility range for any bet.
+
+## Slot machine odds calculator
+
+[Slot machine odds calculator](docs/slot-machine-odds-calculator/index.html): combinations, hit frequency, RTP and jackpot odds from reel strips.
 
 ## Penny slots
 
@@ -321,6 +329,10 @@ Texas Hold'em rules with a diagram of the betting rounds, hand rankings, kickers
 
 A blackjack chart for hard hands, soft hands, and pairs. On a German page, the same chart is what searches call a blackjack sheet. The cells are written by `scripts/blackjack_tabelle.py` for an infinite deck. Switches are dealer stands or hits on soft 17, double after split on or off, and late surrender on or off. The script checks those cells against the Wizard of Odds 4-to-8-deck list and expects exactly two soft-double differences. It does not download that page.
 
+## Blackjack Regeln und Double Down
+
+[Blackjack Regeln](docs/de/blackjack-regeln/index.html) und [Blackjack Double Down](docs/de/blackjack-double-down/index.html): Ablauf einer Runde und wann sich Verdoppeln lohnt.
+
 The 8-deck house edge on the page is Wizard of Odds’ figure for stand on soft 17 with double after split, an expected return of −0.004304 per unit bet. The script does not produce that figure. Basic strategy does not turn the edge positive.
 
 The tables, the two differing cells, and the sources are on [Blackjack Tabelle](docs/de/blackjack-tabelle/index.html).
@@ -368,6 +380,10 @@ The fractions and the links are on [Blackjack](docs/it/blackjack/index.html). Th
 ## Blackjack en español
 
 The Spanish hub answers what blackjack is, including the search name 21 blackjack. Under eight decks, dealer stands on soft 17, resplit to four hands except aces, no drawing to split aces, and double after split, the published return is −0.004304 per unit, so the casino edge is 0.4304% of stake. A natural is 32/663 from one deck and 256/5395 from eight decks. Insurance in an infinite shoe is −1/13 of the side stake. Paying a natural 6 to 5 instead of 3 to 2 removes 1.39 points of player return. Basic strategy does not flip the sign.
+
+## Cómo se juega el blackjack
+
+[Cómo se juega el blackjack](docs/es/como-se-juega-blackjack/index.html): reglas paso a paso y una mesa de práctica.
 
 ## Tabla blackjack
 
