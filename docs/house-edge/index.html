@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>House Edge: What It Means and How to Calculate It</title>
+  <meta name="description" content="House edge is the average share of each bet the casino keeps. See the formula, two worked examples, how it differs from hold, and a calculator for any bet.">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/house-edge/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="House Edge: What It Means and How to Calculate It">
+  <meta property="og:description" content="House edge is the average share of each bet the casino keeps. See the formula, two worked examples, how it differs from hold, and a calculator for any bet.">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/house-edge/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/house-edge/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
+  <style>
+    #he-rows input { width: 100%; padding: 6px; font: inherit; border: 1px solid var(--line); box-sizing: border-box; }
+    #he-rows button { padding: 4px 10px; }
+    .calc .presets { margin: 12px 0; }
+    .out .big { font-size: 1.2em; }
+    .out .err { color: #B5452B; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "House Edge: What It Means and How to Calculate It",
+  "description": "House edge is the average share of each bet the casino keeps. See the formula, two worked examples, how it differs from hold, and a calculator for any bet.",
+  "url": "https://roadplaslicer.github.io/slot-rtp-data/house-edge/",
+  "image": "https://roadplaslicer.github.io/slot-rtp-data/house-edge/cover.webp",
+  "inLanguage": "en",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "author": {
+    "@type": "Organization",
+    "name": "Roadplaslicer"
+  },
+  "mainEntityOfPage": "https://roadplaslicer.github.io/slot-rtp-data/house-edge/"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "House edge calculator",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web",
+  "url": "https://roadplaslicer.github.io/slot-rtp-data/house-edge/",
+  "image": "https://roadplaslicer.github.io/slot-rtp-data/house-edge/cover.webp",
+  "inLanguage": "en",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CAD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does house edge mean in a casino?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "House edge is the average share of your bet that the casino keeps, worked out from the odds of the game. A 2.70% edge means a $10 bet costs 27 cents on average. Single bets still win or lose in full, and the average only shows over a very large number of rounds."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you calculate house edge?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multiply each payout by its probability, subtract the probability of losing your stake, and flip the sign. A single number on a 37-pocket wheel gives 35 × 1/37 − 36/37 = −1/37, so the house edge is 2.70%. If you know a slot's RTP, the edge is 100% minus that figure."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a 5% house edge high?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is on the high side for a table game and common for a slot. At $10 a bet and 60 bets an hour, 5% costs $30 an hour on average, against $6.36 for a bet with a 1.06% edge at the same pace."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between house edge and hold?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "House edge compares the average loss with the first bet of each round. Table hold compares what the casino kept with the chips players bought. The same chips are bet many times over, so even-money bets of $10 on a 2.70% roulette wheel hold about 18% of a $200 buy-in after four hours."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you beat the house edge?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not by changing your stakes. Good decisions bring the cost of blackjack or video poker down to the figure quoted for correct play, but every standard casino bet still has a negative expectation, and no progression changes that."
+      }
+    }
+  ]
+}
+  </script>
+<script data-goatcounter="https://gh-sites-stats.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">Updated 25 December 2026 · <a href="../">All pages on Slot RTP data</a></p>
+    <h1>House Edge: What It Means and How to Calculate It</h1>
+    <p>House edge is the average share of every bet that the casino keeps, written as a percentage of your stake. A bet with a 2.70% house edge costs you 27 cents per $10 on average, and you calculate it by multiplying each possible result by its probability and seeing how far the total falls short of break-even.</p>
+    <p>You can do that sum by hand for most table bets, and the two examples below show how. If you already know the odds and payouts, go straight to the <a href="#calculator">house edge calculator</a>, which also shows what a session should cost at your stake.</p>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="House edge shown as a thin slice cut from a large round chip beside smaller stacks">
+
+    <h2>House edge meaning in plain numbers</h2>
+    <p>The edge comes from a gap between the true odds of a result and the price paid for it. A single number on a 37-pocket wheel has true odds of 36 to 1 against, but a winning chip is paid 35 to 1. Nobody takes a fee and the wheel is not rigged. The missing unit is the casino's margin, and it is built into every spin.</p>
+    <p>Two things follow from that. The edge applies to every dollar you bet, including winnings you bet again, so it is not a percentage of the cash you walked in with. It is also an average, which means a $10 bet never actually loses 27 cents. It loses $10 or wins its payout, and the 27 cents only appears when thousands of bets are added up.</p>
+
+    <div class="promo-slot" data-slot="in-article"></div>
+
+    <h2>The house edge formula, worked twice</h2>
+    <p>Write each payout as "to 1" and count a push as zero. Then</p>
+    <pre>house edge = P(lose) − (P₁ × payout₁ + P₂ × payout₂ + …)</pre>
+    <h3>Roulette, one payout</h3>
+    <p>A straight-up bet on a single-zero wheel wins 35 to 1 on one pocket and loses on the other 36.</p>
+    <pre>house edge = 36/37 − (1/37 × 35) = 1/37 = 2.70%</pre>
+    <p>Add a double zero and the payout stays at 35 while the losing pockets go up to 37, so the edge becomes 37/38 − 35/38 = 2/38, or 5.26%.</p>
+    <h3>The craps field, three different payouts</h3>
+    <p>The field is a one-roll bet that pays more on some numbers than on others. Two dice can land 36 ways, and on a layout that pays 3 to 1 on the 12 they split like this.</p>
+    <table>
+      <thead><tr><th>Roll</th><th>Ways out of 36</th><th>Payout</th><th>Ways × payout</th></tr></thead>
+      <tbody>
+        <tr><td>3, 4, 9, 10, 11</td><td>14</td><td>1 to 1</td><td>+14</td></tr>
+        <tr><td>2</td><td>1</td><td>2 to 1</td><td>+2</td></tr>
+        <tr><td>12</td><td>1</td><td>3 to 1</td><td>+3</td></tr>
+        <tr><td>5, 6, 7, 8</td><td>20</td><td>Stake lost</td><td>−20</td></tr>
+        <tr><td><strong>Total</strong></td><td>36</td><td></td><td><strong>−1</strong></td></tr>
+      </tbody>
+    </table>
+    <p>You are one unit short over 36 rolls, which gives 1/36, or 2.78%. If the 12 pays only 2 to 1, you are two units short and the edge doubles to 5.56%. One number printed on the felt makes that difference, so read the payouts before you bet. The remaining bets are in our <a href="../craps-house-edge/">craps house edge chart</a>.</p>
+    <p>When a bet has one winning payout and no pushes, there is a shortcut. Take the true odds minus the payout and divide by the true odds plus one. For the roulette number that is (36 − 35) / (36 + 1) = 1/37 again.</p>
+
+    <h2 id="calculator">House edge calculator</h2>
+    <p>Enter every outcome that does not lose the full stake. Probabilities can be fractions (14/36), decimals or percentages. A payout of 1 means even money, 0 is a push and −0.5 means half the stake is lost. Any probability you leave out counts as a full loss.</p>
+    <form class="calc" id="he-form" onsubmit="return false">
+      <table id="he-rows">
+        <thead><tr><th>Outcome</th><th>Probability</th><th>Payout, to 1</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="presets">
+        <button type="button" id="he-add">Add outcome</button>
+        <button type="button" data-preset="straight">Roulette number</button>
+        <button type="button" data-preset="partage">Red with la partage</button>
+        <button type="button" data-preset="field">Craps field</button>
+        <button type="button" data-preset="banker">Baccarat Banker</button>
+      </div>
+      <div class="fields">
+        <label>Bet per round, $
+          <input id="he-stake" type="text" value="10" inputmode="decimal" autocomplete="off">
+        </label>
+        <label>Rounds in the session
+          <input id="he-rounds" type="text" value="48" inputmode="numeric" autocomplete="off">
+        </label>
+        <label>Average total bet per round, in base bets
+          <input id="he-avg" type="text" value="1" inputmode="decimal" autocomplete="off">
+        </label>
+      </div>
+      <div class="presets">
+        <button type="button" id="he-sim">Play 2,000 sessions</button>
+      </div>
+    </form>
+    <noscript><p>The calculator needs JavaScript. The formula above gives the same result by hand.</p></noscript>
+    <div id="he-out" class="out" aria-live="polite"></div>
+    <div id="he-simout" class="out" aria-live="polite" hidden></div>
+    <p class="note">Leave the average total bet at 1 unless the game asks for raises after the first bet. The simulation assumes you can cover every bet in the session.</p>
+
+    <h2>House edge and RTP</h2>
+    <p>Return to player is the other half of the same dollar. A slot with a 96.50% RTP has a 3.50% house edge, and a single-zero wheel with a 2.70% edge returns 97.30%. Slots and online games usually quote RTP and table games usually quote the edge, so convert one of them before you compare. We explain how the slot figure is set and tested in <a href="../what-is-rtp/">what RTP means in slot games</a>.</p>
+    <p>You can calculate the edge of a table bet from its rules, but a slot hides its symbol odds, so the printed RTP is what you work from. Ontario's provincial lottery corporation has to provide the theoretical payout of each of its online games under the regulator's <a href="https://www.agco.ca/en/lottery-and-gaming/responsibilities-and-resources/10-game-play-and-management-igaming">display and game information standard</a>. If the payout changes with the type of bet, at least the lowest one has to be shown.</p>
+
+    <h2>House edge vs hold vs element of risk</h2>
+    <p>All three are percentages of money lost, and they differ in what the loss is divided by.</p>
+    <table>
+      <thead><tr><th>Term</th><th>Average loss divided by</th><th>What it tells you</th></tr></thead>
+      <tbody>
+        <tr><td>House edge</td><td>The first bet</td><td>What one round costs</td></tr>
+        <tr><td>Element of risk</td><td>All money bet, raises included</td><td>What each dollar in play costs</td></tr>
+        <tr><td>Table hold</td><td>Chips bought at the table</td><td>What the casino kept of the buy-ins</td></tr>
+      </tbody>
+    </table>
+    <p>On a roulette spin the first bet is the only bet, so house edge and element of risk are equal. They separate in games with raises. Ultimate Texas Hold'em has an edge of 2.19% of the Ante, but an average hand puts about 4.15 Antes on the table, and 2.19 / 4.15 gives an element of risk of 0.53%. The term was proposed by Michael Shackleford, whose <a href="https://wizardofodds.com/gambling/house-edge/">house edge tables</a> list both figures for many games. Our <a href="../casino-poker-house-edge/">comparison of casino poker games</a> does the same for the poker tables.</p>
+    <p>Hold is a result, and it grows with time because the same chips are bet again and again. Suppose you buy $200 in chips, bet $10 on red on a single-zero wheel for 35 spins an hour, and stop early only if you run out.</p>
+    <table>
+      <thead><tr><th>Time at the table</th><th>Average total bet</th><th>Average loss</th><th>Hold on $200</th></tr></thead>
+      <tbody>
+        <tr><td>1 hour</td><td>$349.97</td><td>$9.46</td><td>4.73%</td></tr>
+        <tr><td>2 hours</td><td>$696.25</td><td>$18.82</td><td>9.41%</td></tr>
+        <tr><td>4 hours</td><td>$1,336.32</td><td>$36.12</td><td>18.06%</td></tr>
+        <tr><td>8 hours</td><td>$2,358.25</td><td>$63.74</td><td>31.87%</td></tr>
+      </tbody>
+    </table>
+    <p>The house edge is 2.70% in every row. For slot machines, "hold" often means 100% minus RTP, which is simply the house edge under another name, so check which version you are reading.</p>
+    <p>Pushes cause a smaller mismatch. The Banker bet in baccarat is quoted at 1.06% per hand dealt and at 1.17% per hand settled, because 9.52% of hands are ties that return your stake. Both are correct, as long as you compare like with like.</p>
+
+    <h2>Why a short session looks nothing like the percentage</h2>
+    <p>Bet $10 on the 2.78% field from the example above and an hour of 48 rolls costs $13.33 on average. Very few hours end near that figure. These are the exact odds for longer and longer runs.</p>
+    <table>
+      <thead><tr><th>Rolls at $10</th><th>Average result</th><th>Middle 90% of results</th><th>Chance of being ahead</th></tr></thead>
+      <tbody>
+        <tr><td>48</td><td>−$13.33</td><td>−$140 to +$120</td><td>40.23%</td></tr>
+        <tr><td>480</td><td>−$133.33</td><td>−$540 to +$280</td><td>28.92%</td></tr>
+        <tr><td>4,800</td><td>−$1,333.33</td><td>−$2,630 to −$30</td><td>4.57%</td></tr>
+      </tbody>
+    </table>
+    <p>Luck grows with the square root of the number of bets, while the expected loss grows in step with it. Over one hour the swings are far larger than the edge, so a winning night says nothing about the game being generous. Over 4,800 rolls the average loss has caught up, and about 19 players in 20 are behind.</p>
+    <p>For a budget, multiply your bet by the number of rounds and by the edge, then be ready for a much worse result than that average. Our guide to <a href="../expected-value-gambling/">expected value in gambling</a> covers the spread in more detail.</p>
+
+    <h2>What changes the house edge and what does not</h2>
+    <p>Rules and payouts change it. Paying naturals 6 to 5 instead of 3 to 2 takes six-deck blackjack from 0.40% to 1.76%. Your decisions matter too in blackjack and video poker, where the quoted edge assumes correct play and mistakes add to it. In baccarat and craps you choose the edge when you choose the bet, and in roulette mostly when you choose the wheel.</p>
+    <p>Stake size, streaks and progressions leave it alone. Doubling after a loss only puts more money through the same percentage. To see how different games line up, look at our table of <a href="../casino-games-house-edge/">casino games ranked by house edge</a>.</p>
+
+    <div class="promo-slot" data-slot="end"></div>
+
+    <h2>House edge questions</h2>
+    <h3>What does house edge mean in a casino?</h3>
+    <p>House edge is the average share of your bet that the casino keeps, worked out from the odds of the game. A 2.70% edge means a $10 bet costs 27 cents on average. Single bets still win or lose in full, and the average only shows over a very large number of rounds.</p>
+    <h3>How do you calculate house edge?</h3>
+    <p>Multiply each payout by its probability, subtract the probability of losing your stake, and flip the sign. A single number on a 37-pocket wheel gives 35 × 1/37 − 36/37 = −1/37, so the house edge is 2.70%. If you know a slot's RTP, the edge is 100% minus that figure.</p>
+    <h3>Is a 5% house edge high?</h3>
+    <p>It is on the high side for a table game and common for a slot. At $10 a bet and 60 bets an hour, 5% costs $30 an hour on average, against $6.36 for a bet with a 1.06% edge at the same pace.</p>
+    <h3>What is the difference between house edge and hold?</h3>
+    <p>House edge compares the average loss with the first bet of each round. Table hold compares what the casino kept with the chips players bought. The same chips are bet many times over, so even-money bets of $10 on a 2.70% roulette wheel hold about 18% of a $200 buy-in after four hours.</p>
+    <h3>Can you beat the house edge?</h3>
+    <p>Not by changing your stakes. Good decisions bring the cost of blackjack or video poker down to the figure quoted for correct play, but every standard casino bet still has a negative expectation, and no progression changes that.</p>
+
+    <footer class="foot">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+    </footer>
+  </main>
+  <script src="edge.js"></script>
+  <script>
+    (function () {
+      var H = window.HouseEdge, $ = function (id) { return document.getElementById(id); };
+      var tbody = document.querySelector("#he-rows tbody"), out = $("he-out"), simOut = $("he-simout");
+      var presets = {
+        straight: [["Your number", "1/37", "35"]],
+        partage: [["Red", "18/37", "1"], ["Zero, half back", "1/37", "-0.5"]],
+        field: [["3, 4, 9, 10, 11", "14/36", "1"], ["2", "1/36", "2"], ["12", "1/36", "3"]],
+        banker: [["Banker wins", "0.458597", "0.95"], ["Tie", "0.095156", "0"]]
+      };
+      function addRow(r) {
+        r = r || ["", "", ""];
+        var tr = document.createElement("tr");
+        ["Outcome name", "Probability", "Payout to 1"].forEach(function (label, i) {
+          var td = document.createElement("td"), inp = document.createElement("input");
+          inp.type = "text"; inp.value = r[i]; inp.autocomplete = "off"; inp.setAttribute("aria-label", label);
+          td.appendChild(inp); tr.appendChild(td);
+        });
+        var td = document.createElement("td"), b = document.createElement("button");
+        b.type = "button"; b.textContent = "×"; b.setAttribute("aria-label", "Remove outcome");
+        b.addEventListener("click", function () { tr.remove(); run(); });
+        td.appendChild(b); tr.appendChild(td); tbody.appendChild(tr);
+      }
+      function load(rows) { tbody.innerHTML = ""; $("he-avg").value = "1"; rows.forEach(addRow); run(); }
+      function money(x) { return (x < -0.004 ? "−$" : "$") + Math.abs(x).toFixed(2); }
+      function pct(x) { return (x < 0 ? "−" : "") + (Math.abs(x) * 100).toFixed(2) + "%"; }
+      function fail(t) { out.innerHTML = ""; var p = document.createElement("p"); p.className = "err"; p.textContent = t; out.appendChild(p); return null; }
+      function read() {
+        var rows = [];
+        tbody.querySelectorAll("tr").forEach(function (tr) {
+          var i = tr.querySelectorAll("input");
+          if (i[1].value.trim() === "" && i[2].value.trim() === "") return;
+          rows.push({ p: H.num(i[1].value), pay: H.num(i[2].value) });
+        });
+        if (!rows.length) return fail("Add at least one outcome.");
+        var res = H.edge(rows), stake = H.num($("he-stake").value), n = Math.round(H.num($("he-rounds").value)), avg = H.num($("he-avg").value);
+        if (res.error) return fail(res.error);
+        if (!(stake > 0) || !(n > 0)) return fail("Enter a bet and a number of rounds above zero.");
+        if (!(avg >= 1)) return fail("The average total bet cannot be below 1 base bet.");
+        return { rows: rows, res: res, stake: stake, n: n, avg: avg };
+      }
+      function run() {
+        simOut.hidden = true;
+        var d = read(); if (!d) return;
+        var s = H.session(d.res, d.stake, d.n, d.avg), e = d.res.edge;
+        out.innerHTML = '<p class="big">House edge: <strong>' + pct(e) + '</strong></p>' +
+          '<p>Return to player: ' + pct(d.res.rtp) + (d.res.push > 0 ? ' · edge per settled bet: ' + pct(d.res.settled) : '') + '</p>' +
+          (d.avg > 1 ? '<p>Element of risk: ' + pct(s.risk) + ' of all money bet</p>' : '') +
+          '<p>' + (e >= 0 ? 'Expected loss' : 'Expected gain') + ' over ' + d.n + ' rounds: <strong>' + money(Math.abs(s.loss)) + '</strong> on ' + money(s.action) + ' bet</p>' +
+          (e < -1e-9 ? '<p>A negative edge favours the player. Check the payouts, because standard casino bets do not do this.</p>' : '');
+      }
+      $("he-form").addEventListener("input", run);
+      $("he-add").addEventListener("click", function () { addRow(); });
+      $("he-sim").addEventListener("click", function () {
+        var d = read(); if (!d) return;
+        simOut.hidden = false;
+        if (d.n > 10000) { simOut.innerHTML = '<p class="err">Use 10,000 rounds or fewer for the simulation.</p>'; return; }
+        var r = H.simulate(d.rows, d.stake, d.n, 2000);
+        simOut.innerHTML = '<p>Nine sessions in ten finished between <strong>' + money(r.low) + '</strong> and <strong>' + money(r.high) + '</strong>.</p><p>' + (r.ahead * 100).toFixed(1) + '% of the 2,000 sessions finished ahead.</p>';
+      });
+      document.querySelectorAll("[data-preset]").forEach(function (b) {
+        b.addEventListener("click", function () { load(presets[b.getAttribute("data-preset")]); });
+      });
+      load(presets.field);
+    })();
+  </script>
+</body>
+</html>

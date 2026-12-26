@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blackjack card counting: liczenie kart Hi-Lo bez mitów</title>
+  <meta name="description" content="Blackjack card counting po polsku: wartości Hi-Lo, true count, trener liczenia kart i wynik symulacji 200 mln rund, czyli +0,28% przy dużych wahaniach.">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/pl/liczenie-kart-blackjack/">
+  <link rel="alternate" hreflang="fr" href="https://roadplaslicer.github.io/slot-rtp-data/fr/compter-les-cartes-blackjack/">
+  <link rel="alternate" hreflang="es" href="https://roadplaslicer.github.io/slot-rtp-data/es/contar-cartas-blackjack/">
+  <link rel="alternate" hreflang="de" href="https://roadplaslicer.github.io/slot-rtp-data/de/kartenzaehlen-blackjack/">
+  <link rel="alternate" hreflang="it" href="https://roadplaslicer.github.io/slot-rtp-data/it/contare-carte-blackjack/">
+  <link rel="alternate" hreflang="ja" href="https://roadplaslicer.github.io/slot-rtp-data/ja/blackjack-counting/">
+  <link rel="alternate" hreflang="pl" href="https://roadplaslicer.github.io/slot-rtp-data/pl/liczenie-kart-blackjack/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Blackjack card counting: liczenie kart Hi-Lo bez mitów">
+  <meta property="og:description" content="Blackjack card counting po polsku: wartości Hi-Lo, true count, trener liczenia kart i wynik symulacji 200 mln rund, czyli +0,28% przy dużych wahaniach.">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/pl/liczenie-kart-blackjack/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/pl/liczenie-kart-blackjack/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:locale" content="pl_PL">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Blackjack card counting: liczenie kart Hi-Lo bez mitów">
+  <meta name="twitter:description" content="Blackjack card counting po polsku: wartości Hi-Lo, true count, trener liczenia kart i wynik symulacji 200 mln rund, czyli +0,28% przy dużych wahaniach.">
+  <meta name="twitter:image" content="https://roadplaslicer.github.io/slot-rtp-data/pl/liczenie-kart-blackjack/cover.webp">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <style>
+    #t-karty { min-height: 84px; margin: 12px 0; font-size: 34px; line-height: 84px; }
+    .karta { display: inline-block; min-width: 84px; margin-right: 10px; padding: 0 10px; border: 2px solid #1F6F50; border-radius: 8px; background: #fff; color: #1b1b1b; font-weight: 700; text-align: center; }
+    .karta.czerwona { color: #B5452B; }
+    #t-pytanie[hidden], #t-dalej[hidden] { display: none; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Blackjack card counting: liczenie kart Hi-Lo bez mitów",
+  "description": "Blackjack card counting po polsku: wartości Hi-Lo, true count, trener liczenia kart i wynik symulacji 200 mln rund, czyli +0,28% przy dużych wahaniach.",
+  "url": "https://roadplaslicer.github.io/slot-rtp-data/pl/liczenie-kart-blackjack/",
+  "mainEntityOfPage": "https://roadplaslicer.github.io/slot-rtp-data/pl/liczenie-kart-blackjack/",
+  "image": "https://roadplaslicer.github.io/slot-rtp-data/pl/liczenie-kart-blackjack/cover.webp",
+  "inLanguage": "pl-PL",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "author": {
+    "@type": "Organization",
+    "name": "Roadplaslicer"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Roadplaslicer"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Trener liczenia kart Hi-Lo",
+  "url": "https://roadplaslicer.github.io/slot-rtp-data/pl/liczenie-kart-blackjack/#trener",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "pl-PL",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "PLN"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Na czym polega liczenie kart w blackjacku?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Każdej odkrytej karcie przypisujesz wartość: od 2 do 6 plus jeden, od 7 do 9 zero, od dziesiątki do asa minus jeden, i dodajesz je w pamięci. Suma podzielona przez liczbę talii, które zostały w bucie, mówi, czy czekają tam głównie wysokie karty. Kiedy tak jest, stawiasz więcej, a w pozostałych rundach minimum."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ile można zarobić na liczeniu kart?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bardzo mało w stosunku do ryzyka. Przy stole od 10 zł, sześciu taliach, wypłacie 3 do 2 i stawkach od 10 do 80 zł bezbłędne liczenie dało w symulacji średnio 4,07 zł na 100 rund, a odchylenie standardowe wyniosło 229 zł. Po 10 000 rund na minusie jest nadal około 43% graczy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Czy liczenie kart w blackjacku jest legalne w Polsce?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ustawa o grach hazardowych nie wymienia liczenia kart w pamięci. Art. 22 ust. 4 pozwala natomiast kasynu odmówić wstępu albo usunąć osobę, która łamie regulamin gry, robi notatki z jej przebiegu, używa elektronicznych urządzeń obliczeniowych albo korzysta z łączności telefonicznej do analizy gry."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Czy można liczyć karty w blackjacku online?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Jeśli generator tasuje pełny but przed każdym rozdaniem, nie ma czego liczyć, bo licznik za każdym razem wraca do zera. Przy stole na żywo z prawdziwym butem liczyć się da, ale im wcześniej but idzie do tasowania, tym mniej z tego zostaje."
+      }
+    }
+  ]
+}
+  </script>
+<script data-goatcounter="https://gh-sites-stats.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Hazard wiąże się z ryzykiem. Graj odpowiedzialnie.</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">Aktualizacja 25.12.2026 · <a href="../">Wszystkie strony po polsku</a></p>
+    <h1>Blackjack card counting: liczenie kart Hi-Lo i co naprawdę daje</h1>
+    <p>Blackjack card counting, czyli liczenie kart, to śledzenie, ile niskich i wysokich kart wyszło już z buta, żeby podnosić stawkę tylko wtedy, gdy zostało w nim dużo dziesiątek i asów. Metoda działa, ale daje niewiele. W symulacji ponad 200 milionów rund gracz liczący bezbłędnie systemem Hi-Lo i stawiający od 1 do 8 jednostek miał 0,28% przewagi.</p>
+    <p>Przy stole od 10 zł daje to średnio około 4 zł na 100 rund, a typowe odchylenie od tej średniej wynosi 229 zł. Samo dodawanie opanujesz szybko i możesz je przećwiczyć w trenerze poniżej. Trudniej zaakceptować, że nawet po 10 000 dobrze policzonych rund ponad cztery osoby na dziesięć nadal są na minusie.</p>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="Blackjack card counting: karty wysuwające się z buta i kolorowe żetony do liczenia">
+
+    <h2>Dlaczego skład buta ma znaczenie</h2>
+    <p>Karty, które wyszły, wracają do gry dopiero po tasowaniu. Jeśli na stole pojawiło się dużo piątek i szóstek, wśród kart w bucie jest większy udział dziesiątek i asów niż zwykle. Najłatwiej zobaczyć to na blackjacku z dwóch pierwszych kart (jeśli gra jest dla ciebie nowa, zacznij od <a href="../blackjack/">zasad blackjacka</a>). Oto jego szansa, gdy z sześciu talii zostały trzy:</p>
+    <table>
+      <thead><tr><th scope="col">Licznik w połowie buta</th><th scope="col">Szansa na blackjacka</th><th scope="col">Średnio raz na</th></tr></thead>
+      <tbody>
+        <tr><td>−6 (true count −2)</td><td>4,3%</td><td>23 rozdania</td></tr>
+        <tr><td>0</td><td>4,7%</td><td>21 rozdań</td></tr>
+        <tr><td>+6 (true count +2)</td><td>5,2%</td><td>19 rozdań</td></tr>
+        <tr><td>+15 (true count +5)</td><td>6,0%</td><td>17 rozdań</td></tr>
+      </tbody>
+    </table>
+    <p>Krupier dostaje blackjacka równie często jak ty, tyle że ty oddajesz mu jedną stawkę, a on wypłaca ci półtorej (przy stole 3 do 2). Wysokie karty pomagają ci też przy podwajaniu na 10 i 11, a krupierowi szkodzą, bo musi dobierać do 16 i częściej przekracza 21. Gdy przeważają niskie karty, wszystko działa w drugą stronę.</p>
+
+    <h2>Blackjack: liczenie kart metodą Hi-Lo krok po kroku</h2>
+    <p>Nie zapamiętujesz żadnych kart. Trzymasz w głowie jedną liczbę, zaczynasz od zera po każdym tasowaniu i zmieniasz ją przy każdej odkrytej karcie, także u innych graczy i u krupiera.</p>
+    <table>
+      <thead><tr><th scope="col">Karty</th><th scope="col">Wartość</th><th scope="col">Ile ich jest w talii</th></tr></thead>
+      <tbody>
+        <tr><td>2, 3, 4, 5, 6</td><td>+1</td><td>20</td></tr>
+        <tr><td>7, 8, 9</td><td>0</td><td>12</td></tr>
+        <tr><td>10, J, Q, K, A</td><td>−1</td><td>20</td></tr>
+      </tbody>
+    </table>
+    <p>Plusów i minusów jest po tyle samo, więc przeliczona do końca talia zawsze daje zero. To dobry sprawdzian w domu, wystarczy zwykła talia bez jokerów. Załóżmy, że na stole pojawiły się kolejno 4, Q, 9, 6, A, 2, 5 i 3. Liczysz +1, 0, 0, +1, 0, +1, +2, +3 i zostajesz z wynikiem +3. Ta bieżąca suma nazywa się running count.</p>
+    <h3>True count, czyli licznik na jedną talię</h3>
+    <p>Wynik +6 przy jednej talii w bucie oznacza wyraźny nadmiar wysokich kart, a przy pięciu taliach niewiele. Dlatego running count dzielisz przez liczbę talii, które jeszcze nie wyszły. Przy +6 i trzech taliach true count to +2, przy +7 i dwóch taliach wychodzi 3,5, czyli po zaokrągleniu w dół +3. Ujemne wartości też zaokrąglamy w dół, więc −3 przy dwóch taliach daje −2.</p>
+    <p>Przy stole liczbę pozostałych talii ocenia się na oko, po wysokości stosu odrzuconych kart. Dopiero true count podpowiada, ile postawić.</p>
+
+    <h2 id="trener">Card counter do blackjacka: trener liczenia</h2>
+    <p>Wybierz liczbę talii i tempo, a po każdej serii wpisz swój running count. Pole z true count możesz zostawić puste. Licznik biegnie dalej przez cały but, aż do karty odcinającej po 75% kart.</p>
+    <div class="calc">
+      <div class="fields">
+        <label>But
+          <select id="t-talie">
+            <option value="1">1 talia</option>
+            <option value="2">2 talie</option>
+            <option value="6" selected>6 talii</option>
+          </select>
+        </label>
+        <label>Pytanie co
+          <select id="t-seria">
+            <option value="10">10 kart</option>
+            <option value="20" selected>20 kart</option>
+            <option value="40">40 kart</option>
+            <option value="999">cały but</option>
+          </select>
+        </label>
+        <label>Naraz na stole
+          <select id="t-ile">
+            <option value="1" selected>1 karta</option>
+            <option value="2">2 karty</option>
+          </select>
+        </label>
+        <label>Tempo
+          <select id="t-tempo">
+            <option value="0">ręcznie, przyciskiem</option>
+            <option value="2000">co 2 sekundy</option>
+            <option value="1200" selected>co 1,2 sekundy</option>
+            <option value="700">co 0,7 sekundy</option>
+          </select>
+        </label>
+      </div>
+      <p><button type="button" id="t-start">Rozdaj serię</button> <button type="button" id="t-dalej" hidden>Dalej</button> <button type="button" id="t-nowy">Nowy but</button></p>
+      <div id="t-karty">–</div>
+      <p id="t-stan"></p>
+      <form id="t-pytanie" hidden>
+        <p id="t-zostalo"></p>
+        <div class="fields">
+          <label>Running count <input type="text" id="t-rc" autocomplete="off"></label>
+          <label>True count (opcjonalnie) <input type="text" id="t-tc" autocomplete="off"></label>
+        </div>
+        <p><button type="submit">Sprawdź</button></p>
+      </form>
+      <p id="t-wynik" aria-live="polite"></p>
+      <p id="t-bilans"></p>
+    </div>
+    <p>Zacznij od jednej talii w trybie ręcznym. Kiedy przestaniesz się mylić, przełącz na dwie karty naraz i szukaj par, które się znoszą, na przykład 5 i K. Przy prawdziwym stole karty leżą odkryte grupami i właśnie takie skracanie pozwala nadążyć. Decyzje w grze muszą już wtedy iść z pamięci, dlatego najpierw naucz się <a href="../strategia-blackjack/">strategii podstawowej dla zasad swojego stołu</a>.</p>
+
+    <h2>Ile procent daje jeden punkt licznika</h2>
+    <p>Każdy punkt true count poprawia średni wynik rundy o mniej więcej 0,4–0,6 punktu procentowego. Tabela pokazuje to dla sześciu talii, z krupierem stającym na miękkiej 17 i tasowaniem po 75% buta. W ostatniej kolumnie są stawki, które przyjęliśmy w symulacji, w rozpiętości od 1 do 8.</p>
+    <table>
+      <thead><tr><th scope="col">True count</th><th scope="col">Udział rund</th><th scope="col">Średni wynik rundy</th><th scope="col">Stawka przy stole od 10 zł</th></tr></thead>
+      <tbody>
+        <tr><td>−2 i mniej</td><td>27,86%</td><td>−1,82%</td><td>10 zł</td></tr>
+        <tr><td>−1</td><td>18,94%</td><td>−0,64%</td><td>10 zł</td></tr>
+        <tr><td>0</td><td>26,60%</td><td>−0,18%</td><td>10 zł</td></tr>
+        <tr><td>+1</td><td>11,79%</td><td>+0,40%</td><td>10 zł</td></tr>
+        <tr><td>+2</td><td>6,48%</td><td>+0,86%</td><td>20 zł</td></tr>
+        <tr><td>+3</td><td>3,67%</td><td>+1,29%</td><td>40 zł</td></tr>
+        <tr><td>+4</td><td>2,09%</td><td>+1,71%</td><td>60 zł</td></tr>
+        <tr><td>+5 i więcej</td><td>2,56%</td><td>+2,53%</td><td>80 zł</td></tr>
+      </tbody>
+    </table>
+    <p>W 73% rund true count wynosi zero lub mniej i przewagę ma kasyno. Stawkę podnosisz mniej więcej w co siódmej rundzie. Na 100 rund przy stole od 10 zł tracisz średnio 6,74 zł w tych słabych, zyskujesz 0,47 zł przy +1 i 10,34 zł przy +2 lub więcej. Zostaje 4,07 zł. Połowa zysku z podniesionych stawek pochodzi z rund, w których true count wynosi co najmniej +5, a trafiają się one średnio raz na 39. Jeśli akurat wtedy się pomylisz albo zabraknie ci odwagi na 80 zł, z przewagi niewiele zostanie.</p>
+
+    <h3>Rozpiętość stawek i głębokość buta</h3>
+    <table>
+      <thead><tr><th scope="col">Stawki i moment tasowania</th><th scope="col">Przewaga gracza</th><th scope="col">Średnio na 100 rund</th><th scope="col">Odchylenie na 100 rund</th></tr></thead>
+      <tbody>
+        <tr><td>zawsze 10 zł</td><td>−0,42%</td><td>−4,24 zł</td><td>115 zł</td></tr>
+        <tr><td>10–80 zł, po 75% buta</td><td>+0,28%</td><td>+4,07 zł</td><td>229 zł</td></tr>
+        <tr><td>10–80 zł, po 83% buta</td><td>+0,47%</td><td>+7,40 zł</td><td>252 zł</td></tr>
+        <tr><td>10–120 zł, po 75% buta</td><td>+0,46%</td><td>+7,37 zł</td><td>293 zł</td></tr>
+      </tbody>
+    </table>
+    <p>Przewaga to średni wynik podzielony przez średnią stawkę, która przy 10–80 zł i tasowaniu po 75% wynosi 14,59 zł. W wariancie do 120 zł stawiasz 80 zł przy +4 i 120 zł od +5. Kto liczy, ale stawia zawsze tyle samo, nie zyskuje nic i oddaje kasynu zwykłe 0,42%. Przy wypłacie 6 do 5 za blackjacka liczenie też nie pomaga, bo te same stawki 10–80 zł kończą się wynikiem −1,19%. Ile kosztują inne zasady stołu, sprawdzisz w <a href="../symulator-blackjack/">darmowym symulatorze blackjacka</a>.</p>
+
+    <h2>Dlaczego można liczyć dobrze i przegrywać</h2>
+    <p>Mała przewaga ginie w wahaniach na bardzo długo. To wyniki dla stawek 10–80 zł i tasowania po 75% buta:</p>
+    <table>
+      <thead><tr><th scope="col">Rozegrane rundy</th><th scope="col">Średni wynik</th><th scope="col">Odchylenie standardowe</th><th scope="col">Szansa, że jesteś na minusie</th></tr></thead>
+      <tbody>
+        <tr><td>100</td><td>+4 zł</td><td>229 zł</td><td>49%</td></tr>
+        <tr><td>1000</td><td>+41 zł</td><td>725 zł</td><td>48%</td></tr>
+        <tr><td>10 000</td><td>+407 zł</td><td>2292 zł</td><td>43%</td></tr>
+        <tr><td>100 000</td><td>+4066 zł</td><td>7248 zł</td><td>29%</td></tr>
+      </tbody>
+    </table>
+    <p>Średni zysk dogania jedno odchylenie standardowe dopiero po około 318 tysiącach rund. Przy 100 rundach na godzinę to ponad 3100 godzin grania bez błędu. Zanim tam dojdziesz, możesz stracić cały kapitał. Z 5000 zł i minimum 10 zł ryzyko bankructwa przy grze bez końca wynosi 46%, a z 10 000 zł nadal 21%.</p>
+    <p>Do tego dochodzą rzeczy, których symulacja nie widzi, czyli pomyłki w dodawaniu, źle oceniona liczba talii i zmęczenie po kilku godzinach. Liczenie kart nie nadaje się więc na źródło dochodu ani na sposób odrobienia strat.</p>
+
+    <h2>Counting cards w blackjacku online</h2>
+    <p>Licznik ma sens tylko wtedy, gdy zagrane karty zostają poza butem. W blackjacku z generatorem losowym, który przed każdym rozdaniem tasuje komplet kart, każda runda zaczyna się od zera i poprzednie nic nie mówią o następnej. Żadna rozpiętość stawek tego nie zmieni, a przy strategii podstawowej zostaje zwykła przewaga kasyna.</p>
+    <p>Stoły na żywo mają prawdziwe karty, więc o wszystkim decyduje to, kiedy but idzie do tasowania. Przejście z 75% na 83% podnosi przewagę z 0,28% do 0,47%, a wcześniejsze tasowanie działa odwrotnie. Tasowarka ciągła, do której zagrane karty wracają na bieżąco, trzyma licznik blisko zera i liczenie traci sens.</p>
+
+    <h2>Liczenie kart w polskim kasynie</h2>
+    <p>W <a href="https://api.sejm.gov.pl/eli/acts/DU/2025/595/text/U/D20250595Lj.pdf">ustawie o grach hazardowych</a> nie ma słowa o liczeniu kart w pamięci. Jest za to art. 22 ust. 4, według którego kasyno może odmówić wstępu albo usunąć osobę, która nie przestrzega regulaminu gry lub stosuje techniki mogące wpłynąć na przypadkowość wyniku. Przepis wymienia dwie takie techniki. Pierwsza to notowanie przebiegu gry w notesie, na elektronicznym urządzeniu obliczeniowym albo w nagraniu audio lub wideo. Druga to używanie łączności telefonicznej, radiowej lub podobnej do analizowania gry. Aplikacja licząca karty w telefonie to więc prosty sposób, żeby stracić miejsce przy stole.</p>
+    <p>Resztę ustala regulamin gry, który zatwierdza minister finansów, dlatego przeczytaj go przed grą. Jak to wygląda w praktyce, opisuje Michael Shackleford z Wizard of Odds we <a href="https://wizardofodds.com/games/blackjack/card-counting/introduction/">wprowadzeniu do liczenia kart</a>. Gdy obsługa rozpozna, że ktoś liczy, zwykle tasuje przy każdym podniesieniu stawki albo prosi gracza o odejście. Najłatwiej zdradza go nagły skok stawki po serii niskich kart, czyli dokładnie to, co daje przewagę.</p>
+
+    <h2>How to count cards in blackjack: słowniczek i założenia</h2>
+    <p>Większość materiałów o liczeniu jest po angielsku. Card counting i counting cards to po prostu liczenie kart, a card counter to osoba, która liczy, albo program do ćwiczeń. Bet spread oznacza rozpiętość stawek, cut card kartę odcinającą, a penetration część buta rozdawaną przed tasowaniem.</p>
+    <p>Liczby pochodzą z silnika naszego <a href="https://github.com/Roadplaslicer/blackjack-simulator">symulatora blackjacka na GitHubie</a>, do którego dołożyliśmy licznik Hi-Lo. Stół w symulacji wyglądał tak:</p>
+    <ul>
+      <li>sześć talii, krupier staje na miękkiej 17 i sprawdza, czy ma blackjacka, zanim gracz podejmie decyzję;</li>
+      <li>blackjack płaci 3 do 2, podwojenie po rozdzieleniu jest dozwolone, poddania nie ma;</li>
+      <li>gracz trzyma się strategii podstawowej, nie bierze ubezpieczenia i nie opuszcza żadnej rundy;</li>
+      <li>true count liczony jest przed rozdaniem z dokładnej liczby pozostałych kart;</li>
+      <li>202,7 mln rund przy tasowaniu po 75% buta i 204,2 mln po 83%.</li>
+    </ul>
+    <p>Ryzyko bankructwa przy grze bez końca to exp(−2μB/σ²), gdzie μ jest średnim wynikiem rundy, σ² jego wariancją, a B kapitałem. Przewaga 0,28% ma margines błędu około ±0,02 punktu procentowego. Szansę na blackjacka z pierwszej tabeli policzyliśmy osobno, losując 150 tysięcy połówek buta z sześciu talii.</p>
+
+    <h2>Pytania o liczenie kart</h2>
+    <h3>Na czym polega liczenie kart w blackjacku?</h3>
+    <p>Każdej odkrytej karcie przypisujesz wartość: od 2 do 6 plus jeden, od 7 do 9 zero, od dziesiątki do asa minus jeden, i dodajesz je w pamięci. Suma podzielona przez liczbę talii, które zostały w bucie, mówi, czy czekają tam głównie wysokie karty. Kiedy tak jest, stawiasz więcej, a w pozostałych rundach minimum.</p>
+    <h3>Ile można zarobić na liczeniu kart?</h3>
+    <p>Bardzo mało w stosunku do ryzyka. Przy stole od 10 zł, sześciu taliach, wypłacie 3 do 2 i stawkach od 10 do 80 zł bezbłędne liczenie dało w symulacji średnio 4,07 zł na 100 rund, a odchylenie standardowe wyniosło 229 zł. Po 10 000 rund na minusie jest nadal około 43% graczy.</p>
+    <h3>Czy liczenie kart w blackjacku jest legalne w Polsce?</h3>
+    <p>Ustawa o grach hazardowych nie wymienia liczenia kart w pamięci. Art. 22 ust. 4 pozwala natomiast kasynu odmówić wstępu albo usunąć osobę, która łamie regulamin gry, robi notatki z jej przebiegu, używa elektronicznych urządzeń obliczeniowych albo korzysta z łączności telefonicznej do analizy gry.</p>
+    <h3>Czy można liczyć karty w blackjacku online?</h3>
+    <p>Jeśli generator tasuje pełny but przed każdym rozdaniem, nie ma czego liczyć, bo licznik za każdym razem wraca do zera. Przy stole na żywo z prawdziwym butem liczyć się da, ale im wcześniej but idzie do tasowania, tym mniej z tego zostaje.</p>
+    <footer class="foot">
+      <p>Hazard wiąże się z ryzykiem. Graj odpowiedzialnie. Jeśli hazard szkodzi, <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> daje informację i wsparcie. 18+.</p>
+    </footer>
+  </main>
+
+  <script>
+(function () {
+  var RANKS = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
+  var SUITS = ['♠', '♥', '♦', '♣'];
+
+  function hiLo(rank) {
+    if (/^[2-6]$/.test(rank)) return 1;
+    if (/^[7-9]$/.test(rank)) return 0;
+    return -1;
+  }
+  function trueCount(running, cardsLeft) { return Math.floor(running * 52 / cardsLeft); }
+  function buildShoe(decks) {
+    var shoe = [], i, j, tmp;
+    for (i = 0; i < decks * 52; i++) shoe.push({ rank: RANKS[i % 13], suit: SUITS[Math.floor(i / 13) % 4] });
+    for (i = shoe.length - 1; i > 0; i--) {
+      j = Math.floor(Math.random() * (i + 1));
+      tmp = shoe[i]; shoe[i] = shoe[j]; shoe[j] = tmp;
+    }
+    return shoe;
+  }
+  function parseCount(text) {
+    var clean = text.replace(/\s/g, '').replace(/[\u2212\u2013]/g, '-');
+    return /^[+-]?\d+$/.test(clean) ? parseInt(clean, 10) : null;
+  }
+  function signed(n) { return n > 0 ? '+' + n : n < 0 ? '\u2212' + Math.abs(n) : '0'; }
+  function decimal(x) { return x.toFixed(1).replace('.', ',').replace('-', '\u2212'); }
+
+  if (typeof module !== 'undefined') {
+    module.exports = { hiLo: hiLo, trueCount: trueCount, buildShoe: buildShoe, parseCount: parseCount, signed: signed, decimal: decimal };
+    return;
+  }
+
+  function el(id) { return document.getElementById(id); }
+  var shoe, dealt, running, stopAt, cut, timer = null;
+  var score = { asked: 0, hit: 0, off: 0 };
+
+  function newShoe() {
+    clearTimeout(timer);
+    var decks = parseInt(el('t-talie').value, 10);
+    shoe = buildShoe(decks);
+    cut = Math.floor(shoe.length * 0.75);
+    dealt = 0; running = 0;
+    el('t-karty').textContent = '–';
+    el('t-pytanie').hidden = true;
+    el('t-dalej').hidden = true;
+    el('t-start').disabled = false;
+    el('t-stan').textContent = 'Nowy but: ' + shoe.length + ' kart. Licz od zera.';
+  }
+  function step() {
+    var pair = parseInt(el('t-ile').value, 10), box = el('t-karty'), k, card, span;
+    box.textContent = '';
+    for (k = 0; k < pair && dealt < stopAt; k++) {
+      card = shoe[dealt++];
+      running += hiLo(card.rank);
+      span = document.createElement('span');
+      span.className = 'karta' + (card.suit === '♥' || card.suit === '♦' ? ' czerwona' : '');
+      span.textContent = card.rank + card.suit;
+      box.appendChild(span);
+    }
+    el('t-stan').textContent = 'Wyszło kart: ' + dealt + ' z ' + shoe.length;
+    var pace = parseInt(el('t-tempo').value, 10);
+    if (pace) timer = setTimeout(dealt < stopAt ? step : ask, pace);
+  }
+  function ask() {
+    el('t-karty').textContent = '?';
+    el('t-dalej').hidden = true;
+    el('t-zostalo').textContent = 'W bucie zostało ' + (shoe.length - dealt) + ' kart, czyli talii: ' + decimal((shoe.length - dealt) / 52) + '.';
+    el('t-rc').value = ''; el('t-tc').value = '';
+    el('t-pytanie').hidden = false;
+    el('t-rc').focus();
+  }
+  function start() {
+    if (dealt >= cut) newShoe();
+    el('t-wynik').textContent = '';
+    el('t-start').disabled = true;
+    stopAt = Math.min(dealt + parseInt(el('t-seria').value, 10), cut);
+    el('t-dalej').hidden = el('t-tempo').value !== '0';
+    step();
+  }
+  function check(event) {
+    event.preventDefault();
+    var rc = parseCount(el('t-rc').value), tc = parseCount(el('t-tc').value);
+    if (rc === null) { el('t-wynik').textContent = 'Wpisz running count jako liczbę całkowitą, na przykład 3 albo -2.'; return; }
+    var left = shoe.length - dealt, good = trueCount(running, left), text;
+    score.asked++; score.off += Math.abs(rc - running);
+    if (rc === running) { score.hit++; text = 'Dobrze, running count to ' + signed(running) + '. '; }
+    else text = 'Pomyłka o ' + Math.abs(rc - running) + ': running count to ' + signed(running) + '. ';
+    text += 'True count to ' + signed(good) + ' (' + signed(running) + ' przez ' + decimal(left / 52) + ' talii, zaokrąglone w dół)';
+    if (el('t-tc').value.trim() !== '') text += tc === good ? ', też się zgadza' : ', u ciebie wyszło inaczej';
+    text += '.';
+    if (dealt >= cut) text += ' To była karta odcinająca, następna seria zacznie nowy but.';
+    el('t-wynik').textContent = text;
+    el('t-bilans').textContent = 'Trafione serie: ' + score.hit + ' z ' + score.asked + ', średnia pomyłka: ' + decimal(score.off / score.asked) + '.';
+    el('t-pytanie').hidden = true;
+    el('t-start').disabled = false;
+  }
+  el('t-start').addEventListener('click', start);
+  el('t-nowy').addEventListener('click', function () { el('t-wynik').textContent = ''; newShoe(); });
+  el('t-talie').addEventListener('change', function () { el('t-wynik').textContent = ''; newShoe(); });
+  el('t-tempo').addEventListener('change', function () {
+    if (!el('t-start').disabled || !el('t-pytanie').hidden) return;
+    clearTimeout(timer);
+    el('t-dalej').hidden = this.value !== '0';
+    if (this.value !== '0') timer = setTimeout(dealt < stopAt ? step : ask, parseInt(this.value, 10));
+  });
+  el('t-dalej').addEventListener('click', function () { if (dealt < stopAt) step(); else ask(); });
+  el('t-pytanie').addEventListener('submit', check);
+  newShoe();
+})();
+  </script>
+</body>
+</html>

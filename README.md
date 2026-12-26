@@ -329,6 +329,10 @@ Texas Hold'em rules with a diagram of the betting rounds, hand rankings, kickers
 
 [What casino game has the lowest house edge?](docs/casino-games-house-edge/index.html): 36 bets across 14 games ranked by house edge, with the cost per hour.
 
+## House edge
+
+[House edge](docs/house-edge/index.html): the formula worked for roulette and the craps field, house edge vs hold, and a calculator.
+
 ## Baccarat game
 
 [Baccarat game](docs/baccarat-game/index.html): free baccarat game, card values, the full third-card table, and exact 8-deck odds and house edge counted by script.
@@ -475,6 +479,10 @@ The Polish hub is the section map for blackjack. A natural is 32/663 from one de
 
 [Strategia blackjack](docs/pl/strategia-blackjack/index.html): tabela strategii podstawowej dla 24 zestawów zasad i jej realny efekt.
 
+## Kalkulator blackjacka i liczenie kart
+
+[Kalkulator blackjacka](docs/pl/kalkulator-blackjack/index.html): wartość oczekiwana każdego ruchu. [Liczenie kart](docs/pl/liczenie-kart-blackjack/index.html): Hi-Lo z trenerem i symulacją.
+
 The fractions, the rule effects, and the links to the Polish rules, chart, calculator, and simulator are on [Blackjack](docs/pl/blackjack/index.html). The same script reprints the fractions.
 
 ## Tableau blackjack
@@ -614,6 +622,10 @@ Wie stark die Grundstrategie den Hausvorteil senkt und warum das Spiel trotzdem 
 ## Simulateur de blackjack (FR)
 
 [Simulateur de blackjack](docs/fr/simulateur-blackjack/index.html) : table française sans carte cachée ou américaine, conseils de stratégie de base, millions de mains simulées et graphique de bankroll.
+
+## Compter les cartes au blackjack (FR)
+
+[Compter les cartes au blackjack](docs/fr/compter-les-cartes-blackjack/index.html): Hi-Lo, exercice, avantage réel sans carte cachée et risque de ruine.
 
 ## Simulateur de roulette (FR)
 

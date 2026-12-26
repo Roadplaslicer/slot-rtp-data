@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blackjack calculator: najlepszy ruch i wartość oczekiwana</title>
+  <meta name="description" content="Blackjack calculator po polsku: podaj swoje karty, kartę krupiera i zasady stołu, a kalkulator blackjack policzy wartość każdego ruchu i wskaże najlepszy.">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/pl/kalkulator-blackjack/">
+  <link rel="alternate" hreflang="en" href="https://roadplaslicer.github.io/slot-rtp-data/blackjack-calculator/">
+  <link rel="alternate" hreflang="es" href="https://roadplaslicer.github.io/slot-rtp-data/es/calculadora-blackjack/">
+  <link rel="alternate" hreflang="pl" href="https://roadplaslicer.github.io/slot-rtp-data/pl/kalkulator-blackjack/">
+  <link rel="alternate" hreflang="x-default" href="https://roadplaslicer.github.io/slot-rtp-data/blackjack-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Blackjack calculator: najlepszy ruch i wartość oczekiwana">
+  <meta property="og:description" content="Blackjack calculator po polsku: podaj swoje karty, kartę krupiera i zasady stołu, a kalkulator blackjack policzy wartość każdego ruchu i wskaże najlepszy.">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/pl/kalkulator-blackjack/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/pl/kalkulator-blackjack/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:locale" content="pl_PL">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Blackjack calculator: najlepszy ruch i wartość oczekiwana">
+  <meta name="twitter:description" content="Blackjack calculator po polsku: podaj swoje karty, kartę krupiera i zasady stołu, a kalkulator blackjack policzy wartość każdego ruchu i wskaże najlepszy.">
+  <meta name="twitter:image" content="https://roadplaslicer.github.io/slot-rtp-data/pl/kalkulator-blackjack/cover.webp">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <style>
+    .calc { background: #fffdf8; border: 1px solid var(--line); border-top: 4px solid #1F6F50; padding: 18px 18px 8px; margin: 1.2em 0 1.6em; }
+    .calc fieldset { border: 0; padding: 0; margin: 0 0 16px; }
+    .calc legend { font-weight: 650; margin-bottom: 6px; padding: 0; }
+    .pad { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 5px; }
+    .pad button { min-height: 44px; border: 1px solid var(--line); border-radius: 5px; background: #fff; font: 600 1rem/1 Georgia, serif; color: var(--ink); cursor: pointer; }
+    .pad button:hover { border-color: #1F6F50; }
+    .pad button[aria-pressed="true"] { background: #1F6F50; border-color: #1F6F50; color: #fff; }
+    .hand { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 46px; margin-top: 8px; }
+    .hand .card { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 46px; background: #fff; border: 1px solid #b9ae95; border-radius: 4px; font: 600 1.05rem Georgia, serif; }
+    .linkbtn { background: none; border: 0; color: #B5452B; text-decoration: underline; cursor: pointer; font: inherit; padding: 4px 2px; margin-right: 10px; }
+    .tablerules { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px 16px; }
+    .tablerules label { display: flex; flex-direction: column; gap: 3px; font-size: .92rem; color: var(--muted); }
+    .tablerules label.check { flex-direction: row; align-items: center; gap: 8px; color: var(--ink); }
+    .calc select, .calc input[type="text"] { font: inherit; font-size: 1rem; padding: 6px 8px; border: 1px solid #b9ae95; border-radius: 4px; background: #fff; color: var(--ink); }
+    .calc input[type="checkbox"] { width: 18px; height: 18px; accent-color: #1F6F50; }
+    .calc input[type="text"] { width: 100%; }
+    .calc :focus-visible { outline: 3px solid #D9A62E; outline-offset: 2px; }
+    .out { border-top: 1px solid var(--line); padding-top: 12px; }
+    .verdict { font-size: 1.2rem; margin: 0 0 8px; min-height: 1.5em; }
+    .status { color: var(--muted); font-size: .92rem; min-height: 1.3em; margin: 0 0 8px; }
+    .status.err { color: #B5452B; }
+    #evTabela tr.best td { font-weight: 700; }
+    #evTabela tr.best td:first-child::after { content: "  ← najlepszy"; font-size: .8rem; color: #1F6F50; }
+    @media (max-width: 640px) { .pad { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+    .scroll { overflow-x: auto; }
+    .calc .tablerules label.check { display: flex; flex-direction: row; align-items: flex-start; gap: 8px; }
+    .calc .tablerules label.check input { flex: none; margin: 2px 0 0; }
+    #krTabela { margin-top: 18px; }
+    .out.pusty table { display: none; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Kalkulator blackjacka",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Dowolny (przeglądarka internetowa)",
+  "url": "https://roadplaslicer.github.io/slot-rtp-data/pl/kalkulator-blackjack/",
+  "image": "https://roadplaslicer.github.io/slot-rtp-data/pl/kalkulator-blackjack/cover.webp",
+  "description": "Dokładna wartość oczekiwana dobrania, stania, podwojenia, rozdzielenia i poddania dla dowolnej ręki w blackjacku, od 1 do 8 talii i z zasadami wybranego stołu.",
+  "inLanguage": "pl",
+  "dateModified": "2026-12-25",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "PLN"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "Slot RTP data",
+    "url": "https://roadplaslicer.github.io/slot-rtp-data/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Jak działa blackjack calculator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Zaznaczasz swoje karty, odkrytą kartę krupiera i zasady stołu. Kalkulator przechodzi przez wszystkie karty, które mogą jeszcze wyjść z buta, waży każdy wynik jego prawdopodobieństwem i podaje średni wynik dobrania, stania, podwojenia, rozdzielenia i poddania. Najlepszy jest ruch z najwyższą wartością."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Dobierać czy stać z 16 przeciw dziesiątce?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Z dwiema kartami, 10-6 albo 9-7, dobieraj. Przy sześciu taliach dobranie 10-6 jest warte −0,5347 stawki, a stanie −0,5410. Parę ósemek rozdziel. Jeśli stół pozwala się poddać, z 10-6 zrób to, bo tracisz wtedy równo pół stawki. Z 16 złożonym z trzech lub więcej kart często lepiej stać."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Co to jest blackjack helper?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tak nazywa się programy i strony, które podpowiadają ruch dla podanej ręki. Kalkulator na tej stronie robi to samo, ale obok podpowiedzi pokazuje wartość każdego ruchu, więc widać, ile kosztuje inna decyzja. Najlepiej służy do nauki i sprawdzania rąk po grze."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Czy kalkulator blackjack pozwala wygrać z kasynem?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nie. Wskazuje ruch, który średnio traci najmniej albo zyskuje najwięcej w danej ręce, ale nie usuwa przewagi kasyna. Przy sześciu taliach, S17, podwojeniu po rozdzieleniu i wypłacie 3 do 2 kasyno zatrzymuje około 0,40% stawki nawet przy bezbłędnej grze, a przy wypłacie 6 do 5 około 1,76%."
+      }
+    }
+  ]
+}
+  </script>
+<script data-goatcounter="https://gh-sites-stats.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Hazard wiąże się z ryzykiem. Graj odpowiedzialnie.</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">Aktualizacja 25.12.2026 · <a href="../">Wszystkie strony po polsku</a></p>
+    <h1>Blackjack calculator po polsku: najlepszy ruch i wartość oczekiwana każdej decyzji</h1>
+    <p>Ten blackjack calculator liczy, ile średnio zyskasz albo stracisz, gdy z konkretnymi kartami dobierzesz, staniesz, podwoisz, rozdzielisz parę lub się poddasz. Zaznacz swoją rękę, odkrytą kartę krupiera i zasady stołu, a ruch z najwyższą wartością oczekiwaną pojawi się na górze listy.</p>
+    <p>Obok każdej gorszej decyzji zobaczysz jej cenę w złotych przy twojej stawce. W wielu rękach nawet najlepszy ruch ma wartość ujemną i wtedy chodzi o to, żeby stracić jak najmniej.</p>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="Blackjack calculator: karty gracza i krupiera oraz pięć możliwych ruchów z paskami wartości oczekiwanej, najlepszy zaznaczony">
+
+    <h2>Kalkulator blackjack: twoje karty, karta krupiera, zasady stołu</h2>
+    <p>Na start ustawiona jest ręka 10-6 przeciw dziesiątce. Przycisk 10 oznacza też waleta, damę i króla. Po każdej dobranej karcie dodaj ją do ręki, a wynik przeliczy się od nowa.</p>
+
+    <section class="calc" aria-label="Kalkulator blackjacka">
+      <fieldset>
+        <legend>Twoje karty</legend>
+        <div class="pad" id="gracz" role="group" aria-label="Dodaj kartę do swojej ręki"></div>
+        <div class="hand" id="reka" aria-live="polite"></div>
+        <button type="button" class="linkbtn" id="cofnij">Cofnij ostatnią kartę</button><button type="button" class="linkbtn" id="wyczysc">Wyczyść rękę</button>
+      </fieldset>
+      <fieldset>
+        <legend>Odkryta karta krupiera</legend>
+        <div class="pad" id="krupier" role="group" aria-label="Odkryta karta krupiera"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Zasady stołu</legend>
+        <div class="tablerules">
+          <label>Liczba talii <select id="talie"><option>1</option><option>2</option><option>4</option><option selected>6</option><option>8</option></select></label>
+          <label>Miękka 17 <select id="m17"><option value="s17" selected>Krupier staje (S17)</option><option value="h17">Krupier dobiera (H17)</option></select></label>
+          <label>Zakryta karta krupiera <select id="zakryta"><option value="tak" selected>Sprawdzana (peek)</option><option value="nie">Brak (ENHC)</option></select></label>
+          <label>Wypłata za blackjacka <select id="bj"><option value="1.5" selected>3 do 2</option><option value="1.2">6 do 5</option></select></label>
+          <label>Podwojenie <select id="podwajanie"><option value="any" selected>Dowolne dwie karty</option><option value="9-11">Tylko twarde 9–11</option><option value="10-11">Tylko twarde 10 i 11</option></select></label>
+          <label>Rozdzielanie <select id="podzial"><option value="2">Do 2 rąk</option><option value="3">Do 3 rąk</option><option value="4" selected>Do 4 rąk</option></select></label>
+          <label class="check"><input type="checkbox" id="das" checked> Podwojenie po rozdzieleniu (DAS)</label>
+          <label class="check"><input type="checkbox" id="ls"> Późne poddanie</label>
+          <label class="check"><input type="checkbox" id="rsa"> Ponowne rozdzielanie asów</label>
+          <label class="check"><input type="checkbox" id="hsa"> Dobieranie do rozdzielonych asów</label>
+        </div>
+      </fieldset>
+      <fieldset class="tablerules">
+        <label>Stawka w złotych <input type="text" id="stawka" inputmode="decimal" value="10" autocomplete="off"></label>
+        <label>Inne karty, które już zeszły (np. 5 5 K A) <input type="text" id="zeszly" autocomplete="off" spellcheck="false"></label>
+      </fieldset>
+      <div class="out" id="wynik" aria-live="polite">
+        <p class="verdict" id="werdykt"></p>
+        <p class="status" id="stan" role="status"></p>
+        <div class="scroll"><table id="evTabela">
+          <thead><tr><th>Ruch</th><th class="num">Wartość na 1 stawkę</th><th class="num">Średni wynik</th><th class="num">Cena błędu</th></tr></thead>
+          <tbody></tbody>
+        </table></div>
+        <table id="krTabela">
+          <thead><tr><th>Krupier kończy z</th><th class="num">Szansa</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <h2>Skąd bierze się wartość oczekiwana</h2>
+    <p>Wartość oczekiwana (po angielsku expected value, w skrócie EV) to średni wynik ruchu, gdybyś mógł powtórzyć tę samą sytuację bardzo wiele razy. Podajemy ją w stawkach, więc +0,25 przy stawce 10 zł oznacza średnio 2,50 zł zysku. Jeden konkretny wynik nadal będzie wygraną, remisem albo przegraną.</p>
+    <p>Dla stania możesz ją policzyć sam z dolnej tabeli kalkulatora. Masz 10-10, a krupier pokazuje 6. Przy sześciu taliach i S17 krupier kończy furą w 41,98% przypadków, a z wynikiem 17, 18 lub 19 łącznie w 38,06%, więc wygrywasz w 80,04%. Remis przy 20 zdarza się w 10,20%, a 21 krupiera zabiera ci stawkę w 9,76%.</p>
+    <pre><code>0,8004 × 1 + 0,1020 × 0 − 0,0976 × 1 = +0,7028</code></pre>
+    <p>Rozdzielenie tych dziesiątek daje +0,5658. To też zysk, ale o 1,37 zł mniejszy przy każdej stawce 10 zł. Przy podwajaniu i rozdzielaniu dokładasz pieniądze, a wynik nadal liczy się względem pierwszej stawki, dlatego nieudany ruch może mieć wartość niższą niż −1.</p>
+
+    <h2>Ile kosztują typowe błędy przy stole</h2>
+    <p>Tabela strategii mówi, co zrobić, a kalkulator dodaje, ile zapłacisz za inną decyzję. Oto osiem odruchów policzonych dla sześciu talii, S17, podwojenia po rozdzieleniu i krupiera z zakrytą kartą. Ostatnia kolumna pokazuje, o ile gorzej wypada odruch od najlepszego ruchu na jednej takiej ręce przy stawce 10 zł.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Ręka i karta krupiera</th><th>Odruch</th><th>Najlepszy ruch</th><th class="num">Cena błędu</th></tr></thead>
+      <tbody>
+        <tr><td>10-2 przeciw 3</td><td>Stój (−0,2545)</td><td>Dobierz (−0,2314)</td><td class="num">0,23 zł</td></tr>
+        <tr><td>6-5 przeciw 10</td><td>Dobierz (+0,1186)</td><td>Podwój (+0,1785)</td><td class="num">0,60 zł</td></tr>
+        <tr><td>9-7 przeciw 7</td><td>Stój (−0,4805)</td><td>Dobierz (−0,4084)</td><td class="num">0,72 zł</td></tr>
+        <tr><td>10-3 przeciw 6</td><td>Dobierz (−0,2346)</td><td>Stój (−0,1543)</td><td class="num">0,80 zł</td></tr>
+        <tr><td>A-7 przeciw 9</td><td>Stój (−0,1826)</td><td>Dobierz (−0,0985)</td><td class="num">0,84 zł</td></tr>
+        <tr><td>A-6 przeciw 7</td><td>Stój (−0,1038)</td><td>Dobierz (+0,0547)</td><td class="num">1,58 zł</td></tr>
+        <tr><td>8-8 przeciw asowi</td><td>Stój (−0,6633)</td><td>Rozdziel (−0,3639)</td><td class="num">2,99 zł</td></tr>
+        <tr><td>5-5 przeciw 6</td><td>Rozdziel (+0,1366)</td><td>Podwój (+0,5989)</td><td class="num">4,62 zł</td></tr>
+      </tbody>
+    </table></div>
+    <p>Stanie na 12 przeciw trójce prawie nic nie kosztuje, bo oba ruchy są podobnie słabe. Rozdzielenie piątek przeciw szóstce jest dwadzieścia razy droższe, bo zamieniasz mocne 10 na dwie ręce zaczynające od pięciu. Na początek ucz się tych pól, w których pomyłka kosztuje najwięcej. Całą siatkę ruchów dla 24 zestawów zasad znajdziesz w <a href="../strategia-blackjack/">tabeli strategii podstawowej</a>.</p>
+
+    <h2>Jedna ręka karta po karcie</h2>
+    <p>Kalkulator przydaje się najbardziej, gdy ręka ma już trzy albo cztery karty. Załóżmy, że dostajesz 5-3, a krupier pokazuje dziesiątkę. W bucie jest sześć talii, a stół gra na S17.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Twoja ręka</th><th class="num">Dobierz</th><th class="num">Stój</th><th>Najlepszy ruch</th></tr></thead>
+      <tbody>
+        <tr><td>5-3 (suma 8)</td><td class="num">−0,2496</td><td class="num">−0,5412</td><td>Dobierz</td></tr>
+        <tr><td>5-3-3 (suma 11)</td><td class="num">+0,1207</td><td class="num">−0,5422</td><td>Dobierz</td></tr>
+        <tr><td>5-3-3-5 (suma 16)</td><td class="num">−0,5527</td><td class="num">−0,5430</td><td>Stój</td></tr>
+      </tbody>
+    </table></div>
+    <p>Po pierwszej trójce masz 11, ale podwoić już nie możesz, bo ręka ma trzy karty. Potem przychodzi piątka i robi się 16. Z ręką 10-6 należałoby dobrać, a tutaj lepiej stać. Trójki i piątki poprawiłyby twoją szesnastkę, ale trzy takie karty leżą już przed tobą, więc w bucie zostało ich mniej.</p>
+    <p>To nie jest odosobniony przypadek. Sprawdziliśmy wszystkie twarde szesnastki z trzech kart przeciw dziesiątce. Takich układów jest 15 i w 10 z nich wygrywa stanie, na przykład przy 7-5-4 albo 10-4-2. Dobierasz przy 10-3-3, 9-6-A, 8-6-2, 7-6-3 i 6-6-4.</p>
+
+    <h2>Kiedy kalkulator nie zgadza się z tabelą</h2>
+    <p>Tabela strategii patrzy na sumę, a kalkulator na konkretne karty. Porównaliśmy oba narzędzia dla każdej pary pierwszych kart i każdej karty krupiera, bez rozdanych blackjacków, czyli w 540 sytuacjach. Przy sześciu taliach, S17, podwojeniu po rozdzieleniu i bez poddania różnica wyszła jedna. Z 10-2 przeciw czwórce tabela każe stać, a dokładny rachunek minimalnie woli dobranie (−0,2104 wobec −0,2111). Dla stawki 10 zł to mniej niż grosz.</p>
+    <p>Przy jednej talii każda karta waży więcej i różnic jest już siedem. Najdroższa to znów 10-2 przeciw czwórce, tym razem 0,18 zł przy stawce 10 zł. Do gry z wieloma taliami spokojnie wystarczy więc zapamiętana tabela, a kalkulator zostaje do rąk z wielu kart, nietypowych zasad i ciekawości.</p>
+    <p>Pole z kartami, które już zeszły, pozwala usunąć z buta także karty innych graczy. Wpisz osiem piątek przy 10-6 przeciw dziesiątce, a najlepszym ruchem stanie się Stój (−0,5477 wobec −0,5761). Bez tych piątek trudniej poprawić szesnastkę.</p>
+
+    <h2>Stół bez zakrytej karty zmienia kilka ważnych ruchów</h2>
+    <p>Na części europejskich stołów krupier bierze drugą kartę dopiero po graczach. Ta zasada nazywa się ENHC, od European no hole card. Jeśli krupier dobierze wtedy blackjacka, przepada także to, co dołożyłeś przy podwojeniu i rozdzieleniu. Dlatego przeciw dziesiątce i asowi opłaca się ryzykować mniej pieniędzy.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Ręka i karta krupiera</th><th>Krupier sprawdza kartę</th><th>Bez zakrytej karty</th></tr></thead>
+      <tbody>
+        <tr><td>6-5 przeciw 10</td><td>Podwój</td><td>Dobierz</td></tr>
+        <tr><td>8-8 przeciw 10</td><td>Rozdziel</td><td>Dobierz</td></tr>
+        <tr><td>8-8 przeciw asowi</td><td>Rozdziel</td><td>Dobierz</td></tr>
+        <tr><td>A-A przeciw asowi</td><td>Rozdziel</td><td>Dobierz</td></tr>
+        <tr><td>A-A przeciw 10</td><td>Rozdziel</td><td>Rozdziel</td></tr>
+      </tbody>
+    </table></div>
+    <p>Samych wartości z obu ustawień nie porównuj wprost. Gdy krupier sprawdza kartę, decydujesz już ze świadomością, że nie ma blackjacka. Bez zakrytej karty to ryzyko wciąż jest przed tobą i siedzi w każdej liczbie. W skali całej gry na sześciu taliach brak zakrytej karty podnosi przewagę kasyna z 0,40% do 0,51%. Wpływ pozostałych reguł rozpisujemy w tekście o <a href="../blackjack/">zasadach i przewadze kasyna w blackjacku</a>.</p>
+
+    <h2>Kiedy poddanie jest najlepszym ruchem</h2>
+    <p>Gdy krupier sprawdził już zakrytą kartę, poddanie kosztuje dokładnie pół stawki, więc ma sens tylko wtedy, gdy każdy inny ruch jest wart mniej niż −0,5. Gdyby nie było remisów, odpowiadałoby to ręce wygrywającej rzadziej niż raz na cztery razy. Włącz w kalkulatorze późne poddanie i sprawdź 10-6. Przeciw 9, 10 i asowi dostaniesz ruch Poddaj, bo dobranie jest warte odpowiednio −0,5045, −0,5347 i −0,5158.</p>
+    <p>Przy 15 przeciw dziesiątce decyzja wisi na włosku. Rękę 10-5 lepiej poddać (dobranie −0,5039), ale 8-7 jest już minimalnie powyżej granicy (−0,4998) i kalkulator radzi dobrać. Pary ósemek przeciw dziesiątce nie poddawaj, bo rozdzielona traci średnio 0,4749 stawki.</p>
+
+    <h2>Metoda obliczeń i jej granice</h2>
+    <p>Program nie losuje rozdań. Przechodzi przez każdą kartę, którą krupier i gracz mogą jeszcze dostać z buta, z dokładnym prawdopodobieństwem. Po dobraniu zakłada, że dalej zagrasz najlepiej, jak się da. Przy rozdzielaniu stosuje jedno uproszczenie i nie śledzi kart, które trafiły do pozostałych twoich rąk. Na stole bez zakrytej karty przyjmuje, że po poddaniu tracisz całą stawkę, jeśli krupier dobierze blackjacka.</p>
+    <p>Dla sześciu talii i S17 wyniki stania, dobierania i podwajania zgadzają się co do milionowej części stawki z wszystkimi 540 wierszami <a href="https://wizardofodds.com/games/blackjack/appendix/9/6ds17r4/" rel="noopener">tablic wartości oczekiwanej Michaela Shackleforda</a>. Kod silnika jest otwarty i leży w repozytorium <a href="https://github.com/Roadplaslicer/blackjack-calculator" rel="noopener">blackjack-calculator</a>, a wariant bez zakrytej karty znajdziesz w kodzie źródłowym tej strony.</p>
+    <p>Wynik 0,40% to dokładny rachunek dla całej gry. <a href="../symulator-blackjack/">Symulator blackjacka</a> przy tych samych zasadach dał w dwóch seriach po 20 milionów rund 0,46% i 0,43%, z marginesem 0,05 punktu w każdej, bo losuje rozdania, zamiast liczyć je wszystkie. Tam zobaczysz też, jak bardzo pojedyncza sesja potrafi odbiec od średniej.</p>
+
+    <h2>Kalkulator a gra na pieniądze w Polsce</h2>
+    <p>Kalkulator niczego nie rozdaje i nie przyjmuje stawek, kwoty w złotych służą tylko do przeliczeń. Przy grze na pieniądze obowiązuje ustawa o grach hazardowych. Gry kasynowe w internecie, w tym blackjack, są objęte monopolem państwa, który wykonuje Totalizator Sportowy, a udział w grach nielegalnie urządzanych w sieci jest w Polsce zakazany. Wyjaśnia to <a href="https://www.gov.pl/web/finanse/legalne-gry-hazardowe-przez-internet">Ministerstwo Finansów</a>. Grać mogą tylko osoby, które ukończyły 18 lat.</p>
+
+    <h2 class="faq">Pytania o kalkulator blackjacka</h2>
+    <h3>Jak działa blackjack calculator?</h3>
+    <p>Zaznaczasz swoje karty, odkrytą kartę krupiera i zasady stołu. Kalkulator przechodzi przez wszystkie karty, które mogą jeszcze wyjść z buta, waży każdy wynik jego prawdopodobieństwem i podaje średni wynik dobrania, stania, podwojenia, rozdzielenia i poddania. Najlepszy jest ruch z najwyższą wartością.</p>
+    <h3>Dobierać czy stać z 16 przeciw dziesiątce?</h3>
+    <p>Z dwiema kartami, 10-6 albo 9-7, dobieraj. Przy sześciu taliach dobranie 10-6 jest warte −0,5347 stawki, a stanie −0,5410. Parę ósemek rozdziel. Jeśli stół pozwala się poddać, z 10-6 zrób to, bo tracisz wtedy równo pół stawki. Z 16 złożonym z trzech lub więcej kart często lepiej stać.</p>
+    <h3>Co to jest blackjack helper?</h3>
+    <p>Tak nazywa się programy i strony, które podpowiadają ruch dla podanej ręki. Kalkulator na tej stronie robi to samo, ale obok podpowiedzi pokazuje wartość każdego ruchu, więc widać, ile kosztuje inna decyzja. Najlepiej służy do nauki i sprawdzania rąk po grze.</p>
+    <h3>Czy kalkulator blackjack pozwala wygrać z kasynem?</h3>
+    <p>Nie. Wskazuje ruch, który średnio traci najmniej albo zyskuje najwięcej w danej ręce, ale nie usuwa przewagi kasyna. Przy sześciu taliach, S17, podwojeniu po rozdzieleniu i wypłacie 3 do 2 kasyno zatrzymuje około 0,40% stawki nawet przy bezbłędnej grze, a przy wypłacie 6 do 5 około 1,76%.</p>
+
+    <footer class="foot">
+      <p>Hazard wiąże się z ryzykiem. Graj odpowiedzialnie. Jeśli hazard szkodzi, <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> daje informację i wsparcie. 18+.</p>
+    </footer>
+  </main>
+
+  <script>
+// Exact composition-dependent expected values for blackjack decisions.
+// Runs unchanged in Node (ES module) and in the browser.
+//
+// Cards are ranks 1..10: 1 is the ace, 10 is any ten-value card.
+// Every EV is in units of the initial bet. With an ace or a ten up the
+// dealer peeks, and the values are conditioned on the dealer not holding
+// blackjack, the moment at which the player actually decides.
+
+const DEFAULT_RULES = Object.freeze({
+  decks: 6,
+  hitSoft17: false,      // H17 when true, S17 when false
+  doubleAfterSplit: true,
+  doubleOn: 'any',       // 'any' | '9-11' | '10-11' (hard totals of two cards)
+  maxSplitHands: 4,      // 2, 3 or 4
+  resplitAces: false,
+  hitSplitAces: false,
+  alwaysResplit: false,  // true resplits every pair card; Wizard of Odds Appendix 9 split values match this
+  lateSurrender: false,
+  blackjackPays: 1.5,    // 1.5 for 3:2, 1.2 for 6:5
+  noHoleCard: false,     // true: no peek, dealer blackjack takes doubles and splits too
+});
+
+const BUST = 5; // index in dealer outcome arrays: 17, 18, 19, 20, 21, bust
+// Dealer draws are memoised by the multiset of drawn cards, 4 bits per rank.
+// 16 ** 9 is past 32 bits, so this uses plain numbers, not bit shifts.
+const RANK_CODE = Array.from({ length: 11 }, (_, c) => (c ? 16 ** (c - 1) : 0));
+
+function parseCard(c) {
+  if (typeof c === 'number') {
+    if (Number.isInteger(c) && c >= 1 && c <= 11) return c === 11 ? 1 : c;
+    throw new Error(`bad card: ${c}`);
+  }
+  const s = String(c).trim().toUpperCase();
+  if (s === 'A') return 1;
+  if (['T', 'J', 'Q', 'K', '10'].includes(s)) return 10;
+  const n = Number(s);
+  if (Number.isInteger(n) && n >= 2 && n <= 9) return n;
+  throw new Error(`bad card: ${c}`);
+}
+
+function fullShoe(decks) {
+  if (!Number.isInteger(decks) || decks < 1 || decks > 8) throw new Error('decks must be 1..8');
+  const s = new Array(11).fill(4 * decks);
+  s[0] = 0;
+  s[10] = 16 * decks;
+  return s;
+}
+
+function shoeTotal(s) {
+  let t = 0;
+  for (let i = 1; i <= 10; i++) t += s[i];
+  return t;
+}
+
+function handValue(cards) {
+  let t = 0, aces = 0;
+  for (const c of cards) { t += c; if (c === 1) aces++; }
+  const soft = aces > 0 && t + 10 <= 21;
+  return { total: soft ? t + 10 : t, soft };
+}
+
+// Adds one card to a (hard sum, has ace) pair and returns [best total, soft].
+function addCard(hard, hasAce, c) {
+  const h = hard + c;
+  const a = hasAce || c === 1;
+  return a && h + 10 <= 21 ? [h + 10, true, h, a] : [h, false, h, a];
+}
+
+function normRules(rules) {
+  const r = { ...DEFAULT_RULES, ...(rules || {}) };
+  if (![2, 3, 4].includes(r.maxSplitHands)) throw new Error('maxSplitHands must be 2, 3 or 4');
+  if (!['any', '9-11', '10-11'].includes(r.doubleOn)) throw new Error("doubleOn must be 'any', '9-11' or '10-11'");
+  return r;
+}
+
+// One Calculator per rule set keeps its dealer cache between calls.
+class Calculator {
+  constructor(rules) {
+    this.rules = normRules(rules);
+    this.dealerCache = new Map();
+  }
+
+  // Card the dealer cannot have in the hole once the peek showed no blackjack.
+  bjCard(up) {
+    if (up === 1) return 10;
+    if (up === 10) return 1;
+    return 0;
+  }
+
+  // P(no dealer blackjack | shoe) for upcard `up`.
+  noBJ(shoe, up) {
+    const b = this.bjCard(up);
+    return b ? 1 - shoe[b] / shoeTotal(shoe) : 1;
+  }
+
+  // Dealer final totals [17,18,19,20,21,bust], weighted by P(no blackjack).
+  // The weights sum to noBJ(shoe, up).
+  dealer(shoe, up) {
+    const key = up + '|' + shoe.join(',');
+    let d = this.dealerCache.get(key);
+    if (d) return d;
+    if (this.dealerCache.size > 400000) this.dealerCache.clear();
+    const h17 = this.rules.hitSoft17;
+    const s = shoe.slice();
+    let n = shoeTotal(s);
+    const memo = new Map();
+    let code = 0; // multiset of drawn cards, 4 bits per rank
+
+    const rec = (hard, hasAce) => {
+      const soft = hasAce && hard + 10 <= 21;
+      const tot = soft ? hard + 10 : hard;
+      const out = [0, 0, 0, 0, 0, 0];
+      if (tot > 21) { out[BUST] = 1; return out; }
+      if (tot > 17 || (tot === 17 && !(soft && h17))) { out[tot - 17] = 1; return out; }
+      const m = memo.get(code);
+      if (m) return m;
+      for (let c = 1; c <= 10; c++) {
+        if (!s[c]) continue;
+        const p = s[c] / n;
+        s[c]--; n--; code += RANK_CODE[c];
+        const r = rec(hard + c, hasAce || c === 1);
+        s[c]++; n++; code -= RANK_CODE[c];
+        for (let i = 0; i < 6; i++) out[i] += p * r[i];
+      }
+      memo.set(code, out);
+      return out;
+    };
+
+    d = [0, 0, 0, 0, 0, 0];
+    const b = this.bjCard(up);
+    for (let c = 1; c <= 10; c++) {
+      if (!s[c] || c === b) continue;
+      const p = s[c] / n;
+      s[c]--; n--; code = RANK_CODE[c];
+      const r = rec(up + c, up === 1 || c === 1);
+      s[c]++; n++;
+      for (let i = 0; i < 6; i++) d[i] += p * r[i];
+    }
+    this.dealerCache.set(key, d);
+    return d;
+  }
+
+  // Weighted EV of standing on `total` (bust totals lose).
+  standW(total, shoe, up) {
+    if (total > 21) return this.rules.noHoleCard ? -1 : -this.noBJ(shoe, up);
+    const d = this.dealer(shoe, up);
+    let ev = d[BUST];
+    if (this.rules.noHoleCard) ev -= 1 - this.noBJ(shoe, up);
+    for (let t = 17; t <= 21; t++) {
+      if (total > t) ev += d[t - 17];
+      else if (total < t) ev -= d[t - 17];
+    }
+    return ev;
+  }
+
+  canDouble(total, soft) {
+    const r = this.rules.doubleOn;
+    if (r === 'any') return true;
+    if (soft) return false;
+    return r === '9-11' ? total >= 9 && total <= 11 : total >= 10 && total <= 11;
+  }
+
+  // Weighted EV of hitting once and then playing on by hit or stand,
+  // each later decision made on the exact remaining shoe.
+  hitW(hard, hasAce, shoe, up, memo) {
+    const key = hard + (hasAce ? 'a' : 'h') + shoe.join(',');
+    const m = memo.get(key);
+    if (m !== undefined) return m;
+    const n = shoeTotal(shoe);
+    let ev = 0;
+    for (let c = 1; c <= 10; c++) {
+      if (!shoe[c]) continue;
+      const p = shoe[c] / n;
+      shoe[c]--;
+      const [tot, , h, a] = addCard(hard, hasAce, c);
+      let v;
+      if (tot > 21) v = this.standW(tot, shoe, up);
+      else {
+        v = this.standW(tot, shoe, up);
+        if (tot < 21) v = Math.max(v, this.hitW(h, a, shoe, up, memo));
+      }
+      shoe[c]++;
+      ev += p * v;
+    }
+    memo.set(key, ev);
+    return ev;
+  }
+
+  doubleW(hard, hasAce, shoe, up) {
+    const n = shoeTotal(shoe);
+    let ev = 0;
+    for (let c = 1; c <= 10; c++) {
+      if (!shoe[c]) continue;
+      const p = shoe[c] / n;
+      shoe[c]--;
+      const [tot] = addCard(hard, hasAce, c);
+      ev += p * 2 * this.standW(tot, shoe, up);
+      shoe[c]++;
+    }
+    return ev;
+  }
+
+  // Best weighted EV of a two-card hand after a split (no further split here).
+  splitHandW(p, c, shoe, up, memo) {
+    const hard = p + c;
+    const hasAce = p === 1 || c === 1;
+    const [tot] = addCard(p, p === 1, c);
+    if (p === 1 && !this.rules.hitSplitAces) return this.standW(tot, shoe, up);
+    let v = this.standW(tot, shoe, up);
+    if (tot < 21) v = Math.max(v, this.hitW(hard, hasAce, shoe, up, memo));
+    if (this.rules.doubleAfterSplit && this.canDouble(tot, tot !== hard)) {
+      v = Math.max(v, this.doubleW(hard, hasAce, shoe, up));
+    }
+    return v;
+  }
+
+  // Split EV. Like Wizard of Odds Appendix 9, each split hand sees the shoe
+  // minus the pair cards dealt so far, not the other cards of other hands.
+  splitW(p, shoe, up) {
+    const r = this.rules;
+    const H = p === 1 && !r.resplitAces ? 2 : r.maxSplitHands;
+    const terms = []; // per extra pair cards removed: [pP, A(r), B(r)]
+    const term = (k) => {
+      if (terms[k]) return terms[k];
+      const s = shoe.slice();
+      s[p] -= k;
+      const n = shoeTotal(s);
+      const memo = new Map();
+      let A = 0;
+      for (let c = 1; c <= 10; c++) {
+        if (c === p || !s[c]) continue;
+        s[c]--;
+        A += (s[c] + 1) / n * this.splitHandW(p, c, s, up, memo);
+        s[c]++;
+      }
+      const pP = s[p] / n;
+      let B = 0;
+      if (pP > 0) {
+        s[p]--;
+        B = this.splitHandW(p, p, s, up, memo);
+      }
+      return (terms[k] = { pP, A, B });
+    };
+    const f = (q, h, k) => {
+      if (q === 0) return 0;
+      const { pP, A, B } = term(k);
+      let v = A + (1 - pP) * f(q - 1, h, k);
+      if (pP > 0) {
+        // A pair card on a split hand: keep it as a hand or resplit,
+        // whichever is worth more (resplitting is never forced).
+        let keep = B + f(q - 1, h, k + 1);
+        if (h < H) keep = r.alwaysResplit ? f(q + 1, h + 1, k + 1) : Math.max(keep, f(q + 1, h + 1, k + 1));
+        v += pP * keep;
+      }
+      return v;
+    };
+    return f(2, 2, 0);
+  }
+
+  // Main entry: EV of every legal action for a hand against an upcard.
+  evaluate(playerCards, dealerUp, opts = {}) {
+    const player = playerCards.map(parseCard);
+    const up = parseCard(dealerUp);
+    if (player.length < 2) throw new Error('need at least two player cards');
+    const shoe = opts.shoe ? opts.shoe.slice() : fullShoe(this.rules.decks);
+    for (const c of [...player, up, ...(opts.removed || []).map(parseCard)]) {
+      if (shoe[c] <= 0) throw new Error(`no ${c === 1 ? 'ace' : c} left in the shoe`);
+      shoe[c]--;
+    }
+    const { total, soft } = handValue(player);
+    const hard = player.reduce((a, b) => a + b, 0);
+    const hasAce = player.includes(1);
+    const pNo = this.noBJ(shoe, up);
+    const N0 = this.rules.noHoleCard ? 1 : pNo;
+    const two = player.length === 2;
+    const res = {
+      player: player.slice(), dealer: up, total, soft,
+      pDealerBlackjack: 1 - pNo,
+      actions: {},
+    };
+    if (total > 21) { res.actions.bust = -1; res.best = 'bust'; return res; }
+    if (two && total === 21) {
+      res.blackjack = true;
+      res.actions.stand = this.rules.blackjackPays * (this.rules.noHoleCard ? pNo : 1);
+      res.best = 'stand';
+      return res;
+    }
+    const memo = new Map();
+    const a = res.actions;
+    a.stand = this.standW(total, shoe, up) / N0;
+    if (total < 21) a.hit = this.hitW(hard, hasAce, shoe, up, memo) / N0;
+    if (two && this.canDouble(total, soft)) a.double = this.doubleW(hard, hasAce, shoe, up) / N0;
+    if (two && player[0] === player[1]) a.split = this.splitW(player[0], shoe, up) / N0;
+    if (two && this.rules.lateSurrender) a.surrender = this.rules.noHoleCard ? -0.5 * pNo - (1 - pNo) : -0.5;
+    res.best = Object.keys(a).reduce((x, y) => (a[y] > a[x] ? y : x));
+    res.dealerOutcomes = this.dealerOutcomes(up, shoe);
+    return res;
+  }
+
+  // Dealer final-total probabilities given no blackjack, for display.
+  dealerOutcomes(up, shoe) {
+    const d = this.dealer(shoe, up);
+    const n = d.reduce((x, y) => x + y, 0);
+    return { 17: d[0] / n, 18: d[1] / n, 19: d[2] / n, 20: d[3] / n, 21: d[4] / n, bust: d[5] / n };
+  }
+}
+
+// Convenience wrapper: evaluate(['A', 7], 9, { decks: 6, hitSoft17: false })
+function evaluate(playerCards, dealerUp, rules = {}, opts = {}) {
+  return new Calculator(rules).evaluate(playerCards, dealerUp, opts);
+}
+
+(function () {
+  var LABELS = ['', 'A', '2', '3', '4', '5', '6', '7', '8', '9', '10'];
+  var NAMES = { stand: 'Stój', hit: 'Dobierz', double: 'Podwój', split: 'Rozdziel', surrender: 'Poddaj' };
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { hand: [10, 6], up: 10 };
+  var calc = null, calcKey = '', timer = 0;
+
+  function button(c, label, onClick) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.textContent = LABELS[c]; b.dataset.card = c;
+    b.setAttribute('aria-label', label + (c === 1 ? 'as' : c === 10 ? 'karta za 10 punktów' : c));
+    b.addEventListener('click', onClick);
+    return b;
+  }
+  for (var c = 1; c <= 10; c++) {
+    (function (c) {
+      $('gracz').appendChild(button(c, 'Dodaj do ręki: ', function () {
+        if (state.hand.length < 11) { state.hand.push(c); update(); }
+      }));
+      $('krupier').appendChild(button(c, 'Krupier pokazuje: ', function () { state.up = c; update(); }));
+    })(c);
+  }
+  $('cofnij').addEventListener('click', function () { state.hand.pop(); update(); });
+  $('wyczysc').addEventListener('click', function () { state.hand = []; update(); });
+  ['talie', 'm17', 'zakryta', 'bj', 'podwajanie', 'podzial', 'das', 'ls', 'rsa', 'hsa'].forEach(function (id) { $(id).addEventListener('change', update); });
+  ['zeszly', 'stawka'].forEach(function (id) { $(id).addEventListener('input', update); });
+
+  function rules() {
+    return {
+      decks: Number($('talie').value), hitSoft17: $('m17').value === 'h17', noHoleCard: $('zakryta').value === 'nie',
+      doubleOn: $('podwajanie').value, maxSplitHands: Number($('podzial').value), blackjackPays: Number($('bj').value),
+      doubleAfterSplit: $('das').checked, lateSurrender: $('ls').checked,
+      resplitAces: $('rsa').checked, hitSplitAces: $('hsa').checked
+    };
+  }
+  function num(x, d) { return Math.abs(x).toFixed(d).replace('.', ','); }
+  function fmt(x, d) { var s = num(x, d); return (/[1-9]/.test(s) ? (x > 0 ? '+' : '−') : '') + s; }
+  function clearOut() { $('wynik').className = 'out pusty'; $('werdykt').textContent = ''; $('evTabela').tBodies[0].innerHTML = ''; $('krTabela').tBodies[0].innerHTML = ''; }
+  function plError(msg) {
+    var m = /^bad card: (.*)$/.exec(msg);
+    if (m) return '„' + m[1] + '” to nie karta. Wpisz A, liczbę od 2 do 10, J, Q albo K.';
+    m = /^no (ace|\d+) left in the shoe$/.exec(msg);
+    if (m) return 'W bucie nie ma już ' + (m[1] === 'ace' ? 'asów' : 'kart o wartości ' + m[1]) + '. Sprawdź wpisane karty albo liczbę talii.';
+    return msg;
+  }
+  function row(body, cells, best) {
+    var tr = document.createElement('tr');
+    if (best) tr.className = 'best';
+    cells.forEach(function (t, i) {
+      var td = document.createElement('td');
+      if (i) td.className = 'num';
+      td.textContent = t; tr.appendChild(td);
+    });
+    body.appendChild(tr);
+  }
+
+  function update() {
+    Array.prototype.forEach.call($('krupier').children, function (b) { b.setAttribute('aria-pressed', String(Number(b.dataset.card) === state.up)); });
+    $('reka').innerHTML = state.hand.map(function (c) { return '<span class="card">' + LABELS[c] + '</span>'; }).join('');
+    clearTimeout(timer);
+    $('stan').className = 'status';
+    if (state.hand.length < 2) { clearOut(); $('stan').textContent = 'Dodaj co najmniej dwie karty do swojej ręki.'; return; }
+    $('stan').textContent = 'Liczę…';
+    timer = setTimeout(run, 30);
+  }
+
+  function run() {
+    var r = rules(), key = JSON.stringify(r), res;
+    var stake = Number($('stawka').value.replace(/\s/g, '').replace(',', '.'));
+    if (!(stake > 0)) { clearOut(); $('stan').className = 'status err'; $('stan').textContent = 'Wpisz stawkę większą od zera, na przykład 10.'; return; }
+    if (key !== calcKey) { calc = new Calculator(r); calcKey = key; }
+    var gone = $('zeszly').value.split(/[\s,;]+/).filter(Boolean);
+    try { res = calc.evaluate(state.hand, state.up, { removed: gone }); }
+    catch (e) { clearOut(); $('stan').className = 'status err'; $('stan').textContent = plError(e.message); return; }
+    clearOut();
+    var hand = res.player.map(function (c) { return LABELS[c]; }).join('-');
+    if (res.best === 'bust') {
+      $('werdykt').textContent = 'Suma ' + res.total + ', czyli fura. Stawka przepadła.';
+      $('stan').textContent = ''; return;
+    }
+    if (res.blackjack) {
+      $('werdykt').textContent = 'Blackjack. Wypłata ' + (r.blackjackPays === 1.5 ? '3 do 2' : '6 do 5') + ', chyba że krupier też ma blackjacka, wtedy jest remis.';
+      $('stan').textContent = ''; return;
+    }
+    $('werdykt').innerHTML = hand + ' (' + (res.soft ? 'miękkie ' : 'twarde ') + res.total + ') przeciw ' + (res.dealer === 1 ? 'asowi' : LABELS[res.dealer]) + ': <strong>' + NAMES[res.best] + '</strong>';
+    $('wynik').className = 'out';
+    var top = res.actions[res.best];
+    Object.keys(res.actions).map(function (k) { return [k, res.actions[k]]; }).sort(function (a, b) { return b[1] - a[1]; }).forEach(function (a) {
+      row($('evTabela').tBodies[0], [NAMES[a[0]], fmt(a[1], 4), fmt(a[1] * stake, 2) + ' zł', a[0] === res.best ? '' : num((top - a[1]) * stake, 2) + ' zł'], a[0] === res.best);
+    });
+    Object.keys(res.dealerOutcomes).forEach(function (k) {
+      row($('krTabela').tBodies[0], [k === 'bust' ? 'fura' : k, num(res.dealerOutcomes[k] * 100, 2) + '%']);
+    });
+    var p = num(res.pDealerBlackjack * 100, 2) + '%';
+    $('stan').textContent = !res.pDealerBlackjack ? '' : r.noHoleCard
+      ? 'Krupier może jeszcze dobrać blackjacka z szansą ' + p + '. Wartości ruchów już to uwzględniają, a tabela wyników krupiera pokazuje pozostałe przypadki.'
+      : 'Krupier sprawdził zakrytą kartę i nie ma blackjacka. Szansa, że by go miał, wynosiła ' + p + '.';
+  }
+
+  update();
+})();
+  </script>
+</body>
+</html>

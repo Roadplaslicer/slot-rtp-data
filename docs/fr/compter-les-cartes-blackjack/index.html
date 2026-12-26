@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blackjack : compter les cartes au Hi-Lo, vrais chiffres</title>
+  <meta name="description" content="Au blackjack, compter les cartes au Hi-Lo rapporte 0,15 % sur une table française. Avantage par compte, soirée type, bankroll, risque de ruine et exercice.">
+  <link rel="canonical" href="https://roadplaslicer.github.io/slot-rtp-data/fr/compter-les-cartes-blackjack/">
+  <link rel="alternate" hreflang="pl" href="https://roadplaslicer.github.io/slot-rtp-data/pl/liczenie-kart-blackjack/">
+  <link rel="alternate" hreflang="fr" href="https://roadplaslicer.github.io/slot-rtp-data/fr/compter-les-cartes-blackjack/">
+  <link rel="alternate" hreflang="es" href="https://roadplaslicer.github.io/slot-rtp-data/es/contar-cartas-blackjack/">
+  <link rel="alternate" hreflang="de" href="https://roadplaslicer.github.io/slot-rtp-data/de/kartenzaehlen-blackjack/">
+  <link rel="alternate" hreflang="it" href="https://roadplaslicer.github.io/slot-rtp-data/it/contare-carte-blackjack/">
+  <link rel="alternate" hreflang="ja" href="https://roadplaslicer.github.io/slot-rtp-data/ja/blackjack-counting/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Blackjack : compter les cartes au Hi-Lo, vrais chiffres">
+  <meta property="og:description" content="Au blackjack, compter les cartes au Hi-Lo rapporte 0,15 % sur une table française. Avantage par compte, soirée type, bankroll, risque de ruine et exercice.">
+  <meta property="og:url" content="https://roadplaslicer.github.io/slot-rtp-data/fr/compter-les-cartes-blackjack/">
+  <meta property="og:image" content="https://roadplaslicer.github.io/slot-rtp-data/fr/compter-les-cartes-blackjack/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Blackjack : compter les cartes au Hi-Lo, vrais chiffres">
+  <meta name="twitter:description" content="Au blackjack, compter les cartes au Hi-Lo rapporte 0,15 % sur une table française. Avantage par compte, soirée type, bankroll, risque de ruine et exercice.">
+  <meta name="twitter:image" content="https://roadplaslicer.github.io/slot-rtp-data/fr/compter-les-cartes-blackjack/cover.webp">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <style>
+    #cp-table { min-height: 9em; }
+    #cp-table p { margin: 6px 0; }
+    .cp-name { display: inline-block; min-width: 5.5em; font-size: 15px; }
+    .cp-card { display: inline-block; min-width: 44px; margin: 2px 4px 2px 0; padding: 6px 4px; border: 1px solid #1F6F50; border-radius: 6px; background: #fff; text-align: center; font-weight: 700; }
+    .cp-card.red { color: #B5452B; }
+    .cp-bar { height: 14px; border: 1px solid #1F6F50; background: #fff; }
+    #cp-tray { height: 100%; width: 0; background: #D9A62E; }
+    #cp-ask[hidden], #cp-done[hidden] { display: none; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Blackjack : compter les cartes au Hi-Lo, vrais chiffres",
+  "description": "Au blackjack, compter les cartes au Hi-Lo rapporte 0,15 % sur une table française. Avantage par compte, soirée type, bankroll, risque de ruine et exercice.",
+  "url": "https://roadplaslicer.github.io/slot-rtp-data/fr/compter-les-cartes-blackjack/",
+  "mainEntityOfPage": "https://roadplaslicer.github.io/slot-rtp-data/fr/compter-les-cartes-blackjack/",
+  "image": "https://roadplaslicer.github.io/slot-rtp-data/fr/compter-les-cartes-blackjack/cover.webp",
+  "inLanguage": "fr",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "author": {
+    "@type": "Organization",
+    "name": "Roadplaslicer"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Roadplaslicer"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Est-il légal de compter les cartes au blackjack ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Compter de tête, c'est se souvenir de cartes posées face visible devant tout le monde, sans toucher au sabot ni utiliser d'appareil. Cela ne vous donne pas pour autant le droit de rester à la table. L'article 24 de l'arrêté du 14 mai 2007 permet à la direction d'un casino de refuser l'accès à toute personne qu'elle estime susceptible de troubler l'ordre, la tranquillité ou la régularité des jeux."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Combien gagne-t-on en comptant les cartes au blackjack ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sur une table française à six jeux, avec des mises de 10 à 80 € et la carte d'arrêt placée aux trois quarts du sabot, un compteur qui ne se trompe jamais gagne en moyenne 2,21 € pour 100 mains. L'écart-type sur ces 100 mains est de 225 €, et après 10 000 mains il reste 46 % de chances d'être en perte."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quelle est la méthode la plus simple pour compter les cartes ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Le Hi-Lo, parce qu'il n'utilise que trois valeurs : +1 pour les cartes de 2 à 6, 0 pour les 7, 8 et 9, −1 pour les 10, les figures et les as. Un jeu complet totalise 0. On divise ensuite le compte courant par le nombre de jeux restants pour obtenir le compte réel, celui qui sert à décider de la mise."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quelle bankroll faut-il pour compter les cartes ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Avec des mises de 1 à 8 unités sur une table française, il faut environ 3 450 unités pour ramener le risque de ruine à 5 %, soit 34 500 € si l'unité vaut 10 €. Avec 1 000 unités, ce risque est de 42 % pour qui joue sans jamais s'arrêter."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Peut-on compter les cartes au blackjack avec un mélangeur continu ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Les cartes jouées retournent aussitôt dans la machine, le compte réel reste donc proche de 0 et aucune mise ne devient avantageuse. Le comptage suppose un sabot dont les cartes sorties restent dehors jusqu'au prochain mélange."
+      }
+    }
+  ]
+}
+  </script>
+<script data-goatcounter="https://gh-sites-stats.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <div class="age">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Les jeux d'argent comportent un risque. Jouez de façon responsable.</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../../">Slot RTP data</a>
+    </div>
+  </header>
+  <main>
+    <p class="updated">Mise à jour 25.12.2026</p>
+    <p><a href="../">Pages en français</a></p>
+    <h1>Blackjack : compter les cartes au Hi-Lo et ce que ça rapporte vraiment</h1>
+    <p>Au blackjack, compter les cartes consiste à attribuer +1, 0 ou −1 à chaque carte visible, à garder le total en tête et à miser plus quand le sabot restant est riche en 10 et en as. Sur une table française à six jeux, un joueur qui applique la méthode Hi-Lo sans aucune erreur, avec des mises de 10 à 80 €, gagne en moyenne 2,21 € pour 100 mains, soit 0,15 % de ce qu'il mise.</p>
+    <p>Sur ces mêmes 100 mains, le résultat varie d'environ 225 € autour de cette moyenne (c'est l'écart-type). La chance pèse donc beaucoup plus que le comptage pendant très longtemps. Vous trouverez ici la méthode, un exercice sur des donnes entières, puis les résultats de 420 millions de mains simulées avec la règle française, où le croupier n'a pas de carte cachée.</p>
+    <img class="banner" src="cover.webp" width="1200" height="675" alt="Blackjack, compter les cartes : cartes en éventail au-dessus d'un tapis vert et piles de jetons de plus en plus hautes">
+
+    <h2>Compter les cartes avec la méthode Hi-Lo</h2>
+    <p>Les petites cartes qui restent dans le sabot aident le croupier. Il est obligé de tirer jusqu'à 17 et saute moins souvent quand il pioche des 4 et des 5. Les 10 et les as vous aident, car ils donnent plus de blackjacks, payés 3 pour 2, et de meilleurs doubles. Chaque petite carte sortie améliore donc la suite du sabot pour vous, et chaque grosse carte la dégrade. Le Hi-Lo résume cela en trois valeurs, reprises ici du <a href="https://wizardofodds.com/games/blackjack/card-counting/high-low/">guide Hi-Lo de Wizard of Odds</a>.</p>
+    <table>
+      <thead><tr><th>Cartes</th><th class="num">Valeur</th><th class="num">Nombre par jeu</th></tr></thead>
+      <tbody>
+        <tr><td>2, 3, 4, 5, 6</td><td class="num">+1</td><td class="num">20</td></tr>
+        <tr><td>7, 8, 9</td><td class="num">0</td><td class="num">12</td></tr>
+        <tr><td>10, valet, dame, roi, as</td><td class="num">−1</td><td class="num">20</td></tr>
+      </tbody>
+    </table>
+    <p>Vingt cartes à +1 et vingt à −1 s'annulent, si bien qu'un sabot compté jusqu'au bout finit toujours à 0. Vous repartez de 0 à chaque mélange et vous comptez toutes les cartes visibles, les vôtres, celles des autres joueurs et celles du croupier.</p>
+    <p>À une vraie table, additionner les cartes une à une prend trop de temps. Il est plus rapide de regarder chaque main et d'annuler les paires qui se compensent, comme un roi avec un 6. Voici une donne complète à trois cases :</p>
+    <table>
+      <thead><tr><th>Où</th><th class="num">Cartes visibles</th><th class="num">Total</th></tr></thead>
+      <tbody>
+        <tr><td>Case 1</td><td class="num">roi, 6</td><td class="num">0</td></tr>
+        <tr><td>Case 2</td><td class="num">4, 3, puis 2 et 10</td><td class="num">+2</td></tr>
+        <tr><td>Case 3</td><td class="num">as, 8</td><td class="num">−1</td></tr>
+        <tr><td>Croupier</td><td class="num">5, puis valet et 9</td><td class="num">0</td></tr>
+        <tr><td><strong>Donne entière</strong></td><td class="num">11 cartes</td><td class="num"><strong>+1</strong></td></tr>
+      </tbody>
+    </table>
+    <p>Le total s'ajoute au compte précédent. Si vous étiez à +3 avant cette donne, vous êtes à +4 pour la suivante. Ces valeurs de comptage n'ont rien à voir avec les points de la main, que rappelle notre page sur la <a href="../valeur-cartes-blackjack/">valeur des cartes au blackjack</a>.</p>
+
+    <h2>Du compte courant au compte réel</h2>
+    <p>Le total gardé en tête s'appelle le compte courant (<span lang="en">running count</span>). Le même +7 ne veut pas dire la même chose avec quatre jeux encore à distribuer ou avec un seul. On le divise donc par le nombre de jeux restants pour obtenir le compte réel (<span lang="en">true count</span>), et c'est lui qui guide la mise.</p>
+    <table>
+      <thead><tr><th>Compte courant</th><th class="num">Jeux restants</th><th class="num">Division</th><th class="num">Compte réel</th></tr></thead>
+      <tbody>
+        <tr><td>+7</td><td class="num">4,5</td><td class="num">1,56</td><td class="num">+1</td></tr>
+        <tr><td>+7</td><td class="num">2,5</td><td class="num">2,80</td><td class="num">+2</td></tr>
+        <tr><td>+7</td><td class="num">1,5</td><td class="num">4,67</td><td class="num">+4</td></tr>
+        <tr><td>−4</td><td class="num">3</td><td class="num">−1,33</td><td class="num">−2</td></tr>
+      </tbody>
+    </table>
+    <p>Le résultat est arrondi à l'entier inférieur, y compris sous zéro, et tous les chiffres plus bas suivent cette convention. Au casino, le nombre de jeux restants s'estime d'après la hauteur des cartes déjà ramassées, au demi-jeu près.</p>
+
+    <h2>S'entraîner à compter sur des donnes entières</h2>
+    <p>L'exercice distribue un sabot de six jeux comme à une table française, avec une seule carte au croupier jusqu'à ce que les joueurs aient fini. Les cartes restent affichées le temps que vous choisissez, puis vous donnez votre compte courant depuis le début du sabot. La barre jaune représente les cartes déjà ramassées et sert à estimer les jeux restants.</p>
+    <div class="calc" id="exercice">
+      <div class="fields">
+        <label>Cases jouées
+          <select id="cp-boxes">
+            <option value="1">1 case</option>
+            <option value="3" selected>3 cases</option>
+            <option value="5">5 cases</option>
+            <option value="7">7 cases</option>
+          </select>
+        </label>
+        <label>Temps d'affichage
+          <select id="cp-time">
+            <option value="0" selected>Sans limite</option>
+            <option value="15">15 secondes</option>
+            <option value="8">8 secondes</option>
+            <option value="4">4 secondes</option>
+          </select>
+        </label>
+      </div>
+      <p><button type="button" id="cp-deal">Distribuer une donne</button> <button type="button" id="cp-done" hidden>J'ai compté</button> <button type="button" id="cp-new">Nouveau sabot</button></p>
+      <div id="cp-table"></div>
+      <p class="note">Cartes ramassées</p>
+      <div class="cp-bar"><div id="cp-tray"></div></div>
+      <form id="cp-ask" hidden>
+        <div class="fields">
+          <label>Compte courant <input type="text" id="cp-rc" autocomplete="off"></label>
+          <label>Compte réel (facultatif) <input type="text" id="cp-tc" autocomplete="off"></label>
+        </div>
+        <p><button type="submit">Vérifier</button></p>
+      </form>
+      <p id="cp-res" aria-live="polite"></p>
+    </div>
+    <p>Commencez avec une case et sans limite de temps, puis ajoutez des cases avant de réduire le temps. Une seule erreur fausse le compte jusqu'au prochain mélange, donc la précision passe avant la vitesse. Les outils en anglais du type « <span lang="en">blackjack counting cards game</span> » entraînent à la même chose, avec les mots <span lang="en">running count</span> et <span lang="en">true count</span>.</p>
+
+    <h2>À partir de quel compte prenez-vous l'avantage ?</h2>
+    <p>L'avantage passe de votre côté dès un compte réel de +1, mais de très peu. Le tableau regroupe les mains selon le compte réel au moment de miser, pour un joueur qui suit la stratégie de base et un sabot mélangé quand les trois quarts des cartes sont sortis.</p>
+    <table>
+      <thead><tr><th>Compte réel</th><th class="num">Part des mains</th><th class="num">Résultat moyen par unité misée</th></tr></thead>
+      <tbody>
+        <tr><td>−2 ou moins</td><td class="num">27,8 %</td><td class="num">−1,88 %</td></tr>
+        <tr><td>−1</td><td class="num">18,9 %</td><td class="num">−0,74 %</td></tr>
+        <tr><td>0</td><td class="num">26,6 %</td><td class="num">−0,31 %</td></tr>
+        <tr><td>+1</td><td class="num">11,8 %</td><td class="num">+0,25 %</td></tr>
+        <tr><td>+2</td><td class="num">6,5 %</td><td class="num">+0,73 %</td></tr>
+        <tr><td>+3</td><td class="num">3,7 %</td><td class="num">+1,17 %</td></tr>
+        <tr><td>+4</td><td class="num">2,1 %</td><td class="num">+1,59 %</td></tr>
+        <tr><td>+5 ou plus</td><td class="num">2,6 %</td><td class="num">+2,29 %</td></tr>
+      </tbody>
+    </table>
+    <p>Un peu plus d'une main sur quatre se joue avec l'avantage (26,6 %), et chaque point de compte réel déplace le résultat d'environ un demi-point. Pour en tirer parti, il faut miser davantage sur ces mains-là. Dans nos calculs, la mise vaut 1 unité jusqu'à +1, puis 2 unités à +2, 4 à +3, 6 à +4 et 8 à partir de +5. La seconde progression, de 1 à 12, passe à 8 unités à +4 et à 12 à partir de +5.</p>
+    <p>Le compte change aussi la réponse sur l'assurance. Sans compter, elle perd de l'argent. À partir d'un compte réel de +3, calculé avec les cartes déjà visibles de la donne, elle devient légèrement favorable (+1,2 % de la somme assurée à +3, contre −1,4 % à +2). La prendre seulement dans ce cas fait passer l'avantage du compteur de 0,15 % à 0,21 %.</p>
+
+    <h2>Ce que coûte l'attente des mauvais comptes</h2>
+    <p>Pour profiter des bons comptes, il faut rester à table pendant les autres, et ces mains se paient. Voici d'où viennent les 2,21 € avec une unité de 10 € :</p>
+    <table>
+      <thead><tr><th>Compte réel</th><th class="num">Mise</th><th class="num">Résultat pour 100 mains distribuées</th></tr></thead>
+      <tbody>
+        <tr><td>0 ou moins</td><td class="num">10 €</td><td class="num">−7,43 €</td></tr>
+        <tr><td>+1</td><td class="num">10 €</td><td class="num">+0,29 €</td></tr>
+        <tr><td>+2</td><td class="num">20 €</td><td class="num">+0,94 €</td></tr>
+        <tr><td>+3</td><td class="num">40 €</td><td class="num">+1,71 €</td></tr>
+        <tr><td>+4</td><td class="num">60 €</td><td class="num">+2,00 €</td></tr>
+        <tr><td>+5 ou plus</td><td class="num">80 €</td><td class="num">+4,70 €</td></tr>
+        <tr><td><strong>Total</strong></td><td class="num">14,59 € en moyenne</td><td class="num"><strong>+2,21 €</strong></td></tr>
+      </tbody>
+    </table>
+    <p>Les bons comptes rapportent 9,64 € et l'attente en reprend 7,43, soit plus des trois quarts. Un joueur qui ne mise rien dès que le compte réel tombe à −1 ou moins laisse passer 47 % des mains et gagne en moyenne 8,82 € pour 100 mains distribuées, quatre fois plus qu'en restant dans tous les coups.</p>
+    <p>Dans la pratique, s'arrêter et reprendre au gré du compte ne passe pas inaperçu. Le règlement français permet bien à des joueurs debout de miser derrière un joueur assis, avec son accord, mais ils subissent alors ses décisions. Ces conditions sont décrites dans nos <a href="../regles-du-blackjack/">règles du blackjack en France</a>.</p>
+
+    <h2>Une soirée type : 250 mains, un million de fois</h2>
+    <p>À 60 mains par heure, 250 mains font un peu plus de quatre heures. Nous avons simulé un million de soirées de cette durée, chacune commencée sur un sabot neuf, avec une unité de 10 €. La première colonne correspond à un joueur qui suit la stratégie de base sans compter.</p>
+    <table>
+      <thead><tr><th>Soirée de 250 mains</th><th class="num">10 € fixes</th><th class="num">10 à 80 €</th><th class="num">10 à 120 €</th></tr></thead>
+      <tbody>
+        <tr><td>Résultat moyen</td><td class="num">−13 €</td><td class="num">+4 €</td><td class="num">+11 €</td></tr>
+        <tr><td>Une soirée sur vingt fait pire que</td><td class="num">−305 €</td><td class="num">−560 €</td><td class="num">−710 €</td></tr>
+        <tr><td>Une soirée sur vingt fait mieux que</td><td class="num">+280 €</td><td class="num">+575 €</td><td class="num">+745 €</td></tr>
+        <tr><td>Soirées perdantes</td><td class="num">52,5 %</td><td class="num">49,4 %</td><td class="num">49,0 %</td></tr>
+      </tbody>
+    </table>
+    <figure>
+      <svg viewBox="0 0 720 270" role="img" aria-label="Répartition du résultat de 250 mains avec des mises de 10 à 80 € : la moitié des soirées finit entre −205 € et +215 €"><rect x="33" y="226.0" width="49" height="4.0" fill="#B5452B"/><text x="57.5" y="220.0" font-size="12" text-anchor="middle" fill="#1b1914">0,5</text><rect x="88" y="222.0" width="49" height="8.0" fill="#B5452B"/><text x="112.5" y="216.0" font-size="12" text-anchor="middle" fill="#1b1914">1,0</text><rect x="143" y="209.2" width="49" height="20.8" fill="#B5452B"/><text x="167.5" y="203.2" font-size="12" text-anchor="middle" fill="#1b1914">2,6</text><rect x="198" y="177.2" width="49" height="52.8" fill="#B5452B"/><text x="222.5" y="171.2" font-size="12" text-anchor="middle" fill="#1b1914">6,6</text><rect x="253" y="112.4" width="49" height="117.6" fill="#B5452B"/><text x="277.5" y="106.4" font-size="12" text-anchor="middle" fill="#1b1914">14,7</text><rect x="308" y="38.0" width="49" height="192.0" fill="#B5452B"/><text x="332.5" y="32.0" font-size="12" text-anchor="middle" fill="#1b1914">24,0</text><rect x="363" y="37.2" width="49" height="192.8" fill="#1F6F50"/><text x="387.5" y="31.2" font-size="12" text-anchor="middle" fill="#1b1914">24,1</text><rect x="418" y="110.0" width="49" height="120.0" fill="#1F6F50"/><text x="442.5" y="104.0" font-size="12" text-anchor="middle" fill="#1b1914">15,0</text><rect x="473" y="174.8" width="49" height="55.2" fill="#1F6F50"/><text x="497.5" y="168.8" font-size="12" text-anchor="middle" fill="#1b1914">6,9</text><rect x="528" y="207.6" width="49" height="22.4" fill="#1F6F50"/><text x="552.5" y="201.6" font-size="12" text-anchor="middle" fill="#1b1914">2,8</text><rect x="583" y="221.2" width="49" height="8.8" fill="#1F6F50"/><text x="607.5" y="215.2" font-size="12" text-anchor="middle" fill="#1b1914">1,1</text><rect x="638" y="225.2" width="49" height="4.8" fill="#1F6F50"/><text x="662.5" y="219.2" font-size="12" text-anchor="middle" fill="#1b1914">0,6</text><line x1="30" y1="230" x2="690" y2="230" stroke="#1b1914"/><text x="85" y="248" font-size="11" text-anchor="middle" fill="#5c574c">−1 000 €</text><text x="140" y="248" font-size="11" text-anchor="middle" fill="#5c574c">−800</text><text x="195" y="248" font-size="11" text-anchor="middle" fill="#5c574c">−600</text><text x="250" y="248" font-size="11" text-anchor="middle" fill="#5c574c">−400</text><text x="305" y="248" font-size="11" text-anchor="middle" fill="#5c574c">−200</text><text x="360" y="248" font-size="11" text-anchor="middle" fill="#5c574c">0</text><text x="415" y="248" font-size="11" text-anchor="middle" fill="#5c574c">+200</text><text x="470" y="248" font-size="11" text-anchor="middle" fill="#5c574c">+400</text><text x="525" y="248" font-size="11" text-anchor="middle" fill="#5c574c">+600</text><text x="580" y="248" font-size="11" text-anchor="middle" fill="#5c574c">+800</text><text x="635" y="248" font-size="11" text-anchor="middle" fill="#5c574c">+1 000 €</text></svg>
+      <figcaption class="note">Part des soirées (en %) selon le résultat, mises de 10 à 80 €.</figcaption>
+    </figure>
+    <p>Le compteur gagne en moyenne 4 € et perd presque une soirée sur deux. Cette moyenne reste sous les 5,50 € qu'annoncerait le tableau précédent, car un sabot neuf commence toujours par des comptes proches de 0. Le compteur perd 500 € ou plus dans 6,9 % des soirées, contre 0,3 % pour le joueur à mise fixe, parce que ses grosses mises élargissent les écarts dans les deux sens. Une bonne ou une mauvaise soirée ne dit donc rien de la qualité du comptage. Pour voir ces variations sur vos propres réglages, lancez quelques milliers de mains dans notre <a href="../simulateur-blackjack/">simulateur de blackjack</a>.</p>
+
+    <h2>Bankroll et risque de ruine</h2>
+    <p>Le risque de ruine est la probabilité de perdre tout le capital réservé au jeu avant que l'avantage ne se fasse sentir. Pour quelqu'un qui joue sans fin, il se calcule avec une formule courte :</p>
+    <pre><code>R = exp(−2 × μ × B / σ²)
+
+μ  = gain moyen par main       0,002208 unité
+σ² = variance par main         5,083
+B  = capital en unités         1 000
+R  = exp(−0,869) = 41,9 %</code></pre>
+    <p>Les valeurs de l'exemple sont celles des mises de 1 à 8. L'unité est la mise minimale, donc 1 000 unités représentent 10 000 € si vous misez 10 €.</p>
+    <table>
+      <thead><tr><th>Capital</th><th class="num">Mises de 1 à 8</th><th class="num">Mises de 1 à 12</th><th class="num">1 à 8, sans jouer les comptes négatifs</th></tr></thead>
+      <tbody>
+        <tr><td>200 unités</td><td class="num">84,0 %</td><td class="num">77,7 %</td><td class="num">45,4 %</td></tr>
+        <tr><td>500 unités</td><td class="num">64,8 %</td><td class="num">53,3 %</td><td class="num">13,9 %</td></tr>
+        <tr><td>1 000 unités</td><td class="num">41,9 %</td><td class="num">28,4 %</td><td class="num">1,9 %</td></tr>
+        <tr><td>2 000 unités</td><td class="num">17,6 %</td><td class="num">8,1 %</td><td class="num">moins de 0,1 %</td></tr>
+      </tbody>
+    </table>
+    <p>Pour descendre à 5 %, il faut B = −σ² × ln(0,05) / (2μ), soit environ 3 450 unités, ou 34 500 € pour une unité de 10 €. Miser jusqu'à 12 unités réduit un peu le risque à capital égal, car le gain moyen augmente plus vite que la variance, mais les soirées deviennent plus rudes. Dans tous les cas, il s'agit d'argent que vous pouvez perdre en entier.</p>
+    <p>Il faut aussi beaucoup de temps, environ un million de mains pour que le gain attendu égale un écart-type, soit plus de 17 000 heures à 60 mains par heure. Après 10 000 mains, un compteur parfait est encore en perte dans 46 % des cas. Essayez avec vos montants :</p>
+    <form class="calc" id="rr">
+      <div class="fields">
+        <label>Capital (€) <input type="text" id="rr-cap" value="5000" inputmode="decimal"></label>
+        <label>Unité, mise minimale (€) <input type="text" id="rr-unit" value="10" inputmode="decimal"></label>
+        <label>Mains distribuées <input type="text" id="rr-n" value="10000" inputmode="numeric"></label>
+        <label>Façon de jouer
+          <select id="rr-plan">
+            <option value="a">1 à 8, mélange à 75 %</option>
+            <option value="b">1 à 12, mélange à 75 %</option>
+            <option value="c">1 à 8, mélange à 83 %</option>
+            <option value="d">1 à 12, mélange à 83 %</option>
+            <option value="e">1 à 8, 75 %, sans jouer à −1 ou moins</option>
+          </select>
+        </label>
+      </div>
+      <p><button type="submit">Calculer le risque</button></p>
+      <div id="rr-out" aria-live="polite"></div>
+    </form>
+
+    <h2>La place de la carte d'arrêt et la carte cachée</h2>
+    <p>Plus le croupier distribue de cartes avant de mélanger, plus les comptes élevés ont le temps d'apparaître. L'<a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044167422">article 55-4 de l'arrêté du 14 mai 2007</a> impose six jeux et une carte d'arrêt qui laisse au moins un jeu entier hors de la partie. On ne peut donc pas dépasser 260 cartes sur 312, soit 83 % du sabot.</p>
+    <table>
+      <thead><tr><th>Mises</th><th class="num">Mélange à 75 %</th><th class="num">Mélange à 83 %</th></tr></thead>
+      <tbody>
+        <tr><td>Toujours 1 unité</td><td class="num">−0,53 %</td><td class="num">−0,54 %</td></tr>
+        <tr><td>De 1 à 8 unités</td><td class="num">+0,15 %</td><td class="num">+0,31 %</td></tr>
+        <tr><td>De 1 à 12 unités</td><td class="num">+0,33 %</td><td class="num">+0,52 %</td></tr>
+      </tbody>
+    </table>
+    <p>Sans compter, la place de la carte d'arrêt ne change presque rien. Pour un compteur qui mise de 1 à 8, aller jusqu'à 83 % double l'avantage.</p>
+    <p>La carte cachée joue dans l'autre sens. Beaucoup de chiffres publiés sur le comptage viennent de tables où le croupier vérifie son blackjack avant que vous ne doubliez ou sépariez. Avec les mêmes mises et le même mélange à 75 %, notre simulation y donne 0,28 % d'avantage. En France, le croupier prend sa deuxième carte après vous et son blackjack ramasse aussi les mises ajoutées, ce qui ramène ce chiffre à 0,15 %.</p>
+
+    <h2>Compter les cartes en France : ce que le casino peut faire</h2>
+    <p>Compter de tête, c'est retenir des cartes que toute la table a vues. Le casino garde pourtant la main sur l'accès à ses salles. Selon l'<a href="https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000049082523">article 24 du même arrêté</a>, la direction peut refuser l'entrée à toute personne « qu'elle estime susceptible de troubler l'ordre, la tranquillité ou la régularité des jeux ». Le texte parle de ce qu'elle estime, et non de ce qu'elle a prouvé.</p>
+    <p>Wizard of Odds décrit dans son <a href="https://wizardofodds.com/games/blackjack/card-counting/introduction/">introduction au comptage</a> les réactions habituelles des casinos face à un compteur repéré : mélanger dès qu'il augmente sa mise, rendre les conditions moins bonnes, lui demander de partir ou lui interdire l'entrée. Passer de 10 à 80 € au moment où le sabot devient favorable est justement ce qui attire l'attention.</p>
+    <p>La parade la plus simple reste la machine. Un mélangeur continu remet les cartes jouées dans le paquet après chaque donne, et le compte réel ne s'éloigne presque plus de 0. Un jeu électronique qui repart d'un sabot complet à chaque main ne laisse rien à compter non plus.</p>
+
+    <h2>Comment ces chiffres ont été obtenus</h2>
+    <p>Les résultats viennent de notre <a href="https://github.com/Roadplaslicer/blackjack-simulator">simulateur de blackjack publié sur GitHub</a>, que nous avons modifié pour cette page : règle française et comptage Hi-Lo. Cette version ne figure pas dans le dépôt. Les conditions sont les suivantes :</p>
+    <ul>
+      <li>Six jeux, croupier qui reste sur 17 souple, blackjack payé 3 pour 2, deuxième carte du croupier tirée après les joueurs.</li>
+      <li>Double permis sur deux cartes quelconques et après séparation, quatre mains au plus, as séparés une seule fois avec une carte chacun, pas d'abandon.</li>
+      <li>Décisions du <a href="../tableau-blackjack/">tableau de stratégie sans carte cachée</a>, sans les modifier selon le compte. L'assurance n'est jamais prise, sauf dans le calcul qui lui est consacré.</li>
+      <li>Aucune erreur de comptage et nombre de jeux restants connu exactement. Un joueur réel fait un peu moins bien.</li>
+      <li>420,9 millions de mains avec un mélange à 75 % et 422,2 millions à 83 %.</li>
+    </ul>
+    <pre><code>reste  = sabot.sum()                        # cartes encore dans le sabot
+compte = sorties[2:7].sum() - sorties[10] - sorties[1]   # 1 = as, 10 = 10 et figures
+reel   = floor(compte / (reste / 52))
+mise   = 1 if reel &lt;= 1 else {2: 2, 3: 4, 4: 6}.get(reel, 8)</code></pre>
+    <p>L'erreur statistique sur l'avantage de 0,15 % est de ±0,015 point (intervalle à 95 %). Sans compter, la simulation donne −0,53 %, tout près des 0,51 % d'avantage maison calculés de façon exacte pour ces règles. Pour comprendre d'où vient cette marge, voyez les <a href="../probabilites-blackjack/">probabilités du croupier selon sa carte visible</a>.</p>
+
+    <h2>Questions sur le comptage des cartes</h2>
+    <h3>Est-il légal de compter les cartes au blackjack ?</h3>
+    <p>Compter de tête, c'est se souvenir de cartes posées face visible devant tout le monde, sans toucher au sabot ni utiliser d'appareil. Cela ne vous donne pas pour autant le droit de rester à la table. L'article 24 de l'arrêté du 14 mai 2007 permet à la direction d'un casino de refuser l'accès à toute personne qu'elle estime susceptible de troubler l'ordre, la tranquillité ou la régularité des jeux.</p>
+    <h3>Combien gagne-t-on en comptant les cartes au blackjack ?</h3>
+    <p>Sur une table française à six jeux, avec des mises de 10 à 80 € et la carte d'arrêt placée aux trois quarts du sabot, un compteur qui ne se trompe jamais gagne en moyenne 2,21 € pour 100 mains. L'écart-type sur ces 100 mains est de 225 €, et après 10 000 mains il reste 46 % de chances d'être en perte.</p>
+    <h3>Quelle est la méthode la plus simple pour compter les cartes ?</h3>
+    <p>Le Hi-Lo, parce qu'il n'utilise que trois valeurs : +1 pour les cartes de 2 à 6, 0 pour les 7, 8 et 9, −1 pour les 10, les figures et les as. Un jeu complet totalise 0. On divise ensuite le compte courant par le nombre de jeux restants pour obtenir le compte réel, celui qui sert à décider de la mise.</p>
+    <h3>Quelle bankroll faut-il pour compter les cartes ?</h3>
+    <p>Avec des mises de 1 à 8 unités sur une table française, il faut environ 3 450 unités pour ramener le risque de ruine à 5 %, soit 34 500 € si l'unité vaut 10 €. Avec 1 000 unités, ce risque est de 42 % pour qui joue sans jamais s'arrêter.</p>
+    <h3>Peut-on compter les cartes au blackjack avec un mélangeur continu ?</h3>
+    <p>Non. Les cartes jouées retournent aussitôt dans la machine, le compte réel reste donc proche de 0 et aucune mise ne devient avantageuse. Le comptage suppose un sabot dont les cartes sorties restent dehors jusqu'au prochain mélange.</p>
+    <footer class="foot">
+      <p>Les jeux d'argent comportent un risque. Jouez de façon responsable. Si le jeu cause du tort, <a href="https://www.gamblingtherapy.org/">Gambling Therapy</a> donne une information et une aide. 18+.</p>
+    </footer>
+  </main>
+
+  <script>
+(function () {
+  var RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'V', 'D', 'R'], SUITS = ['♠', '♥', '♦', '♣'];
+  var TOTAL = 312, CUT = 234;
+  function hiLo(r) { return '23456'.indexOf(r) >= 0 ? 1 : '789'.indexOf(r) >= 0 ? 0 : -1; }
+  function trueCount(rc, left) { return Math.floor(rc * 52 / left); }
+  function toInt(v) { v = v.trim().replace(/[\u2212\u2013]/g, '-'); return /^[+-]?\d+$/.test(v) ? parseInt(v, 10) : null; }
+  function signed(n) { return n > 0 ? '+' + n : n < 0 ? '\u2212' + (-n) : '0'; }
+  function dec(x, d) { return x.toFixed(d).replace('.', ',').replace('-', '\u2212'); }
+  function newShoe(rnd) {
+    var s = [], i, j, t;
+    for (i = 0; i < TOTAL; i++) s.push({ r: RANKS[i % 13], s: SUITS[Math.floor(i / 13) % 4] });
+    for (i = TOTAL - 1; i > 0; i--) { j = Math.floor(rnd() * (i + 1)); t = s[i]; s[i] = s[j]; s[j] = t; }
+    return s;
+  }
+  function points(hand) {
+    var t = 0, ace = false;
+    hand.forEach(function (c) { t += c.r === 'A' ? 1 : /^\d+$/.test(c.r) ? +c.r : 10; if (c.r === 'A') ace = true; });
+    return ace && t + 10 <= 21 ? t + 10 : t;
+  }
+  // une donne : chaque case tire jusqu'à 17 (12 si le croupier montre 2 à 6), le croupier prend sa 2e carte à la fin
+  function dealRound(shoe, pos, boxes) {
+    var hands = [], dealer = [], i, up, stop;
+    for (i = 0; i < boxes; i++) hands.push([shoe[pos++]]);
+    dealer.push(shoe[pos++]);
+    for (i = 0; i < boxes; i++) hands[i].push(shoe[pos++]);
+    up = points(dealer); stop = up >= 2 && up <= 6 ? 12 : 17;
+    hands.forEach(function (h) { while (points(h) < stop) h.push(shoe[pos++]); });
+    dealer.push(shoe[pos++]);
+    while (points(dealer) < 17) dealer.push(shoe[pos++]);
+    return { hands: hands, dealer: dealer, pos: pos };
+  }
+  function cdf(x) { // loi normale, Abramowitz et Stegun 7.1.26
+    var z = Math.abs(x) / Math.SQRT2, t = 1 / (1 + 0.3275911 * z);
+    var e = t * (0.254829592 + t * (-0.284496736 + t * (1.421413741 + t * (-1.453152027 + t * 1.061405429)))) * Math.exp(-z * z);
+    return x > 0 ? 1 - e / 2 : e / 2;
+  }
+  // gain moyen et variance par main distribuée, en unités (simulation, table française)
+  var PLANS = {
+    a: { mu: 0.0022081, v: 5.0826 }, b: { mu: 0.0052235, v: 8.2934 },
+    c: { mu: 0.0047809, v: 6.1634 }, d: { mu: 0.0092491, v: 10.6321 }, e: { mu: 0.0088188, v: 4.4694 }
+  };
+  function risk(p, B, n) {
+    var s = Math.sqrt(p.v * n), k = Math.exp(-2 * p.mu * B / p.v);
+    return { ev: p.mu * n, sd: s, loss: cdf(-p.mu * n / s), ever: k,
+      within: Math.min(k, cdf((-B - p.mu * n) / s) + k * cdf((-B + p.mu * n) / s)), need: -p.v * Math.log(0.05) / (2 * p.mu) };
+  }
+  if (typeof module !== 'undefined') { module.exports = { hiLo: hiLo, trueCount: trueCount, toInt: toInt, newShoe: newShoe, points: points, dealRound: dealRound, risk: risk, PLANS: PLANS, dec: dec, signed: signed }; return; }
+
+  var $ = function (id) { return document.getElementById(id); };
+  var shoe, pos, rc, timer, good = 0, total = 0;
+  function row(name, hand) {
+    var p = document.createElement('p'), b = document.createElement('span');
+    b.className = 'cp-name'; b.textContent = name; p.appendChild(b);
+    hand.forEach(function (c) {
+      var e = document.createElement('span');
+      e.className = 'cp-card' + (c.s === '♥' || c.s === '♦' ? ' red' : ''); e.textContent = c.r + c.s; p.appendChild(e);
+    });
+    $('cp-table').appendChild(p);
+  }
+  function tray() { $('cp-tray').style.width = (100 * pos / TOTAL) + '%'; }
+  function fresh(msg) {
+    clearTimeout(timer); shoe = newShoe(Math.random); pos = 0; rc = 0; tray();
+    $('cp-table').textContent = ''; $('cp-ask').hidden = true; $('cp-done').hidden = true; $('cp-deal').disabled = false;
+    $('cp-res').textContent = msg || 'Sabot neuf de six jeux. Partez de 0 et distribuez une donne.';
+  }
+  function deal() {
+    if (pos >= CUT) fresh();
+    var d = dealRound(shoe, pos, +$('cp-boxes').value), i;
+    for (i = pos; i < d.pos; i++) rc += hiLo(shoe[i].r);
+    pos = d.pos; $('cp-table').textContent = ''; $('cp-res').textContent = '';
+    d.hands.forEach(function (h, k) { row('Case ' + (k + 1), h); }); row('Croupier', d.dealer);
+    $('cp-deal').disabled = true; $('cp-ask').hidden = true; $('cp-done').hidden = false;
+    var ms = 1000 * $('cp-time').value; if (ms) timer = setTimeout(ask, ms);
+  }
+  function ask() {
+    clearTimeout(timer); $('cp-table').textContent = 'Cartes ramassées.'; tray();
+    $('cp-done').hidden = true; $('cp-ask').hidden = false; $('cp-rc').value = ''; $('cp-tc').value = ''; $('cp-rc').focus();
+  }
+  function check(ev) {
+    ev.preventDefault();
+    var a = toInt($('cp-rc').value), b = toInt($('cp-tc').value), left = TOTAL - pos, tc = trueCount(rc, left), m;
+    if (a === null) { $('cp-res').textContent = 'Entrez un nombre entier, par exemple 4 ou -2.'; return; }
+    total++; if (a === rc) good++;
+    m = (a === rc ? 'Juste. ' : 'Raté. ') + 'Le compte courant est ' + signed(rc) + '. Il reste ' + dec(left / 52, 1) + ' jeux, donc le compte réel est ' + signed(tc) + '.';
+    if (b !== null) m += b === tc ? ' Le vôtre est bon.' : ' Vous aviez ' + signed(b) + '.';
+    m += ' Score : ' + good + ' sur ' + total + '.';
+    if (pos >= CUT) m += ' La carte d\'arrêt est sortie, la prochaine donne part d\'un sabot neuf.';
+    $('cp-res').textContent = m; $('cp-ask').hidden = true; $('cp-deal').disabled = false;
+  }
+  function num(id) { return parseFloat($(id).value.replace(/[\s\u00a0\u202f]/g, '').replace(',', '.')); }
+  function euro(x) { return Math.round(x).toString().replace('-', '\u2212').replace(/\B(?=(\d{3})+$)/g, '\u00a0') + '\u00a0€'; }
+  function pct(x) { return x < 0.001 ? 'moins de 0,1\u00a0%' : dec(100 * x, 1) + '\u00a0%'; }
+  function ruin() {
+    var B = num('rr-cap'), u = num('rr-unit'), n = num('rr-n'), o = $('rr-out');
+    if (!(B > 0 && u > 0 && n >= 1)) { o.textContent = 'Entrez trois nombres positifs.'; return; }
+    var r = risk(PLANS[$('rr-plan').value], B / u, n);
+    o.textContent = '';
+    ['Capital en unités : ' + dec(B / u, 0), 'Gain moyen : ' + euro(r.ev * u) + ', écart-type : ' + euro(r.sd * u),
+      'Probabilité d\'être en perte à la fin : ' + pct(r.loss), 'Risque de tout perdre en chemin : ' + pct(r.within),
+      'Risque de ruine sans limite de mains : ' + pct(r.ever), 'Capital pour ramener ce risque à 5\u00a0% : ' + euro(r.need * u)
+    ].forEach(function (t) { var p = document.createElement('p'); p.textContent = t.replace(/ :/g, '\u00a0:'); o.appendChild(p); });
+  }
+  $('cp-deal').addEventListener('click', deal); $('cp-done').addEventListener('click', ask);
+  $('cp-new').addEventListener('click', function () { fresh(); }); $('cp-ask').addEventListener('submit', check);
+  $('rr').addEventListener('submit', function (e) { e.preventDefault(); ruin(); });
+  $('rr-plan').addEventListener('change', ruin);
+  fresh(); ruin();
+})();
+  </script>
+</body>
+</html>
